@@ -193,5 +193,46 @@ void main() {
       expect(navigatedBack, isTrue);
       expect(find.text('Open Import'), findsOneWidget);
     });
+
+    testWidgets('Tapping Category Mapping opens bottom sheet with Expense and Income tabs',
+        (tester) async {
+      final csv = '''Date,Type,Category,Amount,Note
+2026-11-22,expense,Dining Out,25.00,Lunch
+2026-11-22,income,Consulting Fee,500.00,Client project
+''';
+      final bytes = utf8.encode(csv);
+
+      await tester.pumpWidget(_buildTestApp(
+        bytes: bytes,
+        fileName: 'categorized.csv',
+      ));
+      await tester.pumpAndSettle();
+
+      // Tap Map Categories button
+      final mapButton = find.text('Map Categories');
+      expect(mapButton, findsOneWidget);
+      await tester.tap(mapButton);
+      await tester.pumpAndSettle();
+
+      // Bottom sheet should now be visible with tabs
+      expect(find.textContaining('Expense Categories (1)'), findsOneWidget);
+      expect(find.textContaining('Income Categories (1)'), findsOneWidget);
+
+      // Verify category items in Expense tab (source label and dropdown option)
+      expect(find.text('Dining Out'), findsNWidgets(2));
+
+      // Switch to Income tab
+      await tester.tap(find.textContaining('Income Categories (1)'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Consulting Fee'), findsNWidgets(2));
+
+      // Tap Save
+      await tester.tap(find.text('Save'));
+      await tester.pumpAndSettle();
+
+      // Sheet is closed
+      expect(find.textContaining('Expense Categories (1)'), findsNothing);
+    });
   });
 }

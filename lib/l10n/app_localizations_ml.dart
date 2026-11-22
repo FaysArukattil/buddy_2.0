@@ -284,4 +284,24 @@ class AppLocalizationsMl extends AppLocalizations {
   String csv_import_row_number(int number) {
     return 'വരി $number';
   }
+
+  @override
+  String get csv_import_cat_mapping_expense_section => 'ചെലവ് കാറ്റഗറികൾ';
+
+  @override
+  String get csv_import_cat_mapping_income_section => 'വരുമാന കാറ്റഗറികൾ';
+
+  @override
+  String csv_import_cat_create_new(String name) {
+    return '\"$name\" എന്ന പുതിയ കാറ്റഗറി ഉണ്ടാക്കുക';
+  }
+
+  @override
+  String get csv_import_cat_status_exact => 'കൃത്യം';
+
+  @override
+  String get csv_import_cat_status_alias => 'മാച്ച് ചെയ്തു';
+
+  @override
+  String get csv_import_cat_status_unmatched => 'മാച്ച് ചെയ്തിട്ടില്ല';
 }

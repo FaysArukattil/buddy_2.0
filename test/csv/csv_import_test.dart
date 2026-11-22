@@ -8,6 +8,7 @@ import 'package:buddy/services/csv_import/csv_reader.dart';
 import 'package:buddy/services/csv_import/date_parser.dart';
 import 'package:buddy/services/csv_import/amount_parser.dart';
 import 'package:buddy/services/csv_import/row_mapper.dart';
+import 'package:buddy/services/csv_import/category_mapper.dart';
 import 'package:buddy/services/csv_import/import_service.dart';
 
 void main() {
@@ -489,6 +490,103 @@ Date,Category,Amount,Note,Wallet,Currency
       expect(preview.rows[1].category, 'Transport');
       // Salary mapped to Salary
       expect(preview.rows[2].category, 'Salary');
+    });
+  });
+
+  group('Stage B2 Fix 1: Category Mapping Rules & Type Separation', () {
+    test('Strict type separation: Expense rows only map to expense categories', () {
+      // "Salary" is an income category. When mapped with type: 'expense', it must NOT exact-match income Salary
+      final resultExpense = CategoryMapper.map('Salary', type: 'expense');
+      expect(resultExpense.isExactMatch, isFalse);
+      // It becomes a custom category candidate
+      expect(resultExpense.mappedCategory, 'Salary');
+
+      // But when mapped with type: 'income', it exact-matches Salary
+      final resultIncome = CategoryMapper.map('Salary', type: 'income');
+      expect(resultIncome.isExactMatch, isTrue);
+      expect(resultIncome.mappedCategory, 'Salary');
+    });
+
+    test('Strict type separation: Income rows only map to income categories', () {
+      // "Groceries" is an expense category. When mapped with type: 'income', it must NOT exact-match expense Groceries
+      final resultIncome = CategoryMapper.map('Groceries', type: 'income');
+      expect(resultIncome.isExactMatch, isFalse);
+      expect(resultIncome.mappedCategory, 'Groceries');
+
+      // But when mapped with type: 'expense', it exact-matches Groceries
+      final resultExpense = CategoryMapper.map('Groceries', type: 'expense');
+      expect(resultExpense.isExactMatch, isTrue);
+      expect(resultExpense.mappedCategory, 'Groceries');
+    });
+
+    test('Custom user categories are recognized for the matching type', () {
+      final userExpenseCats = ['Pet Care', 'Gardening', 'Gym Membership'];
+      final userIncomeCats = ['YouTube Ads', 'Consulting', 'Dividends'];
+
+      // Expense with custom user category
+      final petExpense = CategoryMapper.map('pet care', type: 'expense', userCategories: userExpenseCats);
+      expect(petExpense.isExactMatch, isTrue);
+      expect(petExpense.mappedCategory, 'Pet Care');
+
+      // Income with custom user category
+      final adsIncome = CategoryMapper.map('YOUTUBE ADS', type: 'income', userCategories: userIncomeCats);
+      expect(adsIncome.isExactMatch, isTrue);
+      expect(adsIncome.mappedCategory, 'YouTube Ads');
+
+      // Cross-type custom user category is NOT matched
+      final petIncome = CategoryMapper.map('pet care', type: 'income', userCategories: userIncomeCats);
+      expect(petIncome.isExactMatch, isFalse);
+    });
+
+    test('Alias mapping respects type validity', () {
+      // 'taxi' aliases to 'Transport' which is an expense category
+      final taxiExpense = CategoryMapper.map('taxi', type: 'expense');
+      expect(taxiExpense.isAliasMatch, isTrue);
+      expect(taxiExpense.mappedCategory, 'Transport');
+
+      // 'paycheck' aliases to 'Salary' which is an income category
+      final paycheckIncome = CategoryMapper.map('paycheck', type: 'income');
+      expect(paycheckIncome.isAliasMatch, isTrue);
+      expect(paycheckIncome.mappedCategory, 'Salary');
+    });
+
+    test('Unmatched raw categories are preserved as custom category candidates', () {
+      final result = CategoryMapper.map('Vintage Antiques & Curios', type: 'expense');
+      expect(result.isExactMatch, isFalse);
+      expect(result.isAliasMatch, isFalse);
+      expect(result.mappedCategory, 'Vintage Antiques & Curios');
+    });
+  });
+
+  group('Stage B2 Fix 2: Windows-1256 Full Reference & Sentence Decoding', () {
+    test('Decodes all 128 high bytes (0x80-0xFF) identically to Python cp1256 reference table', () {
+      final expectedCodePoints = [
+        8364, 1662, 8218, 402, 8222, 8230, 8224, 8225, 710, 8240, 1657, 8249, 338, 1670, 1688, 1672,
+        1711, 8216, 8217, 8220, 8221, 8226, 8211, 8212, 1705, 8482, 1681, 8250, 339, 8204, 8205, 1722,
+        160, 1548, 162, 163, 164, 165, 166, 167, 168, 169, 1726, 171, 172, 173, 174, 175,
+        176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 1563, 187, 188, 189, 190, 1567,
+        1729, 1569, 1570, 1571, 1572, 1573, 1574, 1575, 1576, 1577, 1578, 1579, 1580, 1581, 1582, 1583,
+        1584, 1585, 1586, 1587, 1588, 1589, 1590, 215, 1591, 1592, 1593, 1594, 1600, 1601, 1602, 1603,
+        224, 1604, 226, 1605, 1606, 1607, 1608, 231, 232, 233, 234, 235, 1609, 1610, 238, 239,
+        1611, 1612, 1613, 1614, 244, 1615, 1616, 247, 1617, 249, 1618, 251, 252, 8206, 8207, 1746
+      ];
+
+      final highBytes = List<int>.generate(128, (i) => 0x80 + i);
+      final decodedString = CsvReader.decodeBytes(highBytes, encoding: CsvEncoding.windows1256);
+      final actualCodePoints = decodedString.runes.toList();
+
+      expect(actualCodePoints.length, 128);
+      expect(actualCodePoints, equals(expectedCodePoints));
+    });
+
+    test('Decodes a real Arabic sentence in Windows-1256 correctly', () {
+      const sentence = 'تم شراء قهوة ووجبة غداء';
+      final encodedBytes = [
+        202, 227, 32, 212, 209, 199, 193, 32, 222, 229, 230, 201, 32, 230, 230, 204, 200, 201, 32, 219, 207, 199, 193
+      ];
+
+      final decoded = CsvReader.decodeBytes(encodedBytes, encoding: CsvEncoding.windows1256);
+      expect(decoded, sentence);
     });
   });
 }

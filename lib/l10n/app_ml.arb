@@ -267,5 +267,26 @@
   "@csv_import_row_number": {
     "description": "Label indicating row index in CSV file.",
     "placeholders": { "number": { "type": "int", "example": "12" } }
-  }
+  },
+
+  "csv_import_cat_mapping_expense_section": "ചെലവ് കാറ്റഗറികൾ",
+  "@csv_import_cat_mapping_expense_section": { "description": "Header for expense categories in mapping sheet." },
+
+  "csv_import_cat_mapping_income_section": "വരുമാന കാറ്റഗറികൾ",
+  "@csv_import_cat_mapping_income_section": { "description": "Header for income categories in mapping sheet." },
+
+  "csv_import_cat_create_new": "\"{name}\" എന്ന പുതിയ കാറ്റഗറി ഉണ്ടാക്കുക",
+  "@csv_import_cat_create_new": {
+    "description": "Option to create a new category with the source category name.",
+    "placeholders": { "name": { "type": "String", "example": "Pet Care" } }
+  },
+
+  "csv_import_cat_status_exact": "കൃത്യം",
+  "@csv_import_cat_status_exact": { "description": "Status badge for exact category match." },
+
+  "csv_import_cat_status_alias": "മാച്ച് ചെയ്തു",
+  "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
+
+  "csv_import_cat_status_unmatched": "മാച്ച് ചെയ്തിട്ടില്ല",
+  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." }
 }

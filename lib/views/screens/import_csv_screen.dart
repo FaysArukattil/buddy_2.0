@@ -6,6 +6,7 @@ import '../../services/csv_import/csv_models.dart';
 import '../../services/csv_import/import_service.dart';
 import '../../services/csv_import/category_mapper.dart';
 import '../../services/currency_service.dart';
+import '../../services/firestore_service.dart';
 import '../../services/locale_service.dart';
 import '../../utils/app_snackbar.dart';
 import '../../utils/colors.dart';
@@ -98,23 +99,47 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     );
   }
 
-  void _openCategoryMappingSheet() {
-    final sourceCategories = <String>{};
+  void _openCategoryMappingSheet() async {
+    final expenseCats = <String>{};
+    final incomeCats = <String>{};
+
     for (final row in _preview.rows) {
       final cat = row.rawCategory ?? row.category;
       if (cat != null && cat.trim().isNotEmpty) {
-        sourceCategories.add(cat.trim());
+        if (row.type == 'income') {
+          incomeCats.add(cat.trim());
+        } else {
+          expenseCats.add(cat.trim());
+        }
       }
     }
 
-    if (sourceCategories.isEmpty) return;
+    if (expenseCats.isEmpty && incomeCats.isEmpty) return;
+
+    List<String> userExpenseList = [];
+    List<String> userIncomeList = [];
+
+    try {
+      final userExpenses = await FirestoreService.instance.getCategories('expense');
+      final userIncomes = await FirestoreService.instance.getCategories('income');
+      userExpenseList = userExpenses.map((c) => c.name).toList();
+      userIncomeList = userIncomes.map((c) => c.name).toList();
+    } catch (_) {
+      userExpenseList = CategoryMapper.canonicalExpenseCategories.toList();
+      userIncomeList = CategoryMapper.canonicalIncomeCategories.toList();
+    }
+
+    if (!mounted) return;
 
     showModalBottomSheet<Map<String, String>>(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
       builder: (ctx) => _CategoryMappingSheet(
-        sourceCategories: sourceCategories.toList()..sort(),
+        sourceExpenseCategories: expenseCats.toList()..sort(),
+        sourceIncomeCategories: incomeCats.toList()..sort(),
+        userExpenseCategories: userExpenseList,
+        userIncomeCategories: userIncomeList,
         currentMappings: _customCategoryMappings,
       ),
     ).then((updatedMappings) {
@@ -1026,13 +1051,20 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   }
 }
 
-/// Bottom sheet for remapping source categories to Buddy categories.
+/// Bottom sheet for remapping source categories to Buddy categories,
+/// separating expense and income categories, auto-matching, and supporting custom categories.
 class _CategoryMappingSheet extends StatefulWidget {
-  final List<String> sourceCategories;
+  final List<String> sourceExpenseCategories;
+  final List<String> sourceIncomeCategories;
+  final List<String> userExpenseCategories;
+  final List<String> userIncomeCategories;
   final Map<String, String> currentMappings;
 
   const _CategoryMappingSheet({
-    required this.sourceCategories,
+    required this.sourceExpenseCategories,
+    required this.sourceIncomeCategories,
+    required this.userExpenseCategories,
+    required this.userIncomeCategories,
     required this.currentMappings,
   });
 
@@ -1042,21 +1074,59 @@ class _CategoryMappingSheet extends StatefulWidget {
 
 class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
   late Map<String, String> _mappings;
+  int _selectedTabIndex = 0; // 0: expense, 1: income
 
   @override
   void initState() {
     super.initState();
     _mappings = Map<String, String>.from(widget.currentMappings);
+
+    // Auto-match exact and alias matches initially for all source categories
+    for (final cat in widget.sourceExpenseCategories) {
+      if (!_mappings.containsKey(cat)) {
+        final res = CategoryMapper.map(
+          cat,
+          type: 'expense',
+          userCategories: widget.userExpenseCategories,
+        );
+        _mappings[cat] = res.mappedCategory;
+      }
+    }
+    for (final cat in widget.sourceIncomeCategories) {
+      if (!_mappings.containsKey(cat)) {
+        final res = CategoryMapper.map(
+          cat,
+          type: 'income',
+          userCategories: widget.userIncomeCategories,
+        );
+        _mappings[cat] = res.mappedCategory;
+      }
+    }
+
+    // Default to income tab if expense is empty
+    if (widget.sourceExpenseCategories.isEmpty && widget.sourceIncomeCategories.isNotEmpty) {
+      _selectedTabIndex = 1;
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final canonicalList = CategoryMapper.allCanonicalCategories.toList()..sort();
+    final isExpenseTab = _selectedTabIndex == 0;
+
+    final currentSourceList = isExpenseTab
+        ? widget.sourceExpenseCategories
+        : widget.sourceIncomeCategories;
+
+    final currentTargetList = isExpenseTab
+        ? widget.userExpenseCategories
+        : widget.userIncomeCategories;
+
+    final currentType = isExpenseTab ? 'expense' : 'income';
 
     return Container(
-      height: MediaQuery.of(context).size.height * 0.75,
+      height: MediaQuery.of(context).size.height * 0.8,
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
         color: isDark ? const Color(0xFF132228) : Colors.white,
@@ -1082,7 +1152,7 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
               ),
             ],
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Text(
             l10n.csv_import_category_mapping_subtitle,
             style: TextStyle(
@@ -1090,68 +1160,169 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
               color: isDark ? Colors.white60 : const Color(0xFF64748B),
             ),
           ),
-          const SizedBox(height: 16),
-          Expanded(
-            child: ListView.separated(
-              itemCount: widget.sourceCategories.length,
-              separatorBuilder: (_, __) => const Divider(height: 1),
-              itemBuilder: (ctx, idx) {
-                final sourceCat = widget.sourceCategories[idx];
-                final currentMapped = _mappings[sourceCat] ??
-                    CategoryMapper.map(sourceCat).mappedCategory;
+          const SizedBox(height: 14),
 
-                return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        flex: 4,
-                        child: Text(
-                          sourceCat,
-                          style: TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w600,
-                            color: isDark ? Colors.white : AppColors.textPrimary,
-                          ),
-                        ),
+          // ── Type Tab Selector ──
+          Row(
+            children: [
+              Expanded(
+                child: _buildTabButton(
+                  title: '${l10n.csv_import_cat_mapping_expense_section} (${widget.sourceExpenseCategories.length})',
+                  isSelected: isExpenseTab,
+                  onTap: () => setState(() => _selectedTabIndex = 0),
+                  isDark: isDark,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: _buildTabButton(
+                  title: '${l10n.csv_import_cat_mapping_income_section} (${widget.sourceIncomeCategories.length})',
+                  isSelected: !isExpenseTab,
+                  onTap: () => setState(() => _selectedTabIndex = 1),
+                  isDark: isDark,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+
+          // ── Category List ──
+          Expanded(
+            child: currentSourceList.isEmpty
+                ? Center(
+                    child: Text(
+                      'No categories found for this type',
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: isDark ? Colors.white54 : AppColors.textSecondary,
                       ),
-                      const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.grey),
-                      const SizedBox(width: 8),
-                      Expanded(
-                        flex: 5,
-                        child: DropdownButton<String>(
-                          value: canonicalList.contains(currentMapped)
-                              ? currentMapped
-                              : 'Other',
-                          isExpanded: true,
-                          dropdownColor: isDark ? const Color(0xFF1E2832) : Colors.white,
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                            color: isDark ? Colors.white : AppColors.textPrimary,
-                          ),
-                          items: canonicalList.map((cat) {
-                            return DropdownMenuItem(
-                              value: cat,
-                              child: Text(cat),
-                            );
-                          }).toList(),
-                          onChanged: (newCat) {
-                            if (newCat != null) {
-                              setState(() {
-                                _mappings[sourceCat] = newCat;
-                              });
-                            }
-                          },
+                    ),
+                  )
+                : ListView.separated(
+                    itemCount: currentSourceList.length,
+                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    itemBuilder: (ctx, idx) {
+                      final sourceCat = currentSourceList[idx];
+                      final matchResult = CategoryMapper.map(
+                        sourceCat,
+                        type: currentType,
+                        userCategories: currentTargetList,
+                      );
+                      final currentMapped = _mappings[sourceCat] ?? matchResult.mappedCategory;
+
+                      // Build dropdown options: user categories + "Create new" + "Other"
+                      final availableOptions = <String>{
+                        ...currentTargetList,
+                        'Other',
+                        currentMapped,
+                      }.toList()..sort();
+
+                      // Status badge
+                      String statusText;
+                      Color statusColor;
+                      if (matchResult.isExactMatch) {
+                        statusText = l10n.csv_import_cat_status_exact;
+                        statusColor = AppColors.income;
+                      } else if (matchResult.isAliasMatch) {
+                        statusText = l10n.csv_import_cat_status_alias;
+                        statusColor = AppColors.info;
+                      } else {
+                        statusText = l10n.csv_import_cat_status_unmatched;
+                        statusColor = Colors.amber.shade700;
+                      }
+
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            // Source category name & match status
+                            Expanded(
+                              flex: 5,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    sourceCat,
+                                    style: TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: isDark ? Colors.white : AppColors.textPrimary,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 2),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                                    decoration: BoxDecoration(
+                                      color: statusColor.withValues(alpha: 0.15),
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: Text(
+                                      statusText,
+                                      style: TextStyle(
+                                        fontSize: 10,
+                                        fontWeight: FontWeight.w700,
+                                        color: statusColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.grey),
+                            const SizedBox(width: 8),
+
+                            // Target category dropdown
+                            Expanded(
+                              flex: 6,
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                decoration: BoxDecoration(
+                                  color: isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9),
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(
+                                    color: isDark ? AppColors.darkBorder : AppColors.border,
+                                    width: 0.8,
+                                  ),
+                                ),
+                                child: DropdownButtonHideUnderline(
+                                  child: DropdownButton<String>(
+                                    value: availableOptions.contains(currentMapped) ? currentMapped : 'Other',
+                                    isExpanded: true,
+                                    dropdownColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      fontWeight: FontWeight.w600,
+                                      color: isDark ? Colors.white : AppColors.textPrimary,
+                                    ),
+                                    items: [
+                                      ...availableOptions.map((cat) {
+                                        return DropdownMenuItem(
+                                          value: cat,
+                                          child: Text(cat, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                        );
+                                      }),
+                                    ],
+                                    onChanged: (newCat) {
+                                      if (newCat != null) {
+                                        setState(() {
+                                          _mappings[sourceCat] = newCat;
+                                        });
+                                      }
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
-                    ],
+                      );
+                    },
                   ),
-                );
-              },
-            ),
           ),
           const SizedBox(height: 12),
+
+          // Save button
           SizedBox(
             width: double.infinity,
             height: 48,
@@ -1171,6 +1342,37 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
             ),
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildTabButton({
+    required String title,
+    required bool isSelected,
+    required VoidCallback onTap,
+    required bool isDark,
+  }) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? AppColors.primary
+              : (isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9)),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Text(
+          title,
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w700,
+            color: isSelected
+                ? Colors.white
+                : (isDark ? Colors.white60 : AppColors.textSecondary),
+          ),
+        ),
       ),
     );
   }

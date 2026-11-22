@@ -509,6 +509,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Row {number}'**
   String csv_import_row_number(int number);
+
+  /// Header for expense categories in mapping sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Categories'**
+  String get csv_import_cat_mapping_expense_section;
+
+  /// Header for income categories in mapping sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Categories'**
+  String get csv_import_cat_mapping_income_section;
+
+  /// Option to create a new category with the source category name.
+  ///
+  /// In en, this message translates to:
+  /// **'Create new \"{name}\"'**
+  String csv_import_cat_create_new(String name);
+
+  /// Status badge for exact category match.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get csv_import_cat_status_exact;
+
+  /// Status badge for alias category match.
+  ///
+  /// In en, this message translates to:
+  /// **'Matched'**
+  String get csv_import_cat_status_alias;
+
+  /// Status badge for unmatched category.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmatched'**
+  String get csv_import_cat_status_unmatched;
 }
 
 class _AppLocalizationsDelegate

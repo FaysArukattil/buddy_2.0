@@ -267,5 +267,26 @@
   "@csv_import_row_number": {
     "description": "Label indicating row index in CSV file.",
     "placeholders": { "number": { "type": "int", "example": "12" } }
-  }
+  },
+
+  "csv_import_cat_mapping_expense_section": "فئات المصروفات",
+  "@csv_import_cat_mapping_expense_section": { "description": "Header for expense categories in mapping sheet." },
+
+  "csv_import_cat_mapping_income_section": "فئات الدخل",
+  "@csv_import_cat_mapping_income_section": { "description": "Header for income categories in mapping sheet." },
+
+  "csv_import_cat_create_new": "إنشاء فئة جديدة \"{name}\"",
+  "@csv_import_cat_create_new": {
+    "description": "Option to create a new category with the source category name.",
+    "placeholders": { "name": { "type": "String", "example": "Pet Care" } }
+  },
+
+  "csv_import_cat_status_exact": "تطابق تام",
+  "@csv_import_cat_status_exact": { "description": "Status badge for exact category match." },
+
+  "csv_import_cat_status_alias": "مطابق",
+  "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
+
+  "csv_import_cat_status_unmatched": "غير مطابق",
+  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." }
 }

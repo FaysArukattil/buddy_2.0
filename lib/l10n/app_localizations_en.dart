@@ -281,4 +281,24 @@ class AppLocalizationsEn extends AppLocalizations {
   String csv_import_row_number(int number) {
     return 'Row $number';
   }
+
+  @override
+  String get csv_import_cat_mapping_expense_section => 'Expense Categories';
+
+  @override
+  String get csv_import_cat_mapping_income_section => 'Income Categories';
+
+  @override
+  String csv_import_cat_create_new(String name) {
+    return 'Create new \"$name\"';
+  }
+
+  @override
+  String get csv_import_cat_status_exact => 'Exact';
+
+  @override
+  String get csv_import_cat_status_alias => 'Matched';
+
+  @override
+  String get csv_import_cat_status_unmatched => 'Unmatched';
 }

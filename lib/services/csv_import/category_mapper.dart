@@ -219,8 +219,13 @@ class CategoryMapper {
     'अंतरण': 'Transfer',
   };
 
-  /// Maps a raw [category] to a canonical Buddy category name.
-  static CategoryMappingResult map(String rawCategory, {String type = 'expense'}) {
+  /// Maps a raw [category] to a Buddy category name, respecting transaction [type].
+  /// [userCategories] can supply the user's existing categories (default + custom) for this type.
+  static CategoryMappingResult map(
+    String rawCategory, {
+    String type = 'expense',
+    List<String>? userCategories,
+  }) {
     final clean = rawCategory.trim();
     if (clean.isEmpty) {
       return CategoryMappingResult(
@@ -231,6 +236,7 @@ class CategoryMapper {
     }
 
     final lower = clean.toLowerCase();
+    final isIncome = type.toLowerCase() == 'income';
 
     // 1. Check for Transfer keywords
     if (lower == 'transfer' ||
@@ -253,7 +259,6 @@ class CategoryMapper {
         lower.contains('borrow') ||
         lower.contains('قرض') ||
         lower.contains('سلفة')) {
-      final isIncome = type.toLowerCase() == 'income';
       return CategoryMappingResult(
         mappedCategory: isIncome ? 'Borrowing' : 'Lending',
         rawSourceCategory: rawCategory,
@@ -261,12 +266,25 @@ class CategoryMapper {
       );
     }
 
-    // 3. Exact case-insensitive match against canonical list
-    final allCanonical = type.toLowerCase() == 'income'
+    // 3. Exact match against user's categories of the SAME type
+    if (userCategories != null) {
+      for (final userCat in userCategories) {
+        if (userCat.toLowerCase() == lower) {
+          return CategoryMappingResult(
+            mappedCategory: userCat,
+            rawSourceCategory: rawCategory,
+            isExactMatch: true,
+          );
+        }
+      }
+    }
+
+    // 4. Exact case-insensitive match against canonical list for this type ONLY
+    final canonicals = isIncome
         ? canonicalIncomeCategories
         : canonicalExpenseCategories;
 
-    for (final canonical in allCanonical) {
+    for (final canonical in canonicals) {
       if (canonical.toLowerCase() == lower) {
         return CategoryMappingResult(
           mappedCategory: canonical,
@@ -276,35 +294,27 @@ class CategoryMapper {
       }
     }
 
-    // Also check other type's canonical list
-    final otherCanonical = type.toLowerCase() == 'income'
-        ? canonicalExpenseCategories
-        : canonicalIncomeCategories;
-
-    for (final canonical in otherCanonical) {
-      if (canonical.toLowerCase() == lower) {
-        return CategoryMappingResult(
-          mappedCategory: canonical,
-          rawSourceCategory: rawCategory,
-          isExactMatch: true,
-        );
-      }
-    }
-
-    // 4. Check Alias Map
+    // 5. Check Alias Map for matching type
     if (_aliasMap.containsKey(lower)) {
-      return CategoryMappingResult(
-        mappedCategory: _aliasMap[lower]!,
-        rawSourceCategory: rawCategory,
-        isAliasMatch: true,
-      );
+      final aliasTarget = _aliasMap[lower]!;
+      // Verify that aliasTarget belongs to this type (or user categories of this type)
+      final isValidForType = canonicals.contains(aliasTarget) ||
+          (userCategories?.contains(aliasTarget) ?? false);
+      if (isValidForType) {
+        return CategoryMappingResult(
+          mappedCategory: aliasTarget,
+          rawSourceCategory: rawCategory,
+          isAliasMatch: true,
+        );
+      }
     }
 
-    // 5. No match -> Keep original category name as custom category
+    // 6. No match -> Keep original category name as custom category candidate
     return CategoryMappingResult(
       mappedCategory: clean,
       rawSourceCategory: rawCategory,
       isExactMatch: false,
+      isAliasMatch: false,
     );
   }
 }

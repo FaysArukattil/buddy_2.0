@@ -304,4 +304,24 @@ class AppLocalizationsAr extends AppLocalizations {
   String csv_import_row_number(int number) {
     return 'الصف $number';
   }
+
+  @override
+  String get csv_import_cat_mapping_expense_section => 'فئات المصروفات';
+
+  @override
+  String get csv_import_cat_mapping_income_section => 'فئات الدخل';
+
+  @override
+  String csv_import_cat_create_new(String name) {
+    return 'إنشاء فئة جديدة \"$name\"';
+  }
+
+  @override
+  String get csv_import_cat_status_exact => 'تطابق تام';
+
+  @override
+  String get csv_import_cat_status_alias => 'مطابق';
+
+  @override
+  String get csv_import_cat_status_unmatched => 'غير مطابق';
 }

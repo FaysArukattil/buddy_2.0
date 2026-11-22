@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T20:25:00+05:30  
-**Status:** Phase 2B, Stage B2 (Preview UI) COMPLETE ✅ — Awaiting user review/approval before starting Stage B3 (Commit + Undo)  
+**Last updated:** 2026-11-22T20:38:00+05:30  
+**Status:** Stage B2 Fixes (Category Mapping & Windows-1256 reference verification) COMPLETE ✅ — Analysis for Stage B3 (Commit + Undo) ready for review  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,7 +9,79 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 2B - STAGE B2 COMPLETE.** Review Stage B2 summary below and approve to begin Stage B3 (Commit + Undo).
+**STAGE B2 FIXES VERIFIED & COMMITTED. Analysis for Stage B3 ready for review.**
+
+### Summary of Stage B2 Fixes Completed:
+1. **Category Mapping Sheet Fixes:**
+   - Strict type separation: Expense rows only map to expense categories; income rows only map to income categories (no cross-type fallback).
+   - Lists existing user categories (default AND custom from Firestore / defaults).
+   - Added `Create new "{name}"` option (prefilled with source category name) and `Other`.
+   - Auto-matches exact and alias matches first with status badges (`Exact`, `Matched`, `Unmatched`).
+   - Comprehensive unit and widget tests added.
+2. **Windows-1256 Full Reference Test:**
+   - Tested all 128 high bytes (`0x80` to `0xFF`) against a known-good reference table generated with Python's `cp1256` codec. All 128 code points match identically.
+   - Tested decoding of a real Arabic sentence in Windows-1256: `"تم شراء قهوة ووجبة غداء"`.
+3. **ARB Localization:**
+   - Added all new mapping keys across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb`.
+
+### Test Status:
+- `flutter analyze` → **0 issues found** ✅
+- `flutter test` → **366 / 366 tests passed** (0 failures) ✅
+
+---
+
+## Stage B3 Pre-Implementation Findings
+
+### a) firestore.rules Verification
+- **File Checked:** `firestore.rules`, lines 1–31.
+- **Rule for transactions:**
+  ```text
+  match /users/{userId}/transactions/{transactionId} {
+    allow read, write: if request.auth != null && request.auth.uid == userId;
+  }
+  ```
+- **Rule for categories:**
+  ```text
+  match /users/{userId}/categories/{categoryId} {
+    allow read, write: if request.auth != null && request.auth.uid == userId;
+  }
+  ```
+- **Analysis:**
+  - The security rules enforce only authenticated owner access (`request.auth.uid == userId`).
+  - There are NO schema validators, field allowlists, or constraints on document structure in `firestore.rules`.
+  - Adding the new optional `importBatchId` field (nullable String) to transaction documents is **fully allowed**.
+  - Firestore `WriteBatch` operations operate against document references under the authenticated user path, which are **fully allowed** under the existing `write` permission.
+  - **Conclusion:** **ZERO changes are needed to `firestore.rules`.**
+
+### b) `addTransaction` & TransactionSyncHelper Side Effects Analysis
+We read and audited `FirestoreService.addTransaction`, `FirestoreService._txnCol.snapshots()`, `TransactionSyncHelper`, `notification_service.dart`, and `widget_service.dart`.
+
+Here is the complete inventory of side effects:
+1. **Transaction Caches (`_cachedTransactions`):**
+   - In `addTransaction`, the new transaction is optimistically inserted into `_cachedTransactions` at index 0.
+   - For batch writes, individual inserts would trigger excessive in-memory array manipulation.
+   - Instead, `FirestoreService.getTransactionsStream` listens to `_txnCol.snapshots()`, which fires automatically when batch writes commit.
+   - To guarantee that non-stream consumers and offline caches are completely up to date, after the batch commit completes (and after undo), we will explicitly call `await FirestoreService.instance.getAllTransactions(forceRefresh: true);`.
+2. **Home Widget Updates (`WidgetService.updateFromTransactions`):**
+   - `addTransaction` calls `WidgetService.updateFromTransactions(_cachedTransactions)`.
+   - Batch writes will skip individual calls to `WidgetService`.
+   - **Handling:** We will make a single, debounced call to `WidgetService.updateFromTransactions(_cachedTransactions)` once the entire import batch completes (or after undo finishes). This prevents home widget thrashing.
+3. **Monthly Totals & Stored Aggregates:**
+   - Audited the codebase: Buddy does **NOT** store running totals, monthly balances, or aggregate documents in Firestore.
+   - All balance calculations, statistics, category breakdowns, and monthly totals are computed **in-memory dynamically** from the `TransactionModel` lists retrieved via `getTransactionsStream` or `getAllTransactions`.
+   - **Handling:** Once `_cachedTransactions` updates, all UI screens (Home, Statistics, History) automatically recompute their totals cleanly.
+4. **Notifications & SMS Parsing:**
+   - SMS and notification parsing runs strictly in Android native Kotlin (`GlobalBankParser.kt` / `NotificationListener.kt`) or via `notification_service.dart`.
+   - Batch writes in `FirestoreService` do **NOT** invoke `NotificationListener` or any parser routines. Zero risk of feedback loops.
+5. **Firebase Analytics:**
+   - Neither `addTransaction` nor `FirestoreService` logs Firebase Analytics events for regular transaction writes. Analytics are strictly scoped to parser telemetry (`parse_success`, `parse_ignored`, `parse_failed`).
+   - Batch writes will **NOT** log any transaction analytics, keeping analytics clean.
+6. **Custom Categories Created During Import:**
+   - If the user chose "Create new category" for any source category in the mapping sheet, new `cat.Category` documents must be added to Firestore under `/users/{uid}/categories` so they appear in category pickers across Buddy.
+   - **Handling:** Created categories will be written as part of the commit flow before or alongside transactions.
+7. **Offline Persistence & `commit()` Timeout:**
+   - With Firestore offline persistence enabled, `WriteBatch.commit()` writes to the local SQLite/LevelDB cache immediately, but the returned `Future` might not resolve if there is no network connection (or might take a long time to sync to the server).
+   - **Handling:** Apply a reasonable timeout (e.g. 5 seconds) to `batch.commit()`. If it times out or throws a network unavailable error while local cache write succeeds, report localized message: *"Saved on this device, will sync when online"*. Do not claim false server sync and do not hang the UI.
 
 User decisions confirmed:
 1. **Money Lover sample file**: User is requesting real export; built header-driven, tolerant detector and labeled fixtures as ASSUMPTIONS. Mapper will be finalized when real export is provided.
