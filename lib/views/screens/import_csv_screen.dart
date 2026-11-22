@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/transaction.dart';
 import '../../services/csv_import/csv_models.dart';
+import '../../services/csv_import/csv_reader.dart';
 import '../../services/csv_import/commit_models.dart';
 import '../../services/csv_import/commit_service.dart';
 import '../../services/csv_import/import_service.dart';
@@ -113,6 +114,16 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     if (rowsToCommit.isEmpty) return;
 
     final l10n = context.l10n;
+
+    // Safety guard against exceeding row limit (Spark tier quota defense)
+    if (rowsToCommit.length > CsvReader.maxRowLimit) {
+      AppSnackbar.showError(
+        context,
+        l10n.csv_import_row_limit_exceeded(rowsToCommit.length, CsvReader.maxRowLimit),
+      );
+      return;
+    }
+
     final totalChunks = (rowsToCommit.length / CommitService.maxChunkSize).ceil();
 
     setState(() {
@@ -1335,6 +1346,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   // ── Bottom CTA ──
   Widget _buildBottomCTA(int totalWrites, bool isDark) {
     final l10n = context.l10n;
+    final bool isOverLimit = totalWrites > CsvReader.maxRowLimit;
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
@@ -1353,6 +1365,42 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
+            if (isOverLimit) ...[
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                margin: const EdgeInsets.only(bottom: 8),
+                decoration: BoxDecoration(
+                  color: AppColors.expense.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(
+                    color: AppColors.expense.withValues(alpha: 0.3),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.warning_amber_rounded,
+                      size: 18,
+                      color: AppColors.expense,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        l10n.csv_import_row_limit_exceeded(
+                          totalWrites,
+                          CsvReader.maxRowLimit,
+                        ),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: AppColors.expense,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -1391,7 +1439,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: (totalWrites > 0 && !_isImporting) ? _onImportPressed : null,
+                onPressed: (totalWrites > 0 && !_isImporting && !isOverLimit) ? _onImportPressed : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,

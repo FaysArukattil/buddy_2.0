@@ -404,3 +404,9 @@
 - [ ] 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md`
 - [ ] 7.4 Update `RELEASE_CHECKLIST.md` and `PRIVACY_POLICY.md` if needed; bump `pubspec.yaml` to `17.6.0+25`; Play Store "What's new" draft in HANDOFF.md
 - [ ] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → all pass; Kotlin tests pass; release APK builds; APK size delta reported
+
+### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
+- [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
+- [ ] 8.2 Local-first writes: Store imported/added transactions in local device storage (SQLite/offline buffer) when daily quota or network is constrained
+- [ ] 8.3 Offline write retry buffer: Background sync queue with exponential backoff and quota error (`resource-exhausted`) detection to sync later without losing anything
+- [ ] 8.4 Telemetry and daily budget tracker for Firestore write/delete consumption with client-side circuit breaker

@@ -1,4 +1,5 @@
 // test/csv/commit_service_test.dart
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -6,7 +7,9 @@ import 'package:buddy/models/transaction.dart';
 import 'package:buddy/models/category.dart' as cat;
 import 'package:buddy/utils/icon_helper.dart';
 import 'package:buddy/services/Network_services.dart';
+import 'package:buddy/services/firestore_service.dart';
 import 'package:buddy/services/csv_import/csv_models.dart';
+import 'package:buddy/services/csv_import/csv_reader.dart';
 import 'package:buddy/services/csv_import/commit_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
 
@@ -14,6 +17,7 @@ class MockCommitBackend implements CommitBackend {
   bool simulateOffline = false;
   bool shouldThrowPermissionDenied = false;
   bool shouldThrowResourceExhausted = false;
+  bool shouldThrowGenericException = false;
   int failAtChunk = -1;
 
   final List<List<TransactionModel>> committedChunks = [];
@@ -60,6 +64,9 @@ class MockCommitBackend implements CommitBackend {
           savedCount: 0,
           batchId: '',
         );
+      }
+      if (shouldThrowGenericException) {
+        throw Exception('Simulated fatal crash during chunk commit');
       }
     }
 
@@ -187,9 +194,9 @@ void main() {
       expect(backend.committedChunks[2].length, 50);
     });
 
-    test('20,000 rows: commits in exactly 50 chunks of 400 with high responsiveness', () async {
+    test('2,000 rows (quota safe limit): commits in exactly 5 chunks of 400 with high responsiveness', () async {
       final backend = MockCommitBackend();
-      final rows = _createSampleRows(20000);
+      final rows = _createSampleRows(2000);
 
       final result = await CommitService.commit(
         rows: rows,
@@ -198,9 +205,23 @@ void main() {
         prefs: prefs,
       );
 
-      expect(result.rowsCommitted, 20000);
-      expect(backend.committedChunks.length, 50);
+      expect(result.rowsCommitted, 2000);
+      expect(backend.committedChunks.length, 5);
       expect(backend.committedChunks.every((c) => c.length == 400), isTrue);
+    });
+
+    test('2,001 rows: exceeding boundary throws CsvRowLimitExceededException during read', () {
+      final buffer = StringBuffer('Date,Amount,Category\n');
+      for (int i = 0; i < 2001; i++) {
+        buffer.writeln('2026-11-22,10.00,Food & Dining');
+      }
+
+      expect(
+        () => CsvReader.parseString(buffer.toString()),
+        throwsA(isA<CsvRowLimitExceededException>()
+            .having((e) => e.rowCount, 'rowCount', 2001)
+            .having((e) => e.maxLimit, 'maxLimit', 2000)),
+      );
     });
   });
 
@@ -486,6 +507,253 @@ void main() {
       final newTxn = txn.copyWith(importBatchId: 'batch_new_1');
       expect(newTxn.importBatchId, 'batch_new_1');
       expect(newTxn.toMap()['importBatchId'], 'batch_new_1');
+    });
+  });
+
+  group('Stage B3: FirestoreService.isBatchImportActive Stream Resumption on All Exit Paths', () {
+    late StreamController<List<TransactionModel>> streamController;
+    late Stream<List<TransactionModel>> filteredStream;
+    late List<List<TransactionModel>> receivedEmissions;
+    late StreamSubscription<List<TransactionModel>> subscription;
+
+    setUp(() {
+      FirestoreService.resetBatchImportState();
+      streamController = StreamController<List<TransactionModel>>.broadcast();
+      filteredStream = streamController.stream.where((_) => !FirestoreService.isBatchImportActive);
+      receivedEmissions = [];
+      subscription = filteredStream.listen((list) => receivedEmissions.add(list));
+    });
+
+    tearDown(() async {
+      await subscription.cancel();
+      await streamController.close();
+      FirestoreService.resetBatchImportState();
+    });
+
+    test('Exit Path 1 (Success): isBatchImportActive is reset to false and stream resumes normally', () async {
+      final backend = MockCommitBackend();
+      final rows = _createSampleRows(5);
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      final result = await CommitService.commit(
+        rows: rows,
+        categoryMappings: {},
+        backend: backend,
+        prefs: prefs,
+      );
+
+      expect(result.rowsCommitted, 5);
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Emit event on stream - proves stream resumes normally
+      final sampleTxns = [
+        TransactionModel(
+          id: 'tx_succ_1',
+          amount: 50.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          importBatchId: result.batchId,
+        ),
+      ];
+      streamController.add(sampleTxns);
+      await pumpEventQueue();
+
+      expect(receivedEmissions.length, 1);
+      expect(receivedEmissions.first.first.id, 'tx_succ_1');
+    });
+
+    test('Exit Path 2 (Cancel): isBatchImportActive is reset to false and stream resumes normally', () async {
+      final backend = MockCommitBackend();
+      final rows = _createSampleRows(500);
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      final result = await CommitService.commit(
+        rows: rows,
+        categoryMappings: {},
+        backend: backend,
+        prefs: prefs,
+        isCancelled: () => true, // Cancel immediately
+      );
+
+      expect(result.isCancelled, isTrue);
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Emit event on stream
+      final sampleTxns = [
+        TransactionModel(
+          id: 'tx_canc_1',
+          amount: 25.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+        ),
+      ];
+      streamController.add(sampleTxns);
+      await pumpEventQueue();
+
+      expect(receivedEmissions.length, 1);
+      expect(receivedEmissions.first.first.id, 'tx_canc_1');
+    });
+
+    test('Exit Path 3 (Fatal error - permission-denied): isBatchImportActive is reset to false in finally block', () async {
+      final backend = MockCommitBackend()
+        ..failAtChunk = 1
+        ..shouldThrowPermissionDenied = true;
+      final rows = _createSampleRows(10);
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      await expectLater(
+        CommitService.commit(
+          rows: rows,
+          categoryMappings: {},
+          backend: backend,
+          prefs: prefs,
+        ),
+        throwsA(isA<CommitException>().having((e) => e.code, 'code', 'permission-denied')),
+      );
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Emit event on stream
+      final sampleTxns = [
+        TransactionModel(
+          id: 'tx_perm_1',
+          amount: 15.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+        ),
+      ];
+      streamController.add(sampleTxns);
+      await pumpEventQueue();
+
+      expect(receivedEmissions.length, 1);
+      expect(receivedEmissions.first.first.id, 'tx_perm_1');
+    });
+
+    test('Exit Path 4 (Fatal error - resource-exhausted): isBatchImportActive is reset to false in finally block', () async {
+      final backend = MockCommitBackend()
+        ..failAtChunk = 1
+        ..shouldThrowResourceExhausted = true;
+      final rows = _createSampleRows(10);
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      await expectLater(
+        CommitService.commit(
+          rows: rows,
+          categoryMappings: {},
+          backend: backend,
+          prefs: prefs,
+        ),
+        throwsA(isA<CommitException>().having((e) => e.code, 'code', 'resource-exhausted')),
+      );
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Emit event on stream
+      final sampleTxns = [
+        TransactionModel(
+          id: 'tx_quota_1',
+          amount: 12.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+        ),
+      ];
+      streamController.add(sampleTxns);
+      await pumpEventQueue();
+
+      expect(receivedEmissions.length, 1);
+      expect(receivedEmissions.first.first.id, 'tx_quota_1');
+    });
+
+    test('Exit Path 5 (Unhandled exception): isBatchImportActive is reset to false in finally block', () async {
+      final backend = MockCommitBackend()
+        ..failAtChunk = 1
+        ..shouldThrowGenericException = true;
+      final rows = _createSampleRows(10);
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      await expectLater(
+        CommitService.commit(
+          rows: rows,
+          categoryMappings: {},
+          backend: backend,
+          prefs: prefs,
+        ),
+        throwsA(isA<Exception>()),
+      );
+
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Emit event on stream
+      final sampleTxns = [
+        TransactionModel(
+          id: 'tx_err_1',
+          amount: 99.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+        ),
+      ];
+      streamController.add(sampleTxns);
+      await pumpEventQueue();
+
+      expect(receivedEmissions.length, 1);
+      expect(receivedEmissions.first.first.id, 'tx_err_1');
+    });
+
+    test('Exit Path 6 (App resume after kill): resetBatchImportState() restores stream emission', () async {
+      // Simulate app was killed or backgrounded mid-flight leaving static flag true
+      FirestoreService.isBatchImportActive = true;
+
+      // While active, stream drops emissions
+      final droppedTxns = [
+        TransactionModel(
+          id: 'tx_dropped_1',
+          amount: 30.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+        ),
+      ];
+      streamController.add(droppedTxns);
+      await pumpEventQueue();
+      expect(receivedEmissions, isEmpty);
+
+      // App resumes -> calls resetBatchImportState()
+      FirestoreService.resetBatchImportState();
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Subsequent stream emissions are received normally
+      final resumeTxns = [
+        TransactionModel(
+          id: 'tx_resumed_1',
+          amount: 35.0,
+          type: 'expense',
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          importBatchId: 'resumed',
+        ),
+      ];
+      streamController.add(resumeTxns);
+      await pumpEventQueue();
+
+      expect(receivedEmissions.length, 1);
+      expect(receivedEmissions.first.first.importBatchId, 'resumed');
     });
   });
 }

@@ -6,7 +6,7 @@ import 'csv_models.dart';
 
 /// Reads raw CSV bytes or strings with encoding and delimiter auto-detection.
 class CsvReader {
-  static const int maxRowLimit = 20000;
+  static const int maxRowLimit = 2000;
 
   CsvReader._();
 
@@ -242,7 +242,7 @@ class CsvReader {
     final rows = csvParser.decode(cleanContent);
     if (rows.isEmpty) return [];
 
-    // Check 20,000 row safety limit (data rows excluding header)
+    // Check 2,000 row safety limit (data rows excluding header)
     final dataRowCount = rows.length > 1 ? rows.length - 1 : 0;
     if (dataRowCount > maxRowLimit) {
       throw CsvRowLimitExceededException(

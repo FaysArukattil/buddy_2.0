@@ -217,14 +217,14 @@ class CsvImportException implements Exception {
   String toString() => 'CsvImportException: $message';
 }
 
-/// Exception thrown when file exceeds the maximum allowed row limit (20,000 rows).
+/// Exception thrown when file exceeds the maximum allowed row limit (2,000 rows).
 class CsvRowLimitExceededException extends CsvImportException {
   final int rowCount;
   final int maxLimit;
 
   const CsvRowLimitExceededException({
     required this.rowCount,
-    this.maxLimit = 20000,
+    this.maxLimit = 2000,
   }) : super(
           'File contains $rowCount rows, which exceeds the safe limit of $maxLimit rows.',
           code: 'ROW_LIMIT_EXCEEDED',

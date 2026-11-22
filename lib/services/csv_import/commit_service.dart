@@ -308,73 +308,73 @@ class CommitService {
     final startTime = DateTime.now();
     final createdCategoryIds = <String>[];
 
-    // 1. Process custom category creations (reusing existing if present)
-    for (final catName in newCategoriesToCreate) {
-      final clean = catName.trim();
-      if (clean.isEmpty) continue;
-
-      // Infer type: default to expense if not specified
-      final existingId = await backend.findExistingCategory(clean, 'expense');
-      if (existingId == null) {
-        final newCat = cat.Category(
-          id: '',
-          name: clean,
-          icon: IconHelper.getIcon(null),
-          color: AppColors.getCategoryColor(clean),
-          type: 'expense',
-          isDefault: false,
-        );
-        final createdId = await backend.createCategory(newCat);
-        createdCategoryIds.add(createdId);
-      }
-    }
-
-    // 2. Persist batch record to SharedPreferences BEFORE the first chunk
-    final initialRecord = ImportBatchRecord(
-      batchId: batchId,
-      startedAt: startTime,
-      count: rows.length,
-      committedCount: 0,
-      createdCategoryIds: createdCategoryIds,
-      isOfflinePending: false,
-      isCompleted: false,
-    );
-    await saveBatchRecord(initialRecord, prefs: prefs);
-
-    // 3. Prepare TransactionModels with explicit createdAt and importBatchId
-    final now = DateTime.now();
-    final transactions = rows.map((row) {
-      final rawCat = row.rawCategory ?? row.category;
-      final mappedCat = categoryMappings[rawCat] ?? row.category ?? 'Other';
-
-      return TransactionModel(
-        amount: row.amount ?? 0.0,
-        type: row.type ?? 'expense',
-        date: row.date ?? now,
-        note: row.note,
-        category: mappedCat,
-        icon: 0xe237, // default category icon
-        autoDetected: false, // EXPLICITLY false
-        notificationSource: 'csv_import',
-        createdAt: now, // EXPLICIT client timestamp
-        importBatchId: batchId,
-      );
-    }).toList();
-
-    // 4. Chunk into max 400 docs per chunk
-    final chunks = <List<TransactionModel>>[];
-    for (int i = 0; i < transactions.length; i += maxChunkSize) {
-      final end = (i + maxChunkSize < transactions.length)
-          ? i + maxChunkSize
-          : transactions.length;
-      chunks.add(transactions.sublist(i, end));
-    }
-
-    int committedCount = 0;
-    bool hasOfflinePending = false;
     FirestoreService.isBatchImportActive = true;
-
     try {
+      // 1. Process custom category creations (reusing existing if present)
+      for (final catName in newCategoriesToCreate) {
+        final clean = catName.trim();
+        if (clean.isEmpty) continue;
+
+        // Infer type: default to expense if not specified
+        final existingId = await backend.findExistingCategory(clean, 'expense');
+        if (existingId == null) {
+          final newCat = cat.Category(
+            id: '',
+            name: clean,
+            icon: IconHelper.getIcon(null),
+            color: AppColors.getCategoryColor(clean),
+            type: 'expense',
+            isDefault: false,
+          );
+          final createdId = await backend.createCategory(newCat);
+          createdCategoryIds.add(createdId);
+        }
+      }
+
+      // 2. Persist batch record to SharedPreferences BEFORE the first chunk
+      final initialRecord = ImportBatchRecord(
+        batchId: batchId,
+        startedAt: startTime,
+        count: rows.length,
+        committedCount: 0,
+        createdCategoryIds: createdCategoryIds,
+        isOfflinePending: false,
+        isCompleted: false,
+      );
+      await saveBatchRecord(initialRecord, prefs: prefs);
+
+      // 3. Prepare TransactionModels with explicit createdAt and importBatchId
+      final now = DateTime.now();
+      final transactions = rows.map((row) {
+        final rawCat = row.rawCategory ?? row.category;
+        final mappedCat = categoryMappings[rawCat] ?? row.category ?? 'Other';
+
+        return TransactionModel(
+          amount: row.amount ?? 0.0,
+          type: row.type ?? 'expense',
+          date: row.date ?? now,
+          note: row.note,
+          category: mappedCat,
+          icon: 0xe237, // default category icon
+          autoDetected: false, // EXPLICITLY false
+          notificationSource: 'csv_import',
+          createdAt: now, // EXPLICIT client timestamp
+          importBatchId: batchId,
+        );
+      }).toList();
+
+      // 4. Chunk into max 400 docs per chunk
+      final chunks = <List<TransactionModel>>[];
+      for (int i = 0; i < transactions.length; i += maxChunkSize) {
+        final end = (i + maxChunkSize < transactions.length)
+            ? i + maxChunkSize
+            : transactions.length;
+        chunks.add(transactions.sublist(i, end));
+      }
+
+      int committedCount = 0;
+      bool hasOfflinePending = false;
+
       // 5. Commit chunks sequentially
       for (int i = 0; i < chunks.length; i++) {
         // Check cancellation before chunk execution

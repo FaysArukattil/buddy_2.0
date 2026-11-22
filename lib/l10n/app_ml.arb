@@ -120,8 +120,8 @@
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
     "placeholders": {
-      "count": { "type": "int", "example": "25000" },
-      "max": { "type": "int", "example": "20000" }
+      "count": { "type": "int", "example": "2500" },
+      "max": { "type": "int", "example": "2000" }
     }
   },
 

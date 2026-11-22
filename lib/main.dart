@@ -187,6 +187,8 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
     if (state == AppLifecycleState.resumed) {
       debugPrint('📱 APP: App resumed - syncing transactions...');
+      // Reset any stuck batch import flag on resume (e.g. after process kill or backgrounding)
+      FirestoreService.resetBatchImportState();
       _syncTransactions();
 
       // Check for app updates on resume (non-blocking)

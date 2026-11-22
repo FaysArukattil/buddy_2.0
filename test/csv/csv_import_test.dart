@@ -30,31 +30,29 @@ void main() {
     });
   });
 
-  group('Stage B1: 20,000-Row Safety Limit', () {
-    test('Throws CsvRowLimitExceededException when file exceeds 20,000 data rows', () {
+  group('Stage B1: 2,000-Row Safety Limit', () {
+    test('Throws CsvRowLimitExceededException when file exceeds 2,000 data rows (boundary: 2,001)', () {
       final buffer = StringBuffer('Date,Amount,Category\n');
-      for (int i = 0; i < 20001; i++) {
+      for (int i = 0; i < 2001; i++) {
         buffer.writeln('2026-11-22,10.00,Food & Dining');
       }
 
       expect(
         () => CsvReader.parseString(buffer.toString()),
-        throwsA(isA<CsvRowLimitExceededException>().having(
-          (e) => e.rowCount,
-          'rowCount',
-          20001,
-        )),
+        throwsA(isA<CsvRowLimitExceededException>()
+            .having((e) => e.rowCount, 'rowCount', 2001)
+            .having((e) => e.maxLimit, 'maxLimit', 2000)),
       );
     });
 
-    test('Passes when data rows are within safe limit', () {
+    test('Passes when data rows are within safe limit (boundary: 2,000)', () {
       final buffer = StringBuffer('Date,Amount,Category\n');
-      for (int i = 0; i < 50; i++) {
+      for (int i = 0; i < 2000; i++) {
         buffer.writeln('2026-11-22,10.00,Food & Dining');
       }
 
       final rows = CsvReader.parseString(buffer.toString());
-      expect(rows.length, 51); // 1 header + 50 data rows
+      expect(rows.length, 2001); // 1 header + 2000 data rows
     });
   });
 

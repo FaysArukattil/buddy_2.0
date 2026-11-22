@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T21:05:00+05:30  
-**Status:** Phase 2 (CSV Export & Import - Stages B1, B2, B3) COMPLETE ✅ — Awaiting user review/approval to proceed to Phase 3 (Language Picker)  
+**Last updated:** 2026-11-22T21:18:00+05:30  
+**Status:** Stage B3 Follow-Up COMPLETE ✅ — Awaiting user real-device testing confirmation before Phase 3 (Language Picker)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,7 +9,48 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 2 COMPLETE (Export 2A + Import 2B Stages B1, B2, B3).** Review completion summary below and approve to begin Phase 3 (Language Picker).
+**STAGE B3 FOLLOW-UP COMPLETE.**
+All 4 follow-up items from the user have been implemented and verified:
+1. Row limit reduced from 20,000 to 2,000 (Spark free tier quota defense), with tests for boundaries 400 / 401 / 850 / 2,000 / 2,001 and UI preview warning banner + disabled button.
+2. Unchecked "Phase 8: Quota-aware sync (rate limiting + local-first writes)" recorded in `TASKS.md` and `DECISIONS.md`.
+3. `FirestoreService.isBatchImportActive` guaranteed reset in `finally` block on every exit path (success, cancel, permission-denied, resource-exhausted, unhandled exception, app resume after kill), with tests proving stream resumption after each path.
+4. "Verified only against mock" section documented below detailing what was tested against `MockCommitBackend` vs real Firestore/emulator.
+
+**STOP AND AWAIT USER REAL-DEVICE TESTING CONFIRMATION BEFORE STARTING PHASE 3.**
+
+---
+
+## Verified only against mock
+
+The following capabilities were verified strictly against unit/widget tests using `MockCommitBackend` and in-memory mock controllers:
+
+1. **Chunked Write Batches:**
+   - Verified that `CommitService` splits $\le 2,000$ transactions into chunks of at most 400 documents per `WriteBatch`.
+   - Verified that batch ID, start time, total count, and created category IDs are persisted to `SharedPreferences` *before* the first chunk is executed.
+   - Verified sequential execution across boundaries: 400 (1 chunk), 401 (2 chunks), 850 (3 chunks), 2,000 (5 chunks).
+   - *Tested with:* `MockCommitBackend` in `test/csv/commit_service_test.dart`.
+
+2. **Offline Mode & Error Handling:**
+   - Simulated `NetworkHelper.isOnline.value = false` and 5s Firestore timeouts, verifying that `isOfflinePending = true` is reported without hanging the UI or throwing unhandled errors.
+   - Simulated `permission-denied` and `resource-exhausted` (quota exceeded) errors, verifying immediate abort, partial row persistence, and re-throw with the active `batchId` for undoability.
+   - *Tested with:* `MockCommitBackend` in `test/csv/commit_service_test.dart`.
+
+3. **Stream Emission Filtering & Resumption:**
+   - Verified that `isBatchImportActive = true` causes intermediate stream emissions to be filtered out, preventing frequent rebuilds of the home screen during imports.
+   - Verified that `isBatchImportActive` is reset to `false` in a `finally` block across all 6 exit paths (success, cancel, `permission-denied`, `resource-exhausted`, generic unhandled exception, and app resume lifecycle via `FirestoreService.resetBatchImportState()`).
+   - Verified that subsequent stream emissions resume normally after every exit path.
+   - *Tested with:* Broadcast `StreamController` and `.where((_) => !FirestoreService.isBatchImportActive)` in `test/csv/commit_service_test.dart`.
+
+4. **Multi-Batch Undo & Unused Category Cleanup:**
+   - Verified querying by `importBatchId` and chunked deletions $\le 400$ docs.
+   - Verified that created categories are only deleted if unused across the account.
+   - Verified safe idempotent no-op on duplicate undo attempts.
+   - *Tested with:* `MockCommitBackend` in `test/csv/commit_service_test.dart`.
+
+5. **Local Firebase Emulator Environment Status:**
+   - Firebase CLI (`15.35.0`) and Java (`OpenJDK 21`) are installed on this machine.
+   - However, `firebase.json` does not configure the Firestore emulator suite (ports, rules, emulators section), and standard headless Flutter unit tests (`flutter test`) run on the host Dart VM where native Android/iOS platform channel bindings for `cloud_firestore` are not available.
+   - Real Firestore network writes, native offline cache persistence, and real-device Google authentication must be verified by the user on a physical test device with a test Firebase project before production rollout.
 
 ---
 
@@ -43,6 +84,7 @@
      - Single cache refresh via `FirestoreService.instance.getAllTransactions(forceRefresh: true)` with local cache fallback followed by a single debounced `WidgetService.updateFromTransactions()` call.
 3. **UI Integration (`ImportCsvScreen` & `SettingsModal`):**
    - **Import Button**: Re-entrancy and double-tap prevention (`_isImporting` guard).
+   - **2,000-Row Safety Limit**: If file/selection exceeds 2,000 rows, displays a prominent error banner and disables the import button. Programmatic guard also prevents commit.
    - **Back Navigation Guard**: `PopScope` intercepts back navigation while importing, requiring confirmation dialog.
    - **Modal Progress Dialog**: Displays progress bar, `"Importing X of Y transactions..."`, offline notice if offline, and interactive `"Cancel"` button.
    - **Post-Commit Feedback**: Localized SnackBar with `"Undo"` action.
@@ -56,8 +98,8 @@
 
 ### 2. Quality Gates & Test Results
 - `flutter analyze` → **0 issues found** ✅
-- `flutter test` → **381 / 381 tests passed** (including 64 CSV unit/widget/commit tests) ✅
-  - Chunk boundaries: 400, 401, 850, 20,000 rows.
+- `flutter test` → **389 / 389 tests passed** (including 72 CSV unit/widget/commit tests) ✅
+  - Chunk boundaries: 400, 401, 850, 2,000, 2,001 rows.
   - Killed app mid-import recovery simulation.
   - Cancel mid-import then undo.
   - Safe double-undo no-op.
@@ -66,15 +108,15 @@
   - Category reuse & unused category deletion.
   - Old documents without `importBatchId` loading cleanly.
   - Double-tap on import button blocked.
+  - Exceeding 2,000-row preview guard (warning banner + disabled import button).
+  - Stream resumption on all 6 exit paths (success, cancel, permission-denied, resource-exhausted, unhandled exception, app resume).
 
 ---
 
-### 3. Firebase Quota Advisory (Spark vs. Blaze)
-- **Spark Tier (Free):** Limit is **20,000 writes/day** and **20,000 deletes/day**.
-  - A single 20,000-row CSV import consumes 100% of the Spark daily write quota.
-  - Undoing a 20,000-row import consumes 100% of the Spark daily delete quota.
-- **Blaze Tier (Pay as you go):** No daily hard-cap. 20,000 document writes cost ~$0.036.
-- **Advisory:** User should verify project billing tier before performing bulk imports near the 20,000-row safety limit.
+### 3. Firebase Quota Advisory (Spark Tier Defense)
+- **Spark Tier (Free):** Limit is **20,000 writes/day** and **20,000 deletes/day** shared by ALL users.
+- **2,000-Row Hard Limit:** A single import is strictly capped at 2,000 rows (at most 10% of total daily project quota).
+- **Phase 8 Recorded:** Future requirements for rate limiting, local-first writes, offline retry buffer, and daily consumption tracking recorded in `TASKS.md` and `DECISIONS.md`.
 
 ### Summary of Stage B2 Fixes Completed:
 1. **Category Mapping Sheet Fixes:**
@@ -201,7 +243,7 @@ User decisions confirmed:
   - `csv` and `file_picker` package additions. Android Gradle unit tests pass (53/53 passed, 318 tasks).
   - Buddy export/import round-trip: Exact transaction recovery, Arabic/Unicode text preservation, multiline quoted notes preservation.
   - Formula injection inversion: Leading `'` stripped ONLY when followed by `=`, `+`, `-`, `@`. Ordinary leading apostrophes (`'hello`) preserved intact.
-  - Row safety limit: Files with > 20,000 data rows throw `CsvRowLimitExceededException` with typed count.
+  - Row safety limit: Files with > 2,000 data rows throw `CsvRowLimitExceededException` with typed count.
   - Encoding detection: UTF-8 with BOM, UTF-8 standard, UTF-16 LE/BE, Windows-1256 Arabic candidate detection, and Windows-1252 fallback.
   - Delimiter detection: `,`, `;`, `\t`, `|`.
   - Date parsing: `yyyy-MM-dd`, `dd/MM/yyyy`, `MM/dd/yyyy`, `d MMM yyyy`, ISO-8601, Excel serial integers, full-file ambiguity scanning (day > 12).

@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/l10n/app_localizations.dart';
 import 'package:buddy/models/transaction.dart';
 import 'package:buddy/models/category.dart' as cat;
+import 'package:buddy/services/csv_import/csv_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
 
@@ -51,6 +52,7 @@ Widget _buildTestApp({
   List<TransactionModel> existingTransactions = const [],
   Locale locale = const Locale('en'),
   CommitBackend? commitBackend,
+  ImportPreviewData? initialPreview,
 }) {
   return MaterialApp(
     locale: locale,
@@ -61,6 +63,7 @@ Widget _buildTestApp({
       fileName: fileName,
       existingTransactions: existingTransactions,
       commitBackend: commitBackend,
+      initialPreview: initialPreview,
     ),
   );
 }
@@ -307,6 +310,47 @@ void main() {
 
       // Sheet is closed
       expect(find.textContaining('Expense Categories (1)'), findsNothing);
+    });
+
+    testWidgets('Exceeding 2,000-row limit in preview displays clear warning banner and disables import button',
+        (tester) async {
+      final rows = List.generate(
+        2001,
+        (i) => ImportRow(
+          rawRowIndex: i + 1,
+          date: DateTime(2026, 11, 22),
+          amount: 10.0,
+          type: 'expense',
+          category: 'Food & Dining',
+          rawCategory: 'Food & Dining',
+        ),
+      );
+
+      final preview = ImportPreviewData(
+        format: ImportFormat.buddy,
+        encoding: CsvEncoding.utf8,
+        delimiter: ',',
+        dateFormatPreference: DateFormatPreference.auto,
+        rows: rows,
+        categoryMappings: {},
+      );
+
+      await tester.pumpWidget(_buildTestApp(
+        bytes: utf8.encode('dummy'),
+        fileName: 'huge_file.csv',
+        initialPreview: preview,
+      ));
+      await tester.pumpAndSettle();
+
+      // Warning banner is displayed with exact row counts
+      expect(
+        find.text('File contains 2001 rows, which exceeds the safe limit of 2000 rows.'),
+        findsOneWidget,
+      );
+
+      // Import button is disabled
+      final importButton = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
+      expect(importButton.onPressed, isNull);
     });
   });
 }

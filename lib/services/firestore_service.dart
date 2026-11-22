@@ -135,6 +135,11 @@ class FirestoreService {
   /// Global flag to pause stream listener emissions during large batch imports
   static bool isBatchImportActive = false;
 
+  /// Resets the batch import active state (e.g. on app resume or unexpected interruptions)
+  static void resetBatchImportState() {
+    isBatchImportActive = false;
+  }
+
   static void updateCache(List<TransactionModel> txns) {
     _cachedTransactions = txns;
   }
