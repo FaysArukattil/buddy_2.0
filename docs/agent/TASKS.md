@@ -345,12 +345,12 @@
 - [x] 2B.2 Create `lib/services/csv_import/`: `csv_reader.dart`, `format_detector.dart`, `row_mapper.dart`, `date_parser.dart`, `amount_parser.dart`, `type_resolver.dart`, `category_mapper.dart`, `import_service.dart` ← `lib/services/csv_import/`
 - [x] 2B.3 Duplicate detection: reuse `TransactionModel.deduplicate` signature; compare against file rows + Firestore ← `lib/services/csv_import/import_service.dart`
 - [x] 2B.4 Preview screen `lib/views/screens/import_csv_screen.dart`: detected format, delimiter, date format, encoding, summary chips, first ~20 rows, error list, category mapping entry, Import button (Stage B2) ← `lib/views/screens/import_csv_screen.dart`, `lib/views/widgets/setting_modal.dart`
-- [ ] 2B.5 Commit step: Firestore `WriteBatch` ≤400 docs per chunk; progress indicator; cancel between chunks; offline-safe (Stage B3)
-- [ ] 2B.6 Undo last import: `importBatchId` optional field on `TransactionModel`; SnackBar + Settings entry; never touches `deleteAllTransactions` (Stage B3)
-- [ ] 2B.7 After commit: refresh transaction sync + home widget; no SMS/analytics triggering (Stage B3)
+- [x] 2B.5 Commit step: Firestore `WriteBatch` ≤400 docs per chunk; progress indicator; cancel between chunks; offline-safe (Stage B3) ← `lib/services/csv_import/commit_service.dart`, `lib/views/screens/import_csv_screen.dart`
+- [x] 2B.6 Undo last import: `importBatchId` optional field on `TransactionModel`; SnackBar + Settings entry; up to 5 batches history; confirmation dialog with unused categories option; never touches `deleteAllTransactions` (Stage B3) ← `lib/services/csv_import/commit_service.dart`, `lib/views/widgets/setting_modal.dart`
+- [x] 2B.7 After commit: refresh transaction sync + home widget; no SMS/analytics triggering; stream throttle during import (Stage B3) ← `lib/services/firestore_service.dart`
 - [x] 2B.8 Edge cases: empty file, header-only, BOM, quoted fields with commas/quotes/newlines, Arabic text, `;`-delimited, mixed dates, zero/negative/non-numeric amounts, future dates, huge notes (truncate 500 chars), 20k rows, multi-wallet warning, transfer skip, debt/loan handling ← `lib/services/csv_import/`
-- [x] 2B.9 Tests in `test/csv/`: unit tests per parser, round-trip test, fixtures for Buddy/Money Lover/generic/Arabic content, preview UI tests ← `test/csv/csv_import_test.dart`, `test/csv/import_csv_screen_test.dart`
-- [x] 2B.10 Commit after each sub-task (Stage B2)
+- [x] 2B.9 Tests in `test/csv/`: unit tests per parser, round-trip test, fixtures for Buddy/Money Lover/generic/Arabic content, preview UI tests, commit/undo tests ← `test/csv/csv_import_test.dart`, `test/csv/import_csv_screen_test.dart`, `test/csv/commit_service_test.dart`
+- [x] 2B.10 Commit after each sub-task (Stage B3)
 
 ### PHASE 3 — Language Picker (Onboarding + Settings)
 - [ ] 3.1 Create reusable `LanguagePickerSheet` / list widget (searchable if >8 languages; native name large + English small; selected check; RTL-safe)

@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T20:38:00+05:30  
-**Status:** Stage B2 Fixes (Category Mapping & Windows-1256 reference verification) COMPLETE ✅ — Analysis for Stage B3 (Commit + Undo) ready for review  
+**Last updated:** 2026-11-22T21:05:00+05:30  
+**Status:** Phase 2 (CSV Export & Import - Stages B1, B2, B3) COMPLETE ✅ — Awaiting user review/approval to proceed to Phase 3 (Language Picker)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,7 +9,72 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**STAGE B2 FIXES VERIFIED & COMMITTED. Analysis for Stage B3 ready for review.**
+**PHASE 2 COMPLETE (Export 2A + Import 2B Stages B1, B2, B3).** Review completion summary below and approve to begin Phase 3 (Language Picker).
+
+---
+
+## Stage B3 Completion Summary (Commit + Undo)
+
+### 1. Features Implemented
+1. **`TransactionModel` Updated:**
+   - Added optional `importBatchId: String?` (old docs load cleanly with `null`).
+   - Explicit client `createdAt = DateTime.now()` (not server timestamp).
+   - Explicit `autoDetected = false`.
+   - Explicit `notificationSource = 'csv_import'` (verified: nothing in UI or logic treats it as bank auto-detected since `autoDetected` is false).
+2. **`CommitService` (`lib/services/csv_import/commit_service.dart`):**
+   - **Chunked Writes**: `WriteBatch` operations in chunks of at most 400 documents.
+   - **Pre-Commit Persistence**: Persists batch ID, start time, total count, and created categories to `SharedPreferences` BEFORE chunk 1 is committed. Guarantees that killed apps, crashes, or cancellations can always be undone.
+   - **History of 5 Recent Batches**: Stored as JSON in `SharedPreferences` (`csv_import_recent_batches`).
+   - **Cancellation Support**: Checks cancellation flag between chunks; preserves partial batch for undo.
+   - **Offline Mode & Error Handling**:
+     - Uses `NetworkHelper.isOnline.value` to evaluate connectivity.
+     - 5s timeout or Firestore `unavailable` error flags `isOfflinePending = true` ("Saved on this device, will sync when online") and proceeds with remaining chunks.
+     - `permission-denied` or `resource-exhausted` stops import immediately, records partial progress, throws `CommitException`, and offers user option to Undo or keep saved rows.
+   - **Category Mapping & Unused Cleanup**:
+     - Reuses existing category (case-insensitive) of matching type if present.
+     - New categories created before transaction chunks and IDs recorded in batch record.
+     - On Undo: checks account transactions and only deletes categories created by this import that are now completely unused.
+   - **Idempotent Undo**:
+     - Queries documents by `importBatchId` and deletes in chunks of $\le 400$.
+     - Safe no-op if batch was already deleted (0 deletes, clear message).
+   - **Performance & Stream Throttling**:
+     - Sets `FirestoreService.isBatchImportActive = true` during chunk execution.
+     - `FirestoreService.getTransactionsStream()` filters intermediate snapshot emissions while active, preventing home screen from rebuilding 50 times during a 20,000-row import.
+     - Single cache refresh via `FirestoreService.instance.getAllTransactions(forceRefresh: true)` with local cache fallback followed by a single debounced `WidgetService.updateFromTransactions()` call.
+3. **UI Integration (`ImportCsvScreen` & `SettingsModal`):**
+   - **Import Button**: Re-entrancy and double-tap prevention (`_isImporting` guard).
+   - **Back Navigation Guard**: `PopScope` intercepts back navigation while importing, requiring confirmation dialog.
+   - **Modal Progress Dialog**: Displays progress bar, `"Importing X of Y transactions..."`, offline notice if offline, and interactive `"Cancel"` button.
+   - **Post-Commit Feedback**: Localized SnackBar with `"Undo"` action.
+   - **Settings → Data → Undo Import Tile**:
+     - Lists up to 5 recent import batches with timestamp, transaction count, partial/cancelled tags, and offline tags.
+     - Confirmation dialog: *"Delete N transactions imported on <date>? Any edits made to them will also be deleted."* with checkbox for created categories.
+4. **ARB Localization**:
+   - All 20+ new user-facing strings added across English, Arabic (with 6 ICU plural forms), Hindi, and Malayalam.
+
+---
+
+### 2. Quality Gates & Test Results
+- `flutter analyze` → **0 issues found** ✅
+- `flutter test` → **381 / 381 tests passed** (including 64 CSV unit/widget/commit tests) ✅
+  - Chunk boundaries: 400, 401, 850, 20,000 rows.
+  - Killed app mid-import recovery simulation.
+  - Cancel mid-import then undo.
+  - Safe double-undo no-op.
+  - Partial failures (`permission-denied`, `resource-exhausted`).
+  - Offline commit handling.
+  - Category reuse & unused category deletion.
+  - Old documents without `importBatchId` loading cleanly.
+  - Double-tap on import button blocked.
+
+---
+
+### 3. Firebase Quota Advisory (Spark vs. Blaze)
+- **Spark Tier (Free):** Limit is **20,000 writes/day** and **20,000 deletes/day**.
+  - A single 20,000-row CSV import consumes 100% of the Spark daily write quota.
+  - Undoing a 20,000-row import consumes 100% of the Spark daily delete quota.
+- **Blaze Tier (Pay as you go):** No daily hard-cap. 20,000 document writes cost ~$0.036.
+- **Advisory:** User should verify project billing tier before performing bulk imports near the 20,000-row safety limit.
 
 ### Summary of Stage B2 Fixes Completed:
 1. **Category Mapping Sheet Fixes:**

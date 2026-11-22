@@ -288,5 +288,104 @@
   "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
 
   "csv_import_cat_status_unmatched": "अमेल",
-  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." }
+  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." },
+
+  "settings_undo_import": "आयात पूर्ववत करें",
+  "@settings_undo_import": { "description": "Settings tile to undo recent CSV imports." },
+
+  "settings_undo_import_subtitle": "हाल के CSV आयात वापस लें और आयातित लेनदेन हटाएं",
+  "@settings_undo_import_subtitle": { "description": "Subtitle for Undo Import tile." },
+
+  "csv_import_progress_title": "लेनदेन आयात हो रहे हैं",
+  "@csv_import_progress_title": { "description": "Title of import progress dialog." },
+
+  "csv_import_progress_status": "{total} में से {completed} लेनदेन आयात हो रहे हैं...",
+  "@csv_import_progress_status": {
+    "description": "Progress count description.",
+    "placeholders": {
+      "completed": { "type": "int", "example": "400" },
+      "total": { "type": "int", "example": "1200" }
+    }
+  },
+
+  "csv_import_progress_offline": "इस डिवाइस पर सहेजा गया, ऑनलाइन होने पर सिंक होगा",
+  "@csv_import_progress_offline": { "description": "Notice when batch writes are queued offline." },
+
+  "csv_import_cancel_button": "रद्द करें",
+  "@csv_import_cancel_button": { "description": "Button to cancel import." },
+
+  "csv_import_cancel_confirm_title": "आयात रद्द करें?",
+  "@csv_import_cancel_confirm_title": { "description": "Title of dialog confirming import cancellation." },
+
+  "csv_import_cancel_confirm_message": "क्या आप आयात रोकना चाहते हैं? पहले से सहेजे गए सभी लेनदेन आपके खाते में रहेंगे और उन्हें पूर्ववत किया जा सकता है।",
+  "@csv_import_cancel_confirm_message": { "description": "Message confirming import cancellation." },
+
+  "csv_import_cancel_confirm_yes": "आयात रद्द करें",
+  "@csv_import_cancel_confirm_yes": { "description": "Confirm button to stop import." },
+
+  "csv_import_cancel_confirm_no": "आयात जारी रखें",
+  "@csv_import_cancel_confirm_no": { "description": "Button to continue importing." },
+
+  "csv_import_success_title": "आयात पूरा हुआ",
+  "@csv_import_success_title": { "description": "Title of successful import dialog or snackbar." },
+
+  "csv_import_success_message": "सफलतापूर्वक {count, plural, =1{1 लेनदेन} other{{count} लेनदेन}} आयात किए गए",
+  "@csv_import_success_message": {
+    "description": "Success message after import.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_success_offline_message": "{count, plural, =1{1 लेनदेन} other{{count} लेनदेन}} स्थानीय रूप से सहेजे गए। ऑनलाइन होने पर सिंक होंगे।",
+  "@csv_import_success_offline_message": {
+    "description": "Success message when offline.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_cancelled_message": "आयात रद्द किया गया। {count} लेनदेन सहेजे गए।",
+  "@csv_import_cancelled_message": {
+    "description": "Notice after user cancels import.",
+    "placeholders": { "count": { "type": "int", "example": "400" } }
+  },
+
+  "csv_import_undo_action": "पूर्ववत करें",
+  "@csv_import_undo_action": { "description": "Action label to undo import." },
+
+  "csv_import_undo_title": "आयात पूर्ववत करें",
+  "@csv_import_undo_title": { "description": "Title of undo dialog." },
+
+  "csv_import_undo_confirm_title": "आयातित लेनदेन हटाएं?",
+  "@csv_import_undo_confirm_title": { "description": "Title of undo confirmation dialog." },
+
+  "csv_import_undo_confirm_message": "क्या आप {date} को आयातित {count} लेनदेन हटाना चाहते हैं? उनमें किया गया कोई भी संपादन भी स्थायी रूप से हट जाएगा।",
+  "@csv_import_undo_confirm_message": {
+    "description": "Confirmation message when deleting imported batch.",
+    "placeholders": {
+      "count": { "type": "int", "example": "150" },
+      "date": { "type": "String", "example": "Nov 22, 2026" }
+    }
+  },
+
+  "csv_import_undo_delete_categories": "इस आयात के दौरान बनाई गई अप्रयुक्त श्रेणियां भी हटाएं ({count})",
+  "@csv_import_undo_delete_categories": {
+    "description": "Checkbox to remove categories created during import.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_undo_success": "सफलतापूर्वक {count} आयातित लेनदेन हटा दिए गए",
+  "@csv_import_undo_success": {
+    "description": "Message after successfully undoing import.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_undo_already_undone": "यह आयात बैच पहले ही पूर्ववत किया जा चुका है",
+  "@csv_import_undo_already_undone": { "description": "Notice when trying to undo an already deleted batch." },
+
+  "csv_import_no_batches_to_undo": "पूर्ववत करने के लिए कोई हालिया आयात उपलब्ध नहीं है",
+  "@csv_import_no_batches_to_undo": { "description": "Message when recent batches list is empty." },
+
+  "csv_import_select_batch_to_undo": "पूर्ववत करने के लिए आयात चुनें",
+  "@csv_import_select_batch_to_undo": { "description": "Title of recent import batches picker sheet." },
+
+  "csv_import_quota_warning": "बड़ी फ़ाइलें आयात करने से Firebase की दैनिक सीमा समाप्त हो सकती है",
+  "@csv_import_quota_warning": { "description": "Notice regarding Firebase quota usage." }
 }

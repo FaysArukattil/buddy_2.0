@@ -545,6 +545,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unmatched'**
   String get csv_import_cat_status_unmatched;
+
+  /// Settings tile to undo recent CSV imports.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo Import'**
+  String get settings_undo_import;
+
+  /// Subtitle for Undo Import tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Revert recent CSV imports and remove imported transactions'**
+  String get settings_undo_import_subtitle;
+
+  /// Title of import progress dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing Transactions'**
+  String get csv_import_progress_title;
+
+  /// Progress count description.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing {completed} of {total} transactions...'**
+  String csv_import_progress_status(int completed, int total);
+
+  /// Notice when batch writes are queued offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved on this device, will sync when online'**
+  String get csv_import_progress_offline;
+
+  /// Button to cancel import.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get csv_import_cancel_button;
+
+  /// Title of dialog confirming import cancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Import?'**
+  String get csv_import_cancel_confirm_title;
+
+  /// Message confirming import cancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to stop importing? Any transactions already saved will remain in your account and can be undone.'**
+  String get csv_import_cancel_confirm_message;
+
+  /// Confirm button to stop import.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Import'**
+  String get csv_import_cancel_confirm_yes;
+
+  /// Button to continue importing.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue Importing'**
+  String get csv_import_cancel_confirm_no;
+
+  /// Title of successful import dialog or snackbar.
+  ///
+  /// In en, this message translates to:
+  /// **'Import Complete'**
+  String get csv_import_success_title;
+
+  /// Success message after import.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully imported {count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String csv_import_success_message(int count);
+
+  /// Success message when offline.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}} saved locally. Will sync when online.'**
+  String csv_import_success_offline_message(int count);
+
+  /// Notice after user cancels import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import cancelled. {count, plural, =1{1 transaction was} other{{count} transactions were}} saved.'**
+  String csv_import_cancelled_message(int count);
+
+  /// Action label to undo import.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get csv_import_undo_action;
+
+  /// Title of undo dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo Import'**
+  String get csv_import_undo_title;
+
+  /// Title of undo confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Imported Transactions?'**
+  String get csv_import_undo_confirm_title;
+
+  /// Confirmation message when deleting imported batch.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete {count} transactions imported on {date}? Any edits made to them will also be permanently deleted.'**
+  String csv_import_undo_confirm_message(int count, String date);
+
+  /// Checkbox to remove categories created during import.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete unused categories created during this import ({count})'**
+  String csv_import_undo_delete_categories(int count);
+
+  /// Message after successfully undoing import.
+  ///
+  /// In en, this message translates to:
+  /// **'Successfully deleted {count, plural, =1{1 imported transaction} other{{count} imported transactions}}'**
+  String csv_import_undo_success(int count);
+
+  /// Notice when trying to undo an already deleted batch.
+  ///
+  /// In en, this message translates to:
+  /// **'This import batch has already been undone'**
+  String get csv_import_undo_already_undone;
+
+  /// Message when recent batches list is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recent imports available to undo'**
+  String get csv_import_no_batches_to_undo;
+
+  /// Title of recent import batches picker sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Select an Import to Undo'**
+  String get csv_import_select_batch_to_undo;
+
+  /// Notice regarding Firebase quota usage.
+  ///
+  /// In en, this message translates to:
+  /// **'Large imports may consume significant daily Firebase quota'**
+  String get csv_import_quota_warning;
 }
 
 class _AppLocalizationsDelegate

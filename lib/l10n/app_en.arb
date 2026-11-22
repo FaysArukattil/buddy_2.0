@@ -288,5 +288,104 @@
   "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
 
   "csv_import_cat_status_unmatched": "Unmatched",
-  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." }
+  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." },
+
+  "settings_undo_import": "Undo Import",
+  "@settings_undo_import": { "description": "Settings tile to undo recent CSV imports." },
+
+  "settings_undo_import_subtitle": "Revert recent CSV imports and remove imported transactions",
+  "@settings_undo_import_subtitle": { "description": "Subtitle for Undo Import tile." },
+
+  "csv_import_progress_title": "Importing Transactions",
+  "@csv_import_progress_title": { "description": "Title of import progress dialog." },
+
+  "csv_import_progress_status": "Importing {completed} of {total} transactions...",
+  "@csv_import_progress_status": {
+    "description": "Progress count description.",
+    "placeholders": {
+      "completed": { "type": "int", "example": "400" },
+      "total": { "type": "int", "example": "1200" }
+    }
+  },
+
+  "csv_import_progress_offline": "Saved on this device, will sync when online",
+  "@csv_import_progress_offline": { "description": "Notice when batch writes are queued offline." },
+
+  "csv_import_cancel_button": "Cancel",
+  "@csv_import_cancel_button": { "description": "Button to cancel import." },
+
+  "csv_import_cancel_confirm_title": "Cancel Import?",
+  "@csv_import_cancel_confirm_title": { "description": "Title of dialog confirming import cancellation." },
+
+  "csv_import_cancel_confirm_message": "Are you sure you want to stop importing? Any transactions already saved will remain in your account and can be undone.",
+  "@csv_import_cancel_confirm_message": { "description": "Message confirming import cancellation." },
+
+  "csv_import_cancel_confirm_yes": "Cancel Import",
+  "@csv_import_cancel_confirm_yes": { "description": "Confirm button to stop import." },
+
+  "csv_import_cancel_confirm_no": "Continue Importing",
+  "@csv_import_cancel_confirm_no": { "description": "Button to continue importing." },
+
+  "csv_import_success_title": "Import Complete",
+  "@csv_import_success_title": { "description": "Title of successful import dialog or snackbar." },
+
+  "csv_import_success_message": "Successfully imported {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@csv_import_success_message": {
+    "description": "Success message after import.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_success_offline_message": "{count, plural, =1{1 transaction} other{{count} transactions}} saved locally. Will sync when online.",
+  "@csv_import_success_offline_message": {
+    "description": "Success message when offline.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_cancelled_message": "Import cancelled. {count, plural, =1{1 transaction was} other{{count} transactions were}} saved.",
+  "@csv_import_cancelled_message": {
+    "description": "Notice after user cancels import.",
+    "placeholders": { "count": { "type": "int", "example": "400" } }
+  },
+
+  "csv_import_undo_action": "Undo",
+  "@csv_import_undo_action": { "description": "Action label to undo import." },
+
+  "csv_import_undo_title": "Undo Import",
+  "@csv_import_undo_title": { "description": "Title of undo dialog." },
+
+  "csv_import_undo_confirm_title": "Delete Imported Transactions?",
+  "@csv_import_undo_confirm_title": { "description": "Title of undo confirmation dialog." },
+
+  "csv_import_undo_confirm_message": "Are you sure you want to delete {count} transactions imported on {date}? Any edits made to them will also be permanently deleted.",
+  "@csv_import_undo_confirm_message": {
+    "description": "Confirmation message when deleting imported batch.",
+    "placeholders": {
+      "count": { "type": "int", "example": "150" },
+      "date": { "type": "String", "example": "Nov 22, 2026" }
+    }
+  },
+
+  "csv_import_undo_delete_categories": "Also delete unused categories created during this import ({count})",
+  "@csv_import_undo_delete_categories": {
+    "description": "Checkbox to remove categories created during import.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_undo_success": "Successfully deleted {count, plural, =1{1 imported transaction} other{{count} imported transactions}}",
+  "@csv_import_undo_success": {
+    "description": "Message after successfully undoing import.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_undo_already_undone": "This import batch has already been undone",
+  "@csv_import_undo_already_undone": { "description": "Notice when trying to undo an already deleted batch." },
+
+  "csv_import_no_batches_to_undo": "No recent imports available to undo",
+  "@csv_import_no_batches_to_undo": { "description": "Message when recent batches list is empty." },
+
+  "csv_import_select_batch_to_undo": "Select an Import to Undo",
+  "@csv_import_select_batch_to_undo": { "description": "Title of recent import batches picker sheet." },
+
+  "csv_import_quota_warning": "Large imports may consume significant daily Firebase quota",
+  "@csv_import_quota_warning": { "description": "Notice regarding Firebase quota usage." }
 }

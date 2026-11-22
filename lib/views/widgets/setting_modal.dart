@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:intl/intl.dart';
 import 'package:buddy/services/notification_service.dart';
 import 'package:buddy/services/notification_helper.dart';
 import 'package:buddy/services/firestore_service.dart';
@@ -26,6 +27,8 @@ import 'package:buddy/services/global_parsing_service.dart';
 import 'package:buddy/services/legal_service.dart';
 import 'package:buddy/services/csv_service.dart';
 import 'package:buddy/services/csv_import/csv_models.dart';
+import 'package:buddy/services/csv_import/commit_models.dart';
+import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/services/locale_service.dart';
 
@@ -409,6 +412,234 @@ class _SettingsModalState extends State<SettingsModal> {
     } catch (e) {
       if (!mounted) return;
       AppSnackbar.showError(context, 'Import error: $e');
+    }
+  }
+
+  Future<void> _showUndoImportDialog() async {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    final batches = await CommitService.getRecentBatches();
+    if (!mounted) return;
+
+    if (batches.isEmpty) {
+      AppSnackbar.showInfo(context, l10n.csv_import_no_batches_to_undo);
+      return;
+    }
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (sheetCtx) => Container(
+        height: MediaQuery.of(sheetCtx).size.height * 0.55,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF161F28) : Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Center(
+              child: Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: isDark ? Colors.white24 : Colors.black12,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 14),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.csv_import_select_batch_to_undo,
+                  style: TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : AppColors.textPrimary,
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.pop(sheetCtx),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Expanded(
+              child: ListView.separated(
+                itemCount: batches.length,
+                separatorBuilder: (_, __) => Divider(
+                  color: isDark ? AppColors.darkBorder : AppColors.border,
+                  height: 1,
+                ),
+                itemBuilder: (ctx, i) {
+                  final batch = batches[i];
+                  final dateFormatted =
+                      DateFormat.yMMMd().add_jm().format(batch.startedAt);
+                  final rowCount =
+                      batch.committedCount > 0 ? batch.committedCount : batch.count;
+
+                  return ListTile(
+                    contentPadding:
+                        const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                    leading: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: Colors.redAccent.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.history_rounded,
+                        color: Colors.redAccent,
+                        size: 20,
+                      ),
+                    ),
+                    title: Text(
+                      dateFormatted,
+                      style: TextStyle(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        color: isDark ? Colors.white : AppColors.textPrimary,
+                      ),
+                    ),
+                    subtitle: Text(
+                      '$rowCount transactions${!batch.isCompleted ? ' • Partial' : ''}${batch.isOfflinePending ? ' • Saved locally' : ''}',
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: isDark ? Colors.white60 : AppColors.textSecondary,
+                      ),
+                    ),
+                    trailing: const Icon(
+                      Icons.arrow_forward_ios_rounded,
+                      size: 14,
+                      color: Colors.grey,
+                    ),
+                    onTap: () {
+                      Navigator.pop(sheetCtx);
+                      _confirmAndUndoBatch(batch);
+                    },
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _confirmAndUndoBatch(ImportBatchRecord batch) async {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final rowCount =
+        batch.committedCount > 0 ? batch.committedCount : batch.count;
+    final dateFormatted = DateFormat.yMMMd().format(batch.startedAt);
+
+    bool deleteCategories = batch.createdCategoryIds.isNotEmpty;
+
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => StatefulBuilder(
+        builder: (ctx, setDialogState) => AlertDialog(
+          backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+          shape:
+              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          title: Text(
+            l10n.csv_import_undo_confirm_title,
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: isDark ? Colors.white : AppColors.textPrimary,
+            ),
+          ),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l10n.csv_import_undo_confirm_message(rowCount, dateFormatted),
+                style: TextStyle(
+                  fontSize: 13,
+                  color: isDark ? Colors.white70 : AppColors.textSecondary,
+                ),
+              ),
+              if (batch.createdCategoryIds.isNotEmpty) ...[
+                const SizedBox(height: 14),
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  value: deleteCategories,
+                  onChanged: (val) {
+                    setDialogState(() => deleteCategories = val ?? false);
+                  },
+                  title: Text(
+                    l10n.csv_import_undo_delete_categories(
+                        batch.createdCategoryIds.length),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white : AppColors.textPrimary,
+                    ),
+                  ),
+                  controlAffinity: ListTileControlAffinity.leading,
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx, false),
+              child: Text(
+                l10n.common_cancel,
+                style: TextStyle(
+                  color: isDark ? Colors.white70 : AppColors.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () => Navigator.pop(dialogCtx, true),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.redAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10)),
+              ),
+              child: Text(
+                l10n.common_delete,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (confirmed != true) return;
+
+    try {
+      final res = await CommitService.undoBatch(
+        batch.batchId,
+        deleteCreatedCategories: deleteCategories,
+      );
+      if (!mounted) return;
+      if (res.wasAlreadyUndone) {
+        AppSnackbar.showInfo(context, l10n.csv_import_undo_already_undone);
+      } else {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_undo_success(res.deletedCount),
+        );
+      }
+      widget.onDataCleared();
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, 'Undo failed: $e');
     }
   }
 
@@ -951,6 +1182,13 @@ class _SettingsModalState extends State<SettingsModal> {
                             title: context.l10n.settings_import_csv,
                             subtitle: context.l10n.settings_import_csv_subtitle,
                             onTap: _pickAndImportCsv,
+                          ),
+                          _divider(),
+                          _tile(
+                            icon: Icons.undo_rounded,
+                            title: context.l10n.settings_undo_import,
+                            subtitle: context.l10n.settings_undo_import_subtitle,
+                            onTap: _showUndoImportDialog,
                           ),
                           _divider(),
                           _tile(

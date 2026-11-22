@@ -304,4 +304,116 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get csv_import_cat_status_unmatched => 'മാച്ച് ചെയ്തിട്ടില്ല';
+
+  @override
+  String get settings_undo_import => 'ഇമ്പോർട്ട് പഴയപടിയാക്കുക';
+
+  @override
+  String get settings_undo_import_subtitle =>
+      'സമീപകാല CSV ഇമ്പോർട്ടുകൾ പിൻവലിക്കുകയും ഇടപാടുകൾ നീക്കം ചെയ്യുകയും ചെയ്യുക';
+
+  @override
+  String get csv_import_progress_title => 'ഇടപാടുകൾ ഇമ്പോർട്ട് ചെയ്യുന്നു';
+
+  @override
+  String csv_import_progress_status(int completed, int total) {
+    return '$total-ൽ $completed ഇടപാടുകൾ ഇമ്പോർട്ട് ചെയ്യുന്നു...';
+  }
+
+  @override
+  String get csv_import_progress_offline =>
+      'ഈ ഉപകരണത്തിൽ സൂക്ഷിച്ചു, ഓൺലൈനാകുമ്പോൾ സമന്വയിപ്പിക്കും';
+
+  @override
+  String get csv_import_cancel_button => 'റദ്ദാക്കുക';
+
+  @override
+  String get csv_import_cancel_confirm_title => 'ഇമ്പോർട്ട് റദ്ദാക്കണോ?';
+
+  @override
+  String get csv_import_cancel_confirm_message =>
+      'ഇമ്പോർട്ട് ചെയ്യുന്നത് നിർത്തണമെന്ന് ഉറപ്പാണോ? ഇതിനകം സൂക്ഷിച്ച ഇടപാടുകൾ അക്കൗണ്ടിൽ നിലനിൽക്കും, പിന്നീട് ഒഴിവാക്കാനും സാധിക്കും.';
+
+  @override
+  String get csv_import_cancel_confirm_yes => 'ഇമ്പോർട്ട് റദ്ദാക്കുക';
+
+  @override
+  String get csv_import_cancel_confirm_no => 'ഇമ്പോർട്ട് തുടരുക';
+
+  @override
+  String get csv_import_success_title => 'ഇമ്പോർട്ട് പൂർത്തിയായി';
+
+  @override
+  String csv_import_success_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ഇടപാടുകൾ',
+      one: '1 ഇടപാട്',
+    );
+    return '$_temp0 വിജയകരമായി ഇമ്പോർട്ട് ചെയ്തു';
+  }
+
+  @override
+  String csv_import_success_offline_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ഇടപാടുകൾ',
+      one: '1 ഇടപാട്',
+    );
+    return '$_temp0 ഉപകരണത്തിൽ സൂക്ഷിച്ചു. ഓൺലൈനാകുമ്പോൾ സമന്വയിപ്പിക്കും.';
+  }
+
+  @override
+  String csv_import_cancelled_message(int count) {
+    return 'ഇമ്പോർട്ട് റദ്ദാക്കി. $count ഇടപാടുകൾ സൂക്ഷിച്ചു.';
+  }
+
+  @override
+  String get csv_import_undo_action => 'പഴയപടിയാക്കുക';
+
+  @override
+  String get csv_import_undo_title => 'ഇമ്പോർട്ട് പഴയപടിയാക്കുക';
+
+  @override
+  String get csv_import_undo_confirm_title =>
+      'ഇമ്പോർട്ട് ചെയ്ത ഇടപാടുകൾ ഇല്ലാതാക്കണോ?';
+
+  @override
+  String csv_import_undo_confirm_message(int count, String date) {
+    return '$date-ൽ ഇമ്പോർട്ട് ചെയ്ത $count ഇടപാടുകൾ ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ? അവയിൽ വരുത്തിയ മാറ്റങ്ങളും ശാശ്വതമായി ഇല്ലാതാകും.';
+  }
+
+  @override
+  String csv_import_undo_delete_categories(int count) {
+    return 'ഈ ഇമ്പോർട്ടിൽ സൃഷ്ടിച്ച ഉപയോഗിക്കാത്ത വിഭാഗങ്ങളും ഇല്ലാതാക്കുക ($count)';
+  }
+
+  @override
+  String csv_import_undo_success(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ഇടപാടുകൾ',
+      one: '1 ഇടപാട്',
+    );
+    return 'ഇമ്പോർട്ട് ചെയ്ത $_temp0 വിജയകരമായി ഇല്ലാതാക്കി';
+  }
+
+  @override
+  String get csv_import_undo_already_undone =>
+      'ഈ ഇമ്പോർട്ട് ബാച്ച് ഇതിനകം പഴയപടിയാക്കിയിട്ടുണ്ട്';
+
+  @override
+  String get csv_import_no_batches_to_undo =>
+      'പഴയപടിയാക്കാൻ സമീപകാല ഇമ്പോർട്ടുകൾ ലഭ്യമല്ല';
+
+  @override
+  String get csv_import_select_batch_to_undo =>
+      'പഴയപടിയാക്കാൻ ഒരു ഇമ്പോർട്ട് തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get csv_import_quota_warning =>
+      'വലിയ ഫയലുകൾ ഇമ്പോർട്ട് ചെയ്യുന്നത് ദൈനംദിന ഫയർബേസ് പരിധി കവിയാനിടയുണ്ട്';
 }

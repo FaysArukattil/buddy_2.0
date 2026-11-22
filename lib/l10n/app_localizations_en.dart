@@ -301,4 +301,120 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get csv_import_cat_status_unmatched => 'Unmatched';
+
+  @override
+  String get settings_undo_import => 'Undo Import';
+
+  @override
+  String get settings_undo_import_subtitle =>
+      'Revert recent CSV imports and remove imported transactions';
+
+  @override
+  String get csv_import_progress_title => 'Importing Transactions';
+
+  @override
+  String csv_import_progress_status(int completed, int total) {
+    return 'Importing $completed of $total transactions...';
+  }
+
+  @override
+  String get csv_import_progress_offline =>
+      'Saved on this device, will sync when online';
+
+  @override
+  String get csv_import_cancel_button => 'Cancel';
+
+  @override
+  String get csv_import_cancel_confirm_title => 'Cancel Import?';
+
+  @override
+  String get csv_import_cancel_confirm_message =>
+      'Are you sure you want to stop importing? Any transactions already saved will remain in your account and can be undone.';
+
+  @override
+  String get csv_import_cancel_confirm_yes => 'Cancel Import';
+
+  @override
+  String get csv_import_cancel_confirm_no => 'Continue Importing';
+
+  @override
+  String get csv_import_success_title => 'Import Complete';
+
+  @override
+  String csv_import_success_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return 'Successfully imported $_temp0';
+  }
+
+  @override
+  String csv_import_success_offline_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0 saved locally. Will sync when online.';
+  }
+
+  @override
+  String csv_import_cancelled_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions were',
+      one: '1 transaction was',
+    );
+    return 'Import cancelled. $_temp0 saved.';
+  }
+
+  @override
+  String get csv_import_undo_action => 'Undo';
+
+  @override
+  String get csv_import_undo_title => 'Undo Import';
+
+  @override
+  String get csv_import_undo_confirm_title => 'Delete Imported Transactions?';
+
+  @override
+  String csv_import_undo_confirm_message(int count, String date) {
+    return 'Are you sure you want to delete $count transactions imported on $date? Any edits made to them will also be permanently deleted.';
+  }
+
+  @override
+  String csv_import_undo_delete_categories(int count) {
+    return 'Also delete unused categories created during this import ($count)';
+  }
+
+  @override
+  String csv_import_undo_success(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imported transactions',
+      one: '1 imported transaction',
+    );
+    return 'Successfully deleted $_temp0';
+  }
+
+  @override
+  String get csv_import_undo_already_undone =>
+      'This import batch has already been undone';
+
+  @override
+  String get csv_import_no_batches_to_undo =>
+      'No recent imports available to undo';
+
+  @override
+  String get csv_import_select_batch_to_undo => 'Select an Import to Undo';
+
+  @override
+  String get csv_import_quota_warning =>
+      'Large imports may consume significant daily Firebase quota';
 }

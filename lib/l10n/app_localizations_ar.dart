@@ -324,4 +324,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get csv_import_cat_status_unmatched => 'غير مطابق';
+
+  @override
+  String get settings_undo_import => 'التراجع عن الاستيراد';
+
+  @override
+  String get settings_undo_import_subtitle =>
+      'إلغاء عمليات استيراد CSV الأخيرة وحذف المعاملات المستوردة';
+
+  @override
+  String get csv_import_progress_title => 'جارٍ استيراد المعاملات';
+
+  @override
+  String csv_import_progress_status(int completed, int total) {
+    return 'جارٍ استيراد $completed من $total معاملة...';
+  }
+
+  @override
+  String get csv_import_progress_offline =>
+      'تم الحفظ على هذا الجهاز، ستتم المزامنة عند الاتصال';
+
+  @override
+  String get csv_import_cancel_button => 'إلغاء';
+
+  @override
+  String get csv_import_cancel_confirm_title => 'إلغاء الاستيراد؟';
+
+  @override
+  String get csv_import_cancel_confirm_message =>
+      'هل أنت متأكد من إيقاف الاستيراد؟ ستبقى أي معاملات تم حفظها بالفعل في حسابك ويمكن التراجع عنها لاحقاً.';
+
+  @override
+  String get csv_import_cancel_confirm_yes => 'إلغاء الاستيراد';
+
+  @override
+  String get csv_import_cancel_confirm_no => 'متابعة الاستيراد';
+
+  @override
+  String get csv_import_success_title => 'اكتمل الاستيراد';
+
+  @override
+  String csv_import_success_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم استيراد $count معاملة بنجاح',
+      many: 'تم استيراد $count معاملة بنجاح',
+      few: 'تم استيراد $count معاملات بنجاح',
+      two: 'تم استيراد معاملتين بنجاح',
+      one: 'تم استيراد معاملة واحدة بنجاح',
+      zero: 'تم استيراد المعاملات بنجاح',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_success_offline_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حفظ $count معاملة محلياً',
+      many: 'تم حفظ $count معاملة محلياً',
+      few: 'تم حفظ $count معاملات محلياً',
+      two: 'تم حفظ معاملتين محلياً',
+      one: 'تم حفظ معاملة واحدة محلياً',
+      zero: 'تم حفظ المعاملات محلياً',
+    );
+    return '$_temp0 على هذا الجهاز. ستتم المزامنة عند الاتصال.';
+  }
+
+  @override
+  String csv_import_cancelled_message(int count) {
+    return 'تم إلغاء الاستيراد. تم حفظ $count معاملة.';
+  }
+
+  @override
+  String get csv_import_undo_action => 'تراجع';
+
+  @override
+  String get csv_import_undo_title => 'التراجع عن الاستيراد';
+
+  @override
+  String get csv_import_undo_confirm_title => 'حذف المعاملات المستوردة؟';
+
+  @override
+  String csv_import_undo_confirm_message(int count, String date) {
+    return 'هل أنت متأكد من رغبتك في حذف $count معاملة تم استيرادها في $date؟ سيتم أيضاً حذف أي تعديلات أجريت عليها بشكل دائم.';
+  }
+
+  @override
+  String csv_import_undo_delete_categories(int count) {
+    return 'حذف الفئات غير المستخدمة التي تم إنشاؤها أثناء هذا الاستيراد أيضاً ($count)';
+  }
+
+  @override
+  String csv_import_undo_success(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم حذف $count معاملة مستوردة بنجاح',
+      many: 'تم حذف $count معاملة مستوردة بنجاح',
+      few: 'تم حذف $count معاملات مستوردة بنجاح',
+      two: 'تم حذف معاملتين مستوردتين بنجاح',
+      one: 'تم حذف معاملة واحدة مستوردة بنجاح',
+      zero: 'تم حذف المعاملات المستوردة بنجاح',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_undo_already_undone =>
+      'تم التراجع عن دفعة الاستيراد هذه بالفعل';
+
+  @override
+  String get csv_import_no_batches_to_undo =>
+      'لا توجد عمليات استيراد حديثة للتراجع عنها';
+
+  @override
+  String get csv_import_select_batch_to_undo => 'اختر استيراداً للتراجع عنه';
+
+  @override
+  String get csv_import_quota_warning =>
+      'قد يستهلك الاستيراد الكبير جزءاً كبيراً من الحصة اليومية المجانية لـ Firebase';
 }

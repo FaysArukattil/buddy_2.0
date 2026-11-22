@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../models/transaction.dart';
 import '../../services/csv_import/csv_models.dart';
+import '../../services/csv_import/commit_models.dart';
+import '../../services/csv_import/commit_service.dart';
 import '../../services/csv_import/import_service.dart';
 import '../../services/csv_import/category_mapper.dart';
 import '../../services/currency_service.dart';
@@ -13,12 +15,12 @@ import '../../utils/colors.dart';
 
 /// Screen displaying pre-import CSV preview, format/encoding selectors,
 /// duplicate inspection, category mapping, and exact write count.
-/// NO writes are performed on this screen.
 class ImportCsvScreen extends StatefulWidget {
   final List<int> rawBytes;
   final String fileName;
   final List<TransactionModel> existingTransactions;
   final ImportPreviewData? initialPreview;
+  final CommitBackend? commitBackend;
 
   const ImportCsvScreen({
     super.key,
@@ -26,6 +28,7 @@ class ImportCsvScreen extends StatefulWidget {
     required this.fileName,
     this.existingTransactions = const [],
     this.initialPreview,
+    this.commitBackend,
   });
 
   @override
@@ -43,6 +46,12 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   Map<String, String> _customCategoryMappings = {};
   bool _isDuplicatesExpanded = false;
   bool _isErrorsExpanded = false;
+
+  bool _isImporting = false;
+  bool _isCancelled = false;
+  CommitProgress? _commitProgress;
+  StateSetter? _progressDialogSetter;
+  BuildContext? _dialogContext;
 
   @override
   void initState() {
@@ -91,12 +100,343 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     });
   }
 
-  void _onImportPressed() {
-    // Stage B2: Pure preview UI — no database writes permitted.
-    AppSnackbar.showInfo(
-      context,
-      context.l10n.csv_import_preview_mode_notice,
+  void _onImportPressed() async {
+    if (_isImporting) return; // Prevent double-tap and re-entrancy
+
+    final rowsToCommit = _preview.rows
+        .where((r) =>
+            r.isValid &&
+            !r.isTransfer &&
+            (_importDuplicatesAnyway || !r.isDuplicate))
+        .toList();
+
+    if (rowsToCommit.isEmpty) return;
+
+    final l10n = context.l10n;
+    final totalChunks = (rowsToCommit.length / CommitService.maxChunkSize).ceil();
+
+    setState(() {
+      _isImporting = true;
+      _isCancelled = false;
+      _commitProgress = CommitProgress(
+        completed: 0,
+        total: rowsToCommit.length,
+        currentChunk: 0,
+        totalChunks: totalChunks,
+      );
+    });
+
+    _showProgressDialog();
+
+    try {
+      final result = await CommitService.commit(
+        rows: rowsToCommit,
+        categoryMappings: _customCategoryMappings,
+        onProgress: (prog) {
+          if (mounted) {
+            setState(() => _commitProgress = prog);
+            _progressDialogSetter?.call(() {});
+          }
+        },
+        isCancelled: () => _isCancelled,
+        backend: widget.commitBackend,
+      );
+
+      if (!mounted) return;
+
+      // Close progress dialog
+      _dismissProgressDialog();
+
+      setState(() => _isImporting = false);
+
+      if (result.isCancelled) {
+        AppSnackbar.showInfo(
+          context,
+          l10n.csv_import_cancelled_message(result.rowsCommitted),
+          actionLabel: l10n.csv_import_undo_action,
+          onAction: () => _undoBatch(result.batchId),
+        );
+      } else if (result.isOfflinePending) {
+        AppSnackbar.showWarning(
+          context,
+          l10n.csv_import_success_offline_message(result.rowsCommitted),
+          actionLabel: l10n.csv_import_undo_action,
+          onAction: () => _undoBatch(result.batchId),
+        );
+      } else {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_success_message(result.rowsCommitted),
+          actionLabel: l10n.csv_import_undo_action,
+          onAction: () => _undoBatch(result.batchId),
+        );
+      }
+
+      if (mounted && Navigator.of(context).canPop()) {
+        Navigator.of(context).pop();
+      }
+    } on CommitException catch (e) {
+      if (!mounted) return;
+
+      _dismissProgressDialog();
+      setState(() => _isImporting = false);
+
+      _showCommitErrorDialog(e);
+    } catch (e) {
+      if (!mounted) return;
+
+      _dismissProgressDialog();
+      setState(() => _isImporting = false);
+
+      AppSnackbar.showError(context, 'Import error: $e');
+    }
+  }
+
+  void _dismissProgressDialog() {
+    if (_dialogContext != null && _dialogContext!.mounted) {
+      Navigator.of(_dialogContext!).pop();
+      _dialogContext = null;
+    }
+  }
+
+  void _showProgressDialog() {
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) {
+        _dialogContext = ctx;
+        final isDark = Theme.of(ctx).brightness == Brightness.dark;
+        final l10n = ctx.l10n;
+
+        return StatefulBuilder(
+          builder: (dialogCtx, setDialogState) {
+            _progressDialogSetter = setDialogState;
+            final prog = _commitProgress;
+            final percent = prog?.percent ?? 0.0;
+            final completed = prog?.completed ?? 0;
+            final total = prog?.total ?? 0;
+            final isOffline = prog?.isOffline ?? false;
+
+            return AlertDialog(
+              backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              title: Text(
+                l10n.csv_import_progress_title,
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white : AppColors.textPrimary,
+                ),
+              ),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  LinearProgressIndicator(
+                    value: percent.clamp(0.0, 1.0),
+                    backgroundColor: isDark ? Colors.white10 : Colors.black12,
+                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                    borderRadius: BorderRadius.circular(6),
+                    minHeight: 8,
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    l10n.csv_import_progress_status(completed, total),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white70 : AppColors.textSecondary,
+                    ),
+                  ),
+                  if (isOffline) ...[
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        const Icon(Icons.cloud_off_rounded, size: 16, color: Colors.amber),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: Text(
+                            l10n.csv_import_progress_offline,
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.amber,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    _isCancelled = true;
+                  },
+                  child: Text(
+                    l10n.csv_import_cancel_button,
+                    style: const TextStyle(
+                      color: Colors.redAccent,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
+  }
+
+  Future<bool?> _showCancelConfirmationDialog() {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text(
+          l10n.csv_import_cancel_confirm_title,
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: isDark ? Colors.white : AppColors.textPrimary,
+          ),
+        ),
+        content: Text(
+          l10n.csv_import_cancel_confirm_message,
+          style: TextStyle(
+            fontSize: 13,
+            color: isDark ? Colors.white70 : AppColors.textSecondary,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: Text(
+              l10n.csv_import_cancel_confirm_no,
+              style: TextStyle(
+                color: isDark ? Colors.white70 : AppColors.textSecondary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
+            child: Text(
+              l10n.csv_import_cancel_confirm_yes,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _showCommitErrorDialog(CommitException e) {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Row(
+          children: [
+            const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 24),
+            const SizedBox(width: 8),
+            Text(
+              l10n.common_error,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: isDark ? Colors.white : AppColors.textPrimary,
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Import failed: ${e.message}',
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: isDark ? Colors.white : AppColors.textPrimary,
+              ),
+            ),
+            if (e.savedCount > 0) ...[
+              const SizedBox(height: 8),
+              Text(
+                '${e.savedCount} transactions were saved before the failure.',
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDark ? Colors.white70 : AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(ctx);
+              Navigator.pop(context);
+            },
+            child: const Text('Keep saved'),
+          ),
+          if (e.savedCount > 0 && e.batchId.isNotEmpty)
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(ctx);
+                _undoBatch(e.batchId);
+                Navigator.pop(context);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.redAccent,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              ),
+              child: const Text('Undo now'),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _undoBatch(String batchId) async {
+    final l10n = context.l10n;
+    try {
+      final res = await CommitService.undoBatch(
+        batchId,
+        backend: widget.commitBackend,
+      );
+      if (!mounted) return;
+      if (res.wasAlreadyUndone) {
+        AppSnackbar.showInfo(context, l10n.csv_import_undo_already_undone);
+      } else {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_undo_success(res.deletedCount),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, 'Undo failed: $e');
+    }
   }
 
   void _openCategoryMappingSheet() async {
@@ -156,28 +496,46 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     final readyCount = _preview.readyCount(includeDuplicates: _importDuplicatesAnyway);
     final totalWrites = readyCount;
 
-    return Scaffold(
-      backgroundColor: AppColors.backgroundOf(context),
-      appBar: AppBar(
-        title: Text(
-          l10n.csv_import_title,
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 18,
-            color: isDark ? Colors.white : const Color(0xFF0F172A),
+    return PopScope(
+      canPop: !_isImporting,
+      onPopInvokedWithResult: (didPop, result) async {
+        if (didPop) return;
+        final shouldCancel = await _showCancelConfirmationDialog();
+        if (shouldCancel == true) {
+          _isCancelled = true;
+        }
+      },
+      child: Scaffold(
+        backgroundColor: AppColors.backgroundOf(context),
+        appBar: AppBar(
+          title: Text(
+            l10n.csv_import_title,
+            style: TextStyle(
+              fontWeight: FontWeight.w700,
+              fontSize: 18,
+              color: isDark ? Colors.white : const Color(0xFF0F172A),
+            ),
+          ),
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          leading: IconButton(
+            icon: Icon(
+              Icons.arrow_back_rounded,
+              color: isDark ? Colors.white : const Color(0xFF0F172A),
+            ),
+            onPressed: () async {
+              if (_isImporting) {
+                final shouldCancel = await _showCancelConfirmationDialog();
+                if (shouldCancel == true) {
+                  _isCancelled = true;
+                }
+              } else {
+                Navigator.of(context).pop();
+              }
+            },
           ),
         ),
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_rounded,
-            color: isDark ? Colors.white : const Color(0xFF0F172A),
-          ),
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
-      body: SingleChildScrollView(
+        body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -235,6 +593,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
         ),
       ),
       bottomSheet: _buildBottomCTA(totalWrites, isDark),
+      ),
     );
   }
 
@@ -1006,7 +1365,16 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
                   ),
                 ),
                 TextButton(
-                  onPressed: () => Navigator.of(context).pop(),
+                  onPressed: () async {
+                    if (_isImporting) {
+                      final shouldCancel = await _showCancelConfirmationDialog();
+                      if (shouldCancel == true) {
+                        _isCancelled = true;
+                      }
+                    } else {
+                      Navigator.of(context).pop();
+                    }
+                  },
                   child: Text(
                     l10n.common_cancel,
                     style: TextStyle(
@@ -1023,7 +1391,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: totalWrites > 0 ? _onImportPressed : null,
+                onPressed: (totalWrites > 0 && !_isImporting) ? _onImportPressed : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,

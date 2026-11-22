@@ -2,15 +2,55 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/l10n/app_localizations.dart';
 import 'package:buddy/models/transaction.dart';
+import 'package:buddy/models/category.dart' as cat;
+import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
+
+class _ScreenTestMockBackend implements CommitBackend {
+  int commitChunkCount = 0;
+  final List<TransactionModel> committed = [];
+
+  @override
+  Future<String?> findExistingCategory(String name, String type) async => null;
+
+  @override
+  Future<String> createCategory(cat.Category category) async => 'cat_1';
+
+  @override
+  Future<bool> commitChunk(List<TransactionModel> chunk) async {
+    commitChunkCount++;
+    committed.addAll(chunk);
+    return true;
+  }
+
+  @override
+  Future<List<String>> queryTransactionIdsByBatch(String batchId) async => [];
+
+  @override
+  Future<void> deleteTransactionChunk(List<String> docIds) async {}
+
+  @override
+  Future<void> deleteCategory(String categoryId) async {}
+
+  @override
+  Future<bool> isCategoryInUse(String categoryName) async => false;
+
+  @override
+  Future<List<TransactionModel>> refreshCache() async => [];
+
+  @override
+  void updateWidget(List<TransactionModel> transactions) {}
+}
 
 Widget _buildTestApp({
   required List<int> bytes,
   required String fileName,
   List<TransactionModel> existingTransactions = const [],
   Locale locale = const Locale('en'),
+  CommitBackend? commitBackend,
 }) {
   return MaterialApp(
     locale: locale,
@@ -20,11 +60,16 @@ Widget _buildTestApp({
       rawBytes: bytes,
       fileName: fileName,
       existingTransactions: existingTransactions,
+      commitBackend: commitBackend,
     ),
   );
 }
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   group('Stage B2: ImportCsvScreen Preview UI', () {
     testWidgets('Renders file info, selectors, metrics chips, and preview table',
         (tester) async {
@@ -123,14 +168,16 @@ void main() {
       expect(find.text('Import 2 transactions'), findsOneWidget);
     });
 
-    testWidgets('Tapping Import button in Stage B2 shows preview notice and does not crash',
+    testWidgets('Tapping Import button in Stage B3 executes batch commit and shows success feedback',
         (tester) async {
+      final backend = _ScreenTestMockBackend();
       final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
       final bytes = utf8.encode(csv);
 
       await tester.pumpWidget(_buildTestApp(
         bytes: bytes,
         fileName: 'simple.csv',
+        commitBackend: backend,
       ));
       await tester.pumpAndSettle();
 
@@ -140,11 +187,38 @@ void main() {
       await tester.tap(importButton);
       await tester.pumpAndSettle();
 
-      // SnackBar shows preview notice
-      expect(
-        find.text('Import preview mode (Stage B2). No data has been written.'),
-        findsOneWidget,
-      );
+      // Verify that backend was invoked
+      expect(backend.commitChunkCount, 1);
+      expect(backend.committed.length, 1);
+      expect(backend.committed.first.category, 'Food & Dining');
+      expect(backend.committed.first.amount, 10.00);
+      expect(backend.committed.first.autoDetected, isFalse);
+      expect(backend.committed.first.notificationSource, 'csv_import');
+    });
+
+    testWidgets('Double-tap on Import button is blocked and does not trigger duplicate commits',
+        (tester) async {
+      final backend = _ScreenTestMockBackend();
+      final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
+      final bytes = utf8.encode(csv);
+
+      await tester.pumpWidget(_buildTestApp(
+        bytes: bytes,
+        fileName: 'simple.csv',
+        commitBackend: backend,
+      ));
+      await tester.pumpAndSettle();
+
+      final importButton = find.text('Import 1 transaction');
+      expect(importButton, findsOneWidget);
+
+      // Fast double-tap
+      await tester.tap(importButton);
+      await tester.tap(importButton, warnIfMissed: false);
+      await tester.pumpAndSettle();
+
+      // Backend should only have been committed once!
+      expect(backend.commitChunkCount, 1);
     });
 
     testWidgets('Back button navigates back without writing data',

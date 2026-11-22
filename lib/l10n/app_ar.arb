@@ -288,5 +288,104 @@
   "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
 
   "csv_import_cat_status_unmatched": "غير مطابق",
-  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." }
+  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." },
+
+  "settings_undo_import": "التراجع عن الاستيراد",
+  "@settings_undo_import": { "description": "Settings tile to undo recent CSV imports." },
+
+  "settings_undo_import_subtitle": "إلغاء عمليات استيراد CSV الأخيرة وحذف المعاملات المستوردة",
+  "@settings_undo_import_subtitle": { "description": "Subtitle for Undo Import tile." },
+
+  "csv_import_progress_title": "جارٍ استيراد المعاملات",
+  "@csv_import_progress_title": { "description": "Title of import progress dialog." },
+
+  "csv_import_progress_status": "جارٍ استيراد {completed} من {total} معاملة...",
+  "@csv_import_progress_status": {
+    "description": "Progress count description.",
+    "placeholders": {
+      "completed": { "type": "int", "example": "400" },
+      "total": { "type": "int", "example": "1200" }
+    }
+  },
+
+  "csv_import_progress_offline": "تم الحفظ على هذا الجهاز، ستتم المزامنة عند الاتصال",
+  "@csv_import_progress_offline": { "description": "Notice when batch writes are queued offline." },
+
+  "csv_import_cancel_button": "إلغاء",
+  "@csv_import_cancel_button": { "description": "Button to cancel import." },
+
+  "csv_import_cancel_confirm_title": "إلغاء الاستيراد؟",
+  "@csv_import_cancel_confirm_title": { "description": "Title of dialog confirming import cancellation." },
+
+  "csv_import_cancel_confirm_message": "هل أنت متأكد من إيقاف الاستيراد؟ ستبقى أي معاملات تم حفظها بالفعل في حسابك ويمكن التراجع عنها لاحقاً.",
+  "@csv_import_cancel_confirm_message": { "description": "Message confirming import cancellation." },
+
+  "csv_import_cancel_confirm_yes": "إلغاء الاستيراد",
+  "@csv_import_cancel_confirm_yes": { "description": "Confirm button to stop import." },
+
+  "csv_import_cancel_confirm_no": "متابعة الاستيراد",
+  "@csv_import_cancel_confirm_no": { "description": "Button to continue importing." },
+
+  "csv_import_success_title": "اكتمل الاستيراد",
+  "@csv_import_success_title": { "description": "Title of successful import dialog or snackbar." },
+
+  "csv_import_success_message": "{count, plural, zero{تم استيراد المعاملات بنجاح} one{تم استيراد معاملة واحدة بنجاح} two{تم استيراد معاملتين بنجاح} few{تم استيراد {count} معاملات بنجاح} many{تم استيراد {count} معاملة بنجاح} other{تم استيراد {count} معاملة بنجاح}}",
+  "@csv_import_success_message": {
+    "description": "Success message after import.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_success_offline_message": "{count, plural, zero{تم حفظ المعاملات محلياً} one{تم حفظ معاملة واحدة محلياً} two{تم حفظ معاملتين محلياً} few{تم حفظ {count} معاملات محلياً} many{تم حفظ {count} معاملة محلياً} other{تم حفظ {count} معاملة محلياً}} على هذا الجهاز. ستتم المزامنة عند الاتصال.",
+  "@csv_import_success_offline_message": {
+    "description": "Success message when offline.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_cancelled_message": "تم إلغاء الاستيراد. تم حفظ {count} معاملة.",
+  "@csv_import_cancelled_message": {
+    "description": "Notice after user cancels import.",
+    "placeholders": { "count": { "type": "int", "example": "400" } }
+  },
+
+  "csv_import_undo_action": "تراجع",
+  "@csv_import_undo_action": { "description": "Action label to undo import." },
+
+  "csv_import_undo_title": "التراجع عن الاستيراد",
+  "@csv_import_undo_title": { "description": "Title of undo dialog." },
+
+  "csv_import_undo_confirm_title": "حذف المعاملات المستوردة؟",
+  "@csv_import_undo_confirm_title": { "description": "Title of undo confirmation dialog." },
+
+  "csv_import_undo_confirm_message": "هل أنت متأكد من رغبتك في حذف {count} معاملة تم استيرادها في {date}؟ سيتم أيضاً حذف أي تعديلات أجريت عليها بشكل دائم.",
+  "@csv_import_undo_confirm_message": {
+    "description": "Confirmation message when deleting imported batch.",
+    "placeholders": {
+      "count": { "type": "int", "example": "150" },
+      "date": { "type": "String", "example": "Nov 22, 2026" }
+    }
+  },
+
+  "csv_import_undo_delete_categories": "حذف الفئات غير المستخدمة التي تم إنشاؤها أثناء هذا الاستيراد أيضاً ({count})",
+  "@csv_import_undo_delete_categories": {
+    "description": "Checkbox to remove categories created during import.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_undo_success": "{count, plural, zero{تم حذف المعاملات المستوردة بنجاح} one{تم حذف معاملة واحدة مستوردة بنجاح} two{تم حذف معاملتين مستوردتين بنجاح} few{تم حذف {count} معاملات مستوردة بنجاح} many{تم حذف {count} معاملة مستوردة بنجاح} other{تم حذف {count} معاملة مستوردة بنجاح}}",
+  "@csv_import_undo_success": {
+    "description": "Message after successfully undoing import.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_undo_already_undone": "تم التراجع عن دفعة الاستيراد هذه بالفعل",
+  "@csv_import_undo_already_undone": { "description": "Notice when trying to undo an already deleted batch." },
+
+  "csv_import_no_batches_to_undo": "لا توجد عمليات استيراد حديثة للتراجع عنها",
+  "@csv_import_no_batches_to_undo": { "description": "Message when recent batches list is empty." },
+
+  "csv_import_select_batch_to_undo": "اختر استيراداً للتراجع عنه",
+  "@csv_import_select_batch_to_undo": { "description": "Title of recent import batches picker sheet." },
+
+  "csv_import_quota_warning": "قد يستهلك الاستيراد الكبير جزءاً كبيراً من الحصة اليومية المجانية لـ Firebase",
+  "@csv_import_quota_warning": { "description": "Notice regarding Firebase quota usage." }
 }

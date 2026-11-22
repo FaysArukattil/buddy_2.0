@@ -301,4 +301,109 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get csv_import_cat_status_unmatched => 'अमेल';
+
+  @override
+  String get settings_undo_import => 'आयात पूर्ववत करें';
+
+  @override
+  String get settings_undo_import_subtitle =>
+      'हाल के CSV आयात वापस लें और आयातित लेनदेन हटाएं';
+
+  @override
+  String get csv_import_progress_title => 'लेनदेन आयात हो रहे हैं';
+
+  @override
+  String csv_import_progress_status(int completed, int total) {
+    return '$total में से $completed लेनदेन आयात हो रहे हैं...';
+  }
+
+  @override
+  String get csv_import_progress_offline =>
+      'इस डिवाइस पर सहेजा गया, ऑनलाइन होने पर सिंक होगा';
+
+  @override
+  String get csv_import_cancel_button => 'रद्द करें';
+
+  @override
+  String get csv_import_cancel_confirm_title => 'आयात रद्द करें?';
+
+  @override
+  String get csv_import_cancel_confirm_message =>
+      'क्या आप आयात रोकना चाहते हैं? पहले से सहेजे गए सभी लेनदेन आपके खाते में रहेंगे और उन्हें पूर्ववत किया जा सकता है।';
+
+  @override
+  String get csv_import_cancel_confirm_yes => 'आयात रद्द करें';
+
+  @override
+  String get csv_import_cancel_confirm_no => 'आयात जारी रखें';
+
+  @override
+  String get csv_import_success_title => 'आयात पूरा हुआ';
+
+  @override
+  String csv_import_success_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेनदेन',
+      one: '1 लेनदेन',
+    );
+    return 'सफलतापूर्वक $_temp0 आयात किए गए';
+  }
+
+  @override
+  String csv_import_success_offline_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेनदेन',
+      one: '1 लेनदेन',
+    );
+    return '$_temp0 स्थानीय रूप से सहेजे गए। ऑनलाइन होने पर सिंक होंगे।';
+  }
+
+  @override
+  String csv_import_cancelled_message(int count) {
+    return 'आयात रद्द किया गया। $count लेनदेन सहेजे गए।';
+  }
+
+  @override
+  String get csv_import_undo_action => 'पूर्ववत करें';
+
+  @override
+  String get csv_import_undo_title => 'आयात पूर्ववत करें';
+
+  @override
+  String get csv_import_undo_confirm_title => 'आयातित लेनदेन हटाएं?';
+
+  @override
+  String csv_import_undo_confirm_message(int count, String date) {
+    return 'क्या आप $date को आयातित $count लेनदेन हटाना चाहते हैं? उनमें किया गया कोई भी संपादन भी स्थायी रूप से हट जाएगा।';
+  }
+
+  @override
+  String csv_import_undo_delete_categories(int count) {
+    return 'इस आयात के दौरान बनाई गई अप्रयुक्त श्रेणियां भी हटाएं ($count)';
+  }
+
+  @override
+  String csv_import_undo_success(int count) {
+    return 'सफलतापूर्वक $count आयातित लेनदेन हटा दिए गए';
+  }
+
+  @override
+  String get csv_import_undo_already_undone =>
+      'यह आयात बैच पहले ही पूर्ववत किया जा चुका है';
+
+  @override
+  String get csv_import_no_batches_to_undo =>
+      'पूर्ववत करने के लिए कोई हालिया आयात उपलब्ध नहीं है';
+
+  @override
+  String get csv_import_select_batch_to_undo =>
+      'पूर्ववत करने के लिए आयात चुनें';
+
+  @override
+  String get csv_import_quota_warning =>
+      'बड़ी फ़ाइलें आयात करने से Firebase की दैनिक सीमा समाप्त हो सकती है';
 }

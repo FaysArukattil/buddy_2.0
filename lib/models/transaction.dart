@@ -13,6 +13,7 @@ class TransactionModel {
   final String? notificationSource;
   final String? notificationHash;
   final DateTime? createdAt;
+  final String? importBatchId;
 
   TransactionModel({
     this.id,
@@ -26,6 +27,7 @@ class TransactionModel {
     this.notificationSource,
     this.notificationHash,
     this.createdAt,
+    this.importBatchId,
   });
 
   Map<String, dynamic> toFirestore() {
@@ -39,6 +41,7 @@ class TransactionModel {
       'autoDetected': autoDetected,
       'notificationSource': notificationSource,
       'notificationHash': notificationHash,
+      'importBatchId': importBatchId,
       'createdAt': createdAt != null
           ? Timestamp.fromDate(createdAt!)
           : FieldValue.serverTimestamp(),
@@ -59,6 +62,7 @@ class TransactionModel {
       notificationSource: data['notificationSource'] as String?,
       notificationHash: data['notificationHash'] as String?,
       createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
+      importBatchId: data['importBatchId'] as String?,
     );
   }
 
@@ -149,6 +153,7 @@ class TransactionModel {
       'autoDetected': autoDetected,
       'notificationSource': notificationSource,
       'notificationHash': notificationHash,
+      'importBatchId': importBatchId,
     };
   }
 
@@ -164,6 +169,7 @@ class TransactionModel {
       'autoDetected': autoDetected,
       'notificationSource': notificationSource,
       'notificationHash': notificationHash,
+      'importBatchId': importBatchId,
     };
   }
 
@@ -179,6 +185,7 @@ class TransactionModel {
       autoDetected: map['autoDetected'] as bool? ?? false,
       notificationSource: map['notificationSource'] as String?,
       notificationHash: map['notificationHash'] as String?,
+      importBatchId: map['importBatchId'] as String?,
     );
   }
 
@@ -194,6 +201,7 @@ class TransactionModel {
     String? notificationSource,
     String? notificationHash,
     DateTime? createdAt,
+    String? importBatchId,
   }) {
     return TransactionModel(
       id: id ?? this.id,
@@ -207,6 +215,7 @@ class TransactionModel {
       notificationSource: notificationSource ?? this.notificationSource,
       notificationHash: notificationHash ?? this.notificationHash,
       createdAt: createdAt ?? this.createdAt,
+      importBatchId: importBatchId ?? this.importBatchId,
     );
   }
 }

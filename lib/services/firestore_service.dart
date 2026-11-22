@@ -132,6 +132,9 @@ class FirestoreService {
   static List<TransactionModel> _cachedTransactions = [];
   static List<TransactionModel> get cachedTransactions => _cachedTransactions;
 
+  /// Global flag to pause stream listener emissions during large batch imports
+  static bool isBatchImportActive = false;
+
   static void updateCache(List<TransactionModel> txns) {
     _cachedTransactions = txns;
   }
@@ -175,6 +178,7 @@ class FirestoreService {
     return _txnCol
         .orderBy('date', descending: true)
         .snapshots()
+        .where((_) => !isBatchImportActive)
         .map((snapshot) {
           final list = TransactionModel.deduplicate(snapshot.docs
               .map((doc) => TransactionModel.fromFirestore(doc))
