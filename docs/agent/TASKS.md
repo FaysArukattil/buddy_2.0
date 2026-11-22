@@ -306,3 +306,101 @@
   - `flutter analyze` → 0 issues found (passed in 5.2s)
   - `flutter test` → 278/278 tests passed (100%)
   - `./gradlew :app:testDebugUnitTest --rerun-tasks` → 100% passed (53 unit tests, 320 tasks executed)
+
+
+---
+
+## Feature: L10N + CSV (v17.6.0) — Branch: `feature/l10n-csv-import`
+
+> Spec: `docs/agent/FEATURE_L10N_CSV.md`  
+> Audit: `docs/agent/L10N_AUDIT.md`  
+> Baseline: `flutter analyze` → 0 issues · `flutter test` → 301/301 pass (commit `f918024`)
+
+### PHASE 0 — Docs & Baseline
+- [x] 0.1 Create branch `feature/l10n-csv-import` ← `git checkout -b feature/l10n-csv-import`
+- [x] 0.2 Save prompt as `docs/agent/FEATURE_L10N_CSV.md`
+- [x] 0.3 Add all tasks to `TASKS.md` as `[ ]` checkboxes; update `HANDOFF.md` and `DECISIONS.md`
+- [x] 0.4 Run `flutter analyze` + `flutter test`; record baseline in `HANDOFF.md` (0 issues, 301/301)
+- [x] 0.5 Produce `docs/agent/L10N_AUDIT.md` ← **DONE — awaiting user approval before Phase 1**
+
+### PHASE 1 — Localization Infrastructure (zero visible change)
+- [ ] 1.1 Add `flutter_localizations` (sdk), resolve `intl` version conflict, set `flutter: generate: true`
+- [ ] 1.2 Create `l10n.yaml` (arb-dir, template-arb-file, output-localization-file, nullable-getter: false)
+- [ ] 1.3 Create `lib/l10n/app_en.arb` (template) + `lib/l10n/app_ar.arb` (starter) + `lib/l10n/supported_languages.dart` registry
+- [ ] 1.4 Create `lib/services/locale_service.dart` (ValueNotifier<Locale>, SharedPrefs, Firestore sync to `users/{uid}.languageCode`)
+- [ ] 1.5 Wire `MaterialApp` in both `MyApp` and `WidgetAddApp` (locale, supportedLocales, localizationsDelegates); add `context.l10n` extension
+- [ ] 1.6 Call `initializeDateFormatting()` for supported locales at startup (non-blocking)
+- [ ] 1.7 Update existing tests' `MaterialApp`s to include delegates; all 301 baseline tests pass
+- [ ] 1.8 Commit. App looks and behaves identically to before.
+
+### PHASE 2 — CSV Export + Import
+
+#### 2A. Export (fix + surface)
+- [ ] 2A.1 Rewrite `ExportManager.exportToCSV()` as pure `CsvService.buildCsv(List<TransactionModel>)`: UTF-8 BOM, CRLF, RFC-4180 quoting (`csv` package), `Date,Time,Type,Category,Amount,Note,Source` columns, injection guard
+- [ ] 2A.2 Keep `exportToJSON()` untouched
+- [ ] 2A.3 Add UI in Settings → Data: "Export CSV" with date-range option (all / this month / custom); SnackBar count; empty state handling
+
+#### 2B. Import
+- [ ] 2B.1 Add `csv` and `file_picker` dependencies (confirm compatibility with existing `dependency_overrides`)
+- [ ] 2B.2 Create `lib/services/csv_import/`: `csv_reader.dart`, `format_detector.dart`, `row_mapper.dart`, `date_parser.dart`, `amount_parser.dart`, `type_resolver.dart`, `category_mapper.dart`, `import_service.dart`
+- [ ] 2B.3 Duplicate detection: reuse `TransactionModel.deduplicate` signature; compare against file rows + Firestore
+- [ ] 2B.4 Preview screen `lib/views/screens/import_csv_screen.dart`: detected format, delimiter, date format, summary chips, first ~20 rows, error list, category mapping entry, Import button
+- [ ] 2B.5 Commit step: Firestore `WriteBatch` ≤400 docs per chunk; progress indicator; cancel between chunks; offline-safe
+- [ ] 2B.6 Undo last import: `importBatchId` optional field on `TransactionModel`; SnackBar + Settings entry; never touches `deleteAllTransactions`
+- [ ] 2B.7 After commit: refresh transaction sync + home widget; no SMS/analytics triggering
+- [ ] 2B.8 Edge cases: empty file, header-only, BOM, quoted fields with commas/quotes/newlines, Arabic text, `;`-delimited, mixed dates, zero/negative/non-numeric amounts, future dates, huge notes (truncate 500 chars), 20k rows, multi-wallet warning, transfer skip, debt/loan handling
+- [ ] 2B.9 Tests in `test/csv/`: unit tests per parser, round-trip test, fixtures for Buddy/Money Lover/generic/Arabic content
+- [ ] 2B.10 Commit after each sub-task
+
+### PHASE 3 — Language Picker (Onboarding + Settings)
+- [ ] 3.1 Create reusable `LanguagePickerSheet` / list widget (searchable if >8 languages; native name large + English small; selected check; RTL-safe)
+- [ ] 3.2 Onboarding: insert Step 0 — Language *before* country step; English pre-selected; locale switches live; update `_pageCount`/step meta/indicators/semantics; respect all fixes in `ONBOARDING_COUNTRY_SELECTION_ARCHITECTURE.md`; update `test/onboarding_country_flow_test.dart`
+- [ ] 3.3 Existing users: never show language step; gate with persisted flag (same pattern as country-prompt gate in Task 8)
+- [ ] 3.4 Settings → Language row in `setting_modal.dart` (next to Currency & region); current native name shown; picker opens; instant app-wide change
+- [ ] 3.5 Persist + sync (LocaleService per 1.4); verify: kill/reopen → language kept; reinstall+login → Firestore restored; widget engine uses saved language
+- [ ] 3.6 Commit
+
+### PHASE 4 — Migrate Every Screen to ARB Strings (one screen per commit)
+- [ ] 4.1 `onboarding_screen.dart` — extract all visible strings to ARB
+- [ ] 4.2 `login_screen.dart` + `signup_screen.dart` + `auth_shell.dart`
+- [ ] 4.3 `home_screen.dart`
+- [ ] 4.4 `add_transaction_screen.dart`
+- [ ] 4.5 `transaction_detail_screen.dart`
+- [ ] 4.6 `filtered_transactions_screen.dart`
+- [ ] 4.7 `statistics_screen.dart`
+- [ ] 4.8 `borrow_lend_screen.dart` — Section A (debt list, headers)
+- [ ] 4.9 `borrow_lend_screen.dart` — Section B (add/edit debt sheet)
+- [ ] 4.10 `borrow_lend_screen.dart` — Section C (settlement, reminder, detail)
+- [ ] 4.11 `profile_screen.dart`
+- [ ] 4.12 `setting_modal.dart`
+- [ ] 4.13 `lib/views/widgets/` — all widget files (`save_guest_account_modal.dart`, `currency_picker_sheet.dart`, `auth_textfield.dart`, `animated_money_text.dart`, `offline_banner.dart`, `custom_button_*.dart`)
+- [ ] 4.14 `app_snackbar.dart`
+- [ ] 4.15 `notification_service.dart` / `notification_helper.dart` Dart-side text
+- [ ] 4.16 `pdf_service.dart` — PDF report labels
+- [ ] 4.17 `support_service.dart` / `feedback_service.dart`
+- [ ] 4.18 Create `lib/utils/category_l10n.dart` with `localizedCategoryName(BuildContext, String storedName)`
+- [ ] 4.19 Add `tool/find_hardcoded_strings.dart` linter test; wire into `flutter test`
+
+### PHASE 5 — RTL, Fonts, Numbers/Dates, PDF
+- [ ] 5.1 Bundle Noto Sans Arabic, Devanagari (Hindi), Malayalam fonts; register in `pubspec.yaml`; set `fontFamilyFallback` in ThemeData; note licenses in DECISIONS.md; check APK size delta
+- [ ] 5.2 Directionality audit fixes: `EdgeInsets.only(left/right)` → `EdgeInsetsDirectional.only(start/end)`, `Alignment.centerLeft/Right` → `AlignmentDirectional.centerStart/End`, mirror directional icons via `matchTextDirection`
+- [ ] 5.3 Amounts stay LTR inside RTL text: wrap monetary values in `Directionality(textDirection: TextDirection.ltr)` or Unicode isolates; fix `AnimatedMoneyText`
+- [ ] 5.4 Charts (`fl_chart`) in RTL: verify axis labels, tooltips, legends; force chart widgets LTR if needed
+- [ ] 5.5 Digits policy: Western (Latin) 0-9 in all languages including Arabic; use explicit patterns in `NumberFormat`; skip Arabic-Indic toggle or note in DECISIONS.md
+- [ ] 5.6 Dates: all `DateFormat` calls use active UI locale with Latin digits (§5.5)
+- [ ] 5.7 PDF: load correct font per language; `pw.TextDirection.rtl` for RTL; test Arabic shaping — STOP if shaping broken
+- [ ] 5.8 Text overflow: check all buttons/chips/tabs/appbars/dialogs at 320dp and 1.3× font scale
+- [ ] 5.9 Commit per sub-task
+
+### PHASE 6 — Native (Android) Text Only
+- [ ] 6.1 Move native user-visible strings to `res/values/strings.xml`; add `values-ar/`, `values-hi/`, `values-ml/` translations; Dart writes `languageCode` to SharedPrefs; native resolves via `createConfigurationContext`
+- [ ] 6.2 Widgets refresh when language changes (call existing widget update path)
+- [ ] 6.3 Do NOT touch parser logic; run `./gradlew :app:testDebugUnitTest` — all 53 must pass
+- [ ] 6.4 Commit
+
+### PHASE 7 — Translation Quality, QA, Release
+- [ ] 7.1 Write natural/idiomatic translations (Arabic MSA, finance-appropriate); mark uncertain strings `NEEDS_NATIVE_REVIEW`; generate `docs/agent/TRANSLATION_REVIEW.md`
+- [ ] 7.2 Add tests: ARB key parity, no empty values, valid plural forms, `LocaleService` persistence mock, widget tests under `ar`/`hi`/`ml`, category l10n, CSV tests
+- [ ] 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md`
+- [ ] 7.4 Update `RELEASE_CHECKLIST.md` and `PRIVACY_POLICY.md` if needed; bump `pubspec.yaml` to `17.6.0+25`; Play Store "What's new" draft in HANDOFF.md
+- [ ] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → all pass; Kotlin tests pass; release APK builds; APK size delta reported

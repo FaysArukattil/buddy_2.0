@@ -1,9 +1,52 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-02T14:15:00+05:30  
-**Status:** Task 6 through Task 10 (Worldwide Simulation, Indian Parser Optimization & Zero-Battery-Drain Architecture) ✅ ALL COMPLETE  
-**Version:** `17.3.0+20`  
-**Git Branch:** `main`  
+**Last updated:** 2026-11-22T19:30:00+05:30  
+**Status:** Phase 0 of Feature L10N+CSV (v17.6.0) COMPLETE — awaiting user approval of L10N_AUDIT.md before Phase 1  
+**Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
+**Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
+
+---
+
+## ⚠️ CURRENT ACTION REQUIRED
+
+**USER MUST APPROVE `docs/agent/L10N_AUDIT.md` before agent starts Phase 1.**
+
+Also pending user answers:
+1. **Money Lover sample file** — agent needs a real exported CSV from Money Lover to finalize column mapper (Phase 2B). Agent has built the mapper to be header-driven and tolerant; it will tell you when it needs the real file.
+2. **Final language list** — Spec says English, Arabic, Hindi, Malayalam. Confirm this is the final set, or list additions.
+3. **Arabic PDF** — If the `pdf` package cannot shape Arabic correctly during Phase 5.7, agent will STOP and ask for a decision before shipping.
+
+---
+
+## Phase 0 Completion Summary
+
+### Baseline (commit `f918024` on `main`, now on `feature/l10n-csv-import`)
+- `flutter analyze` → **0 issues** ✅
+- `flutter test` → **301/301 tests pass** ✅
+- `./gradlew :app:testDebugUnitTest` → 53/53 Kotlin unit tests pass ✅
+- Version: `17.5.1+24`
+
+### Completed Phase 0 Steps
+| Step | Status | Artifact |
+|------|--------|----------|
+| 0.1 Branch `feature/l10n-csv-import` | ✅ DONE | `git checkout -b feature/l10n-csv-import` |
+| 0.2 Save spec as `docs/agent/FEATURE_L10N_CSV.md` | ✅ DONE | `docs/agent/FEATURE_L10N_CSV.md` |
+| 0.3 Add all L10N+CSV tasks to TASKS.md | ✅ DONE | `docs/agent/TASKS.md` (new section appended) |
+| 0.4 Record baseline in HANDOFF.md | ✅ DONE | This file |
+| 0.5 Produce `docs/agent/L10N_AUDIT.md` | ✅ DONE | `docs/agent/L10N_AUDIT.md` |
+
+### Key Audit Findings Summary
+- **~520 hardcoded strings** across 25 files; `borrow_lend_screen.dart` (~104) and `onboarding_screen.dart` (~60) are largest
+- **~47 DateFormat/NumberFormat calls** to localize (3 in `export_manager.dart` exempt — keep ISO format in CSV)
+- **~15 EdgeInsets.only(left/right)** to convert to `EdgeInsetsDirectional`
+- **~10 Alignment.centerLeft/Right** to convert to `AlignmentDirectional`
+- **0 TextAlign.left/right** or **Positioned(left/right)** issues in production code
+- **~22 directional icon** usages need `matchTextDirection`
+- **Category names used as keys** in 7 files — all safe (stored English names, must NOT be translated in logic)
+- **`exportToCSV()`** exists but has no UI callers, no BOM, no RFC-4180 quoting — Phase 2A rewrites it
+- **PDF Arabic shaping** is a potential blocker — requires visual test in Phase 5.7
+
+
 
 ---
 
