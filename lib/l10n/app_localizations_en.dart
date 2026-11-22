@@ -58,4 +58,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lang_picker_continue => 'Continue';
+
+  @override
+  String get settings_export_csv => 'Export CSV';
+
+  @override
+  String get settings_export_csv_subtitle =>
+      'Export transactions to an RFC-4180 CSV file';
+
+  @override
+  String get csv_export_title => 'Export CSV';
+
+  @override
+  String get csv_export_range_all => 'All time';
+
+  @override
+  String get csv_export_range_this_month => 'This month';
+
+  @override
+  String get csv_export_range_custom => 'Custom date range';
+
+  @override
+  String get csv_export_select_range => 'Select date range';
+
+  @override
+  String get csv_export_empty => 'No transactions found to export';
+
+  @override
+  String csv_export_success(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Exported $count transactions',
+      one: 'Exported 1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_export_share_subject => 'Buddy Transactions Export';
+
+  @override
+  String csv_export_share_text(int count) {
+    return 'Exported $count transactions from Buddy';
+  }
 }

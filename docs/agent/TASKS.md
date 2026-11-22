@@ -336,9 +336,9 @@
 ### PHASE 2 — CSV Export + Import
 
 #### 2A. Export (fix + surface)
-- [ ] 2A.1 Rewrite `ExportManager.exportToCSV()` as pure `CsvService.buildCsv(List<TransactionModel>)`: UTF-8 BOM, CRLF, RFC-4180 quoting (`csv` package), `Date,Time,Type,Category,Amount,Note,Source` columns, injection guard
-- [ ] 2A.2 Keep `exportToJSON()` untouched
-- [ ] 2A.3 Add UI in Settings → Data: "Export CSV" with date-range option (all / this month / custom); SnackBar count; empty state handling
+- [x] 2A.1 Rewrite `ExportManager.exportToCSV()` as pure `CsvService.buildCsv(List<TransactionModel>)`: UTF-8 BOM, CRLF, RFC-4180 quoting (`csv` package), `Date,Time,Type,Category,Amount,Note,Source` columns, formula injection guard ← `lib/services/csv_service.dart`, `lib/utils/export_manager.dart`
+- [x] 2A.2 Keep `exportToJSON()` untouched ← `lib/utils/export_manager.dart`
+- [x] 2A.3 Add UI in Settings → Data: "Export CSV" with date-range option (all / this month / custom); SnackBar count; empty state handling; all strings in ARB files ← `lib/views/widgets/setting_modal.dart`, `lib/l10n/*.arb`
 
 #### 2B. Import
 - [ ] 2B.1 Add `csv` and `file_picker` dependencies (confirm compatibility with existing `dependency_overrides`)

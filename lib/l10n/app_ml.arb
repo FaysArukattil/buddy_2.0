@@ -53,5 +53,54 @@
   "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
 
   "lang_picker_continue": "തുടരുക",
-  "@lang_picker_continue": { "description": "CTA button on language picker step." }
+  "@lang_picker_continue": { "description": "CTA button on language picker step." },
+
+  "settings_export_csv": "CSV എക്സ്പോർട്ട് ചെയ്യുക",
+  "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
+
+  "settings_export_csv_subtitle": "ഇടപാടുകൾ ഒരു RFC-4180 CSV ഫയലിലേക്ക് എക്സ്പോർട്ട് ചെയ്യുക",
+  "@settings_export_csv_subtitle": { "description": "Settings tile subtitle describing CSV export." },
+
+  "csv_export_title": "CSV എക്സ്പോർട്ട്",
+  "@csv_export_title": { "description": "Title of the CSV export date range selector." },
+
+  "csv_export_range_all": "എല്ലാ സമയവും",
+  "@csv_export_range_all": { "description": "Option to export all transactions regardless of date." },
+
+  "csv_export_range_this_month": "ഈ മാസം",
+  "@csv_export_range_this_month": { "description": "Option to export transactions from the current calendar month." },
+
+  "csv_export_range_custom": "പ്രത്യേക തീയതി പരിധി",
+  "@csv_export_range_custom": { "description": "Option to select a custom start and end date for export." },
+
+  "csv_export_select_range": "തീയതി പരിധി തിരഞ്ഞെടുക്കുക",
+  "@csv_export_select_range": { "description": "Prompt to select a date range." },
+
+  "csv_export_empty": "എക്സ്പോർട്ട് ചെയ്യാൻ ഇടപാടുകളൊന്നുമില്ല",
+  "@csv_export_empty": { "description": "Message shown when the selected date range has no transactions." },
+
+  "csv_export_success": "{count, plural, =1{1 ഇടപാട് വിജയകരമായി എക്സ്പോർട്ട് ചെയ്തു} other{{count} ഇടപാടുകൾ വിജയകരമായി എക്സ്പോർട്ട് ചെയ്തു}}",
+  "@csv_export_success": {
+    "description": "Message shown after successfully generating and sharing a CSV file.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+
+  "csv_export_share_subject": "Buddy ഇടപാടുകളുടെ എക്സ്പോർട്ട്",
+  "@csv_export_share_subject": { "description": "Email or share subject line for exported CSV." },
+
+  "csv_export_share_text": "Buddy-യിൽ നിന്ന് {count} ഇടപാടുകൾ എക്സ്പോർട്ട് ചെയ്തു",
+  "@csv_export_share_text": {
+    "description": "Share body text accompanying the exported CSV file.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  }
 }

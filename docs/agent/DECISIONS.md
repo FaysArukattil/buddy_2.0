@@ -43,5 +43,7 @@
 | 35 | `intl` upgrade to `0.20.3` via `intl: any` for `flutter_localizations` | `flutter_localizations` in Flutter 3.47.7 pins `intl ^0.20.3`. Upgrading from 0.19.0 to 0.20.3 caused zero regressions across all 47 DateFormat/NumberFormat usages. All 317 unit/widget tests pass. |
 | 36 | `LocaleService` architecture & language registry | `LocaleService` uses `ValueNotifier<Locale>` for reactive rebuilds, local cache via `SharedPreferences` for zero cold-start delay before frame 1, and background Firestore sync (`users/{uid}.languageCode`). Central registry `lib/l10n/supported_languages.dart` defines code, English name, native name, isRtl, and emoji for en, ar, hi, ml. |
 | 37 | Non-blocking `initializeDateFormatting` post-frame | Initializing date formatting data for supported locales runs via `WidgetsBinding.instance.addPostFrameCallback` so that initial frame rendering is never delayed. |
+| 38 | `CsvService` RFC-4180 export with UTF-8 BOM & formula injection guard | Pure `CsvService.buildCsv` uses `package:csv` with UTF-8 BOM (`\uFEFF`), CRLF (`\r\n`) endings on every row, and sanitizes leading `=, +, -, @` characters to protect against spreadsheet formula execution (CWE-1236). |
+| 39 | Export CSV Date-Range Selector in Settings → Data | Accessible in Settings → Data with 3 filter options: All time, This month, and Custom date range. Handled with localized feedback and zero throwing on empty data. |
 
 *(More decisions will be added as tasks progress)*

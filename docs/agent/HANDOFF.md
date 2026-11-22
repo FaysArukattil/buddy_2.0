@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T19:40:00+05:30  
-**Status:** Phase 1 (Localization Infrastructure) COMPLETE ✅ — Awaiting user review/approval before starting Phase 2  
+**Last updated:** 2026-11-22T19:55:00+05:30  
+**Status:** Phase 2A (CSV Export) COMPLETE ✅ — Awaiting user review/approval before starting Phase 2B (CSV Import)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,12 +9,42 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 1 COMPLETE.** Review Phase 1 summary below and approve to begin Phase 2 (CSV Export & Import).
+**PHASE 2A COMPLETE.** Review Phase 2A summary below and approve to begin Phase 2B (CSV Import).
 
 User decisions confirmed:
-1. **Money Lover sample file**: User is requesting real export; in the meantime, build header-driven, tolerant detector and label fixtures as assumptions.
+1. **Money Lover sample file**: User is requesting real export; build header-driven, tolerant detector and label fixtures as assumptions until real export is provided.
 2. **Languages**: Confirmed for this release: English (default), Arabic (RTL), Hindi, Malayalam.
 3. **Arabic PDF (Phase 5.7)**: Try Option A (pre-shaping) first with real sample test. If shaping fails, fall back to Option B.
+4. **Phase 2B rules confirmed**:
+   - Preview screen before any writes.
+   - Duplicate detection, `importBatchId` and "Undo last import" mandatory.
+   - 20,000 row safety limit.
+   - Test against mock / in-memory fixtures only, never production Firestore.
+
+---
+
+## Phase 2A Completion Summary (CSV Export)
+
+### Features Implemented
+1. **Pure `CsvService.buildCsv(List<TransactionModel>)`**:
+   - Encodes with UTF-8 BOM (`\uFEFF`) and CRLF (`\r\n`) endings.
+   - Canonical columns: `Date,Time,Type,Category,Amount,Note,Source`.
+   - Date (`yyyy-MM-dd`), Time (`HH:mm`), canonical English type (`income`/`expense`), canonical category name.
+   - Plain decimal amount (always positive, no currency symbols or thousands separators).
+   - Formula injection guard (prefixes cells starting with `=`, `+`, `-`, `@` with `'`).
+   - `exportToJSON()` preserved 100% untouched.
+2. **Settings → Data UI**:
+   - Added "Export CSV" tile to Settings under the Data section.
+   - Date range selector bottom sheet: "All time", "This month", "Custom date range".
+   - Generates CSV, writes to app documents directory, and shares via `share_plus`.
+   - Empty state handled gracefully with info message.
+   - Success feedback shows exact exported transaction count.
+   - All strings added across ARB files (en, ar, hi, ml) with ICU plurals.
+
+### Test Results (Phase 2A)
+- `flutter analyze` → **0 issues found** ✅
+- `flutter test` → **324 / 324 tests passed** (301 baseline + 16 locale + 7 CSV tests) ✅
+- Unit tests cover: BOM, CRLF, standard column values, positive decimal amounts, RFC-4180 quoting, formula injection guard, Arabic/Unicode characters, and source defaults.
 
 ---
 

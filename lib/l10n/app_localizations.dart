@@ -203,6 +203,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get lang_picker_continue;
+
+  /// Settings tile title to export transactions to CSV.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get settings_export_csv;
+
+  /// Settings tile subtitle describing CSV export.
+  ///
+  /// In en, this message translates to:
+  /// **'Export transactions to an RFC-4180 CSV file'**
+  String get settings_export_csv_subtitle;
+
+  /// Title of the CSV export date range selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get csv_export_title;
+
+  /// Option to export all transactions regardless of date.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get csv_export_range_all;
+
+  /// Option to export transactions from the current calendar month.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get csv_export_range_this_month;
+
+  /// Option to select a custom start and end date for export.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom date range'**
+  String get csv_export_range_custom;
+
+  /// Prompt to select a date range.
+  ///
+  /// In en, this message translates to:
+  /// **'Select date range'**
+  String get csv_export_select_range;
+
+  /// Message shown when the selected date range has no transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions found to export'**
+  String get csv_export_empty;
+
+  /// Message shown after successfully generating and sharing a CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Exported 1 transaction} other{Exported {count} transactions}}'**
+  String csv_export_success(int count);
+
+  /// Email or share subject line for exported CSV.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy Transactions Export'**
+  String get csv_export_share_subject;
+
+  /// Share body text accompanying the exported CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Exported {count} transactions from Buddy'**
+  String csv_export_share_text(int count);
 }
 
 class _AppLocalizationsDelegate

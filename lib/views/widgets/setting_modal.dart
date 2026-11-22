@@ -23,6 +23,8 @@ import 'package:buddy/views/widgets/currency_picker_sheet.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/global_parsing_service.dart';
 import 'package:buddy/services/legal_service.dart';
+import 'package:buddy/services/csv_service.dart';
+import 'package:buddy/services/locale_service.dart';
 
 class SettingsModal extends StatefulWidget {
   final VoidCallback onDataCleared;
@@ -171,6 +173,196 @@ class _SettingsModalState extends State<SettingsModal> {
       Future.delayed(const Duration(milliseconds: 800), () {
         _isToggling = false;
       });
+    }
+  }
+
+  Future<void> _showExportCsvDialog() async {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    await showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: isDark ? const Color(0xFF132228) : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.file_download_outlined,
+                        color: AppColors.primary,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.csv_export_title,
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? Colors.white : const Color(0xFF0F172A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.csv_export_select_range,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                // 1. All time
+                _exportRangeOption(
+                  icon: Icons.all_inclusive_rounded,
+                  title: l10n.csv_export_range_all,
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    _executeExport(null);
+                  },
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 10),
+                // 2. This month
+                _exportRangeOption(
+                  icon: Icons.calendar_month_rounded,
+                  title: l10n.csv_export_range_this_month,
+                  onTap: () {
+                    Navigator.pop(sheetContext);
+                    final now = DateTime.now();
+                    final startOfMonth = DateTime(now.year, now.month, 1);
+                    final endOfMonth = DateTime(now.year, now.month + 1, 0);
+                    _executeExport(DateTimeRange(start: startOfMonth, end: endOfMonth));
+                  },
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 10),
+                // 3. Custom range
+                _exportRangeOption(
+                  icon: Icons.date_range_rounded,
+                  title: l10n.csv_export_range_custom,
+                  onTap: () async {
+                    Navigator.pop(sheetContext);
+                    final now = DateTime.now();
+                    final picked = await showDateRangePicker(
+                      context: context,
+                      firstDate: DateTime(2020),
+                      lastDate: DateTime(now.year + 5),
+                      initialDateRange: DateTimeRange(
+                        start: DateTime(now.year, now.month, 1),
+                        end: now,
+                      ),
+                      builder: (context, child) {
+                        return Theme(
+                          data: Theme.of(context).copyWith(
+                            colorScheme: Theme.of(context).colorScheme.copyWith(
+                                  primary: AppColors.primary,
+                                ),
+                          ),
+                          child: child!,
+                        );
+                      },
+                    );
+                    if (picked != null) {
+                      _executeExport(picked);
+                    }
+                  },
+                  isDark: isDark,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  Widget _exportRangeOption({
+    required IconData icon,
+    required String title,
+    required VoidCallback onTap,
+    required bool isDark,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(14),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        decoration: BoxDecoration(
+          color: isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9),
+          borderRadius: BorderRadius.circular(14),
+        ),
+        child: Row(
+          children: [
+            Icon(
+              icon,
+              size: 20,
+              color: isDark ? _mint : AppColors.primary,
+            ),
+            const SizedBox(width: 14),
+            Expanded(
+              child: Text(
+                title,
+                style: TextStyle(
+                  fontSize: 15,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                ),
+              ),
+            ),
+            Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: isDark ? Colors.white38 : const Color(0xFF94A3B8),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Future<void> _executeExport(DateTimeRange? range) async {
+    final l10n = context.l10n;
+    try {
+      HapticFeedback.lightImpact();
+      final count = await CsvService.exportTransactions(
+        dateRange: range,
+        shareSubject: l10n.csv_export_share_subject,
+        shareTextBuilder: (c) => l10n.csv_export_share_text(c),
+      );
+      if (!mounted) return;
+      if (count == 0) {
+        AppSnackbar.showInfo(context, l10n.csv_export_empty);
+      } else {
+        AppSnackbar.showSuccess(context, l10n.csv_export_success(count));
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, 'Export error: $e');
     }
   }
 
@@ -701,6 +893,13 @@ class _SettingsModalState extends State<SettingsModal> {
                       _sectionLabel('Data'),
                       _card(
                         children: [
+                          _tile(
+                            icon: Icons.file_download_outlined,
+                            title: context.l10n.settings_export_csv,
+                            subtitle: context.l10n.settings_export_csv_subtitle,
+                            onTap: _showExportCsvDialog,
+                          ),
+                          _divider(),
                           _tile(
                             icon: Icons.today_rounded,
                             title: 'Clear today\'s data',

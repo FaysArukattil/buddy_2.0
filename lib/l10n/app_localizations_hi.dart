@@ -58,4 +58,48 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get lang_picker_continue => 'जारी रखें';
+
+  @override
+  String get settings_export_csv => 'CSV निर्यात करें';
+
+  @override
+  String get settings_export_csv_subtitle =>
+      'लेनदेन को RFC-4180 CSV फ़ाइल में निर्यात करें';
+
+  @override
+  String get csv_export_title => 'CSV निर्यात करें';
+
+  @override
+  String get csv_export_range_all => 'सभी समय';
+
+  @override
+  String get csv_export_range_this_month => 'इस महीने';
+
+  @override
+  String get csv_export_range_custom => 'कस्टम दिनांक सीमा';
+
+  @override
+  String get csv_export_select_range => 'दिनांक सीमा चुनें';
+
+  @override
+  String get csv_export_empty => 'निर्यात के लिए कोई लेनदेन नहीं मिला';
+
+  @override
+  String csv_export_success(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेनदेन सफलतापूर्वक निर्यात किए गए',
+      one: '1 लेनदेन सफलतापूर्वक निर्यात किया गया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_export_share_subject => 'Buddy लेनदेन निर्यात';
+
+  @override
+  String csv_export_share_text(int count) {
+    return 'Buddy से $count लेनदेन निर्यात किए गए';
+  }
 }

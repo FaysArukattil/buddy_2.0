@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:buddy/services/csv_service.dart';
 import 'package:buddy/services/firestore_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
@@ -8,43 +9,11 @@ import 'package:intl/intl.dart';
 class ExportManager {
   static final _firestore = FirestoreService.instance;
   
+  /// Delegates to [CsvService.exportTransactions] using pure RFC-4180 CSV generation with UTF-8 BOM.
   static Future<void> exportToCSV() async {
-    try {
-      final transactions = await _firestore.getAllTransactions();
-      
-      if (transactions.isEmpty) {
-        throw Exception('No transactions to export');
-      }
-      
-      final StringBuffer csv = StringBuffer();
-      csv.writeln('Date,Time,Type,Category,Amount,Note');
-      
-      for (final tx in transactions) {
-        final date = tx.date;
-        final dateStr = DateFormat('yyyy-MM-dd').format(date);
-        final timeStr = DateFormat('HH:mm').format(date);
-        final type = tx.type;
-        final category = tx.category;
-        final amount = tx.amount;
-        final note = (tx.note ?? '').replaceAll(',', ';');
-        
-        csv.writeln('$dateStr,$timeStr,$type,$category,$amount,$note');
-      }
-      
-      final directory = await getApplicationDocumentsDirectory();
-      final fileName = 'buddy_export_${DateFormat('yyyyMMdd_HHmmss').format(DateTime.now())}.csv';
-      final file = File('${directory.path}/$fileName');
-      await file.writeAsString(csv.toString());
-      
-      await SharePlus.instance.share(
-        ShareParams(
-          files: [XFile(file.path)],
-          subject: 'Buddy Expense Tracker Export',
-          text: 'Exported ${transactions.length} transactions',
-        ),
-      );
-    } catch (e) {
-      throw Exception('Failed to export data: $e');
+    final count = await CsvService.exportTransactions();
+    if (count == 0) {
+      throw Exception('No transactions to export');
     }
   }
   
@@ -58,78 +27,87 @@ class ExportManager {
       
       final exportData = {
         'app': 'Buddy Expense Tracker',
-        'version': '1.0.0',
-        'export_date': DateTime.now().toIso8601String(),
-        'transaction_count': transactions.length,
+        'version': '1.0',
+        'exportDate': DateTime.now().toIso8601String(),
+        'totalTransactions': transactions.length,
         'transactions': transactions.map((tx) => {
           'id': tx.id,
-          'date': tx.date.toIso8601String(),
-          'type': tx.type,
-          'category': tx.category,
           'amount': tx.amount,
+          'type': tx.type,
+          'date': tx.date.toIso8601String(),
+          'category': tx.category,
           'note': tx.note,
-          'icon': tx.icon,
+          'autoDetected': tx.autoDetected,
+          'source': tx.notificationSource,
         }).toList(),
       };
-      
-      final jsonString = const JsonEncoder.withIndent('  ').convert(exportData);
       
       final directory = await getApplicationDocumentsDirectory();
       final fileName = 'buddy_export_${DateFormat('yyyyMMdd_HHmmss').format(DateTime.now())}.json';
       final file = File('${directory.path}/$fileName');
-      await file.writeAsString(jsonString);
+      await file.writeAsString(jsonEncode(exportData));
       
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
-          subject: 'Buddy Expense Tracker Export',
-          text: 'Exported ${transactions.length} transactions',
+          subject: 'Buddy Expense Tracker JSON Export',
+          text: 'Exported ${transactions.length} transactions in JSON format',
         ),
       );
     } catch (e) {
       throw Exception('Failed to export data: $e');
     }
   }
-  
-  static Future<Map<String, dynamic>> generateMonthlyReport(DateTime month) async {
-    final transactions = await _firestore.getAllTransactions();
-    
-    double totalIncome = 0;
-    double totalExpense = 0;
-    Map<String, double> categoryExpenses = {};
-    Map<String, double> categoryIncomes = {};
-    List<Map<String, dynamic>> monthTransactions = [];
-    
-    for (final tx in transactions) {
-      final date = tx.date;
+
+  static Future<void> exportSummaryReport(DateTime month) async {
+    try {
+      final allTransactions = await _firestore.getAllTransactions();
       
-      if (date.year == month.year && date.month == month.month) {
-        final amount = tx.amount;
-        final type = tx.type.toLowerCase();
-        final category = tx.category;
-        
-        final txMap = tx.toDisplayMap();
-        monthTransactions.add(txMap);
-        
-        if (type == 'income') {
-          totalIncome += amount;
-          categoryIncomes[category] = (categoryIncomes[category] ?? 0) + amount;
-        } else if (type == 'expense') {
-          totalExpense += amount;
-          categoryExpenses[category] = (categoryExpenses[category] ?? 0) + amount;
+      // Filter by month
+      final monthTransactions = allTransactions.where((tx) {
+        return tx.date.year == month.year && tx.date.month == month.month;
+      }).toList();
+      
+      if (monthTransactions.isEmpty) {
+        throw Exception('No transactions for this month');
+      }
+      
+      double totalIncome = 0;
+      double totalExpense = 0;
+      final Map<String, double> categoryBreakdown = {};
+      
+      for (final tx in monthTransactions) {
+        if (tx.type == 'income') {
+          totalIncome += tx.amount;
+        } else {
+          totalExpense += tx.amount;
+          categoryBreakdown[tx.category] = (categoryBreakdown[tx.category] ?? 0) + tx.amount;
         }
       }
+      
+      final summary = {
+        'month': DateFormat('MMMM yyyy').format(month),
+        'totalIncome': totalIncome,
+        'totalExpense': totalExpense,
+        'netSavings': totalIncome - totalExpense,
+        'transactionCount': monthTransactions.length,
+        'categoryBreakdown': categoryBreakdown,
+      };
+      
+      final directory = await getApplicationDocumentsDirectory();
+      final fileName = 'buddy_summary_${DateFormat('yyyyMM').format(month)}.json';
+      final file = File('${directory.path}/$fileName');
+      await file.writeAsString(jsonEncode(summary));
+      
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [XFile(file.path)],
+          subject: 'Buddy Monthly Summary - ${DateFormat('MMMM yyyy').format(month)}',
+          text: 'Monthly financial summary for ${DateFormat('MMMM yyyy').format(month)}',
+        ),
+      );
+    } catch (e) {
+      throw Exception('Failed to export summary: $e');
     }
-    
-    return {
-      'month': DateFormat('MMMM yyyy').format(month),
-      'total_income': totalIncome,
-      'total_expense': totalExpense,
-      'balance': totalIncome - totalExpense,
-      'transaction_count': monthTransactions.length,
-      'category_expenses': categoryExpenses,
-      'category_incomes': categoryIncomes,
-      'transactions': monthTransactions,
-    };
   }
 }

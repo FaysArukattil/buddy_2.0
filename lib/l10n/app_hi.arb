@@ -53,5 +53,54 @@
   "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
 
   "lang_picker_continue": "जारी रखें",
-  "@lang_picker_continue": { "description": "CTA button on language picker step." }
+  "@lang_picker_continue": { "description": "CTA button on language picker step." },
+
+  "settings_export_csv": "CSV निर्यात करें",
+  "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
+
+  "settings_export_csv_subtitle": "लेनदेन को RFC-4180 CSV फ़ाइल में निर्यात करें",
+  "@settings_export_csv_subtitle": { "description": "Settings tile subtitle describing CSV export." },
+
+  "csv_export_title": "CSV निर्यात करें",
+  "@csv_export_title": { "description": "Title of the CSV export date range selector." },
+
+  "csv_export_range_all": "सभी समय",
+  "@csv_export_range_all": { "description": "Option to export all transactions regardless of date." },
+
+  "csv_export_range_this_month": "इस महीने",
+  "@csv_export_range_this_month": { "description": "Option to export transactions from the current calendar month." },
+
+  "csv_export_range_custom": "कस्टम दिनांक सीमा",
+  "@csv_export_range_custom": { "description": "Option to select a custom start and end date for export." },
+
+  "csv_export_select_range": "दिनांक सीमा चुनें",
+  "@csv_export_select_range": { "description": "Prompt to select a date range." },
+
+  "csv_export_empty": "निर्यात के लिए कोई लेनदेन नहीं मिला",
+  "@csv_export_empty": { "description": "Message shown when the selected date range has no transactions." },
+
+  "csv_export_success": "{count, plural, =1{1 लेनदेन सफलतापूर्वक निर्यात किया गया} other{{count} लेनदेन सफलतापूर्वक निर्यात किए गए}}",
+  "@csv_export_success": {
+    "description": "Message shown after successfully generating and sharing a CSV file.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+
+  "csv_export_share_subject": "Buddy लेनदेन निर्यात",
+  "@csv_export_share_subject": { "description": "Email or share subject line for exported CSV." },
+
+  "csv_export_share_text": "Buddy से {count} लेनदेन निर्यात किए गए",
+  "@csv_export_share_text": {
+    "description": "Share body text accompanying the exported CSV file.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  }
 }
