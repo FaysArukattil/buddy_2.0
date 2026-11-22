@@ -110,6 +110,7 @@ class RowMapper {
       amount: amount,
       type: type,
       category: category,
+      rawCategory: cleanCategoryStr.isNotEmpty ? cleanCategoryStr : null,
       note: note,
       source: rawSourceStr.isNotEmpty ? rawSourceStr : null,
       wallet: rawWalletStr.isNotEmpty ? rawWalletStr : null,

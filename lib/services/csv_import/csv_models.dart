@@ -49,6 +49,7 @@ class ImportRow {
   final double? amount;
   final String? type; // 'expense' or 'income'
   final String? category;
+  final String? rawCategory;
   final String? note;
   final String? source;
   final String? wallet;
@@ -65,6 +66,7 @@ class ImportRow {
     this.amount,
     this.type,
     this.category,
+    this.rawCategory,
     this.note,
     this.source,
     this.wallet,
@@ -90,6 +92,7 @@ class ImportRow {
     double? amount,
     String? type,
     String? category,
+    String? rawCategory,
     String? note,
     String? source,
     String? wallet,
@@ -106,6 +109,7 @@ class ImportRow {
       amount: amount ?? this.amount,
       type: type ?? this.type,
       category: category ?? this.category,
+      rawCategory: rawCategory ?? this.rawCategory,
       note: note ?? this.note,
       source: source ?? this.source,
       wallet: wallet ?? this.wallet,

@@ -102,5 +102,170 @@
         "example": "42"
       }
     }
+  },
+
+  "settings_import_csv": "استيراد CSV",
+  "@settings_import_csv": { "description": "Settings tile title to import transactions from CSV." },
+
+  "settings_import_csv_subtitle": "استيراد من Buddy أو Money Lover أو ملف CSV عام",
+  "@settings_import_csv_subtitle": { "description": "Settings tile subtitle describing CSV import." },
+
+  "csv_import_title": "استيراد CSV",
+  "@csv_import_title": { "description": "Screen title for CSV import preview." },
+
+  "csv_import_empty_file": "الملف المحدد فارغ.",
+  "@csv_import_empty_file": { "description": "Error message when selected CSV is empty." },
+
+  "csv_import_row_limit_exceeded": "يحتوي الملف على {count} صفاً، وهو ما يتجاوز الحد الآمن البالغ {max} صفاً.",
+  "@csv_import_row_limit_exceeded": {
+    "description": "Error message when file exceeds maximum allowed rows.",
+    "placeholders": {
+      "count": { "type": "int", "example": "25000" },
+      "max": { "type": "int", "example": "20000" }
+    }
+  },
+
+  "csv_import_format": "التنسيق",
+  "@csv_import_format": { "description": "Label for CSV format selector." },
+
+  "csv_import_encoding": "الترميز",
+  "@csv_import_encoding": { "description": "Label for encoding selector." },
+
+  "csv_import_delimiter": "الفاصل",
+  "@csv_import_delimiter": { "description": "Label for delimiter selector." },
+
+  "csv_import_date_format": "تنسيق التاريخ",
+  "@csv_import_date_format": { "description": "Label for date format selector." },
+
+  "csv_import_format_buddy": "Buddy",
+  "@csv_import_format_buddy": { "description": "Buddy CSV format option." },
+
+  "csv_import_format_money_lover": "Money Lover",
+  "@csv_import_format_money_lover": { "description": "Money Lover CSV format option." },
+
+  "csv_import_format_generic": "عام",
+  "@csv_import_format_generic": { "description": "Generic CSV format option." },
+
+  "csv_import_delimiter_comma": "فاصلة (,)",
+  "@csv_import_delimiter_comma": { "description": "Comma delimiter option." },
+
+  "csv_import_delimiter_semicolon": "فاصلة منقوطة (;)",
+  "@csv_import_delimiter_semicolon": { "description": "Semicolon delimiter option." },
+
+  "csv_import_delimiter_tab": "علامة جدولة (Tab)",
+  "@csv_import_delimiter_tab": { "description": "Tab delimiter option." },
+
+  "csv_import_delimiter_pipe": "خط عمودي (|)",
+  "@csv_import_delimiter_pipe": { "description": "Pipe delimiter option." },
+
+  "csv_import_date_auto": "تلقائي",
+  "@csv_import_date_auto": { "description": "Auto detect date format option." },
+
+  "csv_import_date_day_first": "DD/MM/YYYY",
+  "@csv_import_date_day_first": { "description": "Day first date format option." },
+
+  "csv_import_date_month_first": "MM/DD/YYYY",
+  "@csv_import_date_month_first": { "description": "Month first date format option." },
+
+  "csv_import_encoding_utf8": "UTF-8",
+  "@csv_import_encoding_utf8": { "description": "UTF-8 encoding option." },
+
+  "csv_import_encoding_windows1256": "Windows-1256 (عربي)",
+  "@csv_import_encoding_windows1256": { "description": "Windows-1256 encoding option." },
+
+  "csv_import_encoding_windows1252": "Windows-1252 (غربي)",
+  "@csv_import_encoding_windows1252": { "description": "Windows-1252 encoding option." },
+
+  "csv_import_encoding_utf16": "UTF-16",
+  "@csv_import_encoding_utf16": { "description": "UTF-16 encoding option." },
+
+  "csv_import_ready_count": "{count, plural, =0{لا توجد معاملات جاهزة} =1{معاملة واحدة جاهزة} =2{معاملتان جاهزتان} few{{count} معاملات جاهزة} many{{count} معاملة جاهزة} other{{count} معاملة جاهزة}}",
+  "@csv_import_ready_count": {
+    "description": "Summary chip for ready transactions.",
+    "placeholders": { "count": { "type": "int", "example": "42" } }
+  },
+
+  "csv_import_duplicates_count": "{count, plural, =0{لا توجد معاملات مكررة} =1{معاملة مكررة واحدة} =2{معاملتان مكررتان} few{{count} معاملات مكررة} many{{count} معاملة مكررة} other{{count} معاملة مكررة}}",
+  "@csv_import_duplicates_count": {
+    "description": "Summary chip for duplicate transactions.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_errors_count": "{count, plural, =0{لا توجد أخطاء} =1{خطأ واحد} =2{خطآن} few{{count} أخطاء} many{{count} خطأ} other{{count} خطأ}}",
+  "@csv_import_errors_count": {
+    "description": "Summary chip for error rows.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_transfers_skipped": "{count, plural, =0{لم يتم تخطي أي تحويل} =1{تم تخطي تحويل واحد} =2{تم تخطي تحويلين} few{تم تخطي {count} تحويلات} many{تم تخطي {count} تحويلاً} other{تم تخطي {count} تحويل}}",
+  "@csv_import_transfers_skipped": {
+    "description": "Summary chip for skipped transfers.",
+    "placeholders": { "count": { "type": "int", "example": "5" } }
+  },
+
+  "csv_import_duplicates_title": "المعاملات المكررة التي تم تخطيها ({count})",
+  "@csv_import_duplicates_title": {
+    "description": "Title of expandable duplicates list.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_duplicates_toggle": "استيراد المكررات على أي حال",
+  "@csv_import_duplicates_toggle": { "description": "Toggle switch to import duplicates." },
+
+  "csv_import_errors_title": "صفوف تحتوي على أخطاء ({count})",
+  "@csv_import_errors_title": {
+    "description": "Title of expandable errors list.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_preview_header": "معاينة (أول {shown} من أصل {total} صفاً)",
+  "@csv_import_preview_header": {
+    "description": "Header for the rows preview section.",
+    "placeholders": {
+      "shown": { "type": "int", "example": "20" },
+      "total": { "type": "int", "example": "150" }
+    }
+  },
+
+  "csv_import_category_mapping_title": "ربط الفئات",
+  "@csv_import_category_mapping_title": { "description": "Title for category mapping screen or sheet." },
+
+  "csv_import_category_mapping_button": "ربط الفئات",
+  "@csv_import_category_mapping_button": { "description": "Button to open category mapping sheet." },
+
+  "csv_import_category_mapping_subtitle": "ربط فئات الملف المصدر بفئات Buddy",
+  "@csv_import_category_mapping_subtitle": { "description": "Subtitle explaining category mapping." },
+
+  "csv_import_writes_count": "عمليات الكتابة التي ستنفذ: {count}",
+  "@csv_import_writes_count": {
+    "description": "Shows exact number of database write operations to be performed.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_button": "استيراد {count, plural, =0{المعاملات} =1{معاملة واحدة} =2{معاملتين} few{{count} معاملات} many{{count} معاملة} other{{count} معاملة}}",
+  "@csv_import_button": {
+    "description": "Primary action button to start import.",
+    "placeholders": { "count": { "type": "int", "example": "42" } }
+  },
+
+  "csv_import_preview_mode_notice": "وضع معاينة الاستيراد (المرحلة B2). لم يتم كتابة أي بيانات.",
+  "@csv_import_preview_mode_notice": { "description": "Snackbar message when tapping import in preview stage." },
+
+  "csv_import_multi_wallet_warning": "يحتوي هذا الملف على {count} محافظ/حسابات. سيتم استيراد جميع المعاملات في حساب Buddy الوحيد الخاص بك.",
+  "@csv_import_multi_wallet_warning": {
+    "description": "Warning message when CSV has multiple wallets.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_multi_currency_warning": "يحتوي هذا الملف على {count} عملات. سيتم استيراد جميع المبالغ بالعملة الحالية.",
+  "@csv_import_multi_currency_warning": {
+    "description": "Warning message when CSV has multiple currencies.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_row_number": "الصف {number}",
+  "@csv_import_row_number": {
+    "description": "Label indicating row index in CSV file.",
+    "placeholders": { "number": { "type": "int", "example": "12" } }
   }
 }

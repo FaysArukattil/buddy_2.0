@@ -5,6 +5,7 @@
 // rounded cards under quiet section labels. All behaviour is unchanged.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:buddy/services/notification_service.dart';
 import 'package:buddy/services/notification_helper.dart';
@@ -24,6 +25,8 @@ import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/global_parsing_service.dart';
 import 'package:buddy/services/legal_service.dart';
 import 'package:buddy/services/csv_service.dart';
+import 'package:buddy/services/csv_import/csv_models.dart';
+import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/services/locale_service.dart';
 
 class SettingsModal extends StatefulWidget {
@@ -363,6 +366,49 @@ class _SettingsModalState extends State<SettingsModal> {
     } catch (e) {
       if (!mounted) return;
       AppSnackbar.showError(context, 'Export error: $e');
+    }
+  }
+
+  Future<void> _pickAndImportCsv() async {
+    final l10n = context.l10n;
+    try {
+      final files = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['csv', 'txt'],
+      );
+      if (files.isEmpty) return;
+
+      final file = files.single;
+      final bytes = await file.readAsBytes();
+
+      if (bytes.isEmpty) {
+        if (!mounted) return;
+        AppSnackbar.showInfo(context, l10n.csv_import_empty_file);
+        return;
+      }
+
+      final existing = await FirestoreService.instance.getAllTransactions();
+
+      if (!mounted) return;
+
+      await Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => ImportCsvScreen(
+            rawBytes: bytes,
+            fileName: file.name,
+            existingTransactions: existing,
+          ),
+        ),
+      );
+    } on CsvRowLimitExceededException catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(
+        context,
+        l10n.csv_import_row_limit_exceeded(e.rowCount, e.maxLimit),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, 'Import error: $e');
     }
   }
 
@@ -898,6 +944,13 @@ class _SettingsModalState extends State<SettingsModal> {
                             title: context.l10n.settings_export_csv,
                             subtitle: context.l10n.settings_export_csv_subtitle,
                             onTap: _showExportCsvDialog,
+                          ),
+                          _divider(),
+                          _tile(
+                            icon: Icons.file_upload_outlined,
+                            title: context.l10n.settings_import_csv,
+                            subtitle: context.l10n.settings_import_csv_subtitle,
+                            onTap: _pickAndImportCsv,
                           ),
                           _divider(),
                           _tile(

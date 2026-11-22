@@ -269,6 +269,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exported {count} transactions from Buddy'**
   String csv_export_share_text(int count);
+
+  /// Settings tile title to import transactions from CSV.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get settings_import_csv;
+
+  /// Settings tile subtitle describing CSV import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from Buddy, Money Lover, or generic CSV'**
+  String get settings_import_csv_subtitle;
+
+  /// Screen title for CSV import preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Import CSV'**
+  String get csv_import_title;
+
+  /// Error message when selected CSV is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'The selected file is empty.'**
+  String get csv_import_empty_file;
+
+  /// Error message when file exceeds maximum allowed rows.
+  ///
+  /// In en, this message translates to:
+  /// **'File contains {count} rows, which exceeds the safe limit of {max} rows.'**
+  String csv_import_row_limit_exceeded(int count, int max);
+
+  /// Label for CSV format selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get csv_import_format;
+
+  /// Label for encoding selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Encoding'**
+  String get csv_import_encoding;
+
+  /// Label for delimiter selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Delimiter'**
+  String get csv_import_delimiter;
+
+  /// Label for date format selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Date format'**
+  String get csv_import_date_format;
+
+  /// Buddy CSV format option.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy'**
+  String get csv_import_format_buddy;
+
+  /// Money Lover CSV format option.
+  ///
+  /// In en, this message translates to:
+  /// **'Money Lover'**
+  String get csv_import_format_money_lover;
+
+  /// Generic CSV format option.
+  ///
+  /// In en, this message translates to:
+  /// **'Generic'**
+  String get csv_import_format_generic;
+
+  /// Comma delimiter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Comma (,)'**
+  String get csv_import_delimiter_comma;
+
+  /// Semicolon delimiter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Semicolon (;)'**
+  String get csv_import_delimiter_semicolon;
+
+  /// Tab delimiter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Tab'**
+  String get csv_import_delimiter_tab;
+
+  /// Pipe delimiter option.
+  ///
+  /// In en, this message translates to:
+  /// **'Pipe (|)'**
+  String get csv_import_delimiter_pipe;
+
+  /// Auto detect date format option.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get csv_import_date_auto;
+
+  /// Day first date format option.
+  ///
+  /// In en, this message translates to:
+  /// **'DD/MM/YYYY'**
+  String get csv_import_date_day_first;
+
+  /// Month first date format option.
+  ///
+  /// In en, this message translates to:
+  /// **'MM/DD/YYYY'**
+  String get csv_import_date_month_first;
+
+  /// UTF-8 encoding option.
+  ///
+  /// In en, this message translates to:
+  /// **'UTF-8'**
+  String get csv_import_encoding_utf8;
+
+  /// Windows-1256 encoding option.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows-1256 (Arabic)'**
+  String get csv_import_encoding_windows1256;
+
+  /// Windows-1252 encoding option.
+  ///
+  /// In en, this message translates to:
+  /// **'Windows-1252 (Western)'**
+  String get csv_import_encoding_windows1252;
+
+  /// UTF-16 encoding option.
+  ///
+  /// In en, this message translates to:
+  /// **'UTF-16'**
+  String get csv_import_encoding_utf16;
+
+  /// Summary chip for ready transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 ready} other{{count} ready}}'**
+  String csv_import_ready_count(int count);
+
+  /// Summary chip for duplicate transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 duplicate} other{{count} duplicates}}'**
+  String csv_import_duplicates_count(int count);
+
+  /// Summary chip for error rows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 error} other{{count} errors}}'**
+  String csv_import_errors_count(int count);
+
+  /// Summary chip for skipped transfers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transfer skipped} other{{count} transfers skipped}}'**
+  String csv_import_transfers_skipped(int count);
+
+  /// Title of expandable duplicates list.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped duplicates ({count})'**
+  String csv_import_duplicates_title(int count);
+
+  /// Toggle switch to import duplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Import duplicates anyway'**
+  String get csv_import_duplicates_toggle;
+
+  /// Title of expandable errors list.
+  ///
+  /// In en, this message translates to:
+  /// **'Rows with errors ({count})'**
+  String csv_import_errors_title(int count);
+
+  /// Header for the rows preview section.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview (First {shown} of {total} rows)'**
+  String csv_import_preview_header(int shown, int total);
+
+  /// Title for category mapping screen or sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Mapping'**
+  String get csv_import_category_mapping_title;
+
+  /// Button to open category mapping sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Map Categories'**
+  String get csv_import_category_mapping_button;
+
+  /// Subtitle explaining category mapping.
+  ///
+  /// In en, this message translates to:
+  /// **'Map source categories to Buddy categories'**
+  String get csv_import_category_mapping_subtitle;
+
+  /// Shows exact number of database write operations to be performed.
+  ///
+  /// In en, this message translates to:
+  /// **'Writes to perform: {count}'**
+  String csv_import_writes_count(int count);
+
+  /// Primary action button to start import.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String csv_import_button(int count);
+
+  /// Snackbar message when tapping import in preview stage.
+  ///
+  /// In en, this message translates to:
+  /// **'Import preview mode (Stage B2). No data has been written.'**
+  String get csv_import_preview_mode_notice;
+
+  /// Warning message when CSV has multiple wallets.
+  ///
+  /// In en, this message translates to:
+  /// **'This file contains {count} wallets/accounts. All transactions will be imported into your single Buddy account.'**
+  String csv_import_multi_wallet_warning(int count);
+
+  /// Warning message when CSV has multiple currencies.
+  ///
+  /// In en, this message translates to:
+  /// **'This file contains {count} currencies. All transactions will be imported into your current currency.'**
+  String csv_import_multi_currency_warning(int count);
+
+  /// Label indicating row index in CSV file.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {number}'**
+  String csv_import_row_number(int number);
 }
 
 class _AppLocalizationsDelegate

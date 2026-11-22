@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T20:05:00+05:30  
-**Status:** Phase 2B, Stage B1 (Parsing Core) COMPLETE ✅ — Awaiting user review/approval before starting Stage B2 (Preview UI)  
+**Last updated:** 2026-11-22T20:25:00+05:30  
+**Status:** Phase 2B, Stage B2 (Preview UI) COMPLETE ✅ — Awaiting user review/approval before starting Stage B3 (Commit + Undo)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,16 +9,51 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 2B - STAGE B1 COMPLETE.** Review Stage B1 summary below and approve to begin Stage B2 (Preview UI).
+**PHASE 2B - STAGE B2 COMPLETE.** Review Stage B2 summary below and approve to begin Stage B3 (Commit + Undo).
 
 User decisions confirmed:
 1. **Money Lover sample file**: User is requesting real export; built header-driven, tolerant detector and labeled fixtures as ASSUMPTIONS. Mapper will be finalized when real export is provided.
 2. **Languages**: Confirmed for this release: English (default), Arabic (RTL), Hindi, Malayalam.
 3. **Arabic PDF (Phase 5.7)**: Try Option A (pre-shaping) first with real sample test. If shaping fails, fall back to Option B.
 4. **Phase 2B stages**:
-   - **Stage B1 (DONE)**: Parsing core (pure Dart, NO Firestore, NO UI, 20k row limit, formula guard inversion).
-   - **Stage B2 (NEXT)**: Preview UI (still NO writes, format/delimiter/date selectors, summary chips, first 20 rows, errors list, category mapper, disabled import button).
-   - **Stage B3**: Commit + Undo (writes data in batches ≤ 400 docs, `importBatchId`, SnackBar & Settings undo).
+   - **Stage B1 (DONE)**: Parsing core (pure Dart, NO Firestore, NO UI, 20k row limit, formula guard inversion, Windows-1256 encoding, corrected dedup).
+   - **Stage B2 (DONE)**: Preview UI (NO writes, format/delimiter/date/encoding selectors, summary chips, first ~20 rows, errors list, category mapper, duplicates toggle, exact write count, disabled import button).
+   - **Stage B3 (NEXT)**: Commit + Undo (writes data in batches ≤ 400 docs, `importBatchId`, SnackBar & Settings undo).
+
+---
+
+## Stage B2 Completion Summary (Preview UI)
+
+### Features Implemented
+1. **Settings Entry Point**:
+   - Added "Import CSV" tile in Settings → Data (`_tile` with `Icons.file_upload_outlined`).
+   - Uses `FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ['csv', 'txt'])`.
+   - Reads existing transactions (read-only) for duplicate comparison.
+   - Catches `CsvRowLimitExceededException` and shows a localized error SnackBar.
+2. **Preview Screen (`ImportCsvScreen`)**:
+   - **File Info**: Shows filename and total row count.
+   - **Selectors Card**: Real-time dropdown selectors for:
+     - Format: Buddy / Money Lover / Generic
+     - Encoding: UTF-8 / Windows-1256 (Arabic) / Windows-1252 (Western) / UTF-16
+     - Delimiter: Comma (`,`) / Semicolon (`;`) / Tab (`\t`) / Pipe (`|`)
+     - Date format: Auto / Day first (`dd/MM/yyyy`) / Month first (`MM/dd/yyyy`)
+     - Live recomputation on change without leaving the screen.
+   - **Multi-wallet / Multi-currency Warnings**: Displays contextual amber warnings if more than 1 wallet or currency is detected.
+   - **Summary Metrics**: 4 count chips showing Ready, Duplicates, Errors, and Transfers skipped.
+   - **Duplicates Expandable List**: Lists skipped duplicate transactions with a toggle switch: *"Import duplicates anyway"*. Toggling dynamically updates the ready count and exact write count.
+   - **Errors Expandable List**: Lists rows with errors showing raw file row numbers and detailed reasons.
+   - **Category Mapping Bottom Sheet**: Lists all distinct source categories from the CSV and allows remapping to any Buddy canonical category (`CategoryMapper.allCanonicalCategories`).
+   - **Data Preview Table**: Displays first ~20 rows with status pills (Ready, Duplicate, Error, Transfer), date, time, category, note, and formatted amount.
+   - **Bottom CTA**: Displays exact write count: *"Writes to perform: N"* and *"Import N transactions"* button.
+   - **Zero Writes Guaranteed**: Import button is disabled if 0 ready transactions, and in Stage B2 triggers a notice SnackBar (*"Import preview mode (Stage B2). No data has been written."*). Back and cancel buttons pop the screen without writing anything.
+3. **ARB String Localization**:
+   - All 40+ new user-facing strings added across English, Arabic (with 6 ICU plural forms), Hindi, and Malayalam.
+   - Zero hardcoded English strings in `import_csv_screen.dart`.
+
+### Test Results (Stage B2)
+- `flutter analyze` → **0 issues found** ✅
+- `flutter test` → **358 / 358 tests passed** (301 baseline + 16 locale + 7 export + 29 import core + 5 preview UI tests) ✅
+- `./gradlew :app:testDebugUnitTest` → **100% passed** (53/53 unit tests, 318 tasks) ✅
 
 ---
 

@@ -1,0 +1,1177 @@
+// lib/views/screens/import_csv_screen.dart
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+import '../../models/transaction.dart';
+import '../../services/csv_import/csv_models.dart';
+import '../../services/csv_import/import_service.dart';
+import '../../services/csv_import/category_mapper.dart';
+import '../../services/currency_service.dart';
+import '../../services/locale_service.dart';
+import '../../utils/app_snackbar.dart';
+import '../../utils/colors.dart';
+
+/// Screen displaying pre-import CSV preview, format/encoding selectors,
+/// duplicate inspection, category mapping, and exact write count.
+/// NO writes are performed on this screen.
+class ImportCsvScreen extends StatefulWidget {
+  final List<int> rawBytes;
+  final String fileName;
+  final List<TransactionModel> existingTransactions;
+  final ImportPreviewData? initialPreview;
+
+  const ImportCsvScreen({
+    super.key,
+    required this.rawBytes,
+    required this.fileName,
+    this.existingTransactions = const [],
+    this.initialPreview,
+  });
+
+  @override
+  State<ImportCsvScreen> createState() => _ImportCsvScreenState();
+}
+
+class _ImportCsvScreenState extends State<ImportCsvScreen> {
+  late ImportPreviewData _preview;
+  late ImportFormat _selectedFormat;
+  late CsvEncoding _selectedEncoding;
+  late String _selectedDelimiter;
+  late DateFormatPreference _selectedDateFormat;
+
+  bool _importDuplicatesAnyway = false;
+  Map<String, String> _customCategoryMappings = {};
+  bool _isDuplicatesExpanded = false;
+  bool _isErrorsExpanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _preview = widget.initialPreview ??
+        CsvImportService.processBytes(
+          widget.rawBytes,
+          existingTransactions: widget.existingTransactions,
+        );
+    _selectedFormat = _preview.format;
+    _selectedEncoding = _preview.encoding;
+    _selectedDelimiter = _preview.delimiter;
+    _selectedDateFormat = _preview.dateFormatPreference;
+    _customCategoryMappings = Map<String, String>.from(_preview.categoryMappings);
+  }
+
+  void _recompute({
+    ImportFormat? format,
+    CsvEncoding? encoding,
+    String? delimiter,
+    DateFormatPreference? dateFormat,
+    Map<String, String>? categoryMappings,
+  }) {
+    final newFormat = format ?? _selectedFormat;
+    final newEncoding = encoding ?? _selectedEncoding;
+    final newDelimiter = delimiter ?? _selectedDelimiter;
+    final newDateFormat = dateFormat ?? _selectedDateFormat;
+    final newMappings = categoryMappings ?? _customCategoryMappings;
+
+    setState(() {
+      _selectedFormat = newFormat;
+      _selectedEncoding = newEncoding;
+      _selectedDelimiter = newDelimiter;
+      _selectedDateFormat = newDateFormat;
+      _customCategoryMappings = newMappings;
+
+      _preview = CsvImportService.processBytes(
+        widget.rawBytes,
+        existingTransactions: widget.existingTransactions,
+        forcedFormat: newFormat,
+        forcedEncoding: newEncoding,
+        forcedDelimiter: newDelimiter,
+        forcedDatePreference: newDateFormat,
+        customCategoryMappings: newMappings,
+      );
+    });
+  }
+
+  void _onImportPressed() {
+    // Stage B2: Pure preview UI — no database writes permitted.
+    AppSnackbar.showInfo(
+      context,
+      context.l10n.csv_import_preview_mode_notice,
+    );
+  }
+
+  void _openCategoryMappingSheet() {
+    final sourceCategories = <String>{};
+    for (final row in _preview.rows) {
+      final cat = row.rawCategory ?? row.category;
+      if (cat != null && cat.trim().isNotEmpty) {
+        sourceCategories.add(cat.trim());
+      }
+    }
+
+    if (sourceCategories.isEmpty) return;
+
+    showModalBottomSheet<Map<String, String>>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => _CategoryMappingSheet(
+        sourceCategories: sourceCategories.toList()..sort(),
+        currentMappings: _customCategoryMappings,
+      ),
+    ).then((updatedMappings) {
+      if (updatedMappings != null) {
+        _recompute(categoryMappings: updatedMappings);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final readyCount = _preview.readyCount(includeDuplicates: _importDuplicatesAnyway);
+    final totalWrites = readyCount;
+
+    return Scaffold(
+      backgroundColor: AppColors.backgroundOf(context),
+      appBar: AppBar(
+        title: Text(
+          l10n.csv_import_title,
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 18,
+            color: isDark ? Colors.white : const Color(0xFF0F172A),
+          ),
+        ),
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          icon: Icon(
+            Icons.arrow_back_rounded,
+            color: isDark ? Colors.white : const Color(0xFF0F172A),
+          ),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // ── File Info Banner ──
+            _buildFileInfoCard(isDark),
+            const SizedBox(height: 14),
+
+            // ── Multi-wallet / Multi-currency Warnings ──
+            if (_preview.hasMultipleWallets) ...[
+              _buildWarningBanner(
+                icon: Icons.account_balance_wallet_outlined,
+                message: l10n.csv_import_multi_wallet_warning(_preview.detectedWallets.length),
+                isDark: isDark,
+              ),
+              const SizedBox(height: 10),
+            ],
+            if (_preview.hasMultipleCurrencies) ...[
+              _buildWarningBanner(
+                icon: Icons.currency_exchange_rounded,
+                message: l10n.csv_import_multi_currency_warning(_preview.detectedCurrencies.length),
+                isDark: isDark,
+              ),
+              const SizedBox(height: 10),
+            ],
+
+            // ── Parsing Selectors Card ──
+            _buildSelectorsCard(isDark),
+            const SizedBox(height: 16),
+
+            // ── Summary Chips / Metrics ──
+            _buildSummaryMetrics(readyCount, isDark),
+            const SizedBox(height: 16),
+
+            // ── Category Mapping Action ──
+            _buildCategoryMappingBanner(isDark),
+            const SizedBox(height: 14),
+
+            // ── Expandable Duplicates ──
+            if (_preview.duplicateRowsCount > 0) ...[
+              _buildDuplicatesCard(isDark),
+              const SizedBox(height: 14),
+            ],
+
+            // ── Expandable Errors ──
+            if (_preview.errorRowsCount > 0) ...[
+              _buildErrorsCard(isDark),
+              const SizedBox(height: 14),
+            ],
+
+            // ── Data Preview Table ──
+            _buildPreviewTable(isDark),
+            const SizedBox(height: 80),
+          ],
+        ),
+      ),
+      bottomSheet: _buildBottomCTA(totalWrites, isDark),
+    );
+  }
+
+  // ── File Info ──
+  Widget _buildFileInfoCard(bool isDark) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.border,
+          width: 0.8,
+        ),
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.insert_drive_file_outlined,
+            size: 20,
+            color: AppColors.primary,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              widget.fileName,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: isDark ? Colors.white : AppColors.textPrimary,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: Text(
+              '${_preview.totalRows} rows',
+              style: const TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Warning Banner ──
+  Widget _buildWarningBanner({
+    required IconData icon,
+    required String message,
+    required bool isDark,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      decoration: BoxDecoration(
+        color: Colors.amber.withValues(alpha: isDark ? 0.15 : 0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: Colors.amber.withValues(alpha: 0.4),
+          width: 0.8,
+        ),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.warning_amber_rounded, size: 20, color: Colors.amber),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 13,
+                color: isDark ? Colors.amber.shade200 : Colors.amber.shade900,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Parsing Selectors ──
+  Widget _buildSelectorsCard(bool isDark) {
+    final l10n = context.l10n;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.border,
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // Row 1: Format & Encoding
+          Row(
+            children: [
+              Expanded(
+                child: _buildDropdown<ImportFormat>(
+                  label: l10n.csv_import_format,
+                  value: _selectedFormat,
+                  items: [
+                    DropdownMenuItem(
+                      value: ImportFormat.buddy,
+                      child: Text(l10n.csv_import_format_buddy),
+                    ),
+                    DropdownMenuItem(
+                      value: ImportFormat.moneyLover,
+                      child: Text(l10n.csv_import_format_money_lover),
+                    ),
+                    DropdownMenuItem(
+                      value: ImportFormat.generic,
+                      child: Text(l10n.csv_import_format_generic),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    if (val != null) _recompute(format: val);
+                  },
+                  isDark: isDark,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _buildDropdown<CsvEncoding>(
+                  label: l10n.csv_import_encoding,
+                  value: _selectedEncoding,
+                  items: [
+                    DropdownMenuItem(
+                      value: CsvEncoding.utf8,
+                      child: Text(l10n.csv_import_encoding_utf8),
+                    ),
+                    DropdownMenuItem(
+                      value: CsvEncoding.windows1256,
+                      child: Text(l10n.csv_import_encoding_windows1256),
+                    ),
+                    DropdownMenuItem(
+                      value: CsvEncoding.windows1252,
+                      child: Text(l10n.csv_import_encoding_windows1252),
+                    ),
+                    DropdownMenuItem(
+                      value: CsvEncoding.utf16,
+                      child: Text(l10n.csv_import_encoding_utf16),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    if (val != null) _recompute(encoding: val);
+                  },
+                  isDark: isDark,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          // Row 2: Delimiter & Date format
+          Row(
+            children: [
+              Expanded(
+                child: _buildDropdown<String>(
+                  label: l10n.csv_import_delimiter,
+                  value: _selectedDelimiter,
+                  items: [
+                    DropdownMenuItem(
+                      value: ',',
+                      child: Text(l10n.csv_import_delimiter_comma),
+                    ),
+                    DropdownMenuItem(
+                      value: ';',
+                      child: Text(l10n.csv_import_delimiter_semicolon),
+                    ),
+                    DropdownMenuItem(
+                      value: '\t',
+                      child: Text(l10n.csv_import_delimiter_tab),
+                    ),
+                    DropdownMenuItem(
+                      value: '|',
+                      child: Text(l10n.csv_import_delimiter_pipe),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    if (val != null) _recompute(delimiter: val);
+                  },
+                  isDark: isDark,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: _buildDropdown<DateFormatPreference>(
+                  label: l10n.csv_import_date_format,
+                  value: _selectedDateFormat,
+                  items: [
+                    DropdownMenuItem(
+                      value: DateFormatPreference.auto,
+                      child: Text(l10n.csv_import_date_auto),
+                    ),
+                    DropdownMenuItem(
+                      value: DateFormatPreference.dayFirst,
+                      child: Text(l10n.csv_import_date_day_first),
+                    ),
+                    DropdownMenuItem(
+                      value: DateFormatPreference.monthFirst,
+                      child: Text(l10n.csv_import_date_month_first),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    if (val != null) _recompute(dateFormat: val);
+                  },
+                  isDark: isDark,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDropdown<T>({
+    required String label,
+    required T value,
+    required List<DropdownMenuItem<T>> items,
+    required ValueChanged<T?> onChanged,
+    required bool isDark,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w600,
+            color: isDark ? Colors.white60 : AppColors.textSecondary,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: isDark ? Colors.white.withValues(alpha: 0.05) : Colors.white,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(
+              color: isDark ? AppColors.darkBorder : AppColors.border,
+              width: 0.8,
+            ),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<T>(
+              value: value,
+              items: items,
+              onChanged: onChanged,
+              isExpanded: true,
+              dropdownColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: isDark ? Colors.white : AppColors.textPrimary,
+              ),
+              icon: Icon(
+                Icons.arrow_drop_down,
+                size: 20,
+                color: isDark ? Colors.white70 : AppColors.textSecondary,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  // ── Summary Metrics ──
+  Widget _buildSummaryMetrics(int readyCount, bool isDark) {
+    final l10n = context.l10n;
+
+    return Row(
+      children: [
+        Expanded(
+          child: _metricCard(
+            label: l10n.csv_import_ready_count(readyCount),
+            color: AppColors.income,
+            icon: Icons.check_circle_outline_rounded,
+            isDark: isDark,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _metricCard(
+            label: l10n.csv_import_duplicates_count(_preview.duplicateRowsCount),
+            color: Colors.amber.shade700,
+            icon: Icons.copy_rounded,
+            isDark: isDark,
+          ),
+        ),
+        const SizedBox(width: 8),
+        Expanded(
+          child: _metricCard(
+            label: l10n.csv_import_errors_count(_preview.errorRowsCount),
+            color: AppColors.expense,
+            icon: Icons.error_outline_rounded,
+            isDark: isDark,
+          ),
+        ),
+        if (_preview.transfersSkippedCount > 0) ...[
+          const SizedBox(width: 8),
+          Expanded(
+            child: _metricCard(
+              label: l10n.csv_import_transfers_skipped(_preview.transfersSkippedCount),
+              color: Colors.blueGrey,
+              icon: Icons.swap_horiz_rounded,
+              isDark: isDark,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _metricCard({
+    required String label,
+    required Color color,
+    required IconData icon,
+    required bool isDark,
+  }) {
+    return Container(
+      padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: isDark ? 0.15 : 0.08),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(
+          color: color.withValues(alpha: 0.3),
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        children: [
+          Icon(icon, size: 18, color: color),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w700,
+              color: color,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Category Mapping Entry ──
+  Widget _buildCategoryMappingBanner(bool isDark) {
+    final l10n = context.l10n;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.border,
+          width: 0.8,
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 36,
+            height: 36,
+            decoration: BoxDecoration(
+              color: AppColors.primary.withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: const Icon(
+              Icons.alt_route_rounded,
+              color: AppColors.primary,
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.csv_import_category_mapping_title,
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : AppColors.textPrimary,
+                  ),
+                ),
+                Text(
+                  l10n.csv_import_category_mapping_subtitle,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: isDark ? Colors.white60 : AppColors.textSecondary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          TextButton(
+            onPressed: _openCategoryMappingSheet,
+            style: TextButton.styleFrom(
+              foregroundColor: AppColors.primary,
+              textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+            ),
+            child: Text(l10n.csv_import_category_mapping_button),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Duplicates List ──
+  Widget _buildDuplicatesCard(bool isDark) {
+    final l10n = context.l10n;
+    final duplicates = _preview.duplicateRows;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: Colors.amber.withValues(alpha: 0.4),
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(
+              l10n.csv_import_duplicates_title(_preview.duplicateRowsCount),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: Colors.amber.shade800,
+              ),
+            ),
+            trailing: IconButton(
+              icon: Icon(
+                _isDuplicatesExpanded
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.keyboard_arrow_down_rounded,
+                color: Colors.amber.shade800,
+              ),
+              onPressed: () {
+                setState(() => _isDuplicatesExpanded = !_isDuplicatesExpanded);
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.csv_import_duplicates_toggle,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white70 : AppColors.textPrimary,
+                  ),
+                ),
+                Switch(
+                  value: _importDuplicatesAnyway,
+                  activeTrackColor: AppColors.primary,
+                  onChanged: (val) {
+                    setState(() => _importDuplicatesAnyway = val);
+                  },
+                ),
+              ],
+            ),
+          ),
+          if (_isDuplicatesExpanded) ...[
+            const Divider(height: 1),
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: duplicates.length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (ctx, idx) {
+                final row = duplicates[idx];
+                return _buildRowItem(row, isDark, isDuplicateItem: true);
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // ── Errors List ──
+  Widget _buildErrorsCard(bool isDark) {
+    final l10n = context.l10n;
+    final errors = _preview.errorRows;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: AppColors.expense.withValues(alpha: 0.4),
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(
+              l10n.csv_import_errors_title(_preview.errorRowsCount),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: AppColors.expense,
+              ),
+            ),
+            trailing: IconButton(
+              icon: Icon(
+                _isErrorsExpanded
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.keyboard_arrow_down_rounded,
+                color: AppColors.expense,
+              ),
+              onPressed: () {
+                setState(() => _isErrorsExpanded = !_isErrorsExpanded);
+              },
+            ),
+          ),
+          if (_isErrorsExpanded) ...[
+            const Divider(height: 1),
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: errors.length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (ctx, idx) {
+                final row = errors[idx];
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.csv_import_row_number(row.rawRowIndex),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppColors.expense,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      ...row.errors.map(
+                        (err) => Text(
+                          '• $err',
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: isDark ? Colors.white70 : AppColors.textSecondary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
+  // ── Preview Table ──
+  Widget _buildPreviewTable(bool isDark) {
+    final l10n = context.l10n;
+    final sampleRows = _preview.sampleRows;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(
+          color: isDark ? AppColors.darkBorder : AppColors.border,
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Text(
+              l10n.csv_import_preview_header(sampleRows.length, _preview.totalRows),
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: isDark ? Colors.white : AppColors.textPrimary,
+              ),
+            ),
+          ),
+          const Divider(height: 1),
+          ListView.separated(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: sampleRows.length,
+            separatorBuilder: (_, __) => const Divider(height: 1),
+            itemBuilder: (ctx, idx) => _buildRowItem(sampleRows[idx], isDark),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRowItem(ImportRow row, bool isDark, {bool isDuplicateItem = false}) {
+    final currencySymbol = CurrencyService.currencySymbol;
+    final dateStr = row.date != null
+        ? DateFormat('yyyy-MM-dd').format(row.date!)
+        : 'Invalid date';
+    final timeStr = row.hasTime && row.date != null
+        ? ' ${DateFormat('HH:mm').format(row.date!)}'
+        : '';
+
+    Color badgeColor;
+    String badgeText;
+
+    if (!row.isValid) {
+      badgeColor = AppColors.expense;
+      badgeText = 'Error';
+    } else if (row.isTransfer) {
+      badgeColor = Colors.blueGrey;
+      badgeText = 'Transfer';
+    } else if (row.isDuplicate) {
+      badgeColor = Colors.amber.shade700;
+      badgeText = 'Duplicate';
+    } else {
+      badgeColor = AppColors.income;
+      badgeText = 'Ready';
+    }
+
+    final isIncome = row.type == 'income';
+    final amountColor = isIncome ? AppColors.income : AppColors.expense;
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          // Row index & Status badge
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '#${row.rawRowIndex}',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: isDark ? Colors.white38 : Colors.black38,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: badgeColor.withValues(alpha: 0.15),
+                  borderRadius: BorderRadius.circular(4),
+                ),
+                child: Text(
+                  badgeText,
+                  style: TextStyle(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                    color: badgeColor,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(width: 14),
+
+          // Date, Category, and Note
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '$dateStr$timeStr • ${row.category ?? 'Unmapped'}',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white : AppColors.textPrimary,
+                  ),
+                ),
+                if (row.note != null && row.note!.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    row.note!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: isDark ? Colors.white60 : AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+          const SizedBox(width: 10),
+
+          // Amount
+          Text(
+            '${isIncome ? '+' : '-'}$currencySymbol${row.amount?.toStringAsFixed(2) ?? '0.00'}',
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w700,
+              color: amountColor,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  // ── Bottom CTA ──
+  Widget _buildBottomCTA(int totalWrites, bool isDark) {
+    final l10n = context.l10n;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF161F28) : Colors.white,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 10,
+            offset: const Offset(0, -3),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.csv_import_writes_count(totalWrites),
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white70 : AppColors.textSecondary,
+                  ),
+                ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).pop(),
+                  child: Text(
+                    l10n.common_cancel,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white60 : AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 6),
+            SizedBox(
+              width: double.infinity,
+              height: 48,
+              child: ElevatedButton(
+                onPressed: totalWrites > 0 ? _onImportPressed : null,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
+                  disabledBackgroundColor: isDark
+                      ? Colors.white.withValues(alpha: 0.1)
+                      : Colors.black.withValues(alpha: 0.08),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  elevation: 0,
+                ),
+                child: Text(
+                  l10n.csv_import_button(totalWrites),
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Bottom sheet for remapping source categories to Buddy categories.
+class _CategoryMappingSheet extends StatefulWidget {
+  final List<String> sourceCategories;
+  final Map<String, String> currentMappings;
+
+  const _CategoryMappingSheet({
+    required this.sourceCategories,
+    required this.currentMappings,
+  });
+
+  @override
+  State<_CategoryMappingSheet> createState() => _CategoryMappingSheetState();
+}
+
+class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
+  late Map<String, String> _mappings;
+
+  @override
+  void initState() {
+    super.initState();
+    _mappings = Map<String, String>.from(widget.currentMappings);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final canonicalList = CategoryMapper.allCanonicalCategories.toList()..sort();
+
+    return Container(
+      height: MediaQuery.of(context).size.height * 0.75,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+      decoration: BoxDecoration(
+        color: isDark ? const Color(0xFF132228) : Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                l10n.csv_import_category_mapping_title,
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+                ),
+              ),
+              IconButton(
+                icon: const Icon(Icons.close),
+                onPressed: () => Navigator.pop(context),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            l10n.csv_import_category_mapping_subtitle,
+            style: TextStyle(
+              fontSize: 13,
+              color: isDark ? Colors.white60 : const Color(0xFF64748B),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Expanded(
+            child: ListView.separated(
+              itemCount: widget.sourceCategories.length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (ctx, idx) {
+                final sourceCat = widget.sourceCategories[idx];
+                final currentMapped = _mappings[sourceCat] ??
+                    CategoryMapper.map(sourceCat).mappedCategory;
+
+                return Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Row(
+                    children: [
+                      Expanded(
+                        flex: 4,
+                        child: Text(
+                          sourceCat,
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: isDark ? Colors.white : AppColors.textPrimary,
+                          ),
+                        ),
+                      ),
+                      const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.grey),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        flex: 5,
+                        child: DropdownButton<String>(
+                          value: canonicalList.contains(currentMapped)
+                              ? currentMapped
+                              : 'Other',
+                          isExpanded: true,
+                          dropdownColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: isDark ? Colors.white : AppColors.textPrimary,
+                          ),
+                          items: canonicalList.map((cat) {
+                            return DropdownMenuItem(
+                              value: cat,
+                              child: Text(cat),
+                            );
+                          }).toList(),
+                          onChanged: (newCat) {
+                            if (newCat != null) {
+                              setState(() {
+                                _mappings[sourceCat] = newCat;
+                              });
+                            }
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            height: 48,
+            child: ElevatedButton(
+              onPressed: () => Navigator.pop(context, _mappings),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
+              child: Text(
+                l10n.common_save,
+                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

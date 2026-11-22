@@ -74,6 +74,11 @@ class CategoryMapper {
     'Other',
   ];
 
+  static Set<String> get allCanonicalCategories => {
+        ...canonicalExpenseCategories,
+        ...canonicalIncomeCategories,
+      };
+
   // Common aliases from other apps
   static const Map<String, String> _aliasMap = {
     // Food & Dining

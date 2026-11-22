@@ -102,5 +102,170 @@
         "example": "42"
       }
     }
+  },
+
+  "settings_import_csv": "CSV आयात करें",
+  "@settings_import_csv": { "description": "Settings tile title to import transactions from CSV." },
+
+  "settings_import_csv_subtitle": "Buddy, Money Lover या सामान्य CSV से आयात करें",
+  "@settings_import_csv_subtitle": { "description": "Settings tile subtitle describing CSV import." },
+
+  "csv_import_title": "CSV आयात करें",
+  "@csv_import_title": { "description": "Screen title for CSV import preview." },
+
+  "csv_import_empty_file": "चयनित फ़ाइल खाली है।",
+  "@csv_import_empty_file": { "description": "Error message when selected CSV is empty." },
+
+  "csv_import_row_limit_exceeded": "फ़ाइल में {count} पंक्तियाँ हैं, जो {max} पंक्तियों की सुरक्षित सीमा से अधिक है।",
+  "@csv_import_row_limit_exceeded": {
+    "description": "Error message when file exceeds maximum allowed rows.",
+    "placeholders": {
+      "count": { "type": "int", "example": "25000" },
+      "max": { "type": "int", "example": "20000" }
+    }
+  },
+
+  "csv_import_format": "प्रारूप",
+  "@csv_import_format": { "description": "Label for CSV format selector." },
+
+  "csv_import_encoding": "एन्कोडिंग",
+  "@csv_import_encoding": { "description": "Label for encoding selector." },
+
+  "csv_import_delimiter": "विभाजक",
+  "@csv_import_delimiter": { "description": "Label for delimiter selector." },
+
+  "csv_import_date_format": "तारीख प्रारूप",
+  "@csv_import_date_format": { "description": "Label for date format selector." },
+
+  "csv_import_format_buddy": "Buddy",
+  "@csv_import_format_buddy": { "description": "Buddy CSV format option." },
+
+  "csv_import_format_money_lover": "Money Lover",
+  "@csv_import_format_money_lover": { "description": "Money Lover CSV format option." },
+
+  "csv_import_format_generic": "सामान्य",
+  "@csv_import_format_generic": { "description": "Generic CSV format option." },
+
+  "csv_import_delimiter_comma": "अल्पविराम (,)",
+  "@csv_import_delimiter_comma": { "description": "Comma delimiter option." },
+
+  "csv_import_delimiter_semicolon": "अर्धविराम (;)",
+  "@csv_import_delimiter_semicolon": { "description": "Semicolon delimiter option." },
+
+  "csv_import_delimiter_tab": "टैब",
+  "@csv_import_delimiter_tab": { "description": "Tab delimiter option." },
+
+  "csv_import_delimiter_pipe": "पाइप (|)",
+  "@csv_import_delimiter_pipe": { "description": "Pipe delimiter option." },
+
+  "csv_import_date_auto": "स्वतः पहचान",
+  "@csv_import_date_auto": { "description": "Auto detect date format option." },
+
+  "csv_import_date_day_first": "DD/MM/YYYY",
+  "@csv_import_date_day_first": { "description": "Day first date format option." },
+
+  "csv_import_date_month_first": "MM/DD/YYYY",
+  "@csv_import_date_month_first": { "description": "Month first date format option." },
+
+  "csv_import_encoding_utf8": "UTF-8",
+  "@csv_import_encoding_utf8": { "description": "UTF-8 encoding option." },
+
+  "csv_import_encoding_windows1256": "Windows-1256 (अरबी)",
+  "@csv_import_encoding_windows1256": { "description": "Windows-1256 encoding option." },
+
+  "csv_import_encoding_windows1252": "Windows-1252 (पश्चिमी)",
+  "@csv_import_encoding_windows1252": { "description": "Windows-1252 encoding option." },
+
+  "csv_import_encoding_utf16": "UTF-16",
+  "@csv_import_encoding_utf16": { "description": "UTF-16 encoding option." },
+
+  "csv_import_ready_count": "{count, plural, =1{1 तैयार} other{{count} तैयार}}",
+  "@csv_import_ready_count": {
+    "description": "Summary chip for ready transactions.",
+    "placeholders": { "count": { "type": "int", "example": "42" } }
+  },
+
+  "csv_import_duplicates_count": "{count, plural, =1{1 डुप्लिकेट} other{{count} डुप्लिकेट}}",
+  "@csv_import_duplicates_count": {
+    "description": "Summary chip for duplicate transactions.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_errors_count": "{count, plural, =1{1 त्रुटि} other{{count} त्रुटियां}}",
+  "@csv_import_errors_count": {
+    "description": "Summary chip for error rows.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_transfers_skipped": "{count, plural, =1{1 ट्रांसफर छोड़ा गया} other{{count} ट्रांसफर छोड़े गए}}",
+  "@csv_import_transfers_skipped": {
+    "description": "Summary chip for skipped transfers.",
+    "placeholders": { "count": { "type": "int", "example": "5" } }
+  },
+
+  "csv_import_duplicates_title": "छोड़े गए डुप्लिकेट ({count})",
+  "@csv_import_duplicates_title": {
+    "description": "Title of expandable duplicates list.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_duplicates_toggle": "फिर भी डुप्लिकेट आयात करें",
+  "@csv_import_duplicates_toggle": { "description": "Toggle switch to import duplicates." },
+
+  "csv_import_errors_title": "त्रुटि वाली पंक्तियां ({count})",
+  "@csv_import_errors_title": {
+    "description": "Title of expandable errors list.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_preview_header": "पूर्वावलोकन ({total} में से पहली {shown} पंक्तियां)",
+  "@csv_import_preview_header": {
+    "description": "Header for the rows preview section.",
+    "placeholders": {
+      "shown": { "type": "int", "example": "20" },
+      "total": { "type": "int", "example": "150" }
+    }
+  },
+
+  "csv_import_category_mapping_title": "श्रेणी मिलान",
+  "@csv_import_category_mapping_title": { "description": "Title for category mapping screen or sheet." },
+
+  "csv_import_category_mapping_button": "श्रेणियां मिलाएं",
+  "@csv_import_category_mapping_button": { "description": "Button to open category mapping sheet." },
+
+  "csv_import_category_mapping_subtitle": "स्रोत श्रेणियों को Buddy श्रेणियों से मिलाएं",
+  "@csv_import_category_mapping_subtitle": { "description": "Subtitle explaining category mapping." },
+
+  "csv_import_writes_count": "किए जाने वाले राइट्स: {count}",
+  "@csv_import_writes_count": {
+    "description": "Shows exact number of database write operations to be performed.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_button": "आयात करें {count, plural, =1{1 लेन-देन} other{{count} लेन-देन}}",
+  "@csv_import_button": {
+    "description": "Primary action button to start import.",
+    "placeholders": { "count": { "type": "int", "example": "42" } }
+  },
+
+  "csv_import_preview_mode_notice": "आयात पूर्वावलोकन मोड में है (चरण B2)। कोई डेटा नहीं लिखा गया है।",
+  "@csv_import_preview_mode_notice": { "description": "Snackbar message when tapping import in preview stage." },
+
+  "csv_import_multi_wallet_warning": "इस फ़ाइल में {count} वॉलेट/खाते हैं। सभी लेन-देन आपके Buddy खाते में आयात किए जाएंगे।",
+  "@csv_import_multi_wallet_warning": {
+    "description": "Warning message when CSV has multiple wallets.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_multi_currency_warning": "इस फ़ाइल में {count} मुद्राएं हैं। सभी लेन-देन आपकी वर्तमान मुद्रा में आयात किए जाएंगे।",
+  "@csv_import_multi_currency_warning": {
+    "description": "Warning message when CSV has multiple currencies.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_row_number": "पंक्ति {number}",
+  "@csv_import_row_number": {
+    "description": "Label indicating row index in CSV file.",
+    "placeholders": { "number": { "type": "int", "example": "12" } }
   }
 }

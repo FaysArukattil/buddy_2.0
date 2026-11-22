@@ -102,5 +102,170 @@
         "example": "42"
       }
     }
+  },
+
+  "settings_import_csv": "Import CSV",
+  "@settings_import_csv": { "description": "Settings tile title to import transactions from CSV." },
+
+  "settings_import_csv_subtitle": "Import from Buddy, Money Lover, or generic CSV",
+  "@settings_import_csv_subtitle": { "description": "Settings tile subtitle describing CSV import." },
+
+  "csv_import_title": "Import CSV",
+  "@csv_import_title": { "description": "Screen title for CSV import preview." },
+
+  "csv_import_empty_file": "The selected file is empty.",
+  "@csv_import_empty_file": { "description": "Error message when selected CSV is empty." },
+
+  "csv_import_row_limit_exceeded": "File contains {count} rows, which exceeds the safe limit of {max} rows.",
+  "@csv_import_row_limit_exceeded": {
+    "description": "Error message when file exceeds maximum allowed rows.",
+    "placeholders": {
+      "count": { "type": "int", "example": "25000" },
+      "max": { "type": "int", "example": "20000" }
+    }
+  },
+
+  "csv_import_format": "Format",
+  "@csv_import_format": { "description": "Label for CSV format selector." },
+
+  "csv_import_encoding": "Encoding",
+  "@csv_import_encoding": { "description": "Label for encoding selector." },
+
+  "csv_import_delimiter": "Delimiter",
+  "@csv_import_delimiter": { "description": "Label for delimiter selector." },
+
+  "csv_import_date_format": "Date format",
+  "@csv_import_date_format": { "description": "Label for date format selector." },
+
+  "csv_import_format_buddy": "Buddy",
+  "@csv_import_format_buddy": { "description": "Buddy CSV format option." },
+
+  "csv_import_format_money_lover": "Money Lover",
+  "@csv_import_format_money_lover": { "description": "Money Lover CSV format option." },
+
+  "csv_import_format_generic": "Generic",
+  "@csv_import_format_generic": { "description": "Generic CSV format option." },
+
+  "csv_import_delimiter_comma": "Comma (,)",
+  "@csv_import_delimiter_comma": { "description": "Comma delimiter option." },
+
+  "csv_import_delimiter_semicolon": "Semicolon (;)",
+  "@csv_import_delimiter_semicolon": { "description": "Semicolon delimiter option." },
+
+  "csv_import_delimiter_tab": "Tab",
+  "@csv_import_delimiter_tab": { "description": "Tab delimiter option." },
+
+  "csv_import_delimiter_pipe": "Pipe (|)",
+  "@csv_import_delimiter_pipe": { "description": "Pipe delimiter option." },
+
+  "csv_import_date_auto": "Auto",
+  "@csv_import_date_auto": { "description": "Auto detect date format option." },
+
+  "csv_import_date_day_first": "DD/MM/YYYY",
+  "@csv_import_date_day_first": { "description": "Day first date format option." },
+
+  "csv_import_date_month_first": "MM/DD/YYYY",
+  "@csv_import_date_month_first": { "description": "Month first date format option." },
+
+  "csv_import_encoding_utf8": "UTF-8",
+  "@csv_import_encoding_utf8": { "description": "UTF-8 encoding option." },
+
+  "csv_import_encoding_windows1256": "Windows-1256 (Arabic)",
+  "@csv_import_encoding_windows1256": { "description": "Windows-1256 encoding option." },
+
+  "csv_import_encoding_windows1252": "Windows-1252 (Western)",
+  "@csv_import_encoding_windows1252": { "description": "Windows-1252 encoding option." },
+
+  "csv_import_encoding_utf16": "UTF-16",
+  "@csv_import_encoding_utf16": { "description": "UTF-16 encoding option." },
+
+  "csv_import_ready_count": "{count, plural, =1{1 ready} other{{count} ready}}",
+  "@csv_import_ready_count": {
+    "description": "Summary chip for ready transactions.",
+    "placeholders": { "count": { "type": "int", "example": "42" } }
+  },
+
+  "csv_import_duplicates_count": "{count, plural, =1{1 duplicate} other{{count} duplicates}}",
+  "@csv_import_duplicates_count": {
+    "description": "Summary chip for duplicate transactions.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_errors_count": "{count, plural, =1{1 error} other{{count} errors}}",
+  "@csv_import_errors_count": {
+    "description": "Summary chip for error rows.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_transfers_skipped": "{count, plural, =1{1 transfer skipped} other{{count} transfers skipped}}",
+  "@csv_import_transfers_skipped": {
+    "description": "Summary chip for skipped transfers.",
+    "placeholders": { "count": { "type": "int", "example": "5" } }
+  },
+
+  "csv_import_duplicates_title": "Skipped duplicates ({count})",
+  "@csv_import_duplicates_title": {
+    "description": "Title of expandable duplicates list.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_duplicates_toggle": "Import duplicates anyway",
+  "@csv_import_duplicates_toggle": { "description": "Toggle switch to import duplicates." },
+
+  "csv_import_errors_title": "Rows with errors ({count})",
+  "@csv_import_errors_title": {
+    "description": "Title of expandable errors list.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_preview_header": "Preview (First {shown} of {total} rows)",
+  "@csv_import_preview_header": {
+    "description": "Header for the rows preview section.",
+    "placeholders": {
+      "shown": { "type": "int", "example": "20" },
+      "total": { "type": "int", "example": "150" }
+    }
+  },
+
+  "csv_import_category_mapping_title": "Category Mapping",
+  "@csv_import_category_mapping_title": { "description": "Title for category mapping screen or sheet." },
+
+  "csv_import_category_mapping_button": "Map Categories",
+  "@csv_import_category_mapping_button": { "description": "Button to open category mapping sheet." },
+
+  "csv_import_category_mapping_subtitle": "Map source categories to Buddy categories",
+  "@csv_import_category_mapping_subtitle": { "description": "Subtitle explaining category mapping." },
+
+  "csv_import_writes_count": "Writes to perform: {count}",
+  "@csv_import_writes_count": {
+    "description": "Shows exact number of database write operations to be performed.",
+    "placeholders": { "count": { "type": "int", "example": "45" } }
+  },
+
+  "csv_import_button": "Import {count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@csv_import_button": {
+    "description": "Primary action button to start import.",
+    "placeholders": { "count": { "type": "int", "example": "42" } }
+  },
+
+  "csv_import_preview_mode_notice": "Import preview mode (Stage B2). No data has been written.",
+  "@csv_import_preview_mode_notice": { "description": "Snackbar message when tapping import in preview stage." },
+
+  "csv_import_multi_wallet_warning": "This file contains {count} wallets/accounts. All transactions will be imported into your single Buddy account.",
+  "@csv_import_multi_wallet_warning": {
+    "description": "Warning message when CSV has multiple wallets.",
+    "placeholders": { "count": { "type": "int", "example": "3" } }
+  },
+
+  "csv_import_multi_currency_warning": "This file contains {count} currencies. All transactions will be imported into your current currency.",
+  "@csv_import_multi_currency_warning": {
+    "description": "Warning message when CSV has multiple currencies.",
+    "placeholders": { "count": { "type": "int", "example": "2" } }
+  },
+
+  "csv_import_row_number": "Row {number}",
+  "@csv_import_row_number": {
+    "description": "Label indicating row index in CSV file.",
+    "placeholders": { "number": { "type": "int", "example": "12" } }
   }
 }
