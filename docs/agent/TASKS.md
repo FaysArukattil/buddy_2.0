@@ -363,7 +363,7 @@
 ### PHASE 4 — Migrate Every Screen to ARB Strings (one screen per commit)
 - [x] 4.1 `onboarding_screen.dart` — extract all visible strings to ARB ← `lib/features/onboarding/onboarding_screen.dart`
 - [x] 4.2 `login_screen.dart` + `signup_screen.dart` + `auth_shell.dart` ← `lib/views/screens/onboarding/login_screen.dart`, `lib/views/screens/onboarding/signup_screen.dart`, `lib/views/widgets/auth_shell.dart`
-- [ ] 4.3 `home_screen.dart`
+- [x] 4.3 `home_screen.dart` ← `lib/views/screens/bottomnavbarscreen/home_screen.dart`
 - [ ] 4.4 `add_transaction_screen.dart`
 - [ ] 4.5 `transaction_detail_screen.dart`
 - [ ] 4.6 `filtered_transactions_screen.dart`

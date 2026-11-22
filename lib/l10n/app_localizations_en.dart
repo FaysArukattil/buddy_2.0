@@ -981,4 +981,134 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get auth_trust_consent =>
       'Your financial data never leaves your device without consent.';
+
+  @override
+  String get date_today => 'Today';
+
+  @override
+  String get date_yesterday => 'Yesterday';
+
+  @override
+  String get home_greeting_morning => 'Good morning,';
+
+  @override
+  String get home_greeting_afternoon => 'Good afternoon,';
+
+  @override
+  String get home_greeting_evening => 'Good evening,';
+
+  @override
+  String get home_balance_label => 'Balance';
+
+  @override
+  String get home_monthly_income_label => 'Monthly Income';
+
+  @override
+  String get home_monthly_expenses_label => 'Monthly Expenses';
+
+  @override
+  String get home_tab_balance => 'Balance';
+
+  @override
+  String get home_tab_income => 'Income';
+
+  @override
+  String get home_tab_expense => 'Expense';
+
+  @override
+  String get home_badge_net_available => 'Net Available';
+
+  @override
+  String get home_badge_deficit => 'Deficit this month';
+
+  @override
+  String get home_badge_received => 'Total Received this month';
+
+  @override
+  String get home_badge_spent => 'Total Spent this month';
+
+  @override
+  String get home_badge_debts_excluded => 'Debts Excluded';
+
+  @override
+  String get home_header_recent_income => 'Recent Income';
+
+  @override
+  String get home_header_recent_expenses => 'Recent Expenses';
+
+  @override
+  String get home_header_recent_transactions => 'Recent Transactions';
+
+  @override
+  String get home_header_history => 'History';
+
+  @override
+  String get home_empty_income_title => 'No income transactions';
+
+  @override
+  String get home_empty_expenses_title => 'No expense transactions';
+
+  @override
+  String get home_empty_transactions_title => 'No transactions yet';
+
+  @override
+  String get home_empty_income_sub => 'Tap to add an income transaction';
+
+  @override
+  String get home_empty_expenses_sub => 'Tap to add an expense transaction';
+
+  @override
+  String get home_empty_transactions_sub => 'Tap to add your first transaction';
+
+  @override
+  String get home_cta_view_all_income => 'View all income in History';
+
+  @override
+  String get home_cta_view_all_expenses => 'View all expenses in History';
+
+  @override
+  String get home_cta_view_all_transactions =>
+      'View all transactions in History';
+
+  @override
+  String get home_prompt_active_snackbar =>
+      'Auto-tracking is active! Bank & UPI SMS will log automatically.';
+
+  @override
+  String get home_prompt_title => 'Turn On Auto-Tracking?';
+
+  @override
+  String get home_prompt_desc =>
+      'Buddy can automatically track your expenses by securely reading bank & UPI notifications so you never have to log them manually.';
+
+  @override
+  String get home_prompt_f1_title => 'Instant & Hands-Free';
+
+  @override
+  String get home_prompt_f1_desc =>
+      'Auto-logs expenses from GPay, PhonePe, Paytm & SMS';
+
+  @override
+  String get home_prompt_f2_title => '100% Private & On-Device';
+
+  @override
+  String get home_prompt_f2_desc =>
+      'Notifications are read locally. No SMS data ever leaves your device';
+
+  @override
+  String get home_prompt_f3_title => 'Full Control Anytime';
+
+  @override
+  String get home_prompt_f3_desc =>
+      'Pause or turn it off whenever you want in Settings';
+
+  @override
+  String get home_prompt_enable_snackbar =>
+      'Enable \"Buddy\" in Notification Access settings to start auto-tracking!';
+
+  @override
+  String get home_prompt_btn_turn_on => 'Turn On Auto-Tracking';
+
+  @override
+  String get home_prompt_btn_maybe_later => 'Maybe Later';
 }

@@ -1011,4 +1011,133 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get auth_trust_consent =>
       'بياناتك المالية لا تغادر جهازك أبدًا بدون موافقتك.';
+
+  @override
+  String get date_today => 'اليوم';
+
+  @override
+  String get date_yesterday => 'أمس';
+
+  @override
+  String get home_greeting_morning => 'صباح الخير،';
+
+  @override
+  String get home_greeting_afternoon => 'مساء الخير،';
+
+  @override
+  String get home_greeting_evening => 'مساء الخير،';
+
+  @override
+  String get home_balance_label => 'الرصيد';
+
+  @override
+  String get home_monthly_income_label => 'الدخل الشهري';
+
+  @override
+  String get home_monthly_expenses_label => 'المصاريف الشهرية';
+
+  @override
+  String get home_tab_balance => 'الرصيد';
+
+  @override
+  String get home_tab_income => 'الدخل';
+
+  @override
+  String get home_tab_expense => 'المصاريف';
+
+  @override
+  String get home_badge_net_available => 'الصافي المتاح';
+
+  @override
+  String get home_badge_deficit => 'عجز هذا الشهر';
+
+  @override
+  String get home_badge_received => 'إجمالي المستلم هذا الشهر';
+
+  @override
+  String get home_badge_spent => 'إجمالي المنفق هذا الشهر';
+
+  @override
+  String get home_badge_debts_excluded => 'الديون مستبعدة';
+
+  @override
+  String get home_header_recent_income => 'الدخل الأخير';
+
+  @override
+  String get home_header_recent_expenses => 'المصاريف الأخيرة';
+
+  @override
+  String get home_header_recent_transactions => 'المعاملات الأخيرة';
+
+  @override
+  String get home_header_history => 'السجل';
+
+  @override
+  String get home_empty_income_title => 'لا توجد معاملات دخل';
+
+  @override
+  String get home_empty_expenses_title => 'لا توجد معاملات مصاريف';
+
+  @override
+  String get home_empty_transactions_title => 'لا توجد معاملات بعد';
+
+  @override
+  String get home_empty_income_sub => 'اضغط لإضافة معاملة دخل';
+
+  @override
+  String get home_empty_expenses_sub => 'اضغط لإضافة معاملة مصروفات';
+
+  @override
+  String get home_empty_transactions_sub => 'اضغط لإضافة معاملتك الأولى';
+
+  @override
+  String get home_cta_view_all_income => 'عرض كل الدخل في السجل';
+
+  @override
+  String get home_cta_view_all_expenses => 'عرض كل المصاريف في السجل';
+
+  @override
+  String get home_cta_view_all_transactions => 'عرض جميع المعاملات في السجل';
+
+  @override
+  String get home_prompt_active_snackbar =>
+      'التتبع التلقائي نشط! سيتم تسجيل رسائل البنوك وUPI القصيرة تلقائيًا.';
+
+  @override
+  String get home_prompt_title => 'هل تريد تفعيل التتبع التلقائي؟';
+
+  @override
+  String get home_prompt_desc =>
+      'يمكن لـ Buddy تتبع مصاريفك تلقائيًا عن طريق قراءة إشعارات البنك وUPI بأمان حتى لا تضطر أبدًا إلى تسجيلها يدويًا.';
+
+  @override
+  String get home_prompt_f1_title => 'فوري وتلقائي';
+
+  @override
+  String get home_prompt_f1_desc =>
+      'تسجيل المصاريف تلقائيًا من GPay وPhonePe وPaytm والرسائل القصيرة';
+
+  @override
+  String get home_prompt_f2_title => 'خصوصي 100% وعلى الجهاز';
+
+  @override
+  String get home_prompt_f2_desc =>
+      'تتم قراءة الإشعارات محليًا. لا تغادر بيانات الرسائل القصيرة جهازك أبدًا';
+
+  @override
+  String get home_prompt_f3_title => 'تحكم كامل في أي وقت';
+
+  @override
+  String get home_prompt_f3_desc =>
+      'قم بإيقافه مؤقتًا أو إيقاف تشغيله وقتما تشاء في الإعدادات';
+
+  @override
+  String get home_prompt_enable_snackbar =>
+      'فعّل \"Buddy\" في إعدادات الوصول إلى الإشعارات لبدء التتبع التلقائي!';
+
+  @override
+  String get home_prompt_btn_turn_on => 'تفعيل التتبع التلقائي';
+
+  @override
+  String get home_prompt_btn_maybe_later => 'ربما لاحقاً';
 }

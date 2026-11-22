@@ -15,6 +15,9 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'dart:async';
+import 'package:intl/intl.dart' hide TextDirection;
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 import 'package:buddy/views/screens/add_transaction_screen.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart';
 import 'package:buddy/utils/app_snackbar.dart';
@@ -57,9 +60,9 @@ class HomeScreenState extends State<HomeScreen>
   List<TransactionModel> _cachedDisplayAll = [];
   List<TransactionModel> _cachedDisplayIncome = [];
   List<TransactionModel> _cachedDisplayExpense = [];
-  Map<String, List<TransactionModel>> _cachedGroupedAll = {};
-  Map<String, List<TransactionModel>> _cachedGroupedIncome = {};
-  Map<String, List<TransactionModel>> _cachedGroupedExpense = {};
+  Map<DateTime, List<TransactionModel>> _cachedGroupedAll = {};
+  Map<DateTime, List<TransactionModel>> _cachedGroupedIncome = {};
+  Map<DateTime, List<TransactionModel>> _cachedGroupedExpense = {};
   bool _isLoading = true;
   StreamSubscription? _txnSubscription;
 
@@ -284,11 +287,11 @@ class HomeScreenState extends State<HomeScreen>
     final cappedIncome = incomeTxns.length > homeMaxCount ? incomeTxns.sublist(0, homeMaxCount) : incomeTxns;
     final cappedExpense = expenseTxns.length > homeMaxCount ? expenseTxns.sublist(0, homeMaxCount) : expenseTxns;
 
-    Map<String, List<TransactionModel>> groupTxns(List<TransactionModel> list) {
-      final map = <String, List<TransactionModel>>{};
+    Map<DateTime, List<TransactionModel>> groupTxns(List<TransactionModel> list) {
+      final map = <DateTime, List<TransactionModel>>{};
       for (final txn in list) {
-        final header = _getDateHeader(txn.date);
-        map.putIfAbsent(header, () => []).add(txn);
+        final dayKey = DateTime(txn.date.year, txn.date.month, txn.date.day);
+        map.putIfAbsent(dayKey, () => []).add(txn);
       }
       return map;
     }
@@ -336,7 +339,10 @@ class HomeScreenState extends State<HomeScreen>
 
   Future<void> _loadUser() async {
     final prefs = await SharedPreferences.getInstance();
-    final user = FirebaseAuth.instance.currentUser;
+    User? user;
+    try {
+      user = FirebaseAuth.instance.currentUser;
+    } catch (_) {}
 
     final savedName = prefs.getString('name')?.trim() ?? '';
     final email = user?.email ?? prefs.getString('email')?.trim() ?? '';
@@ -365,35 +371,30 @@ class HomeScreenState extends State<HomeScreen>
     }
   }
 
-  String _greeting() {
+  String _greeting(BuildContext context) {
     final hour = DateTime.now().hour;
-    if (hour < 12) return 'Good morning,';
-    if (hour < 17) return 'Good afternoon,';
-    return 'Good evening,';
+    if (hour < 12) return context.l10n.home_greeting_morning;
+    if (hour < 17) return context.l10n.home_greeting_afternoon;
+    return context.l10n.home_greeting_evening;
   }
 
-  String _formatTime(DateTime d) {
-    final hour = d.hour;
-    final minute = d.minute.toString().padLeft(2, '0');
-    final ampm = hour >= 12 ? 'PM' : 'AM';
-    final h12 = hour % 12 == 0 ? 12 : hour % 12;
-    return '$h12:$minute $ampm';
+  String _formatTime(DateTime d, BuildContext context) {
+    return DateFormat.jm(Localizations.localeOf(context).toString()).format(d);
   }
 
-  String _getDateHeader(DateTime date) {
+  String _getDateHeader(DateTime date, BuildContext context) {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     final txnDay = DateTime(date.year, date.month, date.day);
     final diff = today.difference(txnDay).inDays;
 
-    if (diff == 0) return 'Today';
-    if (diff == 1) return 'Yesterday';
+    if (diff == 0) return context.l10n.date_today;
+    if (diff == 1) return context.l10n.date_yesterday;
+    final locale = Localizations.localeOf(context).toString();
     if (diff < 7) {
-      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      return days[date.weekday - 1];
+      return DateFormat.E(locale).format(date);
     }
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-    return '${months[date.month - 1]} ${date.day}';
+    return DateFormat.MMMd(locale).format(date);
   }
 
   @override
@@ -455,7 +456,7 @@ class HomeScreenState extends State<HomeScreen>
         if (!mounted) return;
         AppSnackbar.showSuccess(
           context,
-          'Auto-tracking is active! Bank & UPI SMS will log automatically.',
+          context.l10n.home_prompt_active_snackbar,
         );
       }
     } catch (e) {
@@ -543,7 +544,7 @@ class HomeScreenState extends State<HomeScreen>
 
                   // Title
                   Text(
-                    'Turn On Auto-Tracking?',
+                    ctx.l10n.home_prompt_title,
                     style: TextStyle(
                       fontSize: isShortScreen ? 19 : 21,
                       fontWeight: FontWeight.w800,
@@ -556,7 +557,7 @@ class HomeScreenState extends State<HomeScreen>
 
                   // Description
                   Text(
-                    'Buddy can automatically track your expenses by securely reading bank & UPI notifications so you never have to log them manually.',
+                    ctx.l10n.home_prompt_desc,
                     style: TextStyle(
                       fontSize: isShortScreen ? 12.5 : 13.5,
                       height: 1.4,
@@ -582,24 +583,24 @@ class HomeScreenState extends State<HomeScreen>
                           context,
                           icon: Icons.flash_on_rounded,
                           iconColor: const Color(0xFFFFB300),
-                          title: 'Instant & Hands-Free',
-                          desc: 'Auto-logs expenses from GPay, PhonePe, Paytm & SMS',
+                          title: ctx.l10n.home_prompt_f1_title,
+                          desc: ctx.l10n.home_prompt_f1_desc,
                         ),
                         const SizedBox(height: 10),
                         _buildPromptFeatureRow(
                           context,
                           icon: Icons.security_rounded,
                           iconColor: const Color(0xFF4CAF50),
-                          title: '100% Private & On-Device',
-                          desc: 'Notifications are read locally. No SMS data ever leaves your device',
+                          title: ctx.l10n.home_prompt_f2_title,
+                          desc: ctx.l10n.home_prompt_f2_desc,
                         ),
                         const SizedBox(height: 10),
                         _buildPromptFeatureRow(
                           context,
                           icon: Icons.tune_rounded,
                           iconColor: const Color(0xFF2196F3),
-                          title: 'Full Control Anytime',
-                          desc: 'Pause or turn it off whenever you want in Settings',
+                          title: ctx.l10n.home_prompt_f3_title,
+                          desc: ctx.l10n.home_prompt_f3_desc,
                         ),
                       ],
                     ),
@@ -624,7 +625,7 @@ class HomeScreenState extends State<HomeScreen>
                         if (!mounted) return;
                         AppSnackbar.showInfo(
                           context,
-                          'Enable "Buddy" in Notification Access settings to start auto-tracking!',
+                          context.l10n.home_prompt_enable_snackbar,
                           duration: const Duration(seconds: 4),
                         );
                       },
@@ -637,17 +638,17 @@ class HomeScreenState extends State<HomeScreen>
                           borderRadius: BorderRadius.circular(16),
                         ),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.bolt_rounded, size: 22),
-                          SizedBox(width: 8),
+                          const Icon(Icons.bolt_rounded, size: 22),
+                          const SizedBox(width: 8),
                           Flexible(
                             child: FittedBox(
                               fit: BoxFit.scaleDown,
                               child: Text(
-                                'Turn On Auto-Tracking',
-                                style: TextStyle(
+                                ctx.l10n.home_prompt_btn_turn_on,
+                                style: const TextStyle(
                                   fontSize: 16,
                                   fontWeight: FontWeight.w700,
                                   letterSpacing: 0.2,
@@ -678,9 +679,9 @@ class HomeScreenState extends State<HomeScreen>
                           borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: const Text(
-                        'Maybe Later',
-                        style: TextStyle(
+                      child: Text(
+                        ctx.l10n.home_prompt_btn_maybe_later,
+                        style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                         ),
@@ -977,7 +978,7 @@ class HomeScreenState extends State<HomeScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    _greeting(),
+                                    _greeting(context),
                                     style: TextStyle(
                                       fontSize: (12.5 * s).clamp(11.0, 14.0),
                                       fontWeight: FontWeight.w500,
@@ -987,7 +988,9 @@ class HomeScreenState extends State<HomeScreen>
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    _displayName,
+                                    (_displayName.isEmpty || _displayName == 'Guest')
+                                        ? context.l10n.auth_guest
+                                        : _displayName,
                                     style: TextStyle(
                                       fontSize: (18 * s).clamp(15.0, 22.0),
                                       fontWeight: FontWeight.w800,
@@ -1055,9 +1058,9 @@ class HomeScreenState extends State<HomeScreen>
                             return Stack(
                               alignment: Alignment.center,
                               children: [
-                                _buildHeroLabel(0, 'Balance', currentPage, s),
-                                _buildHeroLabel(1, 'Monthly Income', currentPage, s),
-                                _buildHeroLabel(2, 'Monthly Expenses', currentPage, s),
+                                _buildHeroLabel(0, context.l10n.home_balance_label, currentPage, s),
+                                _buildHeroLabel(1, context.l10n.home_monthly_income_label, currentPage, s),
+                                _buildHeroLabel(2, context.l10n.home_monthly_expenses_label, currentPage, s),
                               ],
                             );
                           },
@@ -1161,8 +1164,8 @@ class HomeScreenState extends State<HomeScreen>
                                   0,
                                   Icons.north_east_rounded,
                                   _totalBalance >= 0
-                                      ? 'Net Available'
-                                      : 'Deficit this month',
+                                      ? context.l10n.home_badge_net_available
+                                      : context.l10n.home_badge_deficit,
                                   Colors.white,
                                   currentPage,
                                   s,
@@ -1170,7 +1173,7 @@ class HomeScreenState extends State<HomeScreen>
                                 _buildMiniBadge(
                                   1,
                                   Icons.arrow_upward_rounded,
-                                  'Total Received this month',
+                                  context.l10n.home_badge_received,
                                   const Color(0xFF69F0AE),
                                   currentPage,
                                   s,
@@ -1178,7 +1181,7 @@ class HomeScreenState extends State<HomeScreen>
                                 _buildMiniBadge(
                                   2,
                                   Icons.arrow_downward_rounded,
-                                  'Total Spent this month',
+                                  context.l10n.home_badge_spent,
                                   const Color(0xFFFF8A80),
                                   currentPage,
                                   s,
@@ -1204,9 +1207,9 @@ class HomeScreenState extends State<HomeScreen>
                               width: 0.8,
                             ),
                           ),
-                          child: const Text(
-                            'Debts Excluded',
-                            style: TextStyle(
+                          child: Text(
+                            context.l10n.home_badge_debts_excluded,
+                            style: const TextStyle(
                               color: Colors.white70,
                               fontSize: 10,
                               fontWeight: FontWeight.w700,
@@ -1266,10 +1269,10 @@ class HomeScreenState extends State<HomeScreen>
                         ),
                         child: Text(
                           _balanceViewMode == 1
-                              ? 'Recent Income'
+                              ? context.l10n.home_header_recent_income
                               : (_balanceViewMode == 2
-                                  ? 'Recent Expenses'
-                                  : 'Recent Transactions'),
+                                  ? context.l10n.home_header_recent_expenses
+                                  : context.l10n.home_header_recent_transactions),
                           key: ValueKey<int>(_balanceViewMode),
                           style: TextStyle(
                             fontSize: (17 * s).clamp(15.0, 19.0),
@@ -1323,7 +1326,7 @@ class HomeScreenState extends State<HomeScreen>
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'History',
+                                context.l10n.home_header_history,
                                 style: TextStyle(
                                   color: AppColors.isDark(context)
                                       ? Colors.white
@@ -1393,7 +1396,10 @@ class HomeScreenState extends State<HomeScreen>
   }
 
   Widget _buildProfileAvatar(double size, double s) {
-    final photoUrl = FirebaseAuth.instance.currentUser?.photoURL;
+    String? photoUrl;
+    try {
+      photoUrl = FirebaseAuth.instance.currentUser?.photoURL;
+    } catch (_) {}
     final hasPhoto = photoUrl != null && photoUrl.trim().isNotEmpty;
 
     return Container(
@@ -1626,13 +1632,13 @@ class HomeScreenState extends State<HomeScreen>
                       Row(
                         children: [
                           Expanded(
-                            child: _buildToggleTab(0, 'Balance', currentPage, s),
+                            child: _buildToggleTab(0, context.l10n.home_tab_balance, currentPage, s),
                           ),
                           Expanded(
-                            child: _buildToggleTab(1, 'Income', currentPage, s),
+                            child: _buildToggleTab(1, context.l10n.home_tab_income, currentPage, s),
                           ),
                           Expanded(
-                            child: _buildToggleTab(2, 'Expense', currentPage, s),
+                            child: _buildToggleTab(2, context.l10n.home_tab_expense, currentPage, s),
                           ),
                         ],
                       ),
@@ -1649,7 +1655,7 @@ class HomeScreenState extends State<HomeScreen>
 
   Widget _buildTransactionListSection(
     List<TransactionModel> displayTransactions,
-    Map<String, List<TransactionModel>> grouped,
+    Map<DateTime, List<TransactionModel>> grouped,
     BuildContext context,
     double s,
   ) {
@@ -1678,10 +1684,10 @@ class HomeScreenState extends State<HomeScreen>
                 const SizedBox(height: 16),
                 Text(
                   _balanceViewMode == 1
-                      ? 'No income transactions'
+                      ? context.l10n.home_empty_income_title
                       : (_balanceViewMode == 2
-                          ? 'No expense transactions'
-                          : 'No transactions yet'),
+                          ? context.l10n.home_empty_expenses_title
+                          : context.l10n.home_empty_transactions_title),
                   style: TextStyle(
                     fontSize: 16,
                     color: AppColors.textPrimaryOf(context),
@@ -1691,10 +1697,10 @@ class HomeScreenState extends State<HomeScreen>
                 const SizedBox(height: 8),
                 Text(
                   _balanceViewMode == 1
-                      ? 'Tap to add an income transaction'
+                      ? context.l10n.home_empty_income_sub
                       : (_balanceViewMode == 2
-                          ? 'Tap to add an expense transaction'
-                          : 'Tap to add your first transaction'),
+                          ? context.l10n.home_empty_expenses_sub
+                          : context.l10n.home_empty_transactions_sub),
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -1711,6 +1717,7 @@ class HomeScreenState extends State<HomeScreen>
     final children = <Widget>[];
     bool isFirst = true;
     for (final entry in grouped.entries) {
+      final header = _getDateHeader(entry.key, context);
       children.add(
         Padding(
           padding: EdgeInsets.only(
@@ -1720,7 +1727,7 @@ class HomeScreenState extends State<HomeScreen>
           child: Row(
             children: [
               Text(
-                entry.key.toUpperCase(),
+                header.toUpperCase(),
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -1766,10 +1773,10 @@ class HomeScreenState extends State<HomeScreen>
               icon: const Icon(Icons.history_rounded, size: 16),
               label: Text(
                 _balanceViewMode == 1
-                    ? 'View all income in History'
+                    ? context.l10n.home_cta_view_all_income
                     : (_balanceViewMode == 2
-                        ? 'View all expenses in History'
-                        : 'View all transactions in History'),
+                        ? context.l10n.home_cta_view_all_expenses
+                        : context.l10n.home_cta_view_all_transactions),
               ),
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.primary,
@@ -2051,9 +2058,9 @@ class HomeScreenState extends State<HomeScreen>
                     ).then((_) => refreshData());
                   },
                   child: Padding(
-                    padding: const EdgeInsets.only(
-                      left: 18.5, // 4.5px category stripe + 14px padding
-                      right: 14.0,
+                    padding: const EdgeInsetsDirectional.only(
+                      start: 18.5, // 4.5px category stripe + 14px padding
+                      end: 14.0,
                       top: 12.0,
                       bottom: 12.0,
                     ),
@@ -2099,7 +2106,7 @@ class HomeScreenState extends State<HomeScreen>
                                               borderRadius: BorderRadius.circular(6),
                                             ),
                                             child: Text(
-                                              txn.category,
+                                              localizedCategoryName(context, txn.category),
                                               style: TextStyle(
                                                 color: catColor,
                                                 fontSize: 10.5,
@@ -2109,7 +2116,7 @@ class HomeScreenState extends State<HomeScreen>
                                           ),
                                           const SizedBox(width: 6),
                                           Text(
-                                            _formatTime(txn.date),
+                                            _formatTime(txn.date, context),
                                             style: TextStyle(
                                               color: AppColors.textLightOf(context),
                                               fontSize: 11,
@@ -2137,7 +2144,7 @@ class HomeScreenState extends State<HomeScreen>
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      isIncome ? 'Income' : 'Expense',
+                                      localizedTransactionType(context, isIncome ? 'income' : 'expense'),
                                       style: TextStyle(
                                         color: isIncome
                                             ? AppColors.income.withValues(alpha: 0.85)
@@ -2153,18 +2160,18 @@ class HomeScreenState extends State<HomeScreen>
                           ),
                         ),
                       ),
-                      // Category-specific brand color vertical stripe on the left edge (zero-cost full height layout)
-                      Positioned(
-                left: 0,
+                      // Category-specific brand color vertical stripe on the start edge (zero-cost full height layout)
+                      PositionedDirectional(
+                start: 0,
                 top: 0,
                 bottom: 0,
                 width: 4.5,
                 child: ColoredBox(color: catColor),
               ),
               if (isAutoDetected)
-                Positioned(
+                PositionedDirectional(
                   top: 0,
-                  left: 0,
+                  start: 0,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                     decoration: BoxDecoration(
@@ -2175,9 +2182,9 @@ class HomeScreenState extends State<HomeScreen>
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(16),
-                        bottomRight: Radius.circular(8),
+                      borderRadius: const BorderRadiusDirectional.only(
+                        topStart: Radius.circular(16),
+                        bottomEnd: Radius.circular(8),
                       ),
                       boxShadow: [
                         BoxShadow(

@@ -1703,6 +1703,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your financial data never leaves your device without consent.'**
   String get auth_trust_consent;
+
+  /// Relative date label: Today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get date_today;
+
+  /// Relative date label: Yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get date_yesterday;
+
+  /// Morning greeting on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning,'**
+  String get home_greeting_morning;
+
+  /// Afternoon greeting on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon,'**
+  String get home_greeting_afternoon;
+
+  /// Evening greeting on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening,'**
+  String get home_greeting_evening;
+
+  /// Hero label for net balance on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get home_balance_label;
+
+  /// Hero label for monthly income on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Income'**
+  String get home_monthly_income_label;
+
+  /// Hero label for monthly expenses on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Expenses'**
+  String get home_monthly_expenses_label;
+
+  /// Segmented tab title for Balance on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get home_tab_balance;
+
+  /// Segmented tab title for Income on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get home_tab_income;
+
+  /// Segmented tab title for Expense on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get home_tab_expense;
+
+  /// Trend capsule subtitle when balance is non-negative.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Available'**
+  String get home_badge_net_available;
+
+  /// Trend capsule subtitle when balance is negative.
+  ///
+  /// In en, this message translates to:
+  /// **'Deficit this month'**
+  String get home_badge_deficit;
+
+  /// Trend capsule subtitle for income tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Received this month'**
+  String get home_badge_received;
+
+  /// Trend capsule subtitle for expense tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Spent this month'**
+  String get home_badge_spent;
+
+  /// Small badge showing debts excluded from home balance calculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts Excluded'**
+  String get home_badge_debts_excluded;
+
+  /// Header title above income transactions on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Income'**
+  String get home_header_recent_income;
+
+  /// Header title above expense transactions on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Expenses'**
+  String get home_header_recent_expenses;
+
+  /// Header title above all transactions on home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent Transactions'**
+  String get home_header_recent_transactions;
+
+  /// Button label to open transaction history from home screen.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get home_header_history;
+
+  /// Empty state title when no income transactions exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No income transactions'**
+  String get home_empty_income_title;
+
+  /// Empty state title when no expense transactions exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense transactions'**
+  String get home_empty_expenses_title;
+
+  /// Empty state title when no transactions exist.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet'**
+  String get home_empty_transactions_title;
+
+  /// Empty state subtitle prompting to add an income transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add an income transaction'**
+  String get home_empty_income_sub;
+
+  /// Empty state subtitle prompting to add an expense transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add an expense transaction'**
+  String get home_empty_expenses_sub;
+
+  /// Empty state subtitle prompting to add first transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to add your first transaction'**
+  String get home_empty_transactions_sub;
+
+  /// Button to view all income in History screen.
+  ///
+  /// In en, this message translates to:
+  /// **'View all income in History'**
+  String get home_cta_view_all_income;
+
+  /// Button to view all expenses in History screen.
+  ///
+  /// In en, this message translates to:
+  /// **'View all expenses in History'**
+  String get home_cta_view_all_expenses;
+
+  /// Button to view all transactions in History screen.
+  ///
+  /// In en, this message translates to:
+  /// **'View all transactions in History'**
+  String get home_cta_view_all_transactions;
+
+  /// Snackbar message confirming auto-tracking has been activated.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-tracking is active! Bank & UPI SMS will log automatically.'**
+  String get home_prompt_active_snackbar;
+
+  /// Title of the auto-tracking permission prompt sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On Auto-Tracking?'**
+  String get home_prompt_title;
+
+  /// Description explaining auto-tracking functionality.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy can automatically track your expenses by securely reading bank & UPI notifications so you never have to log them manually.'**
+  String get home_prompt_desc;
+
+  /// Feature 1 title in auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant & Hands-Free'**
+  String get home_prompt_f1_title;
+
+  /// Feature 1 description in auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-logs expenses from GPay, PhonePe, Paytm & SMS'**
+  String get home_prompt_f1_desc;
+
+  /// Feature 2 title in auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Private & On-Device'**
+  String get home_prompt_f2_title;
+
+  /// Feature 2 description in auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are read locally. No SMS data ever leaves your device'**
+  String get home_prompt_f2_desc;
+
+  /// Feature 3 title in auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Control Anytime'**
+  String get home_prompt_f3_title;
+
+  /// Feature 3 description in auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause or turn it off whenever you want in Settings'**
+  String get home_prompt_f3_desc;
+
+  /// Snackbar directing user to enable notification access for Buddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable \"Buddy\" in Notification Access settings to start auto-tracking!'**
+  String get home_prompt_enable_snackbar;
+
+  /// Primary action button to turn on auto-tracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn On Auto-Tracking'**
+  String get home_prompt_btn_turn_on;
+
+  /// Secondary action button to dismiss auto-tracking prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe Later'**
+  String get home_prompt_btn_maybe_later;
 }
 
 class _AppLocalizationsDelegate

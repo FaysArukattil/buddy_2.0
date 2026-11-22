@@ -975,4 +975,133 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get auth_trust_consent =>
       'आपकी वित्तीय जानकारी आपकी अनुमति के बिना कभी भी आपके डिवाइस से बाहर नहीं जाती।';
+
+  @override
+  String get date_today => 'आज';
+
+  @override
+  String get date_yesterday => 'कल';
+
+  @override
+  String get home_greeting_morning => 'सुप्रभात,';
+
+  @override
+  String get home_greeting_afternoon => 'शुभ दोपहर,';
+
+  @override
+  String get home_greeting_evening => 'शुभ संध्या,';
+
+  @override
+  String get home_balance_label => 'बैलेंस';
+
+  @override
+  String get home_monthly_income_label => 'मासिक आय';
+
+  @override
+  String get home_monthly_expenses_label => 'मासिक खर्च';
+
+  @override
+  String get home_tab_balance => 'बैलेंस';
+
+  @override
+  String get home_tab_income => 'आय';
+
+  @override
+  String get home_tab_expense => 'खर्च';
+
+  @override
+  String get home_badge_net_available => 'शुद्ध उपलब्ध';
+
+  @override
+  String get home_badge_deficit => 'इस महीने घाटा';
+
+  @override
+  String get home_badge_received => 'इस महीने कुल प्राप्त';
+
+  @override
+  String get home_badge_spent => 'इस महीने कुल खर्च';
+
+  @override
+  String get home_badge_debts_excluded => 'ऋण शामिल नहीं';
+
+  @override
+  String get home_header_recent_income => 'हालिया आय';
+
+  @override
+  String get home_header_recent_expenses => 'हालिया खर्च';
+
+  @override
+  String get home_header_recent_transactions => 'हाल के लेनदेन';
+
+  @override
+  String get home_header_history => 'इतिहास';
+
+  @override
+  String get home_empty_income_title => 'कोई आय लेनदेन नहीं';
+
+  @override
+  String get home_empty_expenses_title => 'कोई खर्च लेनदेन नहीं';
+
+  @override
+  String get home_empty_transactions_title => 'अभी तक कोई लेनदेन नहीं';
+
+  @override
+  String get home_empty_income_sub => 'आय लेनदेन जोड़ने के लिए टैप करें';
+
+  @override
+  String get home_empty_expenses_sub => 'खर्च लेनदेन जोड़ने के लिए टैप करें';
+
+  @override
+  String get home_empty_transactions_sub =>
+      'अपना पहला लेनदेन जोड़ने के लिए टैप करें';
+
+  @override
+  String get home_cta_view_all_income => 'इतिहास में सभी आय देखें';
+
+  @override
+  String get home_cta_view_all_expenses => 'इतिहास में सभी खर्च देखें';
+
+  @override
+  String get home_cta_view_all_transactions => 'इतिहास में सभी लेनदेन देखें';
+
+  @override
+  String get home_prompt_active_snackbar =>
+      'ऑटो-ट्रैकिंग सक्रिय है! बैंक और UPI SMS स्वचालित रूप से लॉग होंगे।';
+
+  @override
+  String get home_prompt_title => 'ऑटो-ट्रैकिंग चालू करें?';
+
+  @override
+  String get home_prompt_desc =>
+      'बडी बैंक और UPI सूचनाओं को सुरक्षित रूप से पढ़कर आपके खर्चों को स्वचालित रूप से ट्रैक कर सकता है ताकि आपको उन्हें कभी भी मैन्युअल रूप से लॉग न करना पड़े।';
+
+  @override
+  String get home_prompt_f1_title => 'त्वरित और परेशानी मुक्त';
+
+  @override
+  String get home_prompt_f1_desc =>
+      'GPay, PhonePe, Paytm और SMS से खर्चों को स्वतः लॉग करता है';
+
+  @override
+  String get home_prompt_f2_title => '100% निजी और डिवाइस पर';
+
+  @override
+  String get home_prompt_f2_desc =>
+      'सूचनाएं स्थानीय रूप से पढ़ी जाती हैं। कोई भी SMS डेटा कभी भी आपके डिवाइस से बाहर नहीं जाता है';
+
+  @override
+  String get home_prompt_f3_title => 'किसी भी समय पूर्ण नियंत्रण';
+
+  @override
+  String get home_prompt_f3_desc => 'जब चाहें सेटिंग में इसे रोकें या बंद करें';
+
+  @override
+  String get home_prompt_enable_snackbar =>
+      'ऑटो-ट्रैकिंग शुरू करने के लिए नोटिफिकेशन एक्सेस सेटिंग्स में \"Buddy\" को सक्षम करें!';
+
+  @override
+  String get home_prompt_btn_turn_on => 'ऑटो-ट्रैकिंग चालू करें';
+
+  @override
+  String get home_prompt_btn_maybe_later => 'शायद बाद में';
 }

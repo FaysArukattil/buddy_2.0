@@ -1001,4 +1001,135 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get auth_trust_consent =>
       'നിങ്ങളുടെ സാമ്പത്തിക വിവരങ്ങൾ നിങ്ങളുടെ സമ്മതമില്ലാതെ ഒരിക്കലും ഉപകരണത്തിന് പുറത്തുപോകില്ല.';
+
+  @override
+  String get date_today => 'ഇന്ന്';
+
+  @override
+  String get date_yesterday => 'ഇന്നലെ';
+
+  @override
+  String get home_greeting_morning => 'സുപ്രഭാതം,';
+
+  @override
+  String get home_greeting_afternoon => 'ശുഭ ഉച്ചതിരിഞ്ഞ്,';
+
+  @override
+  String get home_greeting_evening => 'ശുഭ സായാഹ്നം,';
+
+  @override
+  String get home_balance_label => 'ബാക്കി തുക';
+
+  @override
+  String get home_monthly_income_label => 'പ്രതിമാസ വരുമാനം';
+
+  @override
+  String get home_monthly_expenses_label => 'പ്രതിമാസ ചെലവുകൾ';
+
+  @override
+  String get home_tab_balance => 'ബാക്കി തുക';
+
+  @override
+  String get home_tab_income => 'വരുമാനം';
+
+  @override
+  String get home_tab_expense => 'ചെലവ്';
+
+  @override
+  String get home_badge_net_available => 'ബാക്കിയുള്ള തുക';
+
+  @override
+  String get home_badge_deficit => 'ഈ മാസത്തെ കമ്മി';
+
+  @override
+  String get home_badge_received => 'ഈ മാസം ലഭിച്ച ആകെ തുക';
+
+  @override
+  String get home_badge_spent => 'ഈ മാസം ചിലവഴിച്ച ആകെ തുക';
+
+  @override
+  String get home_badge_debts_excluded => 'കടങ്ങൾ ഒഴിവാക്കി';
+
+  @override
+  String get home_header_recent_income => 'സമീപകാല വരുമാനം';
+
+  @override
+  String get home_header_recent_expenses => 'സമീപകാല ചെലവുകൾ';
+
+  @override
+  String get home_header_recent_transactions => 'സമീപകാല ഇടപാടുകൾ';
+
+  @override
+  String get home_header_history => 'ചരിത്രം';
+
+  @override
+  String get home_empty_income_title => 'വരുമാന ഇടപാടുകളൊന്നുമില്ല';
+
+  @override
+  String get home_empty_expenses_title => 'ചെലവ് ഇടപാടുകളൊന്നുമില്ല';
+
+  @override
+  String get home_empty_transactions_title => 'ഇടപാടുകളൊന്നും ഇതുവരെയില്ല';
+
+  @override
+  String get home_empty_income_sub => 'വരുമാന ഇടപാട് ചേർക്കാൻ ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String get home_empty_expenses_sub => 'ചെലവ് ഇടപാട് ചേർക്കാൻ ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String get home_empty_transactions_sub =>
+      'നിങ്ങളുടെ ആദ്യ ഇടപാട് ചേർക്കാൻ ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String get home_cta_view_all_income => 'ചരിത്രത്തിൽ എല്ലാ വരുമാനവും കാണുക';
+
+  @override
+  String get home_cta_view_all_expenses => 'ചരിത്രത്തിൽ എല്ലാ ചെലവുകളും കാണുക';
+
+  @override
+  String get home_cta_view_all_transactions =>
+      'ചരിത്രത്തിൽ എല്ലാ ഇടപാടുകളും കാണുക';
+
+  @override
+  String get home_prompt_active_snackbar =>
+      'യാന്ത്രിക ട്രാക്കിംഗ് സജീവമാണ്! ബാങ്ക്, യുപിഐ എസ്എംഎസുകൾ സ്വയമേവ ലോഗ് ചെയ്യപ്പെടും.';
+
+  @override
+  String get home_prompt_title => 'ഓട്ടോ-ട്രാക്കിംഗ് ഓണാക്കണോ?';
+
+  @override
+  String get home_prompt_desc =>
+      'ബാങ്ക്, യുപിഐ അറിയിപ്പുകൾ സുരക്ഷിതമായി വായിച്ചുകൊണ്ട് ബഡ്ഡിക്ക് നിങ്ങളുടെ ചെലവുകൾ സ്വയമേവ ട്രാക്ക് ചെയ്യാൻ കഴിയും, അതിനാൽ നിങ്ങൾ ഒരിക്കലും അവ നേരിട്ട് രേഖപ്പെടുത്തേണ്ടതില്ല.';
+
+  @override
+  String get home_prompt_f1_title => 'തൽക്ഷണവും ലളിതവും';
+
+  @override
+  String get home_prompt_f1_desc =>
+      'GPay, PhonePe, Paytm, SMS എന്നിവയിൽ നിന്നുള്ള ചെലവുകൾ സ്വയമേവ ലോഗ് ചെയ്യുന്നു';
+
+  @override
+  String get home_prompt_f2_title => '100% സ്വകാര്യവും ഉപകരണത്തിൽ മാത്രവും';
+
+  @override
+  String get home_prompt_f2_desc =>
+      'അറിയിപ്പുകൾ പ്രാദേശികമായി വായിക്കുന്നു. ഒരു എസ്എംഎസ് വിവരവും നിങ്ങളുടെ ഉപകരണം വിട്ടുപോകില്ല';
+
+  @override
+  String get home_prompt_f3_title => 'എപ്പോൾ വേണമെങ്കിലും പൂർണ്ണ നിയന്ത്രണം';
+
+  @override
+  String get home_prompt_f3_desc =>
+      'നിങ്ങൾക്ക് താൽപ്പര്യമുള്ളപ്പോഴെല്ലാം ക്രമീകരണങ്ങളിൽ ഇത് താൽക്കാലികമായി നിർത്തുകയോ ഓഫാക്കുകയോ ചെയ്യാം';
+
+  @override
+  String get home_prompt_enable_snackbar =>
+      'യാന്ത്രിക ട്രാക്കിംഗ് ആരംഭിക്കുന്നതിന് അറിയിപ്പ് ആക്‌സസ് ക്രമീകരണങ്ങളിൽ \"Buddy\" പ്രവർത്തനക്ഷമമാക്കുക!';
+
+  @override
+  String get home_prompt_btn_turn_on => 'ഓട്ടോ-ട്രാക്കിംഗ് ഓണാക്കുക';
+
+  @override
+  String get home_prompt_btn_maybe_later => 'പിന്നീടാകാം';
 }

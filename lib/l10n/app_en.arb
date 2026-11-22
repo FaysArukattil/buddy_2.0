@@ -1316,5 +1316,169 @@
   "auth_trust_consent": "Your financial data never leaves your device without consent.",
   "@auth_trust_consent": {
     "description": "Security trust badge description."
+  },
+  "date_today": "Today",
+  "@date_today": {
+    "description": "Relative date label: Today."
+  },
+  "date_yesterday": "Yesterday",
+  "@date_yesterday": {
+    "description": "Relative date label: Yesterday."
+  },
+  "home_greeting_morning": "Good morning,",
+  "@home_greeting_morning": {
+    "description": "Morning greeting on home screen."
+  },
+  "home_greeting_afternoon": "Good afternoon,",
+  "@home_greeting_afternoon": {
+    "description": "Afternoon greeting on home screen."
+  },
+  "home_greeting_evening": "Good evening,",
+  "@home_greeting_evening": {
+    "description": "Evening greeting on home screen."
+  },
+  "home_balance_label": "Balance",
+  "@home_balance_label": {
+    "description": "Hero label for net balance on home screen."
+  },
+  "home_monthly_income_label": "Monthly Income",
+  "@home_monthly_income_label": {
+    "description": "Hero label for monthly income on home screen."
+  },
+  "home_monthly_expenses_label": "Monthly Expenses",
+  "@home_monthly_expenses_label": {
+    "description": "Hero label for monthly expenses on home screen."
+  },
+  "home_tab_balance": "Balance",
+  "@home_tab_balance": {
+    "description": "Segmented tab title for Balance on home screen."
+  },
+  "home_tab_income": "Income",
+  "@home_tab_income": {
+    "description": "Segmented tab title for Income on home screen."
+  },
+  "home_tab_expense": "Expense",
+  "@home_tab_expense": {
+    "description": "Segmented tab title for Expense on home screen."
+  },
+  "home_badge_net_available": "Net Available",
+  "@home_badge_net_available": {
+    "description": "Trend capsule subtitle when balance is non-negative."
+  },
+  "home_badge_deficit": "Deficit this month",
+  "@home_badge_deficit": {
+    "description": "Trend capsule subtitle when balance is negative."
+  },
+  "home_badge_received": "Total Received this month",
+  "@home_badge_received": {
+    "description": "Trend capsule subtitle for income tab."
+  },
+  "home_badge_spent": "Total Spent this month",
+  "@home_badge_spent": {
+    "description": "Trend capsule subtitle for expense tab."
+  },
+  "home_badge_debts_excluded": "Debts Excluded",
+  "@home_badge_debts_excluded": {
+    "description": "Small badge showing debts excluded from home balance calculation."
+  },
+  "home_header_recent_income": "Recent Income",
+  "@home_header_recent_income": {
+    "description": "Header title above income transactions on home screen."
+  },
+  "home_header_recent_expenses": "Recent Expenses",
+  "@home_header_recent_expenses": {
+    "description": "Header title above expense transactions on home screen."
+  },
+  "home_header_recent_transactions": "Recent Transactions",
+  "@home_header_recent_transactions": {
+    "description": "Header title above all transactions on home screen."
+  },
+  "home_header_history": "History",
+  "@home_header_history": {
+    "description": "Button label to open transaction history from home screen."
+  },
+  "home_empty_income_title": "No income transactions",
+  "@home_empty_income_title": {
+    "description": "Empty state title when no income transactions exist."
+  },
+  "home_empty_expenses_title": "No expense transactions",
+  "@home_empty_expenses_title": {
+    "description": "Empty state title when no expense transactions exist."
+  },
+  "home_empty_transactions_title": "No transactions yet",
+  "@home_empty_transactions_title": {
+    "description": "Empty state title when no transactions exist."
+  },
+  "home_empty_income_sub": "Tap to add an income transaction",
+  "@home_empty_income_sub": {
+    "description": "Empty state subtitle prompting to add an income transaction."
+  },
+  "home_empty_expenses_sub": "Tap to add an expense transaction",
+  "@home_empty_expenses_sub": {
+    "description": "Empty state subtitle prompting to add an expense transaction."
+  },
+  "home_empty_transactions_sub": "Tap to add your first transaction",
+  "@home_empty_transactions_sub": {
+    "description": "Empty state subtitle prompting to add first transaction."
+  },
+  "home_cta_view_all_income": "View all income in History",
+  "@home_cta_view_all_income": {
+    "description": "Button to view all income in History screen."
+  },
+  "home_cta_view_all_expenses": "View all expenses in History",
+  "@home_cta_view_all_expenses": {
+    "description": "Button to view all expenses in History screen."
+  },
+  "home_cta_view_all_transactions": "View all transactions in History",
+  "@home_cta_view_all_transactions": {
+    "description": "Button to view all transactions in History screen."
+  },
+  "home_prompt_active_snackbar": "Auto-tracking is active! Bank & UPI SMS will log automatically.",
+  "@home_prompt_active_snackbar": {
+    "description": "Snackbar message confirming auto-tracking has been activated."
+  },
+  "home_prompt_title": "Turn On Auto-Tracking?",
+  "@home_prompt_title": {
+    "description": "Title of the auto-tracking permission prompt sheet."
+  },
+  "home_prompt_desc": "Buddy can automatically track your expenses by securely reading bank & UPI notifications so you never have to log them manually.",
+  "@home_prompt_desc": {
+    "description": "Description explaining auto-tracking functionality."
+  },
+  "home_prompt_f1_title": "Instant & Hands-Free",
+  "@home_prompt_f1_title": {
+    "description": "Feature 1 title in auto-tracking prompt."
+  },
+  "home_prompt_f1_desc": "Auto-logs expenses from GPay, PhonePe, Paytm & SMS",
+  "@home_prompt_f1_desc": {
+    "description": "Feature 1 description in auto-tracking prompt."
+  },
+  "home_prompt_f2_title": "100% Private & On-Device",
+  "@home_prompt_f2_title": {
+    "description": "Feature 2 title in auto-tracking prompt."
+  },
+  "home_prompt_f2_desc": "Notifications are read locally. No SMS data ever leaves your device",
+  "@home_prompt_f2_desc": {
+    "description": "Feature 2 description in auto-tracking prompt."
+  },
+  "home_prompt_f3_title": "Full Control Anytime",
+  "@home_prompt_f3_title": {
+    "description": "Feature 3 title in auto-tracking prompt."
+  },
+  "home_prompt_f3_desc": "Pause or turn it off whenever you want in Settings",
+  "@home_prompt_f3_desc": {
+    "description": "Feature 3 description in auto-tracking prompt."
+  },
+  "home_prompt_enable_snackbar": "Enable \"Buddy\" in Notification Access settings to start auto-tracking!",
+  "@home_prompt_enable_snackbar": {
+    "description": "Snackbar directing user to enable notification access for Buddy."
+  },
+  "home_prompt_btn_turn_on": "Turn On Auto-Tracking",
+  "@home_prompt_btn_turn_on": {
+    "description": "Primary action button to turn on auto-tracking."
+  },
+  "home_prompt_btn_maybe_later": "Maybe Later",
+  "@home_prompt_btn_maybe_later": {
+    "description": "Secondary action button to dismiss auto-tracking prompt."
   }
 }
