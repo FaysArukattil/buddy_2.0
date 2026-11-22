@@ -45,5 +45,6 @@
 | 37 | Non-blocking `initializeDateFormatting` post-frame | Initializing date formatting data for supported locales runs via `WidgetsBinding.instance.addPostFrameCallback` so that initial frame rendering is never delayed. |
 | 38 | `CsvService` RFC-4180 export with UTF-8 BOM & formula injection guard | Pure `CsvService.buildCsv` uses `package:csv` with UTF-8 BOM (`\uFEFF`), CRLF (`\r\n`) endings on every row, and sanitizes leading `=, +, -, @` characters to protect against spreadsheet formula execution (CWE-1236). |
 | 39 | Export CSV Date-Range Selector in Settings → Data | Accessible in Settings → Data with 3 filter options: All time, This month, and Custom date range. Handled with localized feedback and zero throwing on empty data. |
+| 40 | CSV Import Parsing Core: 20k Safety Limit & Formula Guard Inversion | Enforce strict 20,000 row safety limit throwing `CsvRowLimitExceededException` to protect client memory and Firestore batch limits. Invert formula injection defense on Buddy-format imports by stripping leading `'` ONLY if immediately followed by `=`, `+`, `-`, or `@`. Money Lover format rules and fixtures treated as preliminary assumptions until real user export sample is provided. |
 
 *(More decisions will be added as tasks progress)*

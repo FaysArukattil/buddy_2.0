@@ -1,0 +1,405 @@
+// test/csv/csv_import_test.dart
+import 'dart:convert';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:buddy/models/transaction.dart';
+import 'package:buddy/services/csv_service.dart';
+import 'package:buddy/services/csv_import/csv_models.dart';
+import 'package:buddy/services/csv_import/csv_reader.dart';
+import 'package:buddy/services/csv_import/date_parser.dart';
+import 'package:buddy/services/csv_import/amount_parser.dart';
+import 'package:buddy/services/csv_import/row_mapper.dart';
+import 'package:buddy/services/csv_import/import_service.dart';
+
+void main() {
+  group('Stage B1: Formula Injection Reversal', () {
+    test('unescapeFormulaPrefix strips leading quote ONLY when followed by =, +, -, @', () {
+      expect(RowMapper.unescapeFormulaPrefix("'=SUM(A1:B10)"), '=SUM(A1:B10)');
+      expect(RowMapper.unescapeFormulaPrefix("'+1234567890"), '+1234567890');
+      expect(RowMapper.unescapeFormulaPrefix("'-50.00 discount"), '-50.00 discount');
+      expect(RowMapper.unescapeFormulaPrefix("'@channel announcement"), '@channel announcement');
+
+      // These must NOT be modified
+      expect(RowMapper.unescapeFormulaPrefix("'Twas the night"), "'Twas the night");
+      expect(RowMapper.unescapeFormulaPrefix("'90s music"), "'90s music");
+      expect(RowMapper.unescapeFormulaPrefix("'hello"), "'hello");
+      expect(RowMapper.unescapeFormulaPrefix("''double quote"), "''double quote");
+      expect(RowMapper.unescapeFormulaPrefix("normal text"), "normal text");
+      expect(RowMapper.unescapeFormulaPrefix(""), "");
+      expect(RowMapper.unescapeFormulaPrefix("'"), "'");
+    });
+  });
+
+  group('Stage B1: 20,000-Row Safety Limit', () {
+    test('Throws CsvRowLimitExceededException when file exceeds 20,000 data rows', () {
+      final buffer = StringBuffer('Date,Amount,Category\n');
+      for (int i = 0; i < 20001; i++) {
+        buffer.writeln('2026-11-22,10.00,Food & Dining');
+      }
+
+      expect(
+        () => CsvReader.parseString(buffer.toString()),
+        throwsA(isA<CsvRowLimitExceededException>().having(
+          (e) => e.rowCount,
+          'rowCount',
+          20001,
+        )),
+      );
+    });
+
+    test('Passes when data rows are within safe limit', () {
+      final buffer = StringBuffer('Date,Amount,Category\n');
+      for (int i = 0; i < 50; i++) {
+        buffer.writeln('2026-11-22,10.00,Food & Dining');
+      }
+
+      final rows = CsvReader.parseString(buffer.toString());
+      expect(rows.length, 51); // 1 header + 50 data rows
+    });
+  });
+
+  group('Stage B1: Round-Trip Export and Import', () {
+    test('Exporting and then importing transactions yields identical records', () {
+      final originalTransactions = [
+        TransactionModel(
+          id: 'tx_1',
+          amount: 45.50,
+          type: 'expense',
+          date: DateTime(2026, 11, 22, 14, 30),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          note: 'Dinner with friends, pizza',
+          autoDetected: false,
+          notificationSource: 'manual',
+        ),
+        TransactionModel(
+          id: 'tx_2',
+          amount: 3500.00,
+          type: 'income',
+          date: DateTime(2026, 11, 22, 10, 15),
+          category: 'Salary',
+          icon: 0xe237,
+          note: 'Monthly Paycheck',
+          autoDetected: true,
+          notificationSource: 'com.bank.app',
+        ),
+        TransactionModel(
+          id: 'tx_3',
+          amount: 120.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 22, 9, 0),
+          category: 'Groceries',
+          icon: 0xe237,
+          note: 'Apples, oranges, and "fresh milk"\nSecond line note',
+          autoDetected: false,
+        ),
+        TransactionModel(
+          id: 'tx_4',
+          amount: 85.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 21, 18, 0),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          note: 'عشاء مع العائلة في دبي',
+          autoDetected: false,
+        ),
+        TransactionModel(
+          id: 'tx_5',
+          amount: 50.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 20, 12, 0),
+          category: 'Shopping',
+          icon: 0xe237,
+          note: '=SUM(A1:A10)', // Starts with formula character
+          autoDetected: false,
+        ),
+        TransactionModel(
+          id: 'tx_6',
+          amount: 15.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 20, 12, 5),
+          category: 'Transport',
+          icon: 0xe237,
+          note: '+1234567890', // Starts with +
+          autoDetected: false,
+        ),
+        TransactionModel(
+          id: 'tx_7',
+          amount: 25.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 20, 12, 10),
+          category: 'Other',
+          icon: 0xe237,
+          note: '-50 discount', // Starts with -
+          autoDetected: false,
+        ),
+        TransactionModel(
+          id: 'tx_8',
+          amount: 30.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 20, 12, 15),
+          category: 'Other',
+          icon: 0xe237,
+          note: '@channel promo', // Starts with @
+          autoDetected: false,
+        ),
+        TransactionModel(
+          id: 'tx_9',
+          amount: 10.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 20, 13, 0),
+          category: 'Other',
+          icon: 0xe237,
+          note: "'Twas a good day", // Starts with apostrophe
+          autoDetected: false,
+        ),
+      ];
+
+      // 1. Export
+      final exportedCsv = CsvService.buildCsv(originalTransactions);
+      expect(exportedCsv.startsWith('\uFEFF'), isTrue);
+
+      // 2. Import
+      final preview = CsvImportService.processString(exportedCsv);
+
+      expect(preview.format, ImportFormat.buddy);
+      expect(preview.delimiter, ',');
+      expect(preview.validRowsCount, originalTransactions.length);
+      expect(preview.errorRowsCount, 0);
+
+      // 3. Verify all fields match exactly
+      for (int i = 0; i < originalTransactions.length; i++) {
+        final orig = originalTransactions[i];
+        final imported = preview.rows[i];
+
+        expect(imported.isValid, isTrue);
+        expect(imported.amount, orig.amount);
+        expect(imported.type, orig.type);
+        expect(imported.category, orig.category);
+        expect(imported.note, orig.note);
+        expect(imported.date?.year, orig.date.year);
+        expect(imported.date?.month, orig.date.month);
+        expect(imported.date?.day, orig.date.day);
+        expect(imported.date?.hour, orig.date.hour);
+        expect(imported.date?.minute, orig.date.minute);
+      }
+    });
+  });
+
+  group('Stage B1: Encoding and Delimiter Detection', () {
+    test('Decodes UTF-8 with BOM and without BOM', () {
+      final text = 'Date,Amount\n2026-11-22,50';
+      final utf8Bom = [0xEF, 0xBB, 0xBF, ...utf8.encode(text)];
+      final utf8Plain = utf8.encode(text);
+
+      expect(CsvReader.decodeBytes(utf8Bom), text);
+      expect(CsvReader.decodeBytes(utf8Plain), text);
+    });
+
+    test('Decodes UTF-16 LE with BOM', () {
+      final text = 'Date,Amount';
+      final units = text.codeUnits;
+      final bytes = <int>[0xFF, 0xFE];
+      for (final u in units) {
+        bytes.add(u & 0xFF);
+        bytes.add((u >> 8) & 0xFF);
+      }
+      expect(CsvReader.decodeBytes(bytes), text);
+    });
+
+    test('Detects comma, semicolon, tab, and pipe delimiters correctly', () {
+      expect(CsvReader.detectDelimiter('Date,Time,Amount\n2026-11-22,12:00,50'), ',');
+      expect(CsvReader.detectDelimiter('Date;Time;Amount\n2026-11-22;12:00;50'), ';');
+      expect(CsvReader.detectDelimiter('Date\tTime\tAmount\n2026-11-22\t12:00\t50'), '\t');
+      expect(CsvReader.detectDelimiter('Date|Time|Amount\n2026-11-22|12:00|50'), '|');
+    });
+  });
+
+  group('Stage B1: Date & Time Parsing and Ambiguity Resolution', () {
+    test('Ambiguity resolution discovers dayFirst when day > 12', () {
+      final samples = ['05/06/2026', '25/03/2026', '10/01/2026'];
+      expect(CsvDateParser.resolveAmbiguity(samples), DateFormatPreference.dayFirst);
+    });
+
+    test('Ambiguity resolution discovers monthFirst when month > 12', () {
+      final samples = ['05/06/2026', '03/25/2026', '10/01/2026'];
+      expect(CsvDateParser.resolveAmbiguity(samples), DateFormatPreference.monthFirst);
+    });
+
+    test('Parses Excel numeric serial date (e.g. 45252 = Nov 22, 2023)', () {
+      final parsed = CsvDateParser.parse(rawDate: '45252');
+      expect(parsed, isNotNull);
+      expect(parsed?.year, 2023);
+      expect(parsed?.month, 11);
+      expect(parsed?.day, 22);
+    });
+
+    test('Parses ISO-8601 with time and timezone', () {
+      final parsed = CsvDateParser.parse(rawDate: '2026-11-22T14:30:00Z');
+      expect(parsed, isNotNull);
+      expect(parsed?.year, 2026);
+      expect(parsed?.month, 11);
+      expect(parsed?.day, 22);
+      expect(parsed?.hour, 14);
+      expect(parsed?.minute, 30);
+    });
+  });
+
+  group('Stage B1: Amount Parsing', () {
+    test('Parses European comma decimal numbers (1.234,56)', () {
+      final res = CsvAmountParser.parse('1.234,56');
+      expect(res.isValid, isTrue);
+      expect(res.value, 1234.56);
+      expect(res.isNegative, isFalse);
+    });
+
+    test('Parses parentheses negative amounts ((50.00) -> 50.00 with isNegative=true)', () {
+      final res = CsvAmountParser.parse('(50.00)');
+      expect(res.isValid, isTrue);
+      expect(res.value, 50.00);
+      expect(res.isNegative, isTrue);
+    });
+
+    test('Parses Arabic-Indic numerals and decimal separator', () {
+      // ١٢٥٠٫٥٠ = 1250.50
+      final res = CsvAmountParser.parse('١٢٥٠٫٥٠');
+      expect(res.isValid, isTrue);
+      expect(res.value, 1250.50);
+    });
+
+    test('Strips currency symbols like AED, SAR, \$, €, £, ₹', () {
+      expect(CsvAmountParser.parse('AED 250.00').value, 250.00);
+      expect(CsvAmountParser.parse('SAR 100.50').value, 100.50);
+      expect(CsvAmountParser.parse('\$45.00').value, 45.00);
+      expect(CsvAmountParser.parse('€120,00').value, 120.00);
+      expect(CsvAmountParser.parse('₹1,500.00').value, 1500.00);
+    });
+
+    test('Rejects non-numeric strings', () {
+      expect(CsvAmountParser.parse('N/A').isValid, isFalse);
+      expect(CsvAmountParser.parse('').isValid, isFalse);
+      expect(CsvAmountParser.parse('---').isValid, isFalse);
+    });
+  });
+
+  group('Stage B1: Edge Cases (2B.8)', () {
+    test('Empty file produces 0 rows without crashing', () {
+      final preview = CsvImportService.processString('');
+      expect(preview.totalRows, 0);
+      expect(preview.validRowsCount, 0);
+    });
+
+    test('Header-only file produces 0 rows without crashing', () {
+      final preview = CsvImportService.processString('Date,Amount,Category\n');
+      expect(preview.totalRows, 0);
+      expect(preview.validRowsCount, 0);
+    });
+
+    test('Future dates are flagged with isFutureDate = true', () {
+      final futureDate = DateTime.now().add(const Duration(days: 30));
+      final dateStr = '${futureDate.year}-${futureDate.month.toString().padLeft(2, '0')}-${futureDate.day.toString().padLeft(2, '0')}';
+      final csv = 'Date,Amount,Category\n$dateStr,100,Other\n';
+
+      final preview = CsvImportService.processString(csv);
+      expect(preview.rows.first.isFutureDate, isTrue);
+      expect(preview.rows.first.isValid, isTrue);
+    });
+
+    test('Huge notes over 500 characters are safely truncated to 500', () {
+      final longNote = 'A' * 600;
+      final csv = 'Date,Amount,Category,Note\n2026-11-22,10,Other,"$longNote"\n';
+
+      final preview = CsvImportService.processString(csv);
+      expect(preview.rows.first.note?.length, 500);
+    });
+
+    test('Multi-wallet files detect wallets and flag hasMultipleWallets', () {
+      final csv = '''Date,Category,Amount,Wallet
+22/11/2026,Food & Dining,50.00,Cash
+21/11/2026,Transport,20.00,Credit Card
+''';
+      final preview = CsvImportService.processString(csv);
+      expect(preview.hasMultipleWallets, isTrue);
+      expect(preview.detectedWallets, containsAll(['Cash', 'Credit Card']));
+    });
+
+    test('Transfers between wallets are skipped from valid count', () {
+      final csv = '''Date,Category,Amount,Note
+22/11/2026,Food & Dining,50.00,Lunch
+21/11/2026,Transfer,500.00,Transfer to Savings
+''';
+      final preview = CsvImportService.processString(csv);
+      expect(preview.totalRows, 2);
+      expect(preview.transfersSkippedCount, 1);
+      expect(preview.validRowsCount, 1);
+      expect(preview.rows[1].isTransfer, isTrue);
+    });
+
+    test('Debts/loans are mapped to Borrowing or Lending', () {
+      final csv = '''Date,Category,Amount,Type
+22/11/2026,Loan,1000.00,expense
+21/11/2026,Debt Collection,500.00,income
+''';
+      final preview = CsvImportService.processString(csv);
+      expect(preview.rows[0].category, 'Lending');
+      expect(preview.rows[0].isDebt, isTrue);
+      expect(preview.rows[1].category, 'Borrowing');
+      expect(preview.rows[1].isDebt, isTrue);
+    });
+
+    test('Deduplication skips both intra-file duplicates and existing transactions', () {
+      final existing = [
+        TransactionModel(
+          amount: 50.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 22, 12, 0),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          note: 'Pizza',
+        ),
+      ];
+
+      final csv = '''Date,Time,Type,Category,Amount,Note
+2026-11-22,12:00,expense,Food & Dining,50.00,Pizza
+2026-11-22,12:00,expense,Food & Dining,50.00,Pizza
+2026-11-22,14:00,expense,Transport,15.00,Taxi
+''';
+
+      final preview = CsvImportService.processString(
+        csv,
+        existingTransactions: existing,
+      );
+
+      // Row 1 matches existing transaction -> duplicate
+      // Row 2 matches row 1 intra-file -> duplicate
+      // Row 3 is new
+      expect(preview.rows[0].isDuplicate, isTrue);
+      expect(preview.rows[1].isDuplicate, isTrue);
+      expect(preview.rows[2].isDuplicate, isFalse);
+      expect(preview.duplicateRowsCount, 2);
+      expect(preview.validRowsCount, 1);
+    });
+  });
+
+  group('Stage B1: Money Lover Fixture (Assumption-labeled)', () {
+    test('Parses Money Lover assumption fixture correctly', () {
+      final csv = '''# NOTE: THIS IS AN ASSUMPTION SAMPLE PENDING REAL USER EXPORT.
+Date,Category,Amount,Note,Wallet,Currency
+22/11/2026,Food & Beverage,150.00,Dinner at Italian Place,Cash,USD
+21/11/2026,Transportation,25.50,Uber ride to airport,Credit Card,USD
+20/11/2026,Salary,5000.00,Monthly salary,Bank Account,USD
+19/11/2026,Transfer,1000.00,Transfer from Bank to Cash,Bank Account,USD
+''';
+
+      final preview = CsvImportService.processString(csv);
+      expect(preview.format, ImportFormat.moneyLover);
+      expect(preview.hasMultipleWallets, isTrue);
+      expect(preview.transfersSkippedCount, 1);
+      // Food & Beverage mapped to Food & Dining
+      expect(preview.rows[0].category, 'Food & Dining');
+      // Transportation mapped to Transport
+      expect(preview.rows[1].category, 'Transport');
+      // Salary mapped to Salary
+      expect(preview.rows[2].category, 'Salary');
+    });
+  });
+}

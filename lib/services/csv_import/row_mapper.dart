@@ -1,0 +1,134 @@
+// lib/services/csv_import/row_mapper.dart
+import 'csv_models.dart';
+import 'date_parser.dart';
+import 'amount_parser.dart';
+import 'type_resolver.dart';
+import 'category_mapper.dart';
+
+/// Maps raw CSV row values into an [ImportRow] model with error collection and sanity checks.
+class RowMapper {
+  static const int maxNoteLength = 500;
+
+  RowMapper._();
+
+  /// Maps a single CSV [row] using the detected [formatResult] column mapping.
+  static ImportRow mapRow({
+    required List<dynamic> row,
+    required int rawRowIndex,
+    required FormatDetectionResult formatResult,
+    DateFormatPreference datePreference = DateFormatPreference.auto,
+    Map<String, String>? customCategoryMappings,
+  }) {
+    final errors = <String>[];
+    final colMap = formatResult.columnMap;
+
+    // Helper to safely get cell string
+    String getCell(String key) {
+      final idx = colMap[key];
+      if (idx == null || idx >= row.length) return '';
+      return row[idx]?.toString().trim() ?? '';
+    }
+
+    final rawDateStr = getCell('date');
+    final rawTimeStr = getCell('time');
+    final rawAmountStr = getCell('amount');
+    final rawTypeStr = getCell('type');
+    final rawCategoryStr = getCell('category');
+    var rawNoteStr = getCell('note');
+    final rawSourceStr = getCell('source');
+    final rawWalletStr = getCell('wallet');
+
+    // 1. Formula injection reversal (strip leading ' only if followed by =, +, -, @)
+    if (formatResult.format == ImportFormat.buddy || rawNoteStr.startsWith("'")) {
+      rawNoteStr = unescapeFormulaPrefix(rawNoteStr);
+    }
+    final cleanCategoryStr = unescapeFormulaPrefix(rawCategoryStr);
+
+    // 2. Note length truncation (max 500 chars) and newline normalization
+    String? note;
+    if (rawNoteStr.isNotEmpty) {
+      // Normalize CRLF in notes to standard \n
+      var cleanNote = rawNoteStr.replaceAll('\r\n', '\n');
+      note = cleanNote.length > maxNoteLength
+          ? cleanNote.substring(0, maxNoteLength)
+          : cleanNote;
+    }
+
+    // 3. Amount parsing
+    final parsedAmount = CsvAmountParser.parse(rawAmountStr);
+    double? amount;
+    if (!parsedAmount.isValid) {
+      errors.add('Invalid or missing amount: "$rawAmountStr"');
+    } else {
+      amount = parsedAmount.value;
+      if (amount == 0.0) {
+        errors.add('Amount is zero');
+      }
+    }
+
+    // 4. Date & Time parsing
+    final parsedDate = CsvDateParser.parse(
+      rawDate: rawDateStr,
+      rawTime: rawTimeStr,
+      preference: datePreference,
+    );
+    DateTime? date;
+    bool isFuture = false;
+    if (parsedDate == null) {
+      errors.add('Invalid or unparseable date: "$rawDateStr"');
+    } else {
+      date = parsedDate;
+      final tomorrow = DateTime.now().add(const Duration(days: 1));
+      if (date.isAfter(tomorrow)) {
+        isFuture = true;
+      }
+    }
+
+    // 5. Category mapping
+    final initialCategory = cleanCategoryStr.isNotEmpty ? cleanCategoryStr : 'Other';
+    final userMappedCategory = customCategoryMappings?[initialCategory];
+
+    final mappingResult = CategoryMapper.map(
+      userMappedCategory ?? initialCategory,
+      type: rawTypeStr,
+    );
+    final category = mappingResult.mappedCategory;
+
+    // 6. Type resolution
+    final type = TypeResolver.resolve(
+      explicitType: rawTypeStr,
+      categoryName: category,
+      isAmountNegative: parsedAmount.isNegative,
+    );
+
+    return ImportRow(
+      rawRowIndex: rawRowIndex,
+      date: date,
+      amount: amount,
+      type: type,
+      category: category,
+      note: note,
+      source: rawSourceStr.isNotEmpty ? rawSourceStr : null,
+      wallet: rawWalletStr.isNotEmpty ? rawWalletStr : null,
+      isTransfer: mappingResult.isTransfer,
+      isDebt: mappingResult.isDebt,
+      isFutureDate: isFuture,
+      errors: errors,
+    );
+  }
+
+  /// Strips leading single quote `'` ONLY when immediately followed by `=`, `+`, `-`, or `@`.
+  /// All other leading apostrophes (e.g. `'Twas`, `'90s`) remain unchanged.
+  static String unescapeFormulaPrefix(String text) {
+    if (text.length >= 2 && text.startsWith("'")) {
+      final secondChar = text[1];
+      if (secondChar == '=' ||
+          secondChar == '+' ||
+          secondChar == '-' ||
+          secondChar == '@') {
+        return text.substring(1);
+      }
+    }
+    return text;
+  }
+}

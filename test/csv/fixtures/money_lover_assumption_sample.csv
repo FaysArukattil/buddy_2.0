@@ -1,0 +1,8 @@
+# NOTE: THIS IS AN ASSUMPTION SAMPLE PENDING REAL USER EXPORT.
+# Column names, date format, and category representations are based on typical Money Lover CSV exports.
+Date,Category,Amount,Note,Wallet,Currency
+22/11/2026,Food & Beverage,150.00,Dinner at Italian Place,Cash,USD
+21/11/2026,Transportation,25.50,Uber ride to airport,Credit Card,USD
+20/11/2026,Salary,5000.00,Monthly salary,Bank Account,USD
+19/11/2026,Transfer,1000.00,Transfer from Bank to Cash,Bank Account,USD
+18/11/2026,Debt Collection,200.00,Repaid by John,Cash,USD

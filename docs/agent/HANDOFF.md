@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T19:55:00+05:30  
-**Status:** Phase 2A (CSV Export) COMPLETE ✅ — Awaiting user review/approval before starting Phase 2B (CSV Import)  
+**Last updated:** 2026-11-22T20:05:00+05:30  
+**Status:** Phase 2B, Stage B1 (Parsing Core) COMPLETE ✅ — Awaiting user review/approval before starting Stage B2 (Preview UI)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,21 +9,63 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 2A COMPLETE.** Review Phase 2A summary below and approve to begin Phase 2B (CSV Import).
+**PHASE 2B - STAGE B1 COMPLETE.** Review Stage B1 summary below and approve to begin Stage B2 (Preview UI).
 
 User decisions confirmed:
-1. **Money Lover sample file**: User is requesting real export; build header-driven, tolerant detector and label fixtures as assumptions until real export is provided.
+1. **Money Lover sample file**: User is requesting real export; built header-driven, tolerant detector and labeled fixtures as ASSUMPTIONS. Mapper will be finalized when real export is provided.
 2. **Languages**: Confirmed for this release: English (default), Arabic (RTL), Hindi, Malayalam.
 3. **Arabic PDF (Phase 5.7)**: Try Option A (pre-shaping) first with real sample test. If shaping fails, fall back to Option B.
-4. **Phase 2B rules confirmed**:
-   - Preview screen before any writes.
-   - Duplicate detection, `importBatchId` and "Undo last import" mandatory.
-   - 20,000 row safety limit.
-   - Test against mock / in-memory fixtures only, never production Firestore.
+4. **Phase 2B stages**:
+   - **Stage B1 (DONE)**: Parsing core (pure Dart, NO Firestore, NO UI, 20k row limit, formula guard inversion).
+   - **Stage B2 (NEXT)**: Preview UI (still NO writes, format/delimiter/date selectors, summary chips, first 20 rows, errors list, category mapper, disabled import button).
+   - **Stage B3**: Commit + Undo (writes data in batches ≤ 400 docs, `importBatchId`, SnackBar & Settings undo).
 
 ---
 
-## Phase 2A Completion Summary (CSV Export)
+## Stage B1 Completion Summary (CSV Import Parsing Core)
+
+### Verified vs Assumption Breakdown
+- **VERIFIED:**
+  - `csv` and `file_picker` package additions. Android Gradle unit tests pass (53/53 passed, 318 tasks).
+  - Buddy export/import round-trip: Exact transaction recovery, Arabic/Unicode text preservation, multiline quoted notes preservation.
+  - Formula injection inversion: Leading `'` stripped ONLY when followed by `=`, `+`, `-`, `@`. Ordinary leading apostrophes (`'hello`) preserved intact.
+  - Row safety limit: Files with > 20,000 data rows throw `CsvRowLimitExceededException` with typed count.
+  - Encoding detection: UTF-8 with BOM, UTF-8 standard, UTF-16 LE/BE, Latin-1 fallback.
+  - Delimiter detection: `,`, `;`, `\t`, `|`.
+  - Date parsing: `yyyy-MM-dd`, `dd/MM/yyyy`, `MM/dd/yyyy`, `d MMM yyyy`, ISO-8601, Excel serial integers, full-file ambiguity scanning (day > 12).
+  - Amount parsing: Standard (`1234.56`), European (`1.234,56` / `1 234,56`), Arabic-Indic digits (`١٢٣٤٫٥٦`), Arabic comma separators, parentheses negatives `(50.00)`, currency prefixes/suffixes.
+  - Intra-file and cross-Firestore deduplication matching `TransactionModel.deduplicate` (timestamp within ±60s + exact amount + same type).
+  - Note truncation: Long notes clamped at 500 characters.
+  - Future dates flagged with warning.
+  - Transfers skipped (or flagged) as Buddy has no multi-wallet support. Debt/loan flagged as requiring manual debt recording.
+- **ASSUMPTION (Pending Real Export):**
+  - Money Lover format column layout (`Note,Type,Category,Amount,Date`) and category names are based on public export schemas.
+  - Fixture file `test/csv/fixtures/money_lover_assumption_sample.csv` is explicitly marked `# NOTE: ASSUMPTION`.
+  - Finalization of Money Lover mapper is paused pending real user export.
+
+### Files Touched / Created in Stage B1
+| File | Action | Description |
+|------|--------|-------------|
+| `pubspec.yaml` | Modified | Added `file_picker: ^13.4.1` |
+| `pubspec.lock` | Modified | Resolved dependencies |
+| `lib/services/csv_import/csv_models.dart` | Created | `ImportFormat`, `ImportRow`, `ImportPreviewData`, `CsvRowLimitExceededException` |
+| `lib/services/csv_import/csv_reader.dart` | Created | Encoding/delimiter detection, comment stripping, 20k limit guard, async isolate parser |
+| `lib/services/csv_import/format_detector.dart` | Created | Format detector (Buddy, Money Lover assumption candidate, Generic) |
+| `lib/services/csv_import/date_parser.dart` | Created | Multi-format date parsing and ambiguity scanning |
+| `lib/services/csv_import/amount_parser.dart` | Created | Multi-locale amount parser (European, Arabic-Indic, negatives) |
+| `lib/services/csv_import/type_resolver.dart` | Created | Type inference (explicit type, category hint, sign fallback) |
+| `lib/services/csv_import/category_mapper.dart` | Created | Canonical category mapping and transfer/debt warning detection |
+| `lib/services/csv_import/row_mapper.dart` | Created | Row mapper with formula inversion, 500-char note truncation, future date flags |
+| `lib/services/csv_import/import_service.dart` | Created | Orchestrator `CsvImportService.processString/processBytes` with dedup against existing transactions |
+| `test/csv/fixtures/buddy_export_sample.csv` | Created | Buddy CSV test fixture with Arabic notes and formula injection |
+| `test/csv/fixtures/money_lover_assumption_sample.csv` | Created | Money Lover CSV test fixture (marked assumption) |
+| `test/csv/fixtures/generic_semicolon_european.csv` | Created | Semicolon-delimited European CSV test fixture |
+| `test/csv/csv_import_test.dart` | Created | 25 comprehensive unit tests for parsing core |
+
+### Test Results (Stage B1)
+- `flutter analyze` → **0 issues found** ✅
+- `flutter test` → **349 / 349 tests passed** (301 baseline + 16 locale + 7 export + 25 import tests) ✅
+- `./gradlew :app:testDebugUnitTest` → **100% passed** (53/53 unit tests, 318 tasks) ✅
 
 ### Features Implemented
 1. **Pure `CsvService.buildCsv(List<TransactionModel>)`**:

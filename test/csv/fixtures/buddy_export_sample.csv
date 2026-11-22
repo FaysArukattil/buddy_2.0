@@ -1,0 +1,11 @@
+Date,Time,Type,Category,Amount,Note,Source
+2026-11-22,14:30,expense,Food & Dining,45.50,"Dinner with friends, pizza",manual
+2026-11-22,10:15,income,Salary,3500.00,Monthly Paycheck,auto
+2026-11-22,09:00,expense,Groceries,120.00,"Apples, oranges, and ""fresh milk""
+Second line comment",manual
+2026-11-21,18:00,expense,Food & Dining,85.00,عشاء مع العائلة في دبي,manual
+2026-11-20,12:00,expense,Shopping,50.00,'=SUM(A1:A10),manual
+2026-11-20,12:05,expense,Transport,15.00,'+1234567890,manual
+2026-11-20,12:10,expense,Other,25.00,'-50 discount,manual
+2026-11-20,12:15,expense,Other,30.00,'@channel promo,manual
+2026-11-20,13:00,expense,Other,10.00,'Twas a good day,manual
