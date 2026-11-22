@@ -701,6 +701,714 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Large imports may consume significant daily Firebase quota'**
   String get csv_import_quota_warning;
+
+  /// Skip button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get common_skip;
+
+  /// Continue button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get common_continue;
+
+  /// Relative time: now.
+  ///
+  /// In en, this message translates to:
+  /// **'now'**
+  String get common_now;
+
+  /// Relative time: just now.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get common_just_now;
+
+  /// Dismissive action: Not now.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get common_not_now;
+
+  /// Question asking if user already has an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?  '**
+  String get auth_already_have_account;
+
+  /// Sign in action button or link.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get auth_sign_in;
+
+  /// Headline on onboarding language step.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get onboarding_step0_headline;
+
+  /// Body description on onboarding language step.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this anytime in Settings.'**
+  String get onboarding_step0_body;
+
+  /// Headline on onboarding country selection step.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you based?\nChoose your currency.'**
+  String get onboarding_step1_headline;
+
+  /// Body description on onboarding country step.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-tracking and money symbols will be tuned specifically for your country.'**
+  String get onboarding_step1_body;
+
+  /// Headline on onboarding autolog step.
+  ///
+  /// In en, this message translates to:
+  /// **'Your spending\nlogs itself.'**
+  String get onboarding_step2_headline;
+
+  /// Body description on onboarding autolog step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with any bank or wallet as usual. Buddy spots the payment alert and logs it for you.'**
+  String get onboarding_step2_body;
+
+  /// Headline on onboarding privacy step.
+  ///
+  /// In en, this message translates to:
+  /// **'We never read\nyour OTPs.'**
+  String get onboarding_step3_headline;
+
+  /// Body description on onboarding privacy step.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are filtered on your phone. Bank OTPs and personal chats are ignored.'**
+  String get onboarding_step3_body;
+
+  /// Headline on onboarding final pro features step.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pro tool.\n{symbol}0 forever.'**
+  String onboarding_step4_headline(String symbol);
+
+  /// Body description on onboarding final pro features step.
+  ///
+  /// In en, this message translates to:
+  /// **'Heatmaps, category insights and friend-debt tracking are unlocked from day one.'**
+  String get onboarding_step4_body;
+
+  /// CTA button on final onboarding step.
+  ///
+  /// In en, this message translates to:
+  /// **'Start tracking free'**
+  String get onboarding_step4_cta;
+
+  /// Trust footer text in onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever. No ads. Private by design.'**
+  String get onboarding_footer_free_forever;
+
+  /// Title on notification permission primer modal.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notification access'**
+  String get onboarding_permission_title;
+
+  /// Body description explaining why notification access is needed.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy reads bank and UPI payment alerts on your phone to log expenses for you. OTPs and personal chats are ignored, and you can turn it off anytime in Settings.'**
+  String get onboarding_permission_body;
+
+  /// Action button on permission primer modal.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow & continue'**
+  String get onboarding_permission_allow;
+
+  /// Header tag on autolog simulation alert card.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank alert'**
+  String get onboarding_stage_bank_alert;
+
+  /// Sample transaction description in autolog illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} to {merchant} via {channel}'**
+  String onboarding_sample_paid(String amount, String merchant, String channel);
+
+  /// Status badge when transaction is autologged.
+  ///
+  /// In en, this message translates to:
+  /// **'Categorized and logged'**
+  String get onboarding_categorized_and_logged;
+
+  /// Status badge while autolog engine reads alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the alert…'**
+  String get onboarding_reading_alert;
+
+  /// Title in privacy shield illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device filter active'**
+  String get onboarding_filter_active_title;
+
+  /// Subtitle in privacy shield illustration.
+  ///
+  /// In en, this message translates to:
+  /// **'Only payment alerts are used. Nothing else.'**
+  String get onboarding_filter_active_subtitle;
+
+  /// Sample OTP alert title in privacy filter simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your login OTP is 482910'**
+  String get onboarding_sample_otp_title;
+
+  /// Sample OTP subtitle in privacy filter simulation.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP and password SMS'**
+  String get onboarding_sample_otp_sub;
+
+  /// Badge indicating an alert was ignored for privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'IGNORED'**
+  String get onboarding_badge_ignored;
+
+  /// Sample personal chat alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey, are we meeting for lunch?'**
+  String get onboarding_sample_chat_title;
+
+  /// Sample personal chat alert subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal chat'**
+  String get onboarding_sample_chat_sub;
+
+  /// Sample bank alert subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified bank transaction alert'**
+  String get onboarding_sample_bank_sub;
+
+  /// Badge indicating an alert was parsed and logged.
+  ///
+  /// In en, this message translates to:
+  /// **'LOGGED'**
+  String get onboarding_badge_logged;
+
+  /// Heatmaps tab title in pro hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Heatmaps'**
+  String get onboarding_tab_heatmaps;
+
+  /// Borrow & Lend tab title in pro hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow & Lend'**
+  String get onboarding_tab_borrow_lend;
+
+  /// Categories tab title in pro hub.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get onboarding_tab_categories;
+
+  /// Heatmap card title with month placeholder.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} spend heatmap'**
+  String onboarding_heatmap_title(String month);
+
+  /// Daily average label in heatmap preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily avg'**
+  String get onboarding_heatmap_daily_avg;
+
+  /// Peak spending date label in heatmap preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak ({monthShort} 5)'**
+  String onboarding_heatmap_peak(String monthShort);
+
+  /// Title in debt card preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow & Lend Tracker'**
+  String get onboarding_debt_tracker_title;
+
+  /// Subtitle on sample debt tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent • Dinner bill split'**
+  String get onboarding_sample_debt_sub;
+
+  /// Due date badge on sample debt tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in 3 days'**
+  String get onboarding_sample_debt_due;
+
+  /// 1-tap settle button label on sample debt tile.
+  ///
+  /// In en, this message translates to:
+  /// **'1-Tap Settle'**
+  String get onboarding_sample_debt_settle;
+
+  /// Title in category preview card.
+  ///
+  /// In en, this message translates to:
+  /// **'Top Spending Categories'**
+  String get onboarding_top_categories_title;
+
+  /// Total amount in categories preview.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol}{amount} total'**
+  String onboarding_categories_total(String symbol, String amount);
+
+  /// Category percentage and transaction count summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of total • {count} transactions'**
+  String onboarding_category_pct_summary(int pct, int count);
+
+  /// Free zero pill badge in onboarding.
+  ///
+  /// In en, this message translates to:
+  /// **'{symbol}0 / forever'**
+  String onboarding_zero_forever(String symbol);
+
+  /// Zero pill value proposition header.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscriptions. No ads.'**
+  String get onboarding_no_subscriptions;
+
+  /// Zero pill value proposition subtext.
+  ///
+  /// In en, this message translates to:
+  /// **'Every pro feature unlocked from day one.'**
+  String get onboarding_pro_unlocked;
+
+  /// Headline in country selection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you based?\nChoose your currency.'**
+  String get onboarding_country_title;
+
+  /// Search bar hint in country selection.
+  ///
+  /// In en, this message translates to:
+  /// **'Search 195+ countries or currencies...'**
+  String get onboarding_country_search_hint;
+
+  /// Empty state headline when country search yields no results.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching country found'**
+  String get onboarding_country_no_match;
+
+  /// Empty state subtitle when country search yields no results.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Other\" in chips above or check spelling'**
+  String get onboarding_country_no_match_hint;
+
+  /// Bottom privacy trust badge on country selection screen.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Private • No Bank Login • {symbol}0 Forever'**
+  String onboarding_country_private_badge(String symbol);
+
+  /// National pride title for India.
+  ///
+  /// In en, this message translates to:
+  /// **'Proudly Tuned for India 🇮🇳'**
+  String get onboarding_pride_title_in;
+
+  /// National pride title for UAE.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimized for UAE 🇦🇪'**
+  String get onboarding_pride_title_ae;
+
+  /// National pride title for US.
+  ///
+  /// In en, this message translates to:
+  /// **'Built for United States 🇺🇸'**
+  String get onboarding_pride_title_us;
+
+  /// National pride title for UK.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for United Kingdom 🇬🇧'**
+  String get onboarding_pride_title_gb;
+
+  /// National pride title for Saudi Arabia.
+  ///
+  /// In en, this message translates to:
+  /// **'Proudly Made for Saudi Arabia 🇸🇦'**
+  String get onboarding_pride_title_sa;
+
+  /// National pride title for Canada.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Canada 🇨🇦'**
+  String get onboarding_pride_title_ca;
+
+  /// National pride title for Australia.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimized for Australia 🇦🇺'**
+  String get onboarding_pride_title_au;
+
+  /// National pride title for Singapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Singapore 🇸🇬'**
+  String get onboarding_pride_title_sg;
+
+  /// National pride title for Pakistan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Pakistan 🇵🇰'**
+  String get onboarding_pride_title_pk;
+
+  /// National pride title for Bangladesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Bangladesh 🇧🇩'**
+  String get onboarding_pride_title_bd;
+
+  /// National pride title for Nigeria.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Nigeria 🇳🇬'**
+  String get onboarding_pride_title_ng;
+
+  /// National pride title for Kenya.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Kenya 🇰🇪'**
+  String get onboarding_pride_title_ke;
+
+  /// National pride title for Germany.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimized for Germany 🇩🇪'**
+  String get onboarding_pride_title_de;
+
+  /// National pride title for France.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimized for France 🇫🇷'**
+  String get onboarding_pride_title_fr;
+
+  /// National pride title for Japan.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Japan 🇯🇵'**
+  String get onboarding_pride_title_jp;
+
+  /// National pride title for Brazil.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for Brazil 🇧🇷'**
+  String get onboarding_pride_title_br;
+
+  /// Generic fallback national pride title.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuned for {name} {flag}'**
+  String onboarding_pride_title_generic(String name, String flag);
+
+  /// National pride subtitle for India.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects UPI & 40+ Indian banks in ₹ (INR)'**
+  String get onboarding_pride_sub_in;
+
+  /// National pride subtitle for UAE.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects ENBD, ADCB, FAB & cards in AED'**
+  String get onboarding_pride_sub_ae;
+
+  /// National pride subtitle for US.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects Chase, BoA, Amex & Apple Pay in \$'**
+  String get onboarding_pride_sub_us;
+
+  /// National pride subtitle for UK.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects Monzo, Barclays, Revolut & cards in £'**
+  String get onboarding_pride_sub_gb;
+
+  /// National pride subtitle for Saudi Arabia.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects Al Rajhi, SNB, Riyad & mada in SAR'**
+  String get onboarding_pride_sub_sa;
+
+  /// National pride subtitle for Canada.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects RBC, TD, Scotiabank & Interac in CA\$'**
+  String get onboarding_pride_sub_ca;
+
+  /// National pride subtitle for Australia.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects CommBank, ANZ, NAB & cards in A\$'**
+  String get onboarding_pride_sub_au;
+
+  /// National pride subtitle for Singapore.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects DBS, OCBC, UOB & PayNow in S\$'**
+  String get onboarding_pride_sub_sg;
+
+  /// National pride subtitle for Pakistan.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects HBL, Meezan, Raast & JazzCash in Rs'**
+  String get onboarding_pride_sub_pk;
+
+  /// National pride subtitle for Bangladesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects bKash, Nagad & local banks in ৳'**
+  String get onboarding_pride_sub_bd;
+
+  /// National pride subtitle for Nigeria.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects GTBank, Access, Zenith & transfers in ₦'**
+  String get onboarding_pride_sub_ng;
+
+  /// National pride subtitle for Kenya.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detects M-PESA & Kenyan bank alerts in KSh'**
+  String get onboarding_pride_sub_ke;
+
+  /// Generic fallback national pride subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'100% on-device private tracking in {symbol} ({code})'**
+  String onboarding_pride_sub_generic(String symbol, String code);
+
+  /// Category: Food & Dining
+  ///
+  /// In en, this message translates to:
+  /// **'Food & Dining'**
+  String get category_food_and_dining;
+
+  /// Category: Groceries
+  ///
+  /// In en, this message translates to:
+  /// **'Groceries'**
+  String get category_groceries;
+
+  /// Category: Transport
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get category_transport;
+
+  /// Category: Fuel
+  ///
+  /// In en, this message translates to:
+  /// **'Fuel'**
+  String get category_fuel;
+
+  /// Category: Gym & Fitness
+  ///
+  /// In en, this message translates to:
+  /// **'Gym & Fitness'**
+  String get category_gym_and_fitness;
+
+  /// Category: Medical
+  ///
+  /// In en, this message translates to:
+  /// **'Medical'**
+  String get category_medical;
+
+  /// Category: Education
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get category_education;
+
+  /// Category: Rent
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get category_rent;
+
+  /// Category: Bills & Utilities
+  ///
+  /// In en, this message translates to:
+  /// **'Bills & Utilities'**
+  String get category_bills_and_utilities;
+
+  /// Category: Recharge
+  ///
+  /// In en, this message translates to:
+  /// **'Recharge'**
+  String get category_recharge;
+
+  /// Category: Coffee
+  ///
+  /// In en, this message translates to:
+  /// **'Coffee'**
+  String get category_coffee;
+
+  /// Category: Travel
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get category_travel;
+
+  /// Category: Party
+  ///
+  /// In en, this message translates to:
+  /// **'Party'**
+  String get category_party;
+
+  /// Category: Gifts & Charity
+  ///
+  /// In en, this message translates to:
+  /// **'Gifts & Charity'**
+  String get category_gifts_and_charity;
+
+  /// Category: Subscriptions
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions'**
+  String get category_subscriptions;
+
+  /// Category: Local Food
+  ///
+  /// In en, this message translates to:
+  /// **'Local Food'**
+  String get category_local_food;
+
+  /// Category: WiFi
+  ///
+  /// In en, this message translates to:
+  /// **'WiFi'**
+  String get category_wifi;
+
+  /// Category: Lending
+  ///
+  /// In en, this message translates to:
+  /// **'Lending'**
+  String get category_lending;
+
+  /// Category: Salary
+  ///
+  /// In en, this message translates to:
+  /// **'Salary'**
+  String get category_salary;
+
+  /// Category: Freelance
+  ///
+  /// In en, this message translates to:
+  /// **'Freelance'**
+  String get category_freelance;
+
+  /// Category: Business
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get category_business;
+
+  /// Category: Investment
+  ///
+  /// In en, this message translates to:
+  /// **'Investment'**
+  String get category_investment;
+
+  /// Category: Interest
+  ///
+  /// In en, this message translates to:
+  /// **'Interest'**
+  String get category_interest;
+
+  /// Category: Refund
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get category_refund;
+
+  /// Category: Gift
+  ///
+  /// In en, this message translates to:
+  /// **'Gift'**
+  String get category_gift;
+
+  /// Category: Cashback
+  ///
+  /// In en, this message translates to:
+  /// **'Cashback'**
+  String get category_cashback;
+
+  /// Category: Rental Income
+  ///
+  /// In en, this message translates to:
+  /// **'Rental Income'**
+  String get category_rental_income;
+
+  /// Category: Borrowing
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowing'**
+  String get category_borrowing;
+
+  /// Category: Other
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get category_other;
+
+  /// Transaction type: Income
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get type_income;
+
+  /// Transaction type: Expense
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get type_expense;
+
+  /// Semantics indicator for current onboarding step.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboarding_step_indicator(int current, int total);
 }
 
 class _AppLocalizationsDelegate

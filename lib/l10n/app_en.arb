@@ -1,90 +1,114 @@
 {
   "@@locale": "en",
   "@@last_modified": "2026-11-22",
-
   "appName": "Buddy",
   "@appName": {
     "description": "Application name — do not translate."
   },
-
   "common_save": "Save",
-  "@common_save": { "description": "Generic save button label." },
-
+  "@common_save": {
+    "description": "Generic save button label."
+  },
   "common_cancel": "Cancel",
-  "@common_cancel": { "description": "Generic cancel button label." },
-
+  "@common_cancel": {
+    "description": "Generic cancel button label."
+  },
   "common_delete": "Delete",
-  "@common_delete": { "description": "Generic delete button label." },
-
+  "@common_delete": {
+    "description": "Generic delete button label."
+  },
   "common_edit": "Edit",
-  "@common_edit": { "description": "Generic edit button label." },
-
+  "@common_edit": {
+    "description": "Generic edit button label."
+  },
   "common_done": "Done",
-  "@common_done": { "description": "Generic done/confirm label." },
-
+  "@common_done": {
+    "description": "Generic done/confirm label."
+  },
   "common_ok": "OK",
-  "@common_ok": { "description": "Generic OK button." },
-
+  "@common_ok": {
+    "description": "Generic OK button."
+  },
   "common_close": "Close",
-  "@common_close": { "description": "Generic close button." },
-
+  "@common_close": {
+    "description": "Generic close button."
+  },
   "common_add": "Add",
-  "@common_add": { "description": "Generic add button label." },
-
+  "@common_add": {
+    "description": "Generic add button label."
+  },
   "common_back": "Back",
-  "@common_back": { "description": "Generic back navigation label." },
-
+  "@common_back": {
+    "description": "Generic back navigation label."
+  },
   "common_loading": "Loading…",
-  "@common_loading": { "description": "Generic loading indicator text." },
-
+  "@common_loading": {
+    "description": "Generic loading indicator text."
+  },
   "common_error": "Something went wrong. Please try again.",
-  "@common_error": { "description": "Generic error fallback message." },
-
+  "@common_error": {
+    "description": "Generic error fallback message."
+  },
   "common_retry": "Retry",
-  "@common_retry": { "description": "Generic retry button." },
-
+  "@common_retry": {
+    "description": "Generic retry button."
+  },
   "common_confirm": "Confirm",
-  "@common_confirm": { "description": "Generic confirm button." },
-
+  "@common_confirm": {
+    "description": "Generic confirm button."
+  },
   "lang_picker_title": "Choose language",
-  "@lang_picker_title": { "description": "Title shown on the language picker step/screen." },
-
+  "@lang_picker_title": {
+    "description": "Title shown on the language picker step/screen."
+  },
   "lang_picker_subtitle": "You can change this anytime in Settings.",
-  "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
-
+  "@lang_picker_subtitle": {
+    "description": "Subtitle below the language picker."
+  },
   "lang_picker_continue": "Continue",
-  "@lang_picker_continue": { "description": "CTA button on language picker step." },
-
+  "@lang_picker_continue": {
+    "description": "CTA button on language picker step."
+  },
   "settings_language": "Language",
-  "@settings_language": { "description": "Settings tile title for display language." },
-
+  "@settings_language": {
+    "description": "Settings tile title for display language."
+  },
   "settings_language_subtitle": "Select app display language",
-  "@settings_language_subtitle": { "description": "Settings tile subtitle describing display language." },
-
+  "@settings_language_subtitle": {
+    "description": "Settings tile subtitle describing display language."
+  },
   "settings_export_csv": "Export CSV",
-  "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
-
+  "@settings_export_csv": {
+    "description": "Settings tile title to export transactions to CSV."
+  },
   "settings_export_csv_subtitle": "Export transactions to an RFC-4180 CSV file",
-  "@settings_export_csv_subtitle": { "description": "Settings tile subtitle describing CSV export." },
-
+  "@settings_export_csv_subtitle": {
+    "description": "Settings tile subtitle describing CSV export."
+  },
   "csv_export_title": "Export CSV",
-  "@csv_export_title": { "description": "Title of the CSV export date range selector." },
-
+  "@csv_export_title": {
+    "description": "Title of the CSV export date range selector."
+  },
   "csv_export_range_all": "All time",
-  "@csv_export_range_all": { "description": "Option to export all transactions regardless of date." },
-
+  "@csv_export_range_all": {
+    "description": "Option to export all transactions regardless of date."
+  },
   "csv_export_range_this_month": "This month",
-  "@csv_export_range_this_month": { "description": "Option to export transactions from the current calendar month." },
-
+  "@csv_export_range_this_month": {
+    "description": "Option to export transactions from the current calendar month."
+  },
   "csv_export_range_custom": "Custom date range",
-  "@csv_export_range_custom": { "description": "Option to select a custom start and end date for export." },
-
+  "@csv_export_range_custom": {
+    "description": "Option to select a custom start and end date for export."
+  },
   "csv_export_select_range": "Select date range",
-  "@csv_export_select_range": { "description": "Prompt to select a date range." },
-
+  "@csv_export_select_range": {
+    "description": "Prompt to select a date range."
+  },
   "csv_export_empty": "No transactions found to export",
-  "@csv_export_empty": { "description": "Message shown when the selected date range has no transactions." },
-
+  "@csv_export_empty": {
+    "description": "Message shown when the selected date range has no transactions."
+  },
   "csv_export_success": "{count, plural, =1{Exported 1 transaction} other{Exported {count} transactions}}",
   "@csv_export_success": {
     "description": "Message shown after successfully generating and sharing a CSV file.",
@@ -95,10 +119,10 @@
       }
     }
   },
-
   "csv_export_share_subject": "Buddy Transactions Export",
-  "@csv_export_share_subject": { "description": "Email or share subject line for exported CSV." },
-
+  "@csv_export_share_subject": {
+    "description": "Email or share subject line for exported CSV."
+  },
   "csv_export_share_text": "Exported {count} transactions from Buddy",
   "@csv_export_share_text": {
     "description": "Share body text accompanying the exported CSV file.",
@@ -109,289 +133,992 @@
       }
     }
   },
-
   "settings_import_csv": "Import CSV",
-  "@settings_import_csv": { "description": "Settings tile title to import transactions from CSV." },
-
+  "@settings_import_csv": {
+    "description": "Settings tile title to import transactions from CSV."
+  },
   "settings_import_csv_subtitle": "Import from Buddy, Money Lover, or generic CSV",
-  "@settings_import_csv_subtitle": { "description": "Settings tile subtitle describing CSV import." },
-
+  "@settings_import_csv_subtitle": {
+    "description": "Settings tile subtitle describing CSV import."
+  },
   "csv_import_title": "Import CSV",
-  "@csv_import_title": { "description": "Screen title for CSV import preview." },
-
+  "@csv_import_title": {
+    "description": "Screen title for CSV import preview."
+  },
   "csv_import_empty_file": "The selected file is empty.",
-  "@csv_import_empty_file": { "description": "Error message when selected CSV is empty." },
-
+  "@csv_import_empty_file": {
+    "description": "Error message when selected CSV is empty."
+  },
   "csv_import_row_limit_exceeded": "File contains {count} rows, which exceeds the safe limit of {max} rows.",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
     "placeholders": {
-      "count": { "type": "int", "example": "2500" },
-      "max": { "type": "int", "example": "2000" }
+      "count": {
+        "type": "int",
+        "example": "2500"
+      },
+      "max": {
+        "type": "int",
+        "example": "2000"
+      }
     }
   },
-
   "csv_import_format": "Format",
-  "@csv_import_format": { "description": "Label for CSV format selector." },
-
+  "@csv_import_format": {
+    "description": "Label for CSV format selector."
+  },
   "csv_import_encoding": "Encoding",
-  "@csv_import_encoding": { "description": "Label for encoding selector." },
-
+  "@csv_import_encoding": {
+    "description": "Label for encoding selector."
+  },
   "csv_import_delimiter": "Delimiter",
-  "@csv_import_delimiter": { "description": "Label for delimiter selector." },
-
+  "@csv_import_delimiter": {
+    "description": "Label for delimiter selector."
+  },
   "csv_import_date_format": "Date format",
-  "@csv_import_date_format": { "description": "Label for date format selector." },
-
+  "@csv_import_date_format": {
+    "description": "Label for date format selector."
+  },
   "csv_import_format_buddy": "Buddy",
-  "@csv_import_format_buddy": { "description": "Buddy CSV format option." },
-
+  "@csv_import_format_buddy": {
+    "description": "Buddy CSV format option."
+  },
   "csv_import_format_money_lover": "Money Lover",
-  "@csv_import_format_money_lover": { "description": "Money Lover CSV format option." },
-
+  "@csv_import_format_money_lover": {
+    "description": "Money Lover CSV format option."
+  },
   "csv_import_format_generic": "Generic",
-  "@csv_import_format_generic": { "description": "Generic CSV format option." },
-
+  "@csv_import_format_generic": {
+    "description": "Generic CSV format option."
+  },
   "csv_import_delimiter_comma": "Comma (,)",
-  "@csv_import_delimiter_comma": { "description": "Comma delimiter option." },
-
+  "@csv_import_delimiter_comma": {
+    "description": "Comma delimiter option."
+  },
   "csv_import_delimiter_semicolon": "Semicolon (;)",
-  "@csv_import_delimiter_semicolon": { "description": "Semicolon delimiter option." },
-
+  "@csv_import_delimiter_semicolon": {
+    "description": "Semicolon delimiter option."
+  },
   "csv_import_delimiter_tab": "Tab",
-  "@csv_import_delimiter_tab": { "description": "Tab delimiter option." },
-
+  "@csv_import_delimiter_tab": {
+    "description": "Tab delimiter option."
+  },
   "csv_import_delimiter_pipe": "Pipe (|)",
-  "@csv_import_delimiter_pipe": { "description": "Pipe delimiter option." },
-
+  "@csv_import_delimiter_pipe": {
+    "description": "Pipe delimiter option."
+  },
   "csv_import_date_auto": "Auto",
-  "@csv_import_date_auto": { "description": "Auto detect date format option." },
-
+  "@csv_import_date_auto": {
+    "description": "Auto detect date format option."
+  },
   "csv_import_date_day_first": "DD/MM/YYYY",
-  "@csv_import_date_day_first": { "description": "Day first date format option." },
-
+  "@csv_import_date_day_first": {
+    "description": "Day first date format option."
+  },
   "csv_import_date_month_first": "MM/DD/YYYY",
-  "@csv_import_date_month_first": { "description": "Month first date format option." },
-
+  "@csv_import_date_month_first": {
+    "description": "Month first date format option."
+  },
   "csv_import_encoding_utf8": "UTF-8",
-  "@csv_import_encoding_utf8": { "description": "UTF-8 encoding option." },
-
+  "@csv_import_encoding_utf8": {
+    "description": "UTF-8 encoding option."
+  },
   "csv_import_encoding_windows1256": "Windows-1256 (Arabic)",
-  "@csv_import_encoding_windows1256": { "description": "Windows-1256 encoding option." },
-
+  "@csv_import_encoding_windows1256": {
+    "description": "Windows-1256 encoding option."
+  },
   "csv_import_encoding_windows1252": "Windows-1252 (Western)",
-  "@csv_import_encoding_windows1252": { "description": "Windows-1252 encoding option." },
-
+  "@csv_import_encoding_windows1252": {
+    "description": "Windows-1252 encoding option."
+  },
   "csv_import_encoding_utf16": "UTF-16",
-  "@csv_import_encoding_utf16": { "description": "UTF-16 encoding option." },
-
+  "@csv_import_encoding_utf16": {
+    "description": "UTF-16 encoding option."
+  },
   "csv_import_ready_count": "{count, plural, =1{1 ready} other{{count} ready}}",
   "@csv_import_ready_count": {
     "description": "Summary chip for ready transactions.",
-    "placeholders": { "count": { "type": "int", "example": "42" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
   },
-
   "csv_import_duplicates_count": "{count, plural, =1{1 duplicate} other{{count} duplicates}}",
   "@csv_import_duplicates_count": {
     "description": "Summary chip for duplicate transactions.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_errors_count": "{count, plural, =1{1 error} other{{count} errors}}",
   "@csv_import_errors_count": {
     "description": "Summary chip for error rows.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_transfers_skipped": "{count, plural, =1{1 transfer skipped} other{{count} transfers skipped}}",
   "@csv_import_transfers_skipped": {
     "description": "Summary chip for skipped transfers.",
-    "placeholders": { "count": { "type": "int", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
   },
-
   "csv_import_duplicates_title": "Skipped duplicates ({count})",
   "@csv_import_duplicates_title": {
     "description": "Title of expandable duplicates list.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_duplicates_toggle": "Import duplicates anyway",
-  "@csv_import_duplicates_toggle": { "description": "Toggle switch to import duplicates." },
-
+  "@csv_import_duplicates_toggle": {
+    "description": "Toggle switch to import duplicates."
+  },
   "csv_import_errors_title": "Rows with errors ({count})",
   "@csv_import_errors_title": {
     "description": "Title of expandable errors list.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_preview_header": "Preview (First {shown} of {total} rows)",
   "@csv_import_preview_header": {
     "description": "Header for the rows preview section.",
     "placeholders": {
-      "shown": { "type": "int", "example": "20" },
-      "total": { "type": "int", "example": "150" }
+      "shown": {
+        "type": "int",
+        "example": "20"
+      },
+      "total": {
+        "type": "int",
+        "example": "150"
+      }
     }
   },
-
   "csv_import_category_mapping_title": "Category Mapping",
-  "@csv_import_category_mapping_title": { "description": "Title for category mapping screen or sheet." },
-
+  "@csv_import_category_mapping_title": {
+    "description": "Title for category mapping screen or sheet."
+  },
   "csv_import_category_mapping_button": "Map Categories",
-  "@csv_import_category_mapping_button": { "description": "Button to open category mapping sheet." },
-
+  "@csv_import_category_mapping_button": {
+    "description": "Button to open category mapping sheet."
+  },
   "csv_import_category_mapping_subtitle": "Map source categories to Buddy categories",
-  "@csv_import_category_mapping_subtitle": { "description": "Subtitle explaining category mapping." },
-
+  "@csv_import_category_mapping_subtitle": {
+    "description": "Subtitle explaining category mapping."
+  },
   "csv_import_writes_count": "Writes to perform: {count}",
   "@csv_import_writes_count": {
     "description": "Shows exact number of database write operations to be performed.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_button": "Import {count, plural, =1{1 transaction} other{{count} transactions}}",
   "@csv_import_button": {
     "description": "Primary action button to start import.",
-    "placeholders": { "count": { "type": "int", "example": "42" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
   },
-
   "csv_import_preview_mode_notice": "Import preview mode (Stage B2). No data has been written.",
-  "@csv_import_preview_mode_notice": { "description": "Snackbar message when tapping import in preview stage." },
-
+  "@csv_import_preview_mode_notice": {
+    "description": "Snackbar message when tapping import in preview stage."
+  },
   "csv_import_multi_wallet_warning": "This file contains {count} wallets/accounts. All transactions will be imported into your single Buddy account.",
   "@csv_import_multi_wallet_warning": {
     "description": "Warning message when CSV has multiple wallets.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_multi_currency_warning": "This file contains {count} currencies. All transactions will be imported into your current currency.",
   "@csv_import_multi_currency_warning": {
     "description": "Warning message when CSV has multiple currencies.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_row_number": "Row {number}",
   "@csv_import_row_number": {
     "description": "Label indicating row index in CSV file.",
-    "placeholders": { "number": { "type": "int", "example": "12" } }
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "12"
+      }
+    }
   },
-
   "csv_import_cat_mapping_expense_section": "Expense Categories",
-  "@csv_import_cat_mapping_expense_section": { "description": "Header for expense categories in mapping sheet." },
-
+  "@csv_import_cat_mapping_expense_section": {
+    "description": "Header for expense categories in mapping sheet."
+  },
   "csv_import_cat_mapping_income_section": "Income Categories",
-  "@csv_import_cat_mapping_income_section": { "description": "Header for income categories in mapping sheet." },
-
+  "@csv_import_cat_mapping_income_section": {
+    "description": "Header for income categories in mapping sheet."
+  },
   "csv_import_cat_create_new": "Create new \"{name}\"",
   "@csv_import_cat_create_new": {
     "description": "Option to create a new category with the source category name.",
-    "placeholders": { "name": { "type": "String", "example": "Pet Care" } }
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pet Care"
+      }
+    }
   },
-
   "csv_import_cat_status_exact": "Exact",
-  "@csv_import_cat_status_exact": { "description": "Status badge for exact category match." },
-
+  "@csv_import_cat_status_exact": {
+    "description": "Status badge for exact category match."
+  },
   "csv_import_cat_status_alias": "Matched",
-  "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
-
+  "@csv_import_cat_status_alias": {
+    "description": "Status badge for alias category match."
+  },
   "csv_import_cat_status_unmatched": "Unmatched",
-  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." },
-
+  "@csv_import_cat_status_unmatched": {
+    "description": "Status badge for unmatched category."
+  },
   "settings_undo_import": "Undo Import",
-  "@settings_undo_import": { "description": "Settings tile to undo recent CSV imports." },
-
+  "@settings_undo_import": {
+    "description": "Settings tile to undo recent CSV imports."
+  },
   "settings_undo_import_subtitle": "Revert recent CSV imports and remove imported transactions",
-  "@settings_undo_import_subtitle": { "description": "Subtitle for Undo Import tile." },
-
+  "@settings_undo_import_subtitle": {
+    "description": "Subtitle for Undo Import tile."
+  },
   "csv_import_progress_title": "Importing Transactions",
-  "@csv_import_progress_title": { "description": "Title of import progress dialog." },
-
+  "@csv_import_progress_title": {
+    "description": "Title of import progress dialog."
+  },
   "csv_import_progress_status": "Importing {completed} of {total} transactions...",
   "@csv_import_progress_status": {
     "description": "Progress count description.",
     "placeholders": {
-      "completed": { "type": "int", "example": "400" },
-      "total": { "type": "int", "example": "1200" }
+      "completed": {
+        "type": "int",
+        "example": "400"
+      },
+      "total": {
+        "type": "int",
+        "example": "1200"
+      }
     }
   },
-
   "csv_import_progress_offline": "Saved on this device, will sync when online",
-  "@csv_import_progress_offline": { "description": "Notice when batch writes are queued offline." },
-
+  "@csv_import_progress_offline": {
+    "description": "Notice when batch writes are queued offline."
+  },
   "csv_import_cancel_button": "Cancel",
-  "@csv_import_cancel_button": { "description": "Button to cancel import." },
-
+  "@csv_import_cancel_button": {
+    "description": "Button to cancel import."
+  },
   "csv_import_cancel_confirm_title": "Cancel Import?",
-  "@csv_import_cancel_confirm_title": { "description": "Title of dialog confirming import cancellation." },
-
+  "@csv_import_cancel_confirm_title": {
+    "description": "Title of dialog confirming import cancellation."
+  },
   "csv_import_cancel_confirm_message": "Are you sure you want to stop importing? Any transactions already saved will remain in your account and can be undone.",
-  "@csv_import_cancel_confirm_message": { "description": "Message confirming import cancellation." },
-
+  "@csv_import_cancel_confirm_message": {
+    "description": "Message confirming import cancellation."
+  },
   "csv_import_cancel_confirm_yes": "Cancel Import",
-  "@csv_import_cancel_confirm_yes": { "description": "Confirm button to stop import." },
-
+  "@csv_import_cancel_confirm_yes": {
+    "description": "Confirm button to stop import."
+  },
   "csv_import_cancel_confirm_no": "Continue Importing",
-  "@csv_import_cancel_confirm_no": { "description": "Button to continue importing." },
-
+  "@csv_import_cancel_confirm_no": {
+    "description": "Button to continue importing."
+  },
   "csv_import_success_title": "Import Complete",
-  "@csv_import_success_title": { "description": "Title of successful import dialog or snackbar." },
-
+  "@csv_import_success_title": {
+    "description": "Title of successful import dialog or snackbar."
+  },
   "csv_import_success_message": "Successfully imported {count, plural, =1{1 transaction} other{{count} transactions}}",
   "@csv_import_success_message": {
     "description": "Success message after import.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_success_offline_message": "{count, plural, =1{1 transaction} other{{count} transactions}} saved locally. Will sync when online.",
   "@csv_import_success_offline_message": {
     "description": "Success message when offline.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_cancelled_message": "Import cancelled. {count, plural, =1{1 transaction was} other{{count} transactions were}} saved.",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
-    "placeholders": { "count": { "type": "int", "example": "400" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "400"
+      }
+    }
   },
-
   "csv_import_undo_action": "Undo",
-  "@csv_import_undo_action": { "description": "Action label to undo import." },
-
+  "@csv_import_undo_action": {
+    "description": "Action label to undo import."
+  },
   "csv_import_undo_title": "Undo Import",
-  "@csv_import_undo_title": { "description": "Title of undo dialog." },
-
+  "@csv_import_undo_title": {
+    "description": "Title of undo dialog."
+  },
   "csv_import_undo_confirm_title": "Delete Imported Transactions?",
-  "@csv_import_undo_confirm_title": { "description": "Title of undo confirmation dialog." },
-
+  "@csv_import_undo_confirm_title": {
+    "description": "Title of undo confirmation dialog."
+  },
   "csv_import_undo_confirm_message": "Are you sure you want to delete {count} transactions imported on {date}? Any edits made to them will also be permanently deleted.",
   "@csv_import_undo_confirm_message": {
     "description": "Confirmation message when deleting imported batch.",
     "placeholders": {
-      "count": { "type": "int", "example": "150" },
-      "date": { "type": "String", "example": "Nov 22, 2026" }
+      "count": {
+        "type": "int",
+        "example": "150"
+      },
+      "date": {
+        "type": "String",
+        "example": "Nov 22, 2026"
+      }
     }
   },
-
   "csv_import_undo_delete_categories": "Also delete unused categories created during this import ({count})",
   "@csv_import_undo_delete_categories": {
     "description": "Checkbox to remove categories created during import.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_undo_success": "Successfully deleted {count, plural, =1{1 imported transaction} other{{count} imported transactions}}",
   "@csv_import_undo_success": {
     "description": "Message after successfully undoing import.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_undo_already_undone": "This import batch has already been undone",
-  "@csv_import_undo_already_undone": { "description": "Notice when trying to undo an already deleted batch." },
-
+  "@csv_import_undo_already_undone": {
+    "description": "Notice when trying to undo an already deleted batch."
+  },
   "csv_import_no_batches_to_undo": "No recent imports available to undo",
-  "@csv_import_no_batches_to_undo": { "description": "Message when recent batches list is empty." },
-
+  "@csv_import_no_batches_to_undo": {
+    "description": "Message when recent batches list is empty."
+  },
   "csv_import_select_batch_to_undo": "Select an Import to Undo",
-  "@csv_import_select_batch_to_undo": { "description": "Title of recent import batches picker sheet." },
-
+  "@csv_import_select_batch_to_undo": {
+    "description": "Title of recent import batches picker sheet."
+  },
   "csv_import_quota_warning": "Large imports may consume significant daily Firebase quota",
-  "@csv_import_quota_warning": { "description": "Notice regarding Firebase quota usage." }
+  "@csv_import_quota_warning": {
+    "description": "Notice regarding Firebase quota usage."
+  },
+  "common_skip": "Skip",
+  "@common_skip": {
+    "description": "Skip button label."
+  },
+  "common_continue": "Continue",
+  "@common_continue": {
+    "description": "Continue button label."
+  },
+  "common_now": "now",
+  "@common_now": {
+    "description": "Relative time: now."
+  },
+  "common_just_now": "Just now",
+  "@common_just_now": {
+    "description": "Relative time: just now."
+  },
+  "common_not_now": "Not now",
+  "@common_not_now": {
+    "description": "Dismissive action: Not now."
+  },
+  "auth_already_have_account": "Already have an account?  ",
+  "@auth_already_have_account": {
+    "description": "Question asking if user already has an account."
+  },
+  "auth_sign_in": "Sign in",
+  "@auth_sign_in": {
+    "description": "Sign in action button or link."
+  },
+  "onboarding_step0_headline": "Choose your language",
+  "@onboarding_step0_headline": {
+    "description": "Headline on onboarding language step."
+  },
+  "onboarding_step0_body": "You can change this anytime in Settings.",
+  "@onboarding_step0_body": {
+    "description": "Body description on onboarding language step."
+  },
+  "onboarding_step1_headline": "Where are you based?\nChoose your currency.",
+  "@onboarding_step1_headline": {
+    "description": "Headline on onboarding country selection step."
+  },
+  "onboarding_step1_body": "Auto-tracking and money symbols will be tuned specifically for your country.",
+  "@onboarding_step1_body": {
+    "description": "Body description on onboarding country step."
+  },
+  "onboarding_step2_headline": "Your spending\nlogs itself.",
+  "@onboarding_step2_headline": {
+    "description": "Headline on onboarding autolog step."
+  },
+  "onboarding_step2_body": "Pay with any bank or wallet as usual. Buddy spots the payment alert and logs it for you.",
+  "@onboarding_step2_body": {
+    "description": "Body description on onboarding autolog step."
+  },
+  "onboarding_step3_headline": "We never read\nyour OTPs.",
+  "@onboarding_step3_headline": {
+    "description": "Headline on onboarding privacy step."
+  },
+  "onboarding_step3_body": "Alerts are filtered on your phone. Bank OTPs and personal chats are ignored.",
+  "@onboarding_step3_body": {
+    "description": "Body description on onboarding privacy step."
+  },
+  "onboarding_step4_headline": "Every pro tool.\n{symbol}0 forever.",
+  "@onboarding_step4_headline": {
+    "description": "Headline on onboarding final pro features step.",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "₹"
+      }
+    }
+  },
+  "onboarding_step4_body": "Heatmaps, category insights and friend-debt tracking are unlocked from day one.",
+  "@onboarding_step4_body": {
+    "description": "Body description on onboarding final pro features step."
+  },
+  "onboarding_step4_cta": "Start tracking free",
+  "@onboarding_step4_cta": {
+    "description": "CTA button on final onboarding step."
+  },
+  "onboarding_footer_free_forever": "Free forever. No ads. Private by design.",
+  "@onboarding_footer_free_forever": {
+    "description": "Trust footer text in onboarding."
+  },
+  "onboarding_permission_title": "Allow notification access",
+  "@onboarding_permission_title": {
+    "description": "Title on notification permission primer modal."
+  },
+  "onboarding_permission_body": "Buddy reads bank and UPI payment alerts on your phone to log expenses for you. OTPs and personal chats are ignored, and you can turn it off anytime in Settings.",
+  "@onboarding_permission_body": {
+    "description": "Body description explaining why notification access is needed."
+  },
+  "onboarding_permission_allow": "Allow & continue",
+  "@onboarding_permission_allow": {
+    "description": "Action button on permission primer modal."
+  },
+  "onboarding_stage_bank_alert": "Bank alert",
+  "@onboarding_stage_bank_alert": {
+    "description": "Header tag on autolog simulation alert card."
+  },
+  "onboarding_sample_paid": "Paid {amount} to {merchant} via {channel}",
+  "@onboarding_sample_paid": {
+    "description": "Sample transaction description in autolog illustration.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹240"
+      },
+      "merchant": {
+        "type": "String",
+        "example": "Swiggy"
+      },
+      "channel": {
+        "type": "String",
+        "example": "UPI"
+      }
+    }
+  },
+  "onboarding_categorized_and_logged": "Categorized and logged",
+  "@onboarding_categorized_and_logged": {
+    "description": "Status badge when transaction is autologged."
+  },
+  "onboarding_reading_alert": "Reading the alert…",
+  "@onboarding_reading_alert": {
+    "description": "Status badge while autolog engine reads alert."
+  },
+  "onboarding_filter_active_title": "On-device filter active",
+  "@onboarding_filter_active_title": {
+    "description": "Title in privacy shield illustration."
+  },
+  "onboarding_filter_active_subtitle": "Only payment alerts are used. Nothing else.",
+  "@onboarding_filter_active_subtitle": {
+    "description": "Subtitle in privacy shield illustration."
+  },
+  "onboarding_sample_otp_title": "Your login OTP is 482910",
+  "@onboarding_sample_otp_title": {
+    "description": "Sample OTP alert title in privacy filter simulation."
+  },
+  "onboarding_sample_otp_sub": "OTP and password SMS",
+  "@onboarding_sample_otp_sub": {
+    "description": "Sample OTP subtitle in privacy filter simulation."
+  },
+  "onboarding_badge_ignored": "IGNORED",
+  "@onboarding_badge_ignored": {
+    "description": "Badge indicating an alert was ignored for privacy."
+  },
+  "onboarding_sample_chat_title": "Hey, are we meeting for lunch?",
+  "@onboarding_sample_chat_title": {
+    "description": "Sample personal chat alert title."
+  },
+  "onboarding_sample_chat_sub": "Personal chat",
+  "@onboarding_sample_chat_sub": {
+    "description": "Sample personal chat alert subtitle."
+  },
+  "onboarding_sample_bank_sub": "Verified bank transaction alert",
+  "@onboarding_sample_bank_sub": {
+    "description": "Sample bank alert subtitle."
+  },
+  "onboarding_badge_logged": "LOGGED",
+  "@onboarding_badge_logged": {
+    "description": "Badge indicating an alert was parsed and logged."
+  },
+  "onboarding_tab_heatmaps": "Heatmaps",
+  "@onboarding_tab_heatmaps": {
+    "description": "Heatmaps tab title in pro hub."
+  },
+  "onboarding_tab_borrow_lend": "Borrow & Lend",
+  "@onboarding_tab_borrow_lend": {
+    "description": "Borrow & Lend tab title in pro hub."
+  },
+  "onboarding_tab_categories": "Categories",
+  "@onboarding_tab_categories": {
+    "description": "Categories tab title in pro hub."
+  },
+  "onboarding_heatmap_title": "{month} spend heatmap",
+  "@onboarding_heatmap_title": {
+    "description": "Heatmap card title with month placeholder.",
+    "placeholders": {
+      "month": {
+        "type": "String",
+        "example": "November"
+      }
+    }
+  },
+  "onboarding_heatmap_daily_avg": "Daily avg",
+  "@onboarding_heatmap_daily_avg": {
+    "description": "Daily average label in heatmap preview."
+  },
+  "onboarding_heatmap_peak": "Peak ({monthShort} 5)",
+  "@onboarding_heatmap_peak": {
+    "description": "Peak spending date label in heatmap preview.",
+    "placeholders": {
+      "monthShort": {
+        "type": "String",
+        "example": "Nov"
+      }
+    }
+  },
+  "onboarding_debt_tracker_title": "Borrow & Lend Tracker",
+  "@onboarding_debt_tracker_title": {
+    "description": "Title in debt card preview."
+  },
+  "onboarding_sample_debt_sub": "Lent • Dinner bill split",
+  "@onboarding_sample_debt_sub": {
+    "description": "Subtitle on sample debt tile."
+  },
+  "onboarding_sample_debt_due": "Due in 3 days",
+  "@onboarding_sample_debt_due": {
+    "description": "Due date badge on sample debt tile."
+  },
+  "onboarding_sample_debt_settle": "1-Tap Settle",
+  "@onboarding_sample_debt_settle": {
+    "description": "1-tap settle button label on sample debt tile."
+  },
+  "onboarding_top_categories_title": "Top Spending Categories",
+  "@onboarding_top_categories_title": {
+    "description": "Title in category preview card."
+  },
+  "onboarding_categories_total": "{symbol}{amount} total",
+  "@onboarding_categories_total": {
+    "description": "Total amount in categories preview.",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "₹"
+      },
+      "amount": {
+        "type": "String",
+        "example": "12,554"
+      }
+    }
+  },
+  "onboarding_category_pct_summary": "{pct}% of total • {count} transactions",
+  "@onboarding_category_pct_summary": {
+    "description": "Category percentage and transaction count summary.",
+    "placeholders": {
+      "pct": {
+        "type": "int",
+        "example": "42"
+      },
+      "count": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "onboarding_zero_forever": "{symbol}0 / forever",
+  "@onboarding_zero_forever": {
+    "description": "Free zero pill badge in onboarding.",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "₹"
+      }
+    }
+  },
+  "onboarding_no_subscriptions": "No subscriptions. No ads.",
+  "@onboarding_no_subscriptions": {
+    "description": "Zero pill value proposition header."
+  },
+  "onboarding_pro_unlocked": "Every pro feature unlocked from day one.",
+  "@onboarding_pro_unlocked": {
+    "description": "Zero pill value proposition subtext."
+  },
+  "onboarding_country_title": "Where are you based?\nChoose your currency.",
+  "@onboarding_country_title": {
+    "description": "Headline in country selection screen."
+  },
+  "onboarding_country_search_hint": "Search 195+ countries or currencies...",
+  "@onboarding_country_search_hint": {
+    "description": "Search bar hint in country selection."
+  },
+  "onboarding_country_no_match": "No matching country found",
+  "@onboarding_country_no_match": {
+    "description": "Empty state headline when country search yields no results."
+  },
+  "onboarding_country_no_match_hint": "Tap \"Other\" in chips above or check spelling",
+  "@onboarding_country_no_match_hint": {
+    "description": "Empty state subtitle when country search yields no results."
+  },
+  "onboarding_country_private_badge": "100% Private • No Bank Login • {symbol}0 Forever",
+  "@onboarding_country_private_badge": {
+    "description": "Bottom privacy trust badge on country selection screen.",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "₹"
+      }
+    }
+  },
+  "onboarding_pride_title_in": "Proudly Tuned for India 🇮🇳",
+  "@onboarding_pride_title_in": {
+    "description": "National pride title for India."
+  },
+  "onboarding_pride_title_ae": "Optimized for UAE 🇦🇪",
+  "@onboarding_pride_title_ae": {
+    "description": "National pride title for UAE."
+  },
+  "onboarding_pride_title_us": "Built for United States 🇺🇸",
+  "@onboarding_pride_title_us": {
+    "description": "National pride title for US."
+  },
+  "onboarding_pride_title_gb": "Tuned for United Kingdom 🇬🇧",
+  "@onboarding_pride_title_gb": {
+    "description": "National pride title for UK."
+  },
+  "onboarding_pride_title_sa": "Proudly Made for Saudi Arabia 🇸🇦",
+  "@onboarding_pride_title_sa": {
+    "description": "National pride title for Saudi Arabia."
+  },
+  "onboarding_pride_title_ca": "Tuned for Canada 🇨🇦",
+  "@onboarding_pride_title_ca": {
+    "description": "National pride title for Canada."
+  },
+  "onboarding_pride_title_au": "Optimized for Australia 🇦🇺",
+  "@onboarding_pride_title_au": {
+    "description": "National pride title for Australia."
+  },
+  "onboarding_pride_title_sg": "Tuned for Singapore 🇸🇬",
+  "@onboarding_pride_title_sg": {
+    "description": "National pride title for Singapore."
+  },
+  "onboarding_pride_title_pk": "Tuned for Pakistan 🇵🇰",
+  "@onboarding_pride_title_pk": {
+    "description": "National pride title for Pakistan."
+  },
+  "onboarding_pride_title_bd": "Tuned for Bangladesh 🇧🇩",
+  "@onboarding_pride_title_bd": {
+    "description": "National pride title for Bangladesh."
+  },
+  "onboarding_pride_title_ng": "Tuned for Nigeria 🇳🇬",
+  "@onboarding_pride_title_ng": {
+    "description": "National pride title for Nigeria."
+  },
+  "onboarding_pride_title_ke": "Tuned for Kenya 🇰🇪",
+  "@onboarding_pride_title_ke": {
+    "description": "National pride title for Kenya."
+  },
+  "onboarding_pride_title_de": "Optimized for Germany 🇩🇪",
+  "@onboarding_pride_title_de": {
+    "description": "National pride title for Germany."
+  },
+  "onboarding_pride_title_fr": "Optimized for France 🇫🇷",
+  "@onboarding_pride_title_fr": {
+    "description": "National pride title for France."
+  },
+  "onboarding_pride_title_jp": "Tuned for Japan 🇯🇵",
+  "@onboarding_pride_title_jp": {
+    "description": "National pride title for Japan."
+  },
+  "onboarding_pride_title_br": "Tuned for Brazil 🇧🇷",
+  "@onboarding_pride_title_br": {
+    "description": "National pride title for Brazil."
+  },
+  "onboarding_pride_title_generic": "Tuned for {name} {flag}",
+  "@onboarding_pride_title_generic": {
+    "description": "Generic fallback national pride title.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Norway"
+      },
+      "flag": {
+        "type": "String",
+        "example": "🇳🇴"
+      }
+    }
+  },
+  "onboarding_pride_sub_in": "Auto-detects UPI & 40+ Indian banks in ₹ (INR)",
+  "@onboarding_pride_sub_in": {
+    "description": "National pride subtitle for India."
+  },
+  "onboarding_pride_sub_ae": "Auto-detects ENBD, ADCB, FAB & cards in AED",
+  "@onboarding_pride_sub_ae": {
+    "description": "National pride subtitle for UAE."
+  },
+  "onboarding_pride_sub_us": "Auto-detects Chase, BoA, Amex & Apple Pay in $",
+  "@onboarding_pride_sub_us": {
+    "description": "National pride subtitle for US."
+  },
+  "onboarding_pride_sub_gb": "Auto-detects Monzo, Barclays, Revolut & cards in £",
+  "@onboarding_pride_sub_gb": {
+    "description": "National pride subtitle for UK."
+  },
+  "onboarding_pride_sub_sa": "Auto-detects Al Rajhi, SNB, Riyad & mada in SAR",
+  "@onboarding_pride_sub_sa": {
+    "description": "National pride subtitle for Saudi Arabia."
+  },
+  "onboarding_pride_sub_ca": "Auto-detects RBC, TD, Scotiabank & Interac in CA$",
+  "@onboarding_pride_sub_ca": {
+    "description": "National pride subtitle for Canada."
+  },
+  "onboarding_pride_sub_au": "Auto-detects CommBank, ANZ, NAB & cards in A$",
+  "@onboarding_pride_sub_au": {
+    "description": "National pride subtitle for Australia."
+  },
+  "onboarding_pride_sub_sg": "Auto-detects DBS, OCBC, UOB & PayNow in S$",
+  "@onboarding_pride_sub_sg": {
+    "description": "National pride subtitle for Singapore."
+  },
+  "onboarding_pride_sub_pk": "Auto-detects HBL, Meezan, Raast & JazzCash in Rs",
+  "@onboarding_pride_sub_pk": {
+    "description": "National pride subtitle for Pakistan."
+  },
+  "onboarding_pride_sub_bd": "Auto-detects bKash, Nagad & local banks in ৳",
+  "@onboarding_pride_sub_bd": {
+    "description": "National pride subtitle for Bangladesh."
+  },
+  "onboarding_pride_sub_ng": "Auto-detects GTBank, Access, Zenith & transfers in ₦",
+  "@onboarding_pride_sub_ng": {
+    "description": "National pride subtitle for Nigeria."
+  },
+  "onboarding_pride_sub_ke": "Auto-detects M-PESA & Kenyan bank alerts in KSh",
+  "@onboarding_pride_sub_ke": {
+    "description": "National pride subtitle for Kenya."
+  },
+  "onboarding_pride_sub_generic": "100% on-device private tracking in {symbol} ({code})",
+  "@onboarding_pride_sub_generic": {
+    "description": "Generic fallback national pride subtitle.",
+    "placeholders": {
+      "symbol": {
+        "type": "String",
+        "example": "₹"
+      },
+      "code": {
+        "type": "String",
+        "example": "INR"
+      }
+    }
+  },
+  "category_food_and_dining": "Food & Dining",
+  "@category_food_and_dining": {
+    "description": "Category: Food & Dining"
+  },
+  "category_groceries": "Groceries",
+  "@category_groceries": {
+    "description": "Category: Groceries"
+  },
+  "category_transport": "Transport",
+  "@category_transport": {
+    "description": "Category: Transport"
+  },
+  "category_fuel": "Fuel",
+  "@category_fuel": {
+    "description": "Category: Fuel"
+  },
+  "category_gym_and_fitness": "Gym & Fitness",
+  "@category_gym_and_fitness": {
+    "description": "Category: Gym & Fitness"
+  },
+  "category_medical": "Medical",
+  "@category_medical": {
+    "description": "Category: Medical"
+  },
+  "category_education": "Education",
+  "@category_education": {
+    "description": "Category: Education"
+  },
+  "category_rent": "Rent",
+  "@category_rent": {
+    "description": "Category: Rent"
+  },
+  "category_bills_and_utilities": "Bills & Utilities",
+  "@category_bills_and_utilities": {
+    "description": "Category: Bills & Utilities"
+  },
+  "category_recharge": "Recharge",
+  "@category_recharge": {
+    "description": "Category: Recharge"
+  },
+  "category_coffee": "Coffee",
+  "@category_coffee": {
+    "description": "Category: Coffee"
+  },
+  "category_travel": "Travel",
+  "@category_travel": {
+    "description": "Category: Travel"
+  },
+  "category_party": "Party",
+  "@category_party": {
+    "description": "Category: Party"
+  },
+  "category_gifts_and_charity": "Gifts & Charity",
+  "@category_gifts_and_charity": {
+    "description": "Category: Gifts & Charity"
+  },
+  "category_subscriptions": "Subscriptions",
+  "@category_subscriptions": {
+    "description": "Category: Subscriptions"
+  },
+  "category_local_food": "Local Food",
+  "@category_local_food": {
+    "description": "Category: Local Food"
+  },
+  "category_wifi": "WiFi",
+  "@category_wifi": {
+    "description": "Category: WiFi"
+  },
+  "category_lending": "Lending",
+  "@category_lending": {
+    "description": "Category: Lending"
+  },
+  "category_salary": "Salary",
+  "@category_salary": {
+    "description": "Category: Salary"
+  },
+  "category_freelance": "Freelance",
+  "@category_freelance": {
+    "description": "Category: Freelance"
+  },
+  "category_business": "Business",
+  "@category_business": {
+    "description": "Category: Business"
+  },
+  "category_investment": "Investment",
+  "@category_investment": {
+    "description": "Category: Investment"
+  },
+  "category_interest": "Interest",
+  "@category_interest": {
+    "description": "Category: Interest"
+  },
+  "category_refund": "Refund",
+  "@category_refund": {
+    "description": "Category: Refund"
+  },
+  "category_gift": "Gift",
+  "@category_gift": {
+    "description": "Category: Gift"
+  },
+  "category_cashback": "Cashback",
+  "@category_cashback": {
+    "description": "Category: Cashback"
+  },
+  "category_rental_income": "Rental Income",
+  "@category_rental_income": {
+    "description": "Category: Rental Income"
+  },
+  "category_borrowing": "Borrowing",
+  "@category_borrowing": {
+    "description": "Category: Borrowing"
+  },
+  "category_other": "Other",
+  "@category_other": {
+    "description": "Category: Other"
+  },
+  "type_income": "Income",
+  "@type_income": {
+    "description": "Transaction type: Income"
+  },
+  "type_expense": "Expense",
+  "@type_expense": {
+    "description": "Transaction type: Expense"
+  },
+  "onboarding_step_indicator": "Step {current} of {total}",
+  "@onboarding_step_indicator": {
+    "description": "Semantics indicator for current onboarding step.",
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  }
 }

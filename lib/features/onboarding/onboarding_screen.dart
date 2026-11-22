@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/views/screens/onboarding/auth_wrapper.dart';
@@ -10,6 +11,7 @@ import 'package:buddy/data/countries_data.dart';
 import 'package:buddy/l10n/supported_languages.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/services/preference_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 
 /// Buddy Onboarding v6 — same visual language as the Home screen.
 ///
@@ -89,42 +91,40 @@ class _StepMeta {
   });
 }
 
-// Short CTAs on steps 1-4 keep momentum; the last CTA is the conversion moment.
-const List<_StepMeta> _steps = [
-  _StepMeta(
-    headline: 'Choose your language',
-    body: 'You can change this anytime in Settings.',
-    cta: 'Continue',
-  ),
-  _StepMeta(
-    headline: 'Where are you based?\nChoose your currency.',
-    body:
-        'Auto-tracking and money symbols will be tuned specifically for your country.',
-    cta: 'Continue',
-  ),
-  _StepMeta(
-    headline: 'Your spending\nlogs itself.',
-    body:
-        'Pay with any bank or wallet as usual. Buddy spots the payment alert and logs it for you.',
-    cta: 'Continue',
-  ),
-  _StepMeta(
-    headline: 'We never read\nyour OTPs.',
-    body:
-        'Alerts are filtered on your phone. Bank OTPs and personal chats are ignored.',
-    cta: 'Continue',
-  ),
-  _StepMeta(
-    headline: 'Every pro tool.\n{symbol}0 forever.',
-    body:
-        'Heatmaps, category insights and friend-debt tracking are unlocked from day one.',
-    cta: 'Start tracking free',
-  ),
-];
-
 class _OnboardingScreenState extends State<OnboardingScreen>
     with TickerProviderStateMixin {
   static const int _pageCount = 5;
+
+  List<_StepMeta> _getSteps(BuildContext context) {
+    final l10n = context.l10n;
+    return [
+      _StepMeta(
+        headline: l10n.onboarding_step0_headline,
+        body: l10n.onboarding_step0_body,
+        cta: l10n.common_continue,
+      ),
+      _StepMeta(
+        headline: l10n.onboarding_step1_headline,
+        body: l10n.onboarding_step1_body,
+        cta: l10n.common_continue,
+      ),
+      _StepMeta(
+        headline: l10n.onboarding_step2_headline,
+        body: l10n.onboarding_step2_body,
+        cta: l10n.common_continue,
+      ),
+      _StepMeta(
+        headline: l10n.onboarding_step3_headline,
+        body: l10n.onboarding_step3_body,
+        cta: l10n.common_continue,
+      ),
+      _StepMeta(
+        headline: l10n.onboarding_step4_headline(CurrencyService.symbol),
+        body: l10n.onboarding_step4_body,
+        cta: l10n.onboarding_step4_cta,
+      ),
+    ];
+  }
 
   int _page = 0;
   int _direction = 1; // 1 = forward, -1 = backward
@@ -369,7 +369,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ),
                 SizedBox(height: isLandscape ? 10 : 16),
                 Text(
-                  'Allow notification access',
+                  ctx.l10n.onboarding_permission_title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: isLandscape ? 18 : 21,
@@ -380,9 +380,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  'Buddy reads bank and UPI payment alerts on your phone to log '
-                  'expenses for you. OTPs and personal chats are ignored, and '
-                  'you can turn it off anytime in Settings.',
+                  ctx.l10n.onboarding_permission_body,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: isLandscape ? 12.5 : 13.5,
@@ -392,7 +390,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ),
                 SizedBox(height: isLandscape ? 14 : 22),
                 _GradientButton(
-                  label: 'Allow & continue',
+                  label: ctx.l10n.onboarding_permission_allow,
                   icon: Icons.bolt_rounded,
                   height: isLandscape ? 48 : 56,
                   onTap: () => Navigator.of(ctx).pop(true),
@@ -404,7 +402,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   child: TextButton(
                     onPressed: () => Navigator.of(ctx).pop(false),
                     child: Text(
-                      'Not now',
+                      ctx.l10n.common_not_now,
                       style: TextStyle(
                         fontSize: isLandscape ? 13 : 14,
                         fontWeight: FontWeight.w600,
@@ -487,7 +485,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       _startHubTimer();
     }
     final isDark = AppColors.isDark(context);
-    final step = _steps[_page];
+    final step = _getSteps(context)[_page];
 
     return MediaQuery.withClampedTextScaling(
       minScaleFactor: 1.0,
@@ -707,7 +705,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               child: IgnorePointer(
                 ignoring: _page == 0,
                 child: IconButton(
-                  tooltip: 'Back',
+                  tooltip: context.l10n.common_back,
                   onPressed: _prev,
                   icon: const Icon(
                     Icons.arrow_back_ios_new_rounded,
@@ -720,7 +718,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           ),
           Expanded(
             child: Semantics(
-              label: 'Step ${_page + 1} of $_pageCount',
+              label: context.l10n.onboarding_step_indicator(_page + 1, _pageCount),
               child: Row(
                 children: List.generate(_pageCount, (i) {
                   final active = i <= _page;
@@ -766,7 +764,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     minimumSize: Size(48, isLandscape ? 36 : 44),
                   ),
                   child: Text(
-                    'Skip',
+                    context.l10n.common_skip,
                     style: TextStyle(
                       fontSize: 14,
                       fontWeight: FontWeight.w700,
@@ -937,7 +935,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     onPressed: _finishing ? null : _finish,
                     child: Text.rich(
                       TextSpan(
-                        text: 'Already have an account?  ',
+                        text: context.l10n.auth_already_have_account,
                         style: TextStyle(
                           fontSize: isLandscape ? 12 : 13,
                           fontWeight: FontWeight.w600,
@@ -945,7 +943,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         ),
                         children: [
                           TextSpan(
-                            text: 'Sign in',
+                            text: context.l10n.auth_sign_in,
                             style: TextStyle(
                               fontWeight: FontWeight.w900,
                               color: accent,
@@ -966,7 +964,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       const SizedBox(width: 6),
                       Flexible(
                         child: Text(
-                          'Free forever. No ads. Private by design.',
+                          context.l10n.onboarding_footer_free_forever,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -1260,7 +1258,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Text(
-                                  'Bank alert',
+                                  context.l10n.onboarding_stage_bank_alert,
                                   style: TextStyle(
                                     fontSize: 11.5,
                                     fontWeight: FontWeight.w800,
@@ -1268,7 +1266,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                   ),
                                 ),
                                 Text(
-                                  'now',
+                                  context.l10n.common_now,
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
@@ -1279,7 +1277,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              'Paid ${_selectedCountry.currencySymbol}$sampleAmount to $sampleMerchant via $sampleChannel',
+                              context.l10n.onboarding_sample_paid(
+                                '${_selectedCountry.currencySymbol}$sampleAmount',
+                                sampleMerchant,
+                                sampleChannel,
+                              ),
                               style: const TextStyle(
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
@@ -1326,7 +1328,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        done ? 'Categorized and logged' : 'Reading the alert…',
+                        done
+                            ? context.l10n.onboarding_categorized_and_logged
+                            : context.l10n.onboarding_reading_alert,
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w800,
@@ -1348,8 +1352,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   title: sampleMerchant,
                   catColor: AppColors.getCategoryColor('Food & Dining'),
                   icon: Icons.restaurant_rounded,
-                  category: 'Food & Dining',
-                  time: 'Just now',
+                  category: localizedCategoryName(context, 'Food & Dining'),
+                  time: context.l10n.common_just_now,
                   amount:
                       '-${_selectedCountry.currencySymbol}$sampleTileAmount',
                   auto: true,
@@ -1377,8 +1381,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _sampleShortAmountForCountry(_selectedCountry.currencyCode);
     final isIndia = _selectedCountry.countryCode == 'IN';
     final paymentTitle = isIndia
-        ? 'Paid ₹240 to Swiggy via UPI'
-        : 'Paid ${_selectedCountry.currencySymbol}$sampleTileAmount to $sampleMerchant via $sampleChannel';
+        ? context.l10n.onboarding_sample_paid('₹240', 'Swiggy', 'UPI')
+        : context.l10n.onboarding_sample_paid(
+            '${_selectedCountry.currencySymbol}$sampleTileAmount',
+            sampleMerchant,
+            sampleChannel);
     return AnimatedBuilder(
       animation: Listenable.merge([_stage, _ambient]),
       builder: (context, _) {
@@ -1562,22 +1569,22 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                     ),
                     const SizedBox(width: 12),
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'On-device filter active',
-                            style: TextStyle(
+                            context.l10n.onboarding_filter_active_title,
+                            style: const TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.w900,
                               color: Colors.white,
                             ),
                           ),
-                          SizedBox(height: 2),
+                          const SizedBox(height: 2),
                           Text(
-                            'Only payment alerts are used. Nothing else.',
-                            style: TextStyle(
+                            context.l10n.onboarding_filter_active_subtitle,
+                            style: const TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w600,
                               color: Colors.white70,
@@ -1593,25 +1600,25 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             filterRow(
               i: 0,
               icon: Icons.password_rounded,
-              title: 'Your login OTP is 482910',
-              sub: 'OTP and password SMS',
-              badge: 'IGNORED',
+              title: context.l10n.onboarding_sample_otp_title,
+              sub: context.l10n.onboarding_sample_otp_sub,
+              badge: context.l10n.onboarding_badge_ignored,
               allowed: false,
             ),
             filterRow(
               i: 1,
               icon: Icons.chat_bubble_rounded,
-              title: 'Hey, are we meeting for lunch?',
-              sub: 'Personal chat',
-              badge: 'IGNORED',
+              title: context.l10n.onboarding_sample_chat_title,
+              sub: context.l10n.onboarding_sample_chat_sub,
+              badge: context.l10n.onboarding_badge_ignored,
               allowed: false,
             ),
             filterRow(
               i: 2,
               icon: Icons.payments_rounded,
               title: paymentTitle,
-              sub: 'Verified bank transaction alert',
-              badge: 'LOGGED',
+              sub: context.l10n.onboarding_sample_bank_sub,
+              badge: context.l10n.onboarding_badge_logged,
               allowed: true,
               isSwiggy: isIndia,
             ),
@@ -1624,8 +1631,28 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   // ─────────────────────────────────────────────────────────────
   // STAGE 3 — Pro hub tabs + ₹0 pill
   // ─────────────────────────────────────────────────────────────
+  String _getMonthName(BuildContext context) {
+    try {
+      return DateFormat.MMMM(Localizations.localeOf(context).toString()).format(DateTime.now());
+    } catch (_) {
+      return _kMonths[DateTime.now().month - 1];
+    }
+  }
+
+  String _getShortMonthName(BuildContext context) {
+    try {
+      return DateFormat.MMM(Localizations.localeOf(context).toString()).format(DateTime.now());
+    } catch (_) {
+      return _kMonths[DateTime.now().month - 1].substring(0, 3);
+    }
+  }
+
   Widget _stageProHub() {
-    const tabs = ['Heatmaps', 'Borrow & Lend', 'Categories'];
+    final tabs = [
+      context.l10n.onboarding_tab_heatmaps,
+      context.l10n.onboarding_tab_borrow_lend,
+      context.l10n.onboarding_tab_categories,
+    ];
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -1781,8 +1808,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       ('21', '512', 1),
       ('25', '325', 1),
     ];
-    final month = _kMonths[DateTime.now().month - 1];
-    final short = month.substring(0, 3);
+    final month = _getMonthName(context);
+    final short = _getShortMonthName(context);
 
     Widget cell((String, String, int) d) {
       final (dayNum, amount, level) = d;
@@ -1861,7 +1888,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  '$month spend heatmap',
+                  context.l10n.onboarding_heatmap_title(month),
                   style: TextStyle(
                     fontSize: 13.5,
                     fontWeight: FontWeight.w800,
@@ -1878,9 +1905,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           const SizedBox(height: 10),
           Row(
             children: [
-              _miniStat('Daily avg', '${CurrencyService.symbol}448', AppColors.secondary),
+              _miniStat(context.l10n.onboarding_heatmap_daily_avg, '${CurrencyService.symbol}448', AppColors.secondary),
               const SizedBox(width: 8),
-              _miniStat('Peak ($short 5)', '${CurrencyService.symbol}4,337', AppColors.expense),
+              _miniStat(context.l10n.onboarding_heatmap_peak(short), '${CurrencyService.symbol}4,337', AppColors.expense),
             ],
           ),
         ],
@@ -1954,7 +1981,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Borrow & Lend Tracker',
+                    context.l10n.onboarding_debt_tracker_title,
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w800,
@@ -2062,7 +2089,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    'Lent • Dinner bill split',
+                                    context.l10n.onboarding_sample_debt_sub,
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: AppColors.textSecondaryOf(context),
@@ -2091,14 +2118,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                 color: const Color(0xFF00897B).withValues(alpha: 0.12),
                                 borderRadius: BorderRadius.circular(6),
                               ),
-                              child: const Row(
+                              child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Icon(Icons.schedule_rounded, size: 12, color: Color(0xFF00897B)),
-                                  SizedBox(width: 4),
+                                  const Icon(Icons.schedule_rounded, size: 12, color: Color(0xFF00897B)),
+                                  const SizedBox(width: 4),
                                   Text(
-                                    'Due in 3 days',
-                                    style: TextStyle(
+                                    context.l10n.onboarding_sample_debt_due,
+                                    style: const TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w700,
                                       color: Color(0xFF00897B),
@@ -2108,8 +2135,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                               ),
                             ),
                             Text(
-                              '1-Tap Settle',
-                              style: TextStyle(
+                              context.l10n.onboarding_sample_debt_settle,
+                              style: const TextStyle(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                                 color: AppColors.secondary,
@@ -2208,7 +2235,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   ),
                   const SizedBox(height: 3),
                   Text(
-                    '${pct.toInt()}% of total • $count transactions',
+                    context.l10n.onboarding_category_pct_summary(pct.toInt(), count),
                     style: TextStyle(
                       fontSize: 10,
                       color: AppColors.textSecondaryOf(context),
@@ -2247,7 +2274,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Top Spending Categories',
+                    context.l10n.onboarding_top_categories_title,
                     style: TextStyle(
                       fontSize: 13.5,
                       fontWeight: FontWeight.w800,
@@ -2257,7 +2284,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ],
               ),
               Text(
-                '${CurrencyService.symbol}12,554 total',
+                context.l10n.onboarding_categories_total(CurrencyService.symbol, '12,554'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -2268,7 +2295,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           ),
           const SizedBox(height: 8),
           categoryRow(
-            name: 'Food & Dining',
+            name: localizedCategoryName(context, 'Food & Dining'),
             amount: 5240,
             pct: 42,
             count: 14,
@@ -2276,7 +2303,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             icon: Icons.restaurant_rounded,
           ),
           categoryRow(
-            name: 'Groceries',
+            name: localizedCategoryName(context, 'Groceries'),
             amount: 3890,
             pct: 31,
             count: 6,
@@ -2333,8 +2360,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               ],
             ),
             child: Text(
-              '${CurrencyService.symbol}0 / forever',
-              style: TextStyle(
+              context.l10n.onboarding_zero_forever(CurrencyService.symbol),
+              style: const TextStyle(
                 fontSize: 13.5,
                 fontWeight: FontWeight.w900,
                 color: _kInk,
@@ -2357,7 +2384,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                     const SizedBox(width: 4),
                     Text(
-                      'No subscriptions. No ads.',
+                      context.l10n.onboarding_no_subscriptions,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w800,
@@ -2368,7 +2395,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  'Every pro feature unlocked from day one.',
+                  context.l10n.onboarding_pro_unlocked,
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w500,
@@ -2464,43 +2491,45 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     };
   }
 
-  String _nationalPrideTitle(CountryEntry country) {
+  String _nationalPrideTitle(BuildContext context, CountryEntry country) {
+    final l10n = context.l10n;
     return switch (country.countryCode) {
-      'IN' => 'Proudly Tuned for India 🇮🇳',
-      'AE' => 'Optimized for UAE 🇦🇪',
-      'US' => 'Built for United States 🇺🇸',
-      'GB' => 'Tuned for United Kingdom 🇬🇧',
-      'SA' => 'Proudly Made for Saudi Arabia 🇸🇦',
-      'CA' => 'Tuned for Canada 🇨🇦',
-      'AU' => 'Optimized for Australia 🇦🇺',
-      'SG' => 'Tuned for Singapore 🇸🇬',
-      'PK' => 'Tuned for Pakistan 🇵🇰',
-      'BD' => 'Tuned for Bangladesh 🇧🇩',
-      'NG' => 'Tuned for Nigeria 🇳🇬',
-      'KE' => 'Tuned for Kenya 🇰🇪',
-      'DE' => 'Optimized for Germany 🇩🇪',
-      'FR' => 'Optimized for France 🇫🇷',
-      'JP' => 'Tuned for Japan 🇯🇵',
-      'BR' => 'Tuned for Brazil 🇧🇷',
-      _ => 'Tuned for ${country.name} ${country.flag}',
+      'IN' => l10n.onboarding_pride_title_in,
+      'AE' => l10n.onboarding_pride_title_ae,
+      'US' => l10n.onboarding_pride_title_us,
+      'GB' => l10n.onboarding_pride_title_gb,
+      'SA' => l10n.onboarding_pride_title_sa,
+      'CA' => l10n.onboarding_pride_title_ca,
+      'AU' => l10n.onboarding_pride_title_au,
+      'SG' => l10n.onboarding_pride_title_sg,
+      'PK' => l10n.onboarding_pride_title_pk,
+      'BD' => l10n.onboarding_pride_title_bd,
+      'NG' => l10n.onboarding_pride_title_ng,
+      'KE' => l10n.onboarding_pride_title_ke,
+      'DE' => l10n.onboarding_pride_title_de,
+      'FR' => l10n.onboarding_pride_title_fr,
+      'JP' => l10n.onboarding_pride_title_jp,
+      'BR' => l10n.onboarding_pride_title_br,
+      _ => l10n.onboarding_pride_title_generic(country.name, country.flag),
     };
   }
 
-  String _nationalPrideSubtitle(CountryEntry country) {
+  String _nationalPrideSubtitle(BuildContext context, CountryEntry country) {
+    final l10n = context.l10n;
     return switch (country.countryCode) {
-      'IN' => 'Auto-detects UPI & 40+ Indian banks in ₹ (INR)',
-      'AE' => 'Auto-detects ENBD, ADCB, FAB & cards in AED',
-      'US' => 'Auto-detects Chase, BoA, Amex & Apple Pay in \$',
-      'GB' => 'Auto-detects Monzo, Barclays, Revolut & cards in £',
-      'SA' => 'Auto-detects Al Rajhi, SNB, Riyad & mada in SAR',
-      'CA' => 'Auto-detects RBC, TD, Scotiabank & Interac in CA\$',
-      'AU' => 'Auto-detects CommBank, ANZ, NAB & cards in A\$',
-      'SG' => 'Auto-detects DBS, OCBC, UOB & PayNow in S\$',
-      'PK' => 'Auto-detects HBL, Meezan, Raast & JazzCash in Rs',
-      'BD' => 'Auto-detects bKash, Nagad & local banks in ৳',
-      'NG' => 'Auto-detects GTBank, Access, Zenith & transfers in ₦',
-      'KE' => 'Auto-detects M-PESA & Kenyan bank alerts in KSh',
-      _ => '100% on-device private tracking in ${country.currencySymbol} (${country.currencyCode})',
+      'IN' => l10n.onboarding_pride_sub_in,
+      'AE' => l10n.onboarding_pride_sub_ae,
+      'US' => l10n.onboarding_pride_sub_us,
+      'GB' => l10n.onboarding_pride_sub_gb,
+      'SA' => l10n.onboarding_pride_sub_sa,
+      'CA' => l10n.onboarding_pride_sub_ca,
+      'AU' => l10n.onboarding_pride_sub_au,
+      'SG' => l10n.onboarding_pride_sub_sg,
+      'PK' => l10n.onboarding_pride_sub_pk,
+      'BD' => l10n.onboarding_pride_sub_bd,
+      'NG' => l10n.onboarding_pride_sub_ng,
+      'KE' => l10n.onboarding_pride_sub_ke,
+      _ => l10n.onboarding_pride_sub_generic(country.currencySymbol, country.currencyCode),
     };
   }
 
@@ -2516,7 +2545,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         children: [
           Expanded(
             child: Text(
-              'Where are you based?\nChoose your currency.',
+              context.l10n.onboarding_country_title,
               style: TextStyle(
                 fontSize: isLandscape ? 14 : 18,
                 fontWeight: FontWeight.w900,
@@ -2692,7 +2721,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 cursorColor: _kIncomeOnHero,
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
-                  hintText: 'Search 195+ countries or currencies...',
+                  hintText: context.l10n.onboarding_country_search_hint,
                   hintStyle: TextStyle(
                     fontSize: 12,
                     color: Colors.white.withValues(alpha: 0.50),
@@ -2822,7 +2851,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   ),
                   const SizedBox(height: 5),
                   Text(
-                    'No matching country found',
+                    context.l10n.onboarding_country_no_match,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -2831,7 +2860,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Tap "Other" in chips above or check spelling',
+                    context.l10n.onboarding_country_no_match_hint,
                     style: TextStyle(
                       fontSize: 11,
                       color: Colors.white.withValues(alpha: 0.55),
@@ -2958,7 +2987,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         mainAxisSize: MainAxisSize.min,
         children: [
           _GradientButton(
-            label: 'Continue',
+            label: context.l10n.common_continue,
             icon: Icons.arrow_forward_rounded,
             height: isLandscape ? 46 : 56,
             onTap: () {
@@ -2978,7 +3007,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               const SizedBox(width: 4),
               Flexible(
                 child: Text(
-                  '100% Private • No Bank Login • ${_selectedCountry.currencySymbol}0 Forever',
+                  context.l10n.onboarding_country_private_badge(_selectedCountry.currencySymbol),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
@@ -3234,8 +3263,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   Widget _buildCountrySelectionScreen(bool isDark, {bool isLandscape = false}) {
     final colors = isDark ? _kHeroDark : _kHeroLight;
     final keyboardOpen = MediaQuery.viewInsetsOf(context).bottom > 0;
-    final prideTitle = _nationalPrideTitle(_selectedCountry);
-    final prideSub = _nationalPrideSubtitle(_selectedCountry);
+    final prideTitle = _nationalPrideTitle(context, _selectedCountry);
+    final prideSub = _nationalPrideSubtitle(context, _selectedCountry);
 
     return Container(
       width: double.infinity,

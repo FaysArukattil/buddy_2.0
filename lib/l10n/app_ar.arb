@@ -1,90 +1,114 @@
 {
   "@@locale": "ar",
   "@@last_modified": "2026-11-22",
-
   "appName": "Buddy",
   "@appName": {
     "description": "Application name — do not translate."
   },
-
   "common_save": "حفظ",
-  "@common_save": { "description": "Generic save button label." },
-
+  "@common_save": {
+    "description": "Generic save button label."
+  },
   "common_cancel": "إلغاء",
-  "@common_cancel": { "description": "Generic cancel button label." },
-
+  "@common_cancel": {
+    "description": "Generic cancel button label."
+  },
   "common_delete": "حذف",
-  "@common_delete": { "description": "Generic delete button label." },
-
+  "@common_delete": {
+    "description": "Generic delete button label."
+  },
   "common_edit": "تعديل",
-  "@common_edit": { "description": "Generic edit button label." },
-
+  "@common_edit": {
+    "description": "Generic edit button label."
+  },
   "common_done": "تم",
-  "@common_done": { "description": "Generic done/confirm label." },
-
+  "@common_done": {
+    "description": "Generic done/confirm label."
+  },
   "common_ok": "موافق",
-  "@common_ok": { "description": "Generic OK button." },
-
+  "@common_ok": {
+    "description": "Generic OK button."
+  },
   "common_close": "إغلاق",
-  "@common_close": { "description": "Generic close button." },
-
+  "@common_close": {
+    "description": "Generic close button."
+  },
   "common_add": "إضافة",
-  "@common_add": { "description": "Generic add button label." },
-
+  "@common_add": {
+    "description": "Generic add button label."
+  },
   "common_back": "رجوع",
-  "@common_back": { "description": "Generic back navigation label." },
-
+  "@common_back": {
+    "description": "Generic back navigation label."
+  },
   "common_loading": "جارٍ التحميل…",
-  "@common_loading": { "description": "Generic loading indicator text." },
-
+  "@common_loading": {
+    "description": "Generic loading indicator text."
+  },
   "common_error": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
-  "@common_error": { "description": "Generic error fallback message." },
-
+  "@common_error": {
+    "description": "Generic error fallback message."
+  },
   "common_retry": "إعادة المحاولة",
-  "@common_retry": { "description": "Generic retry button." },
-
+  "@common_retry": {
+    "description": "Generic retry button."
+  },
   "common_confirm": "تأكيد",
-  "@common_confirm": { "description": "Generic confirm button." },
-
+  "@common_confirm": {
+    "description": "Generic confirm button."
+  },
   "lang_picker_title": "اختر اللغة",
-  "@lang_picker_title": { "description": "Title shown on the language picker step/screen." },
-
+  "@lang_picker_title": {
+    "description": "Title shown on the language picker step/screen."
+  },
   "lang_picker_subtitle": "يمكنك تغيير هذا في أي وقت من الإعدادات.",
-  "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
-
+  "@lang_picker_subtitle": {
+    "description": "Subtitle below the language picker."
+  },
   "lang_picker_continue": "متابعة",
-  "@lang_picker_continue": { "description": "CTA button on language picker step." },
-
+  "@lang_picker_continue": {
+    "description": "CTA button on language picker step."
+  },
   "settings_language": "اللغة",
-  "@settings_language": { "description": "Settings tile title for display language." },
-
+  "@settings_language": {
+    "description": "Settings tile title for display language."
+  },
   "settings_language_subtitle": "حدد لغة عرض التطبيق",
-  "@settings_language_subtitle": { "description": "Settings tile subtitle describing display language." },
-
+  "@settings_language_subtitle": {
+    "description": "Settings tile subtitle describing display language."
+  },
   "settings_export_csv": "تصدير CSV",
-  "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
-
+  "@settings_export_csv": {
+    "description": "Settings tile title to export transactions to CSV."
+  },
   "settings_export_csv_subtitle": "تصدير المعاملات إلى ملف CSV",
-  "@settings_export_csv_subtitle": { "description": "Settings tile subtitle describing CSV export." },
-
+  "@settings_export_csv_subtitle": {
+    "description": "Settings tile subtitle describing CSV export."
+  },
   "csv_export_title": "تصدير CSV",
-  "@csv_export_title": { "description": "Title of the CSV export date range selector." },
-
+  "@csv_export_title": {
+    "description": "Title of the CSV export date range selector."
+  },
   "csv_export_range_all": "كل الأوقات",
-  "@csv_export_range_all": { "description": "Option to export all transactions regardless of date." },
-
+  "@csv_export_range_all": {
+    "description": "Option to export all transactions regardless of date."
+  },
   "csv_export_range_this_month": "هذا الشهر",
-  "@csv_export_range_this_month": { "description": "Option to export transactions from the current calendar month." },
-
+  "@csv_export_range_this_month": {
+    "description": "Option to export transactions from the current calendar month."
+  },
   "csv_export_range_custom": "نطاق زمني مخصص",
-  "@csv_export_range_custom": { "description": "Option to select a custom start and end date for export." },
-
+  "@csv_export_range_custom": {
+    "description": "Option to select a custom start and end date for export."
+  },
   "csv_export_select_range": "اختر الفترة الزمنية",
-  "@csv_export_select_range": { "description": "Prompt to select a date range." },
-
+  "@csv_export_select_range": {
+    "description": "Prompt to select a date range."
+  },
   "csv_export_empty": "لا توجد معاملات لتصديرها",
-  "@csv_export_empty": { "description": "Message shown when the selected date range has no transactions." },
-
+  "@csv_export_empty": {
+    "description": "Message shown when the selected date range has no transactions."
+  },
   "csv_export_success": "{count, plural, =0{لم يتم تصدير أي معاملة} one{تم تصدير معاملة واحدة} two{تم تصدير معاملتين} few{تم تصدير {count} معاملات} many{تم تصدير {count} معاملة} other{تم تصدير {count} معاملة}}",
   "@csv_export_success": {
     "description": "Message shown after successfully generating and sharing a CSV file.",
@@ -95,10 +119,10 @@
       }
     }
   },
-
   "csv_export_share_subject": "تصدير معاملات Buddy",
-  "@csv_export_share_subject": { "description": "Email or share subject line for exported CSV." },
-
+  "@csv_export_share_subject": {
+    "description": "Email or share subject line for exported CSV."
+  },
   "csv_export_share_text": "تم تصدير {count} من المعاملات من تطبيق Buddy",
   "@csv_export_share_text": {
     "description": "Share body text accompanying the exported CSV file.",
@@ -109,289 +133,544 @@
       }
     }
   },
-
   "settings_import_csv": "استيراد CSV",
-  "@settings_import_csv": { "description": "Settings tile title to import transactions from CSV." },
-
+  "@settings_import_csv": {
+    "description": "Settings tile title to import transactions from CSV."
+  },
   "settings_import_csv_subtitle": "استيراد من Buddy أو Money Lover أو ملف CSV عام",
-  "@settings_import_csv_subtitle": { "description": "Settings tile subtitle describing CSV import." },
-
+  "@settings_import_csv_subtitle": {
+    "description": "Settings tile subtitle describing CSV import."
+  },
   "csv_import_title": "استيراد CSV",
-  "@csv_import_title": { "description": "Screen title for CSV import preview." },
-
+  "@csv_import_title": {
+    "description": "Screen title for CSV import preview."
+  },
   "csv_import_empty_file": "الملف المحدد فارغ.",
-  "@csv_import_empty_file": { "description": "Error message when selected CSV is empty." },
-
+  "@csv_import_empty_file": {
+    "description": "Error message when selected CSV is empty."
+  },
   "csv_import_row_limit_exceeded": "يحتوي الملف على {count} صفاً، وهو ما يتجاوز الحد الآمن البالغ {max} صفاً.",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
     "placeholders": {
-      "count": { "type": "int", "example": "2500" },
-      "max": { "type": "int", "example": "2000" }
+      "count": {
+        "type": "int",
+        "example": "2500"
+      },
+      "max": {
+        "type": "int",
+        "example": "2000"
+      }
     }
   },
-
   "csv_import_format": "التنسيق",
-  "@csv_import_format": { "description": "Label for CSV format selector." },
-
+  "@csv_import_format": {
+    "description": "Label for CSV format selector."
+  },
   "csv_import_encoding": "الترميز",
-  "@csv_import_encoding": { "description": "Label for encoding selector." },
-
+  "@csv_import_encoding": {
+    "description": "Label for encoding selector."
+  },
   "csv_import_delimiter": "الفاصل",
-  "@csv_import_delimiter": { "description": "Label for delimiter selector." },
-
+  "@csv_import_delimiter": {
+    "description": "Label for delimiter selector."
+  },
   "csv_import_date_format": "تنسيق التاريخ",
-  "@csv_import_date_format": { "description": "Label for date format selector." },
-
+  "@csv_import_date_format": {
+    "description": "Label for date format selector."
+  },
   "csv_import_format_buddy": "Buddy",
-  "@csv_import_format_buddy": { "description": "Buddy CSV format option." },
-
+  "@csv_import_format_buddy": {
+    "description": "Buddy CSV format option."
+  },
   "csv_import_format_money_lover": "Money Lover",
-  "@csv_import_format_money_lover": { "description": "Money Lover CSV format option." },
-
+  "@csv_import_format_money_lover": {
+    "description": "Money Lover CSV format option."
+  },
   "csv_import_format_generic": "عام",
-  "@csv_import_format_generic": { "description": "Generic CSV format option." },
-
+  "@csv_import_format_generic": {
+    "description": "Generic CSV format option."
+  },
   "csv_import_delimiter_comma": "فاصلة (,)",
-  "@csv_import_delimiter_comma": { "description": "Comma delimiter option." },
-
+  "@csv_import_delimiter_comma": {
+    "description": "Comma delimiter option."
+  },
   "csv_import_delimiter_semicolon": "فاصلة منقوطة (;)",
-  "@csv_import_delimiter_semicolon": { "description": "Semicolon delimiter option." },
-
+  "@csv_import_delimiter_semicolon": {
+    "description": "Semicolon delimiter option."
+  },
   "csv_import_delimiter_tab": "علامة جدولة (Tab)",
-  "@csv_import_delimiter_tab": { "description": "Tab delimiter option." },
-
+  "@csv_import_delimiter_tab": {
+    "description": "Tab delimiter option."
+  },
   "csv_import_delimiter_pipe": "خط عمودي (|)",
-  "@csv_import_delimiter_pipe": { "description": "Pipe delimiter option." },
-
+  "@csv_import_delimiter_pipe": {
+    "description": "Pipe delimiter option."
+  },
   "csv_import_date_auto": "تلقائي",
-  "@csv_import_date_auto": { "description": "Auto detect date format option." },
-
+  "@csv_import_date_auto": {
+    "description": "Auto detect date format option."
+  },
   "csv_import_date_day_first": "DD/MM/YYYY",
-  "@csv_import_date_day_first": { "description": "Day first date format option." },
-
+  "@csv_import_date_day_first": {
+    "description": "Day first date format option."
+  },
   "csv_import_date_month_first": "MM/DD/YYYY",
-  "@csv_import_date_month_first": { "description": "Month first date format option." },
-
+  "@csv_import_date_month_first": {
+    "description": "Month first date format option."
+  },
   "csv_import_encoding_utf8": "UTF-8",
-  "@csv_import_encoding_utf8": { "description": "UTF-8 encoding option." },
-
+  "@csv_import_encoding_utf8": {
+    "description": "UTF-8 encoding option."
+  },
   "csv_import_encoding_windows1256": "Windows-1256 (عربي)",
-  "@csv_import_encoding_windows1256": { "description": "Windows-1256 encoding option." },
-
+  "@csv_import_encoding_windows1256": {
+    "description": "Windows-1256 encoding option."
+  },
   "csv_import_encoding_windows1252": "Windows-1252 (غربي)",
-  "@csv_import_encoding_windows1252": { "description": "Windows-1252 encoding option." },
-
+  "@csv_import_encoding_windows1252": {
+    "description": "Windows-1252 encoding option."
+  },
   "csv_import_encoding_utf16": "UTF-16",
-  "@csv_import_encoding_utf16": { "description": "UTF-16 encoding option." },
-
+  "@csv_import_encoding_utf16": {
+    "description": "UTF-16 encoding option."
+  },
   "csv_import_ready_count": "{count, plural, =0{لا توجد معاملات جاهزة} =1{معاملة واحدة جاهزة} =2{معاملتان جاهزتان} few{{count} معاملات جاهزة} many{{count} معاملة جاهزة} other{{count} معاملة جاهزة}}",
   "@csv_import_ready_count": {
     "description": "Summary chip for ready transactions.",
-    "placeholders": { "count": { "type": "int", "example": "42" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
   },
-
   "csv_import_duplicates_count": "{count, plural, =0{لا توجد معاملات مكررة} =1{معاملة مكررة واحدة} =2{معاملتان مكررتان} few{{count} معاملات مكررة} many{{count} معاملة مكررة} other{{count} معاملة مكررة}}",
   "@csv_import_duplicates_count": {
     "description": "Summary chip for duplicate transactions.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_errors_count": "{count, plural, =0{لا توجد أخطاء} =1{خطأ واحد} =2{خطآن} few{{count} أخطاء} many{{count} خطأ} other{{count} خطأ}}",
   "@csv_import_errors_count": {
     "description": "Summary chip for error rows.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_transfers_skipped": "{count, plural, =0{لم يتم تخطي أي تحويل} =1{تم تخطي تحويل واحد} =2{تم تخطي تحويلين} few{تم تخطي {count} تحويلات} many{تم تخطي {count} تحويلاً} other{تم تخطي {count} تحويل}}",
   "@csv_import_transfers_skipped": {
     "description": "Summary chip for skipped transfers.",
-    "placeholders": { "count": { "type": "int", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
   },
-
   "csv_import_duplicates_title": "المعاملات المكررة التي تم تخطيها ({count})",
   "@csv_import_duplicates_title": {
     "description": "Title of expandable duplicates list.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_duplicates_toggle": "استيراد المكررات على أي حال",
-  "@csv_import_duplicates_toggle": { "description": "Toggle switch to import duplicates." },
-
+  "@csv_import_duplicates_toggle": {
+    "description": "Toggle switch to import duplicates."
+  },
   "csv_import_errors_title": "صفوف تحتوي على أخطاء ({count})",
   "@csv_import_errors_title": {
     "description": "Title of expandable errors list.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_preview_header": "معاينة (أول {shown} من أصل {total} صفاً)",
   "@csv_import_preview_header": {
     "description": "Header for the rows preview section.",
     "placeholders": {
-      "shown": { "type": "int", "example": "20" },
-      "total": { "type": "int", "example": "150" }
+      "shown": {
+        "type": "int",
+        "example": "20"
+      },
+      "total": {
+        "type": "int",
+        "example": "150"
+      }
     }
   },
-
   "csv_import_category_mapping_title": "ربط الفئات",
-  "@csv_import_category_mapping_title": { "description": "Title for category mapping screen or sheet." },
-
+  "@csv_import_category_mapping_title": {
+    "description": "Title for category mapping screen or sheet."
+  },
   "csv_import_category_mapping_button": "ربط الفئات",
-  "@csv_import_category_mapping_button": { "description": "Button to open category mapping sheet." },
-
+  "@csv_import_category_mapping_button": {
+    "description": "Button to open category mapping sheet."
+  },
   "csv_import_category_mapping_subtitle": "ربط فئات الملف المصدر بفئات Buddy",
-  "@csv_import_category_mapping_subtitle": { "description": "Subtitle explaining category mapping." },
-
+  "@csv_import_category_mapping_subtitle": {
+    "description": "Subtitle explaining category mapping."
+  },
   "csv_import_writes_count": "عمليات الكتابة التي ستنفذ: {count}",
   "@csv_import_writes_count": {
     "description": "Shows exact number of database write operations to be performed.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_button": "استيراد {count, plural, =0{المعاملات} =1{معاملة واحدة} =2{معاملتين} few{{count} معاملات} many{{count} معاملة} other{{count} معاملة}}",
   "@csv_import_button": {
     "description": "Primary action button to start import.",
-    "placeholders": { "count": { "type": "int", "example": "42" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
   },
-
   "csv_import_preview_mode_notice": "وضع معاينة الاستيراد (المرحلة B2). لم يتم كتابة أي بيانات.",
-  "@csv_import_preview_mode_notice": { "description": "Snackbar message when tapping import in preview stage." },
-
+  "@csv_import_preview_mode_notice": {
+    "description": "Snackbar message when tapping import in preview stage."
+  },
   "csv_import_multi_wallet_warning": "يحتوي هذا الملف على {count} محافظ/حسابات. سيتم استيراد جميع المعاملات في حساب Buddy الوحيد الخاص بك.",
   "@csv_import_multi_wallet_warning": {
     "description": "Warning message when CSV has multiple wallets.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_multi_currency_warning": "يحتوي هذا الملف على {count} عملات. سيتم استيراد جميع المبالغ بالعملة الحالية.",
   "@csv_import_multi_currency_warning": {
     "description": "Warning message when CSV has multiple currencies.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_row_number": "الصف {number}",
   "@csv_import_row_number": {
     "description": "Label indicating row index in CSV file.",
-    "placeholders": { "number": { "type": "int", "example": "12" } }
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "12"
+      }
+    }
   },
-
   "csv_import_cat_mapping_expense_section": "فئات المصروفات",
-  "@csv_import_cat_mapping_expense_section": { "description": "Header for expense categories in mapping sheet." },
-
+  "@csv_import_cat_mapping_expense_section": {
+    "description": "Header for expense categories in mapping sheet."
+  },
   "csv_import_cat_mapping_income_section": "فئات الدخل",
-  "@csv_import_cat_mapping_income_section": { "description": "Header for income categories in mapping sheet." },
-
+  "@csv_import_cat_mapping_income_section": {
+    "description": "Header for income categories in mapping sheet."
+  },
   "csv_import_cat_create_new": "إنشاء فئة جديدة \"{name}\"",
   "@csv_import_cat_create_new": {
     "description": "Option to create a new category with the source category name.",
-    "placeholders": { "name": { "type": "String", "example": "Pet Care" } }
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pet Care"
+      }
+    }
   },
-
   "csv_import_cat_status_exact": "تطابق تام",
-  "@csv_import_cat_status_exact": { "description": "Status badge for exact category match." },
-
+  "@csv_import_cat_status_exact": {
+    "description": "Status badge for exact category match."
+  },
   "csv_import_cat_status_alias": "مطابق",
-  "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
-
+  "@csv_import_cat_status_alias": {
+    "description": "Status badge for alias category match."
+  },
   "csv_import_cat_status_unmatched": "غير مطابق",
-  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." },
-
+  "@csv_import_cat_status_unmatched": {
+    "description": "Status badge for unmatched category."
+  },
   "settings_undo_import": "التراجع عن الاستيراد",
-  "@settings_undo_import": { "description": "Settings tile to undo recent CSV imports." },
-
+  "@settings_undo_import": {
+    "description": "Settings tile to undo recent CSV imports."
+  },
   "settings_undo_import_subtitle": "إلغاء عمليات استيراد CSV الأخيرة وحذف المعاملات المستوردة",
-  "@settings_undo_import_subtitle": { "description": "Subtitle for Undo Import tile." },
-
+  "@settings_undo_import_subtitle": {
+    "description": "Subtitle for Undo Import tile."
+  },
   "csv_import_progress_title": "جارٍ استيراد المعاملات",
-  "@csv_import_progress_title": { "description": "Title of import progress dialog." },
-
+  "@csv_import_progress_title": {
+    "description": "Title of import progress dialog."
+  },
   "csv_import_progress_status": "جارٍ استيراد {completed} من {total} معاملة...",
   "@csv_import_progress_status": {
     "description": "Progress count description.",
     "placeholders": {
-      "completed": { "type": "int", "example": "400" },
-      "total": { "type": "int", "example": "1200" }
+      "completed": {
+        "type": "int",
+        "example": "400"
+      },
+      "total": {
+        "type": "int",
+        "example": "1200"
+      }
     }
   },
-
   "csv_import_progress_offline": "تم الحفظ على هذا الجهاز، ستتم المزامنة عند الاتصال",
-  "@csv_import_progress_offline": { "description": "Notice when batch writes are queued offline." },
-
+  "@csv_import_progress_offline": {
+    "description": "Notice when batch writes are queued offline."
+  },
   "csv_import_cancel_button": "إلغاء",
-  "@csv_import_cancel_button": { "description": "Button to cancel import." },
-
+  "@csv_import_cancel_button": {
+    "description": "Button to cancel import."
+  },
   "csv_import_cancel_confirm_title": "إلغاء الاستيراد؟",
-  "@csv_import_cancel_confirm_title": { "description": "Title of dialog confirming import cancellation." },
-
+  "@csv_import_cancel_confirm_title": {
+    "description": "Title of dialog confirming import cancellation."
+  },
   "csv_import_cancel_confirm_message": "هل أنت متأكد من إيقاف الاستيراد؟ ستبقى أي معاملات تم حفظها بالفعل في حسابك ويمكن التراجع عنها لاحقاً.",
-  "@csv_import_cancel_confirm_message": { "description": "Message confirming import cancellation." },
-
+  "@csv_import_cancel_confirm_message": {
+    "description": "Message confirming import cancellation."
+  },
   "csv_import_cancel_confirm_yes": "إلغاء الاستيراد",
-  "@csv_import_cancel_confirm_yes": { "description": "Confirm button to stop import." },
-
+  "@csv_import_cancel_confirm_yes": {
+    "description": "Confirm button to stop import."
+  },
   "csv_import_cancel_confirm_no": "متابعة الاستيراد",
-  "@csv_import_cancel_confirm_no": { "description": "Button to continue importing." },
-
+  "@csv_import_cancel_confirm_no": {
+    "description": "Button to continue importing."
+  },
   "csv_import_success_title": "اكتمل الاستيراد",
-  "@csv_import_success_title": { "description": "Title of successful import dialog or snackbar." },
-
+  "@csv_import_success_title": {
+    "description": "Title of successful import dialog or snackbar."
+  },
   "csv_import_success_message": "{count, plural, zero{تم استيراد المعاملات بنجاح} one{تم استيراد معاملة واحدة بنجاح} two{تم استيراد معاملتين بنجاح} few{تم استيراد {count} معاملات بنجاح} many{تم استيراد {count} معاملة بنجاح} other{تم استيراد {count} معاملة بنجاح}}",
   "@csv_import_success_message": {
     "description": "Success message after import.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_success_offline_message": "{count, plural, zero{تم حفظ المعاملات محلياً} one{تم حفظ معاملة واحدة محلياً} two{تم حفظ معاملتين محلياً} few{تم حفظ {count} معاملات محلياً} many{تم حفظ {count} معاملة محلياً} other{تم حفظ {count} معاملة محلياً}} على هذا الجهاز. ستتم المزامنة عند الاتصال.",
   "@csv_import_success_offline_message": {
     "description": "Success message when offline.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_cancelled_message": "تم إلغاء الاستيراد. تم حفظ {count} معاملة.",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
-    "placeholders": { "count": { "type": "int", "example": "400" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "400"
+      }
+    }
   },
-
   "csv_import_undo_action": "تراجع",
-  "@csv_import_undo_action": { "description": "Action label to undo import." },
-
+  "@csv_import_undo_action": {
+    "description": "Action label to undo import."
+  },
   "csv_import_undo_title": "التراجع عن الاستيراد",
-  "@csv_import_undo_title": { "description": "Title of undo dialog." },
-
+  "@csv_import_undo_title": {
+    "description": "Title of undo dialog."
+  },
   "csv_import_undo_confirm_title": "حذف المعاملات المستوردة؟",
-  "@csv_import_undo_confirm_title": { "description": "Title of undo confirmation dialog." },
-
+  "@csv_import_undo_confirm_title": {
+    "description": "Title of undo confirmation dialog."
+  },
   "csv_import_undo_confirm_message": "هل أنت متأكد من رغبتك في حذف {count} معاملة تم استيرادها في {date}؟ سيتم أيضاً حذف أي تعديلات أجريت عليها بشكل دائم.",
   "@csv_import_undo_confirm_message": {
     "description": "Confirmation message when deleting imported batch.",
     "placeholders": {
-      "count": { "type": "int", "example": "150" },
-      "date": { "type": "String", "example": "Nov 22, 2026" }
+      "count": {
+        "type": "int",
+        "example": "150"
+      },
+      "date": {
+        "type": "String",
+        "example": "Nov 22, 2026"
+      }
     }
   },
-
   "csv_import_undo_delete_categories": "حذف الفئات غير المستخدمة التي تم إنشاؤها أثناء هذا الاستيراد أيضاً ({count})",
   "@csv_import_undo_delete_categories": {
     "description": "Checkbox to remove categories created during import.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_undo_success": "{count, plural, zero{تم حذف المعاملات المستوردة بنجاح} one{تم حذف معاملة واحدة مستوردة بنجاح} two{تم حذف معاملتين مستوردتين بنجاح} few{تم حذف {count} معاملات مستوردة بنجاح} many{تم حذف {count} معاملة مستوردة بنجاح} other{تم حذف {count} معاملة مستوردة بنجاح}}",
   "@csv_import_undo_success": {
     "description": "Message after successfully undoing import.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_undo_already_undone": "تم التراجع عن دفعة الاستيراد هذه بالفعل",
-  "@csv_import_undo_already_undone": { "description": "Notice when trying to undo an already deleted batch." },
-
+  "@csv_import_undo_already_undone": {
+    "description": "Notice when trying to undo an already deleted batch."
+  },
   "csv_import_no_batches_to_undo": "لا توجد عمليات استيراد حديثة للتراجع عنها",
-  "@csv_import_no_batches_to_undo": { "description": "Message when recent batches list is empty." },
-
+  "@csv_import_no_batches_to_undo": {
+    "description": "Message when recent batches list is empty."
+  },
   "csv_import_select_batch_to_undo": "اختر استيراداً للتراجع عنه",
-  "@csv_import_select_batch_to_undo": { "description": "Title of recent import batches picker sheet." },
-
+  "@csv_import_select_batch_to_undo": {
+    "description": "Title of recent import batches picker sheet."
+  },
   "csv_import_quota_warning": "قد يستهلك الاستيراد الكبير جزءاً كبيراً من الحصة اليومية المجانية لـ Firebase",
-  "@csv_import_quota_warning": { "description": "Notice regarding Firebase quota usage." }
+  "@csv_import_quota_warning": {
+    "description": "Notice regarding Firebase quota usage."
+  },
+  "common_skip": "تخطي",
+  "common_continue": "متابعة",
+  "common_now": "الآن",
+  "common_just_now": "الآن",
+  "common_not_now": "ليس الآن",
+  "auth_already_have_account": "لديك حساب بالفعل؟  ",
+  "auth_sign_in": "تسجيل الدخول",
+  "onboarding_step0_headline": "اختر لغتك",
+  "onboarding_step0_body": "يمكنك تغيير هذا في أي وقت من الإعدادات.",
+  "onboarding_step1_headline": "أين تقيم؟\nاختر عملتك.",
+  "onboarding_step1_body": "سيتم ضبط التتبع التلقائي ورموز العملة خصيصاً لبلدك.",
+  "onboarding_step2_headline": "مصاريفك\nتسجل نفسها بنفسها.",
+  "onboarding_step2_body": "ادفع بأي بنك أو محفظة كالمعتاد. يتعرف بادي على إشعار الدفع ويسجله لك.",
+  "onboarding_step3_headline": "نحن لا نقرأ\nرموز OTP الخاصة بك أبداً.",
+  "onboarding_step3_body": "تتم تصفية التنبيهات على هاتفك محلياً. يتم تجاهل رموز OTP والرسائل الشخصية.",
+  "onboarding_step4_headline": "كل أدوات المحترفين.\n{symbol}0 للأبد.",
+  "onboarding_step4_body": "الخرائط الحرارية، وتحليلات الفئات، وتتبع ديون الأصدقاء متاحة من اليوم الأول.",
+  "onboarding_step4_cta": "ابدأ التتبع مجاناً",
+  "onboarding_footer_free_forever": "مجاني للأبد. بدون إعلانات. خصوصية تامة بالتصميم.",
+  "onboarding_permission_title": "السماح بالوصول إلى الإشعارات",
+  "onboarding_permission_body": "يقرأ بادي تنبيهات الدفع البنكية وتنبيهات UPI على هاتفك لتسجيل المصاريف نيابة عنك. يتم تجاهل رموز OTP والمحادثات الشخصية، ويمكنك إيقاف هذا في أي وقت من الإعدادات.",
+  "onboarding_permission_allow": "سماح ومتابعة",
+  "onboarding_stage_bank_alert": "تنبيه بنكي",
+  "onboarding_sample_paid": "تم دفع {amount} إلى {merchant} عبر {channel}",
+  "onboarding_categorized_and_logged": "تم التصنيف والتسجيل",
+  "onboarding_reading_alert": "قراءة التنبيه…",
+  "onboarding_filter_active_title": "التصفية على الجهاز نشطة",
+  "onboarding_filter_active_subtitle": "تُستخدم تنبيهات الدفع فقط. لا شيء آخر.",
+  "onboarding_sample_otp_title": "رمز تسجيل الدخول OTP الخاص بك هو 482910",
+  "onboarding_sample_otp_sub": "رسائل OTP وكلمات المرور",
+  "onboarding_badge_ignored": "تم التجاهل",
+  "onboarding_sample_chat_title": "مرحباً، هل سنلتقي لتناول الغداء؟",
+  "onboarding_sample_chat_sub": "محادثة شخصية",
+  "onboarding_sample_bank_sub": "تنبيه معاملة بنكية موثق",
+  "onboarding_badge_logged": "تم التسجيل",
+  "onboarding_tab_heatmaps": "الخرائط الحرارية",
+  "onboarding_tab_borrow_lend": "الاستدانة والإقراض",
+  "onboarding_tab_categories": "الفئات",
+  "onboarding_heatmap_title": "خريطة إنفاق شهر {month}",
+  "onboarding_heatmap_daily_avg": "المعدل اليومي",
+  "onboarding_heatmap_peak": "الذروة ({monthShort} 5)",
+  "onboarding_debt_tracker_title": "متتبع الديون والإقراض",
+  "onboarding_sample_debt_sub": "مُقرض • تقاسم فاتورة العشاء",
+  "onboarding_sample_debt_due": "مستحق خلال 3 أيام",
+  "onboarding_sample_debt_settle": "تسوية بلمسة واحدة",
+  "onboarding_top_categories_title": "أعلى فئات الإنفاق",
+  "onboarding_categories_total": "الإجمالي {symbol}{amount}",
+  "onboarding_category_pct_summary": "{pct}% من الإجمالي • {count} معاملة",
+  "onboarding_zero_forever": "{symbol}0 / للأبد",
+  "onboarding_no_subscriptions": "لا اشتراكات. لا إعلانات.",
+  "onboarding_pro_unlocked": "كل ميزة احترافية متاحة من اليوم الأول.",
+  "onboarding_country_title": "أين تقيم؟\nاختر عملتك.",
+  "onboarding_country_search_hint": "ابحث في أكثر من 195 دولة أو عملة...",
+  "onboarding_country_no_match": "لم يتم العثور على بلد مطابق",
+  "onboarding_country_no_match_hint": "اضغط على \"أخرى\" في الخيارات أعلاه أو تحقق من الإملاء",
+  "onboarding_country_private_badge": "خصوصية 100% • بدون تسجيل دخول بنكي • {symbol}0 للأبد",
+  "onboarding_pride_title_in": "مضبوط بكل فخر للهند 🇮🇳",
+  "onboarding_pride_title_ae": "مُحسّن للإمارات 🇦🇪",
+  "onboarding_pride_title_us": "مُصمم للولايات المتحدة 🇺🇸",
+  "onboarding_pride_title_gb": "مضبوط للمملكة المتحدة 🇬🇧",
+  "onboarding_pride_title_sa": "صُنع بفخر للمملكة العربية السعودية 🇸🇦",
+  "onboarding_pride_title_ca": "مضبوط لكندا 🇨🇦",
+  "onboarding_pride_title_au": "مُحسّن لأستراليا 🇦🇺",
+  "onboarding_pride_title_sg": "مضبوط لسنغافورة 🇸🇬",
+  "onboarding_pride_title_pk": "مضبوط لباكستان 🇵🇰",
+  "onboarding_pride_title_bd": "مضبوط لبنغلاديش 🇧🇩",
+  "onboarding_pride_title_ng": "مضبوط لنيجيريا 🇳🇬",
+  "onboarding_pride_title_ke": "مضبوط لكينيا 🇰🇪",
+  "onboarding_pride_title_de": "مُحسّن لألمانيا 🇩🇪",
+  "onboarding_pride_title_fr": "مُحسّن لفرنسا 🇫🇷",
+  "onboarding_pride_title_jp": "مضبوط لليابان 🇯🇵",
+  "onboarding_pride_title_br": "مضبوط للبرازيل 🇧🇷",
+  "onboarding_pride_title_generic": "مضبوط لـ {name} {flag}",
+  "onboarding_pride_sub_in": "يكتشف تلقائياً UPI وأكثر من 40 بنكاً هندياً بـ ₹ (INR)",
+  "onboarding_pride_sub_ae": "يكتشف تلقائياً ENBD و ADCB و FAB والبطاقات بـ AED",
+  "onboarding_pride_sub_us": "يكتشف تلقائياً Chase و BoA و Amex و Apple Pay بـ $",
+  "onboarding_pride_sub_gb": "يكتشف تلقائياً Monzo و Barclays و Revolut والبطاقات بـ £",
+  "onboarding_pride_sub_sa": "يكتشف تلقائياً الراجحي، الأهلي، الرياض ومدى بـ SAR",
+  "onboarding_pride_sub_ca": "يكتشف تلقائياً RBC و TD و Scotiabank و Interac بـ CA$",
+  "onboarding_pride_sub_au": "يكتشف تلقائياً CommBank و ANZ و NAB والبطاقات بـ A$",
+  "onboarding_pride_sub_sg": "يكتشف تلقائياً DBS و OCBC و UOB و PayNow بـ S$",
+  "onboarding_pride_sub_pk": "يكتشف تلقائياً HBL و Meezan و Raast و JazzCash بـ Rs",
+  "onboarding_pride_sub_bd": "يكتشف تلقائياً bKash و Nagad والبنوك المحلية بـ ৳",
+  "onboarding_pride_sub_ng": "يكتشف تلقائياً GTBank و Access و Zenith والتحويلات بـ ₦",
+  "onboarding_pride_sub_ke": "يكتشف تلقائياً M-PESA وتنبيهات البنوك الكينية بـ KSh",
+  "onboarding_pride_sub_generic": "تتبع خاص 100% على الجهاز بـ {symbol} ({code})",
+  "category_food_and_dining": "الطعام وتناول الطعام",
+  "category_groceries": "البقالة",
+  "category_transport": "المواصلات",
+  "category_fuel": "الوقود",
+  "category_gym_and_fitness": "اللياقة والرياضة",
+  "category_medical": "الصحة والطب",
+  "category_education": "التعليم",
+  "category_rent": "الإيجار",
+  "category_bills_and_utilities": "الفواتير والخدمات",
+  "category_recharge": "شحن الرصيد",
+  "category_coffee": "القهوة",
+  "category_travel": "السفر",
+  "category_party": "الحفلات",
+  "category_gifts_and_charity": "الهدايا والتبرعات",
+  "category_subscriptions": "الاشتراكات",
+  "category_local_food": "طعام محلي",
+  "category_wifi": "واي فاي",
+  "category_lending": "إقراض",
+  "category_salary": "الراتب",
+  "category_freelance": "عمل حر",
+  "category_business": "الأعمال",
+  "category_investment": "الاستثمار",
+  "category_interest": "الفائدة",
+  "category_refund": "استرداد الأموال",
+  "category_gift": "هدية",
+  "category_cashback": "استرداد نقدي",
+  "category_rental_income": "دخل الإيجار",
+  "category_borrowing": "استدانة",
+  "category_other": "أخرى",
+  "type_income": "دخل",
+  "type_expense": "مصروف",
+  "onboarding_step_indicator": "الخطوة {current} من {total}"
 }

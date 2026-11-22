@@ -423,4 +423,409 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get csv_import_quota_warning =>
       'Large imports may consume significant daily Firebase quota';
+
+  @override
+  String get common_skip => 'Skip';
+
+  @override
+  String get common_continue => 'Continue';
+
+  @override
+  String get common_now => 'now';
+
+  @override
+  String get common_just_now => 'Just now';
+
+  @override
+  String get common_not_now => 'Not now';
+
+  @override
+  String get auth_already_have_account => 'Already have an account?  ';
+
+  @override
+  String get auth_sign_in => 'Sign in';
+
+  @override
+  String get onboarding_step0_headline => 'Choose your language';
+
+  @override
+  String get onboarding_step0_body =>
+      'You can change this anytime in Settings.';
+
+  @override
+  String get onboarding_step1_headline =>
+      'Where are you based?\nChoose your currency.';
+
+  @override
+  String get onboarding_step1_body =>
+      'Auto-tracking and money symbols will be tuned specifically for your country.';
+
+  @override
+  String get onboarding_step2_headline => 'Your spending\nlogs itself.';
+
+  @override
+  String get onboarding_step2_body =>
+      'Pay with any bank or wallet as usual. Buddy spots the payment alert and logs it for you.';
+
+  @override
+  String get onboarding_step3_headline => 'We never read\nyour OTPs.';
+
+  @override
+  String get onboarding_step3_body =>
+      'Alerts are filtered on your phone. Bank OTPs and personal chats are ignored.';
+
+  @override
+  String onboarding_step4_headline(String symbol) {
+    return 'Every pro tool.\n${symbol}0 forever.';
+  }
+
+  @override
+  String get onboarding_step4_body =>
+      'Heatmaps, category insights and friend-debt tracking are unlocked from day one.';
+
+  @override
+  String get onboarding_step4_cta => 'Start tracking free';
+
+  @override
+  String get onboarding_footer_free_forever =>
+      'Free forever. No ads. Private by design.';
+
+  @override
+  String get onboarding_permission_title => 'Allow notification access';
+
+  @override
+  String get onboarding_permission_body =>
+      'Buddy reads bank and UPI payment alerts on your phone to log expenses for you. OTPs and personal chats are ignored, and you can turn it off anytime in Settings.';
+
+  @override
+  String get onboarding_permission_allow => 'Allow & continue';
+
+  @override
+  String get onboarding_stage_bank_alert => 'Bank alert';
+
+  @override
+  String onboarding_sample_paid(
+    String amount,
+    String merchant,
+    String channel,
+  ) {
+    return 'Paid $amount to $merchant via $channel';
+  }
+
+  @override
+  String get onboarding_categorized_and_logged => 'Categorized and logged';
+
+  @override
+  String get onboarding_reading_alert => 'Reading the alert…';
+
+  @override
+  String get onboarding_filter_active_title => 'On-device filter active';
+
+  @override
+  String get onboarding_filter_active_subtitle =>
+      'Only payment alerts are used. Nothing else.';
+
+  @override
+  String get onboarding_sample_otp_title => 'Your login OTP is 482910';
+
+  @override
+  String get onboarding_sample_otp_sub => 'OTP and password SMS';
+
+  @override
+  String get onboarding_badge_ignored => 'IGNORED';
+
+  @override
+  String get onboarding_sample_chat_title => 'Hey, are we meeting for lunch?';
+
+  @override
+  String get onboarding_sample_chat_sub => 'Personal chat';
+
+  @override
+  String get onboarding_sample_bank_sub => 'Verified bank transaction alert';
+
+  @override
+  String get onboarding_badge_logged => 'LOGGED';
+
+  @override
+  String get onboarding_tab_heatmaps => 'Heatmaps';
+
+  @override
+  String get onboarding_tab_borrow_lend => 'Borrow & Lend';
+
+  @override
+  String get onboarding_tab_categories => 'Categories';
+
+  @override
+  String onboarding_heatmap_title(String month) {
+    return '$month spend heatmap';
+  }
+
+  @override
+  String get onboarding_heatmap_daily_avg => 'Daily avg';
+
+  @override
+  String onboarding_heatmap_peak(String monthShort) {
+    return 'Peak ($monthShort 5)';
+  }
+
+  @override
+  String get onboarding_debt_tracker_title => 'Borrow & Lend Tracker';
+
+  @override
+  String get onboarding_sample_debt_sub => 'Lent • Dinner bill split';
+
+  @override
+  String get onboarding_sample_debt_due => 'Due in 3 days';
+
+  @override
+  String get onboarding_sample_debt_settle => '1-Tap Settle';
+
+  @override
+  String get onboarding_top_categories_title => 'Top Spending Categories';
+
+  @override
+  String onboarding_categories_total(String symbol, String amount) {
+    return '$symbol$amount total';
+  }
+
+  @override
+  String onboarding_category_pct_summary(int pct, int count) {
+    return '$pct% of total • $count transactions';
+  }
+
+  @override
+  String onboarding_zero_forever(String symbol) {
+    return '${symbol}0 / forever';
+  }
+
+  @override
+  String get onboarding_no_subscriptions => 'No subscriptions. No ads.';
+
+  @override
+  String get onboarding_pro_unlocked =>
+      'Every pro feature unlocked from day one.';
+
+  @override
+  String get onboarding_country_title =>
+      'Where are you based?\nChoose your currency.';
+
+  @override
+  String get onboarding_country_search_hint =>
+      'Search 195+ countries or currencies...';
+
+  @override
+  String get onboarding_country_no_match => 'No matching country found';
+
+  @override
+  String get onboarding_country_no_match_hint =>
+      'Tap \"Other\" in chips above or check spelling';
+
+  @override
+  String onboarding_country_private_badge(String symbol) {
+    return '100% Private • No Bank Login • ${symbol}0 Forever';
+  }
+
+  @override
+  String get onboarding_pride_title_in => 'Proudly Tuned for India 🇮🇳';
+
+  @override
+  String get onboarding_pride_title_ae => 'Optimized for UAE 🇦🇪';
+
+  @override
+  String get onboarding_pride_title_us => 'Built for United States 🇺🇸';
+
+  @override
+  String get onboarding_pride_title_gb => 'Tuned for United Kingdom 🇬🇧';
+
+  @override
+  String get onboarding_pride_title_sa => 'Proudly Made for Saudi Arabia 🇸🇦';
+
+  @override
+  String get onboarding_pride_title_ca => 'Tuned for Canada 🇨🇦';
+
+  @override
+  String get onboarding_pride_title_au => 'Optimized for Australia 🇦🇺';
+
+  @override
+  String get onboarding_pride_title_sg => 'Tuned for Singapore 🇸🇬';
+
+  @override
+  String get onboarding_pride_title_pk => 'Tuned for Pakistan 🇵🇰';
+
+  @override
+  String get onboarding_pride_title_bd => 'Tuned for Bangladesh 🇧🇩';
+
+  @override
+  String get onboarding_pride_title_ng => 'Tuned for Nigeria 🇳🇬';
+
+  @override
+  String get onboarding_pride_title_ke => 'Tuned for Kenya 🇰🇪';
+
+  @override
+  String get onboarding_pride_title_de => 'Optimized for Germany 🇩🇪';
+
+  @override
+  String get onboarding_pride_title_fr => 'Optimized for France 🇫🇷';
+
+  @override
+  String get onboarding_pride_title_jp => 'Tuned for Japan 🇯🇵';
+
+  @override
+  String get onboarding_pride_title_br => 'Tuned for Brazil 🇧🇷';
+
+  @override
+  String onboarding_pride_title_generic(String name, String flag) {
+    return 'Tuned for $name $flag';
+  }
+
+  @override
+  String get onboarding_pride_sub_in =>
+      'Auto-detects UPI & 40+ Indian banks in ₹ (INR)';
+
+  @override
+  String get onboarding_pride_sub_ae =>
+      'Auto-detects ENBD, ADCB, FAB & cards in AED';
+
+  @override
+  String get onboarding_pride_sub_us =>
+      'Auto-detects Chase, BoA, Amex & Apple Pay in \$';
+
+  @override
+  String get onboarding_pride_sub_gb =>
+      'Auto-detects Monzo, Barclays, Revolut & cards in £';
+
+  @override
+  String get onboarding_pride_sub_sa =>
+      'Auto-detects Al Rajhi, SNB, Riyad & mada in SAR';
+
+  @override
+  String get onboarding_pride_sub_ca =>
+      'Auto-detects RBC, TD, Scotiabank & Interac in CA\$';
+
+  @override
+  String get onboarding_pride_sub_au =>
+      'Auto-detects CommBank, ANZ, NAB & cards in A\$';
+
+  @override
+  String get onboarding_pride_sub_sg =>
+      'Auto-detects DBS, OCBC, UOB & PayNow in S\$';
+
+  @override
+  String get onboarding_pride_sub_pk =>
+      'Auto-detects HBL, Meezan, Raast & JazzCash in Rs';
+
+  @override
+  String get onboarding_pride_sub_bd =>
+      'Auto-detects bKash, Nagad & local banks in ৳';
+
+  @override
+  String get onboarding_pride_sub_ng =>
+      'Auto-detects GTBank, Access, Zenith & transfers in ₦';
+
+  @override
+  String get onboarding_pride_sub_ke =>
+      'Auto-detects M-PESA & Kenyan bank alerts in KSh';
+
+  @override
+  String onboarding_pride_sub_generic(String symbol, String code) {
+    return '100% on-device private tracking in $symbol ($code)';
+  }
+
+  @override
+  String get category_food_and_dining => 'Food & Dining';
+
+  @override
+  String get category_groceries => 'Groceries';
+
+  @override
+  String get category_transport => 'Transport';
+
+  @override
+  String get category_fuel => 'Fuel';
+
+  @override
+  String get category_gym_and_fitness => 'Gym & Fitness';
+
+  @override
+  String get category_medical => 'Medical';
+
+  @override
+  String get category_education => 'Education';
+
+  @override
+  String get category_rent => 'Rent';
+
+  @override
+  String get category_bills_and_utilities => 'Bills & Utilities';
+
+  @override
+  String get category_recharge => 'Recharge';
+
+  @override
+  String get category_coffee => 'Coffee';
+
+  @override
+  String get category_travel => 'Travel';
+
+  @override
+  String get category_party => 'Party';
+
+  @override
+  String get category_gifts_and_charity => 'Gifts & Charity';
+
+  @override
+  String get category_subscriptions => 'Subscriptions';
+
+  @override
+  String get category_local_food => 'Local Food';
+
+  @override
+  String get category_wifi => 'WiFi';
+
+  @override
+  String get category_lending => 'Lending';
+
+  @override
+  String get category_salary => 'Salary';
+
+  @override
+  String get category_freelance => 'Freelance';
+
+  @override
+  String get category_business => 'Business';
+
+  @override
+  String get category_investment => 'Investment';
+
+  @override
+  String get category_interest => 'Interest';
+
+  @override
+  String get category_refund => 'Refund';
+
+  @override
+  String get category_gift => 'Gift';
+
+  @override
+  String get category_cashback => 'Cashback';
+
+  @override
+  String get category_rental_income => 'Rental Income';
+
+  @override
+  String get category_borrowing => 'Borrowing';
+
+  @override
+  String get category_other => 'Other';
+
+  @override
+  String get type_income => 'Income';
+
+  @override
+  String get type_expense => 'Expense';
+
+  @override
+  String onboarding_step_indicator(int current, int total) {
+    return 'Step $current of $total';
+  }
 }

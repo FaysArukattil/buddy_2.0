@@ -1,90 +1,114 @@
 {
   "@@locale": "hi",
   "@@last_modified": "2026-11-22",
-
   "appName": "Buddy",
   "@appName": {
     "description": "Application name — do not translate."
   },
-
   "common_save": "सहेजें",
-  "@common_save": { "description": "Generic save button label." },
-
+  "@common_save": {
+    "description": "Generic save button label."
+  },
   "common_cancel": "रद्द करें",
-  "@common_cancel": { "description": "Generic cancel button label." },
-
+  "@common_cancel": {
+    "description": "Generic cancel button label."
+  },
   "common_delete": "हटाएं",
-  "@common_delete": { "description": "Generic delete button label." },
-
+  "@common_delete": {
+    "description": "Generic delete button label."
+  },
   "common_edit": "संपादित करें",
-  "@common_edit": { "description": "Generic edit button label." },
-
+  "@common_edit": {
+    "description": "Generic edit button label."
+  },
   "common_done": "हो गया",
-  "@common_done": { "description": "Generic done/confirm label." },
-
+  "@common_done": {
+    "description": "Generic done/confirm label."
+  },
   "common_ok": "ठीक है",
-  "@common_ok": { "description": "Generic OK button." },
-
+  "@common_ok": {
+    "description": "Generic OK button."
+  },
   "common_close": "बंद करें",
-  "@common_close": { "description": "Generic close button." },
-
+  "@common_close": {
+    "description": "Generic close button."
+  },
   "common_add": "जोड़ें",
-  "@common_add": { "description": "Generic add button label." },
-
+  "@common_add": {
+    "description": "Generic add button label."
+  },
   "common_back": "वापस",
-  "@common_back": { "description": "Generic back navigation label." },
-
+  "@common_back": {
+    "description": "Generic back navigation label."
+  },
   "common_loading": "लोड हो रहा है…",
-  "@common_loading": { "description": "Generic loading indicator text." },
-
+  "@common_loading": {
+    "description": "Generic loading indicator text."
+  },
   "common_error": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
-  "@common_error": { "description": "Generic error fallback message." },
-
+  "@common_error": {
+    "description": "Generic error fallback message."
+  },
   "common_retry": "पुनः प्रयास करें",
-  "@common_retry": { "description": "Generic retry button." },
-
+  "@common_retry": {
+    "description": "Generic retry button."
+  },
   "common_confirm": "पुष्टि करें",
-  "@common_confirm": { "description": "Generic confirm button." },
-
+  "@common_confirm": {
+    "description": "Generic confirm button."
+  },
   "lang_picker_title": "भाषा चुनें",
-  "@lang_picker_title": { "description": "Title shown on the language picker step/screen." },
-
+  "@lang_picker_title": {
+    "description": "Title shown on the language picker step/screen."
+  },
   "lang_picker_subtitle": "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।",
-  "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
-
+  "@lang_picker_subtitle": {
+    "description": "Subtitle below the language picker."
+  },
   "lang_picker_continue": "जारी रखें",
-  "@lang_picker_continue": { "description": "CTA button on language picker step." },
-
+  "@lang_picker_continue": {
+    "description": "CTA button on language picker step."
+  },
   "settings_language": "भाषा",
-  "@settings_language": { "description": "Settings tile title for display language." },
-
+  "@settings_language": {
+    "description": "Settings tile title for display language."
+  },
   "settings_language_subtitle": "ऐप की भाषा चुनें",
-  "@settings_language_subtitle": { "description": "Settings tile subtitle describing display language." },
-
+  "@settings_language_subtitle": {
+    "description": "Settings tile subtitle describing display language."
+  },
   "settings_export_csv": "CSV निर्यात करें",
-  "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
-
+  "@settings_export_csv": {
+    "description": "Settings tile title to export transactions to CSV."
+  },
   "settings_export_csv_subtitle": "लेनदेन को RFC-4180 CSV फ़ाइल में निर्यात करें",
-  "@settings_export_csv_subtitle": { "description": "Settings tile subtitle describing CSV export." },
-
+  "@settings_export_csv_subtitle": {
+    "description": "Settings tile subtitle describing CSV export."
+  },
   "csv_export_title": "CSV निर्यात करें",
-  "@csv_export_title": { "description": "Title of the CSV export date range selector." },
-
+  "@csv_export_title": {
+    "description": "Title of the CSV export date range selector."
+  },
   "csv_export_range_all": "सभी समय",
-  "@csv_export_range_all": { "description": "Option to export all transactions regardless of date." },
-
+  "@csv_export_range_all": {
+    "description": "Option to export all transactions regardless of date."
+  },
   "csv_export_range_this_month": "इस महीने",
-  "@csv_export_range_this_month": { "description": "Option to export transactions from the current calendar month." },
-
+  "@csv_export_range_this_month": {
+    "description": "Option to export transactions from the current calendar month."
+  },
   "csv_export_range_custom": "कस्टम दिनांक सीमा",
-  "@csv_export_range_custom": { "description": "Option to select a custom start and end date for export." },
-
+  "@csv_export_range_custom": {
+    "description": "Option to select a custom start and end date for export."
+  },
   "csv_export_select_range": "दिनांक सीमा चुनें",
-  "@csv_export_select_range": { "description": "Prompt to select a date range." },
-
+  "@csv_export_select_range": {
+    "description": "Prompt to select a date range."
+  },
   "csv_export_empty": "निर्यात के लिए कोई लेनदेन नहीं मिला",
-  "@csv_export_empty": { "description": "Message shown when the selected date range has no transactions." },
-
+  "@csv_export_empty": {
+    "description": "Message shown when the selected date range has no transactions."
+  },
   "csv_export_success": "{count, plural, =1{1 लेनदेन सफलतापूर्वक निर्यात किया गया} other{{count} लेनदेन सफलतापूर्वक निर्यात किए गए}}",
   "@csv_export_success": {
     "description": "Message shown after successfully generating and sharing a CSV file.",
@@ -95,10 +119,10 @@
       }
     }
   },
-
   "csv_export_share_subject": "Buddy लेनदेन निर्यात",
-  "@csv_export_share_subject": { "description": "Email or share subject line for exported CSV." },
-
+  "@csv_export_share_subject": {
+    "description": "Email or share subject line for exported CSV."
+  },
   "csv_export_share_text": "Buddy से {count} लेनदेन निर्यात किए गए",
   "@csv_export_share_text": {
     "description": "Share body text accompanying the exported CSV file.",
@@ -109,289 +133,544 @@
       }
     }
   },
-
   "settings_import_csv": "CSV आयात करें",
-  "@settings_import_csv": { "description": "Settings tile title to import transactions from CSV." },
-
+  "@settings_import_csv": {
+    "description": "Settings tile title to import transactions from CSV."
+  },
   "settings_import_csv_subtitle": "Buddy, Money Lover या सामान्य CSV से आयात करें",
-  "@settings_import_csv_subtitle": { "description": "Settings tile subtitle describing CSV import." },
-
+  "@settings_import_csv_subtitle": {
+    "description": "Settings tile subtitle describing CSV import."
+  },
   "csv_import_title": "CSV आयात करें",
-  "@csv_import_title": { "description": "Screen title for CSV import preview." },
-
+  "@csv_import_title": {
+    "description": "Screen title for CSV import preview."
+  },
   "csv_import_empty_file": "चयनित फ़ाइल खाली है।",
-  "@csv_import_empty_file": { "description": "Error message when selected CSV is empty." },
-
+  "@csv_import_empty_file": {
+    "description": "Error message when selected CSV is empty."
+  },
   "csv_import_row_limit_exceeded": "फ़ाइल में {count} पंक्तियाँ हैं, जो {max} पंक्तियों की सुरक्षित सीमा से अधिक है।",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
     "placeholders": {
-      "count": { "type": "int", "example": "2500" },
-      "max": { "type": "int", "example": "2000" }
+      "count": {
+        "type": "int",
+        "example": "2500"
+      },
+      "max": {
+        "type": "int",
+        "example": "2000"
+      }
     }
   },
-
   "csv_import_format": "प्रारूप",
-  "@csv_import_format": { "description": "Label for CSV format selector." },
-
+  "@csv_import_format": {
+    "description": "Label for CSV format selector."
+  },
   "csv_import_encoding": "एन्कोडिंग",
-  "@csv_import_encoding": { "description": "Label for encoding selector." },
-
+  "@csv_import_encoding": {
+    "description": "Label for encoding selector."
+  },
   "csv_import_delimiter": "विभाजक",
-  "@csv_import_delimiter": { "description": "Label for delimiter selector." },
-
+  "@csv_import_delimiter": {
+    "description": "Label for delimiter selector."
+  },
   "csv_import_date_format": "तारीख प्रारूप",
-  "@csv_import_date_format": { "description": "Label for date format selector." },
-
+  "@csv_import_date_format": {
+    "description": "Label for date format selector."
+  },
   "csv_import_format_buddy": "Buddy",
-  "@csv_import_format_buddy": { "description": "Buddy CSV format option." },
-
+  "@csv_import_format_buddy": {
+    "description": "Buddy CSV format option."
+  },
   "csv_import_format_money_lover": "Money Lover",
-  "@csv_import_format_money_lover": { "description": "Money Lover CSV format option." },
-
+  "@csv_import_format_money_lover": {
+    "description": "Money Lover CSV format option."
+  },
   "csv_import_format_generic": "सामान्य",
-  "@csv_import_format_generic": { "description": "Generic CSV format option." },
-
+  "@csv_import_format_generic": {
+    "description": "Generic CSV format option."
+  },
   "csv_import_delimiter_comma": "अल्पविराम (,)",
-  "@csv_import_delimiter_comma": { "description": "Comma delimiter option." },
-
+  "@csv_import_delimiter_comma": {
+    "description": "Comma delimiter option."
+  },
   "csv_import_delimiter_semicolon": "अर्धविराम (;)",
-  "@csv_import_delimiter_semicolon": { "description": "Semicolon delimiter option." },
-
+  "@csv_import_delimiter_semicolon": {
+    "description": "Semicolon delimiter option."
+  },
   "csv_import_delimiter_tab": "टैब",
-  "@csv_import_delimiter_tab": { "description": "Tab delimiter option." },
-
+  "@csv_import_delimiter_tab": {
+    "description": "Tab delimiter option."
+  },
   "csv_import_delimiter_pipe": "पाइप (|)",
-  "@csv_import_delimiter_pipe": { "description": "Pipe delimiter option." },
-
+  "@csv_import_delimiter_pipe": {
+    "description": "Pipe delimiter option."
+  },
   "csv_import_date_auto": "स्वतः पहचान",
-  "@csv_import_date_auto": { "description": "Auto detect date format option." },
-
+  "@csv_import_date_auto": {
+    "description": "Auto detect date format option."
+  },
   "csv_import_date_day_first": "DD/MM/YYYY",
-  "@csv_import_date_day_first": { "description": "Day first date format option." },
-
+  "@csv_import_date_day_first": {
+    "description": "Day first date format option."
+  },
   "csv_import_date_month_first": "MM/DD/YYYY",
-  "@csv_import_date_month_first": { "description": "Month first date format option." },
-
+  "@csv_import_date_month_first": {
+    "description": "Month first date format option."
+  },
   "csv_import_encoding_utf8": "UTF-8",
-  "@csv_import_encoding_utf8": { "description": "UTF-8 encoding option." },
-
+  "@csv_import_encoding_utf8": {
+    "description": "UTF-8 encoding option."
+  },
   "csv_import_encoding_windows1256": "Windows-1256 (अरबी)",
-  "@csv_import_encoding_windows1256": { "description": "Windows-1256 encoding option." },
-
+  "@csv_import_encoding_windows1256": {
+    "description": "Windows-1256 encoding option."
+  },
   "csv_import_encoding_windows1252": "Windows-1252 (पश्चिमी)",
-  "@csv_import_encoding_windows1252": { "description": "Windows-1252 encoding option." },
-
+  "@csv_import_encoding_windows1252": {
+    "description": "Windows-1252 encoding option."
+  },
   "csv_import_encoding_utf16": "UTF-16",
-  "@csv_import_encoding_utf16": { "description": "UTF-16 encoding option." },
-
+  "@csv_import_encoding_utf16": {
+    "description": "UTF-16 encoding option."
+  },
   "csv_import_ready_count": "{count, plural, =1{1 तैयार} other{{count} तैयार}}",
   "@csv_import_ready_count": {
     "description": "Summary chip for ready transactions.",
-    "placeholders": { "count": { "type": "int", "example": "42" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
   },
-
   "csv_import_duplicates_count": "{count, plural, =1{1 डुप्लिकेट} other{{count} डुप्लिकेट}}",
   "@csv_import_duplicates_count": {
     "description": "Summary chip for duplicate transactions.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_errors_count": "{count, plural, =1{1 त्रुटि} other{{count} त्रुटियां}}",
   "@csv_import_errors_count": {
     "description": "Summary chip for error rows.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_transfers_skipped": "{count, plural, =1{1 ट्रांसफर छोड़ा गया} other{{count} ट्रांसफर छोड़े गए}}",
   "@csv_import_transfers_skipped": {
     "description": "Summary chip for skipped transfers.",
-    "placeholders": { "count": { "type": "int", "example": "5" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
   },
-
   "csv_import_duplicates_title": "छोड़े गए डुप्लिकेट ({count})",
   "@csv_import_duplicates_title": {
     "description": "Title of expandable duplicates list.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_duplicates_toggle": "फिर भी डुप्लिकेट आयात करें",
-  "@csv_import_duplicates_toggle": { "description": "Toggle switch to import duplicates." },
-
+  "@csv_import_duplicates_toggle": {
+    "description": "Toggle switch to import duplicates."
+  },
   "csv_import_errors_title": "त्रुटि वाली पंक्तियां ({count})",
   "@csv_import_errors_title": {
     "description": "Title of expandable errors list.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_preview_header": "पूर्वावलोकन ({total} में से पहली {shown} पंक्तियां)",
   "@csv_import_preview_header": {
     "description": "Header for the rows preview section.",
     "placeholders": {
-      "shown": { "type": "int", "example": "20" },
-      "total": { "type": "int", "example": "150" }
+      "shown": {
+        "type": "int",
+        "example": "20"
+      },
+      "total": {
+        "type": "int",
+        "example": "150"
+      }
     }
   },
-
   "csv_import_category_mapping_title": "श्रेणी मिलान",
-  "@csv_import_category_mapping_title": { "description": "Title for category mapping screen or sheet." },
-
+  "@csv_import_category_mapping_title": {
+    "description": "Title for category mapping screen or sheet."
+  },
   "csv_import_category_mapping_button": "श्रेणियां मिलाएं",
-  "@csv_import_category_mapping_button": { "description": "Button to open category mapping sheet." },
-
+  "@csv_import_category_mapping_button": {
+    "description": "Button to open category mapping sheet."
+  },
   "csv_import_category_mapping_subtitle": "स्रोत श्रेणियों को Buddy श्रेणियों से मिलाएं",
-  "@csv_import_category_mapping_subtitle": { "description": "Subtitle explaining category mapping." },
-
+  "@csv_import_category_mapping_subtitle": {
+    "description": "Subtitle explaining category mapping."
+  },
   "csv_import_writes_count": "किए जाने वाले राइट्स: {count}",
   "@csv_import_writes_count": {
     "description": "Shows exact number of database write operations to be performed.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_button": "आयात करें {count, plural, =1{1 लेन-देन} other{{count} लेन-देन}}",
   "@csv_import_button": {
     "description": "Primary action button to start import.",
-    "placeholders": { "count": { "type": "int", "example": "42" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
   },
-
   "csv_import_preview_mode_notice": "आयात पूर्वावलोकन मोड में है (चरण B2)। कोई डेटा नहीं लिखा गया है।",
-  "@csv_import_preview_mode_notice": { "description": "Snackbar message when tapping import in preview stage." },
-
+  "@csv_import_preview_mode_notice": {
+    "description": "Snackbar message when tapping import in preview stage."
+  },
   "csv_import_multi_wallet_warning": "इस फ़ाइल में {count} वॉलेट/खाते हैं। सभी लेन-देन आपके Buddy खाते में आयात किए जाएंगे।",
   "@csv_import_multi_wallet_warning": {
     "description": "Warning message when CSV has multiple wallets.",
-    "placeholders": { "count": { "type": "int", "example": "3" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
   },
-
   "csv_import_multi_currency_warning": "इस फ़ाइल में {count} मुद्राएं हैं। सभी लेन-देन आपकी वर्तमान मुद्रा में आयात किए जाएंगे।",
   "@csv_import_multi_currency_warning": {
     "description": "Warning message when CSV has multiple currencies.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_row_number": "पंक्ति {number}",
   "@csv_import_row_number": {
     "description": "Label indicating row index in CSV file.",
-    "placeholders": { "number": { "type": "int", "example": "12" } }
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "12"
+      }
+    }
   },
-
   "csv_import_cat_mapping_expense_section": "व्यय श्रेणियां",
-  "@csv_import_cat_mapping_expense_section": { "description": "Header for expense categories in mapping sheet." },
-
+  "@csv_import_cat_mapping_expense_section": {
+    "description": "Header for expense categories in mapping sheet."
+  },
   "csv_import_cat_mapping_income_section": "आय श्रेणियां",
-  "@csv_import_cat_mapping_income_section": { "description": "Header for income categories in mapping sheet." },
-
+  "@csv_import_cat_mapping_income_section": {
+    "description": "Header for income categories in mapping sheet."
+  },
   "csv_import_cat_create_new": "नई श्रेणी \"{name}\" बनाएं",
   "@csv_import_cat_create_new": {
     "description": "Option to create a new category with the source category name.",
-    "placeholders": { "name": { "type": "String", "example": "Pet Care" } }
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Pet Care"
+      }
+    }
   },
-
   "csv_import_cat_status_exact": "सटीक",
-  "@csv_import_cat_status_exact": { "description": "Status badge for exact category match." },
-
+  "@csv_import_cat_status_exact": {
+    "description": "Status badge for exact category match."
+  },
   "csv_import_cat_status_alias": "मिलान हुआ",
-  "@csv_import_cat_status_alias": { "description": "Status badge for alias category match." },
-
+  "@csv_import_cat_status_alias": {
+    "description": "Status badge for alias category match."
+  },
   "csv_import_cat_status_unmatched": "अमेल",
-  "@csv_import_cat_status_unmatched": { "description": "Status badge for unmatched category." },
-
+  "@csv_import_cat_status_unmatched": {
+    "description": "Status badge for unmatched category."
+  },
   "settings_undo_import": "आयात पूर्ववत करें",
-  "@settings_undo_import": { "description": "Settings tile to undo recent CSV imports." },
-
+  "@settings_undo_import": {
+    "description": "Settings tile to undo recent CSV imports."
+  },
   "settings_undo_import_subtitle": "हाल के CSV आयात वापस लें और आयातित लेनदेन हटाएं",
-  "@settings_undo_import_subtitle": { "description": "Subtitle for Undo Import tile." },
-
+  "@settings_undo_import_subtitle": {
+    "description": "Subtitle for Undo Import tile."
+  },
   "csv_import_progress_title": "लेनदेन आयात हो रहे हैं",
-  "@csv_import_progress_title": { "description": "Title of import progress dialog." },
-
+  "@csv_import_progress_title": {
+    "description": "Title of import progress dialog."
+  },
   "csv_import_progress_status": "{total} में से {completed} लेनदेन आयात हो रहे हैं...",
   "@csv_import_progress_status": {
     "description": "Progress count description.",
     "placeholders": {
-      "completed": { "type": "int", "example": "400" },
-      "total": { "type": "int", "example": "1200" }
+      "completed": {
+        "type": "int",
+        "example": "400"
+      },
+      "total": {
+        "type": "int",
+        "example": "1200"
+      }
     }
   },
-
   "csv_import_progress_offline": "इस डिवाइस पर सहेजा गया, ऑनलाइन होने पर सिंक होगा",
-  "@csv_import_progress_offline": { "description": "Notice when batch writes are queued offline." },
-
+  "@csv_import_progress_offline": {
+    "description": "Notice when batch writes are queued offline."
+  },
   "csv_import_cancel_button": "रद्द करें",
-  "@csv_import_cancel_button": { "description": "Button to cancel import." },
-
+  "@csv_import_cancel_button": {
+    "description": "Button to cancel import."
+  },
   "csv_import_cancel_confirm_title": "आयात रद्द करें?",
-  "@csv_import_cancel_confirm_title": { "description": "Title of dialog confirming import cancellation." },
-
+  "@csv_import_cancel_confirm_title": {
+    "description": "Title of dialog confirming import cancellation."
+  },
   "csv_import_cancel_confirm_message": "क्या आप आयात रोकना चाहते हैं? पहले से सहेजे गए सभी लेनदेन आपके खाते में रहेंगे और उन्हें पूर्ववत किया जा सकता है।",
-  "@csv_import_cancel_confirm_message": { "description": "Message confirming import cancellation." },
-
+  "@csv_import_cancel_confirm_message": {
+    "description": "Message confirming import cancellation."
+  },
   "csv_import_cancel_confirm_yes": "आयात रद्द करें",
-  "@csv_import_cancel_confirm_yes": { "description": "Confirm button to stop import." },
-
+  "@csv_import_cancel_confirm_yes": {
+    "description": "Confirm button to stop import."
+  },
   "csv_import_cancel_confirm_no": "आयात जारी रखें",
-  "@csv_import_cancel_confirm_no": { "description": "Button to continue importing." },
-
+  "@csv_import_cancel_confirm_no": {
+    "description": "Button to continue importing."
+  },
   "csv_import_success_title": "आयात पूरा हुआ",
-  "@csv_import_success_title": { "description": "Title of successful import dialog or snackbar." },
-
+  "@csv_import_success_title": {
+    "description": "Title of successful import dialog or snackbar."
+  },
   "csv_import_success_message": "सफलतापूर्वक {count, plural, =1{1 लेनदेन} other{{count} लेनदेन}} आयात किए गए",
   "@csv_import_success_message": {
     "description": "Success message after import.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_success_offline_message": "{count, plural, =1{1 लेनदेन} other{{count} लेनदेन}} स्थानीय रूप से सहेजे गए। ऑनलाइन होने पर सिंक होंगे।",
   "@csv_import_success_offline_message": {
     "description": "Success message when offline.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_cancelled_message": "आयात रद्द किया गया। {count} लेनदेन सहेजे गए।",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
-    "placeholders": { "count": { "type": "int", "example": "400" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "400"
+      }
+    }
   },
-
   "csv_import_undo_action": "पूर्ववत करें",
-  "@csv_import_undo_action": { "description": "Action label to undo import." },
-
+  "@csv_import_undo_action": {
+    "description": "Action label to undo import."
+  },
   "csv_import_undo_title": "आयात पूर्ववत करें",
-  "@csv_import_undo_title": { "description": "Title of undo dialog." },
-
+  "@csv_import_undo_title": {
+    "description": "Title of undo dialog."
+  },
   "csv_import_undo_confirm_title": "आयातित लेनदेन हटाएं?",
-  "@csv_import_undo_confirm_title": { "description": "Title of undo confirmation dialog." },
-
+  "@csv_import_undo_confirm_title": {
+    "description": "Title of undo confirmation dialog."
+  },
   "csv_import_undo_confirm_message": "क्या आप {date} को आयातित {count} लेनदेन हटाना चाहते हैं? उनमें किया गया कोई भी संपादन भी स्थायी रूप से हट जाएगा।",
   "@csv_import_undo_confirm_message": {
     "description": "Confirmation message when deleting imported batch.",
     "placeholders": {
-      "count": { "type": "int", "example": "150" },
-      "date": { "type": "String", "example": "Nov 22, 2026" }
+      "count": {
+        "type": "int",
+        "example": "150"
+      },
+      "date": {
+        "type": "String",
+        "example": "Nov 22, 2026"
+      }
     }
   },
-
   "csv_import_undo_delete_categories": "इस आयात के दौरान बनाई गई अप्रयुक्त श्रेणियां भी हटाएं ({count})",
   "@csv_import_undo_delete_categories": {
     "description": "Checkbox to remove categories created during import.",
-    "placeholders": { "count": { "type": "int", "example": "2" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
   },
-
   "csv_import_undo_success": "सफलतापूर्वक {count} आयातित लेनदेन हटा दिए गए",
   "@csv_import_undo_success": {
     "description": "Message after successfully undoing import.",
-    "placeholders": { "count": { "type": "int", "example": "45" } }
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "45"
+      }
+    }
   },
-
   "csv_import_undo_already_undone": "यह आयात बैच पहले ही पूर्ववत किया जा चुका है",
-  "@csv_import_undo_already_undone": { "description": "Notice when trying to undo an already deleted batch." },
-
+  "@csv_import_undo_already_undone": {
+    "description": "Notice when trying to undo an already deleted batch."
+  },
   "csv_import_no_batches_to_undo": "पूर्ववत करने के लिए कोई हालिया आयात उपलब्ध नहीं है",
-  "@csv_import_no_batches_to_undo": { "description": "Message when recent batches list is empty." },
-
+  "@csv_import_no_batches_to_undo": {
+    "description": "Message when recent batches list is empty."
+  },
   "csv_import_select_batch_to_undo": "पूर्ववत करने के लिए आयात चुनें",
-  "@csv_import_select_batch_to_undo": { "description": "Title of recent import batches picker sheet." },
-
+  "@csv_import_select_batch_to_undo": {
+    "description": "Title of recent import batches picker sheet."
+  },
   "csv_import_quota_warning": "बड़ी फ़ाइलें आयात करने से Firebase की दैनिक सीमा समाप्त हो सकती है",
-  "@csv_import_quota_warning": { "description": "Notice regarding Firebase quota usage." }
+  "@csv_import_quota_warning": {
+    "description": "Notice regarding Firebase quota usage."
+  },
+  "common_skip": "छोड़ें",
+  "common_continue": "जारी रखें",
+  "common_now": "अभी",
+  "common_just_now": "अभी-अभी",
+  "common_not_now": "अभी नहीं",
+  "auth_already_have_account": "क्या आपके पास पहले से खाता है?  ",
+  "auth_sign_in": "साइन इन करें",
+  "onboarding_step0_headline": "अपनी भाषा चुनें",
+  "onboarding_step0_body": "आप इसे कभी भी सेटिंग में बदल सकते हैं।",
+  "onboarding_step1_headline": "आप कहाँ स्थित हैं?\nअपनी मुद्रा चुनें।",
+  "onboarding_step1_body": "ऑटो-ट्रैकिंग और मुद्रा प्रतीक विशेष रूप से आपके देश के अनुसार सेट किए जाएंगे।",
+  "onboarding_step2_headline": "आपका खर्च\nखुद दर्ज होता है।",
+  "onboarding_step2_body": "हमेशा की तरह किसी भी बैंक या वॉलेट से भुगतान करें। बडी भुगतान अलर्ट पहचानकर उसे दर्ज कर लेता है।",
+  "onboarding_step3_headline": "हम कभी आपके\nओटीपी नहीं पढ़ते।",
+  "onboarding_step3_body": "अलर्ट आपके फ़ोन पर ही फ़िल्टर होते हैं। बैंक ओटीपी और व्यक्तिगत चैट अनदेखे किए जाते हैं।",
+  "onboarding_step4_headline": "हर प्रो टूल।\n{symbol}0 हमेशा के लिए।",
+  "onboarding_step4_body": "हीटमैप, श्रेणी विश्लेषण और दोस्तों के साथ उधारी ट्रैकिंग पहले दिन से अनलॉक हैं।",
+  "onboarding_step4_cta": "मुफ्त ट्रैकिंग शुरू करें",
+  "onboarding_footer_free_forever": "हमेशा के लिए मुफ्त। कोई विज्ञापन नहीं। पूरी तरह निजी।",
+  "onboarding_permission_title": "नोटिफिकेशन एक्सेस की अनुमति दें",
+  "onboarding_permission_body": "बडी आपके खर्चों को दर्ज करने के लिए आपके फोन पर बैंक और यूपीआई भुगतान अलर्ट पढ़ता है। ओटीपी और व्यक्तिगत चैट को नजरअंदाज किया जाता है, और आप इसे कभी भी सेटिंग्स में बंद कर सकते हैं।",
+  "onboarding_permission_allow": "अनुमति दें और जारी रखें",
+  "onboarding_stage_bank_alert": "बैंक अलर्ट",
+  "onboarding_sample_paid": "{merchant} को {channel} से {amount} भुगतान किया",
+  "onboarding_categorized_and_logged": "वर्गीकृत और दर्ज किया गया",
+  "onboarding_reading_alert": "अलर्ट पढ़ा जा रहा है…",
+  "onboarding_filter_active_title": "ऑन-डिवाइस फ़िल्टर सक्रिय",
+  "onboarding_filter_active_subtitle": "केवल भुगतान अलर्ट उपयोग किए जाते हैं। कुछ और नहीं।",
+  "onboarding_sample_otp_title": "आपका लॉगिन ओटीपी 482910 है",
+  "onboarding_sample_otp_sub": "ओटीपी और पासवर्ड एसएमएस",
+  "onboarding_badge_ignored": "अनदेखा",
+  "onboarding_sample_chat_title": "अरे, क्या हम दोपहर के भोजन के लिए मिल रहे हैं?",
+  "onboarding_sample_chat_sub": "व्यक्तिगत चैट",
+  "onboarding_sample_bank_sub": "सत्यापित बैंक लेनदेन अलर्ट",
+  "onboarding_badge_logged": "दर्ज किया",
+  "onboarding_tab_heatmaps": "हीटमैप",
+  "onboarding_tab_borrow_lend": "उधार व कर्ज",
+  "onboarding_tab_categories": "श्रेणियाँ",
+  "onboarding_heatmap_title": "{month} खर्च हीटमैप",
+  "onboarding_heatmap_daily_avg": "दैनिक औसत",
+  "onboarding_heatmap_peak": "अधिकतम ({monthShort} 5)",
+  "onboarding_debt_tracker_title": "उधार व कर्ज ट्रैकर",
+  "onboarding_sample_debt_sub": "दिया • डिनर बिल विभाजन",
+  "onboarding_sample_debt_due": "3 दिनों में देय",
+  "onboarding_sample_debt_settle": "1-टैप सेटल",
+  "onboarding_top_categories_title": "शीर्ष खर्च श्रेणियाँ",
+  "onboarding_categories_total": "कुल {symbol}{amount}",
+  "onboarding_category_pct_summary": "कुल का {pct}% • {count} लेनदेन",
+  "onboarding_zero_forever": "{symbol}0 / हमेशा के लिए",
+  "onboarding_no_subscriptions": "कोई सदस्यता नहीं। कोई विज्ञापन नहीं।",
+  "onboarding_pro_unlocked": "हर प्रो फ़ीचर पहले दिन से अनलॉक।",
+  "onboarding_country_title": "आप कहाँ स्थित हैं?\nअपनी मुद्रा चुनें।",
+  "onboarding_country_search_hint": "195+ देश या मुद्राएँ खोजें...",
+  "onboarding_country_no_match": "कोई मेल खाता देश नहीं मिला",
+  "onboarding_country_no_match_hint": "ऊपर दिए गए चिप्स में \"अन्य\" पर टैप करें या वर्तनी जांचें",
+  "onboarding_country_private_badge": "100% निजी • कोई बैंक लॉगिन नहीं • {symbol}0 हमेशा",
+  "onboarding_pride_title_in": "गर्व से भारत के लिए तैयार 🇮🇳",
+  "onboarding_pride_title_ae": "यूएई के लिए अनुकूलित 🇦🇪",
+  "onboarding_pride_title_us": "संयुक्त राज्य अमेरिका के लिए निर्मित 🇺🇸",
+  "onboarding_pride_title_gb": "यूनाइटेड किंगडम के लिए तैयार 🇬🇧",
+  "onboarding_pride_title_sa": "सऊदी अरब के लिए विशेष रूप से तैयार 🇸🇦",
+  "onboarding_pride_title_ca": "कनाडा के लिए तैयार 🇨🇦",
+  "onboarding_pride_title_au": "ऑस्ट्रेलिया के लिए अनुकूलित 🇦🇺",
+  "onboarding_pride_title_sg": "सिंगापुर के लिए तैयार 🇸🇬",
+  "onboarding_pride_title_pk": "पाकिस्तान के लिए तैयार 🇵🇰",
+  "onboarding_pride_title_bd": "बांग्लादेश के लिए तैयार 🇧🇩",
+  "onboarding_pride_title_ng": "नाइजीरिया के लिए तैयार 🇳🇬",
+  "onboarding_pride_title_ke": "केन्या के लिए तैयार 🇰🇪",
+  "onboarding_pride_title_de": "जर्मनी के लिए अनुकूलित 🇩🇪",
+  "onboarding_pride_title_fr": "फ्रांस के लिए अनुकूलित 🇫🇷",
+  "onboarding_pride_title_jp": "जापान के लिए तैयार 🇯🇵",
+  "onboarding_pride_title_br": "ब्राजील के लिए तैयार 🇧🇷",
+  "onboarding_pride_title_generic": "{name} {flag} के लिए तैयार",
+  "onboarding_pride_sub_in": "₹ (INR) में UPI और 40+ भारतीय बैंकों का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_ae": "AED में ENBD, ADCB, FAB और कार्ड्स का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_us": "$ में Chase, BoA, Amex और Apple Pay का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_gb": "£ में Monzo, Barclays, Revolut और कार्ड्स का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_sa": "SAR में Al Rajhi, SNB, Riyad और mada का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_ca": "CA$ में RBC, TD, Scotiabank और Interac का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_au": "A$ में CommBank, ANZ, NAB और कार्ड्स का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_sg": "S$ में DBS, OCBC, UOB और PayNow का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_pk": "Rs में HBL, Meezan, Raast और JazzCash का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_bd": "৳ में bKash, Nagad और स्थानीय बैंकों का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_ng": "₦ में GTBank, Access, Zenith और ट्रांसफ़र का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_ke": "KSh में M-PESA और केन्याई बैंक अलर्ट का ऑटो-डिटेक्शन",
+  "onboarding_pride_sub_generic": "{symbol} ({code}) में 100% ऑन-डिवाइस निजी ट्रैकिंग",
+  "category_food_and_dining": "भोजन व खानपान",
+  "category_groceries": "किराना",
+  "category_transport": "परिवहन",
+  "category_fuel": "ईंधन",
+  "category_gym_and_fitness": "जिम और फिटनेस",
+  "category_medical": "चिकित्सा",
+  "category_education": "शिक्षा",
+  "category_rent": "किराया",
+  "category_bills_and_utilities": "बिल व उपयोगिताएँ",
+  "category_recharge": "रिचार्ज",
+  "category_coffee": "कॉफ़ी",
+  "category_travel": "यात्रा",
+  "category_party": "पार्टी",
+  "category_gifts_and_charity": "उपहार और दान",
+  "category_subscriptions": "सदस्यताएँ",
+  "category_local_food": "स्थानीय भोजन",
+  "category_wifi": "वाई-फ़ाई",
+  "category_lending": "उधार दिया",
+  "category_salary": "वेतन",
+  "category_freelance": "फ़्रीलांस",
+  "category_business": "व्यापार",
+  "category_investment": "निवेश",
+  "category_interest": "ब्याज",
+  "category_refund": "रिफंड",
+  "category_gift": "उपहार",
+  "category_cashback": "कैशबैक",
+  "category_rental_income": "किराया आय",
+  "category_borrowing": "उधार लिया",
+  "category_other": "अन्य",
+  "type_income": "आय",
+  "type_expense": "व्यय",
+  "onboarding_step_indicator": "चरण {current} का {total}"
 }

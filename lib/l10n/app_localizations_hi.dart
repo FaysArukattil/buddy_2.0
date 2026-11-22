@@ -412,4 +412,410 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get csv_import_quota_warning =>
       'बड़ी फ़ाइलें आयात करने से Firebase की दैनिक सीमा समाप्त हो सकती है';
+
+  @override
+  String get common_skip => 'छोड़ें';
+
+  @override
+  String get common_continue => 'जारी रखें';
+
+  @override
+  String get common_now => 'अभी';
+
+  @override
+  String get common_just_now => 'अभी-अभी';
+
+  @override
+  String get common_not_now => 'अभी नहीं';
+
+  @override
+  String get auth_already_have_account => 'क्या आपके पास पहले से खाता है?  ';
+
+  @override
+  String get auth_sign_in => 'साइन इन करें';
+
+  @override
+  String get onboarding_step0_headline => 'अपनी भाषा चुनें';
+
+  @override
+  String get onboarding_step0_body => 'आप इसे कभी भी सेटिंग में बदल सकते हैं।';
+
+  @override
+  String get onboarding_step1_headline =>
+      'आप कहाँ स्थित हैं?\nअपनी मुद्रा चुनें।';
+
+  @override
+  String get onboarding_step1_body =>
+      'ऑटो-ट्रैकिंग और मुद्रा प्रतीक विशेष रूप से आपके देश के अनुसार सेट किए जाएंगे।';
+
+  @override
+  String get onboarding_step2_headline => 'आपका खर्च\nखुद दर्ज होता है।';
+
+  @override
+  String get onboarding_step2_body =>
+      'हमेशा की तरह किसी भी बैंक या वॉलेट से भुगतान करें। बडी भुगतान अलर्ट पहचानकर उसे दर्ज कर लेता है।';
+
+  @override
+  String get onboarding_step3_headline => 'हम कभी आपके\nओटीपी नहीं पढ़ते।';
+
+  @override
+  String get onboarding_step3_body =>
+      'अलर्ट आपके फ़ोन पर ही फ़िल्टर होते हैं। बैंक ओटीपी और व्यक्तिगत चैट अनदेखे किए जाते हैं।';
+
+  @override
+  String onboarding_step4_headline(String symbol) {
+    return 'हर प्रो टूल।\n${symbol}0 हमेशा के लिए।';
+  }
+
+  @override
+  String get onboarding_step4_body =>
+      'हीटमैप, श्रेणी विश्लेषण और दोस्तों के साथ उधारी ट्रैकिंग पहले दिन से अनलॉक हैं।';
+
+  @override
+  String get onboarding_step4_cta => 'मुफ्त ट्रैकिंग शुरू करें';
+
+  @override
+  String get onboarding_footer_free_forever =>
+      'हमेशा के लिए मुफ्त। कोई विज्ञापन नहीं। पूरी तरह निजी।';
+
+  @override
+  String get onboarding_permission_title => 'नोटिफिकेशन एक्सेस की अनुमति दें';
+
+  @override
+  String get onboarding_permission_body =>
+      'बडी आपके खर्चों को दर्ज करने के लिए आपके फोन पर बैंक और यूपीआई भुगतान अलर्ट पढ़ता है। ओटीपी और व्यक्तिगत चैट को नजरअंदाज किया जाता है, और आप इसे कभी भी सेटिंग्स में बंद कर सकते हैं।';
+
+  @override
+  String get onboarding_permission_allow => 'अनुमति दें और जारी रखें';
+
+  @override
+  String get onboarding_stage_bank_alert => 'बैंक अलर्ट';
+
+  @override
+  String onboarding_sample_paid(
+    String amount,
+    String merchant,
+    String channel,
+  ) {
+    return '$merchant को $channel से $amount भुगतान किया';
+  }
+
+  @override
+  String get onboarding_categorized_and_logged => 'वर्गीकृत और दर्ज किया गया';
+
+  @override
+  String get onboarding_reading_alert => 'अलर्ट पढ़ा जा रहा है…';
+
+  @override
+  String get onboarding_filter_active_title => 'ऑन-डिवाइस फ़िल्टर सक्रिय';
+
+  @override
+  String get onboarding_filter_active_subtitle =>
+      'केवल भुगतान अलर्ट उपयोग किए जाते हैं। कुछ और नहीं।';
+
+  @override
+  String get onboarding_sample_otp_title => 'आपका लॉगिन ओटीपी 482910 है';
+
+  @override
+  String get onboarding_sample_otp_sub => 'ओटीपी और पासवर्ड एसएमएस';
+
+  @override
+  String get onboarding_badge_ignored => 'अनदेखा';
+
+  @override
+  String get onboarding_sample_chat_title =>
+      'अरे, क्या हम दोपहर के भोजन के लिए मिल रहे हैं?';
+
+  @override
+  String get onboarding_sample_chat_sub => 'व्यक्तिगत चैट';
+
+  @override
+  String get onboarding_sample_bank_sub => 'सत्यापित बैंक लेनदेन अलर्ट';
+
+  @override
+  String get onboarding_badge_logged => 'दर्ज किया';
+
+  @override
+  String get onboarding_tab_heatmaps => 'हीटमैप';
+
+  @override
+  String get onboarding_tab_borrow_lend => 'उधार व कर्ज';
+
+  @override
+  String get onboarding_tab_categories => 'श्रेणियाँ';
+
+  @override
+  String onboarding_heatmap_title(String month) {
+    return '$month खर्च हीटमैप';
+  }
+
+  @override
+  String get onboarding_heatmap_daily_avg => 'दैनिक औसत';
+
+  @override
+  String onboarding_heatmap_peak(String monthShort) {
+    return 'अधिकतम ($monthShort 5)';
+  }
+
+  @override
+  String get onboarding_debt_tracker_title => 'उधार व कर्ज ट्रैकर';
+
+  @override
+  String get onboarding_sample_debt_sub => 'दिया • डिनर बिल विभाजन';
+
+  @override
+  String get onboarding_sample_debt_due => '3 दिनों में देय';
+
+  @override
+  String get onboarding_sample_debt_settle => '1-टैप सेटल';
+
+  @override
+  String get onboarding_top_categories_title => 'शीर्ष खर्च श्रेणियाँ';
+
+  @override
+  String onboarding_categories_total(String symbol, String amount) {
+    return 'कुल $symbol$amount';
+  }
+
+  @override
+  String onboarding_category_pct_summary(int pct, int count) {
+    return 'कुल का $pct% • $count लेनदेन';
+  }
+
+  @override
+  String onboarding_zero_forever(String symbol) {
+    return '${symbol}0 / हमेशा के लिए';
+  }
+
+  @override
+  String get onboarding_no_subscriptions =>
+      'कोई सदस्यता नहीं। कोई विज्ञापन नहीं।';
+
+  @override
+  String get onboarding_pro_unlocked => 'हर प्रो फ़ीचर पहले दिन से अनलॉक।';
+
+  @override
+  String get onboarding_country_title =>
+      'आप कहाँ स्थित हैं?\nअपनी मुद्रा चुनें।';
+
+  @override
+  String get onboarding_country_search_hint => '195+ देश या मुद्राएँ खोजें...';
+
+  @override
+  String get onboarding_country_no_match => 'कोई मेल खाता देश नहीं मिला';
+
+  @override
+  String get onboarding_country_no_match_hint =>
+      'ऊपर दिए गए चिप्स में \"अन्य\" पर टैप करें या वर्तनी जांचें';
+
+  @override
+  String onboarding_country_private_badge(String symbol) {
+    return '100% निजी • कोई बैंक लॉगिन नहीं • ${symbol}0 हमेशा';
+  }
+
+  @override
+  String get onboarding_pride_title_in => 'गर्व से भारत के लिए तैयार 🇮🇳';
+
+  @override
+  String get onboarding_pride_title_ae => 'यूएई के लिए अनुकूलित 🇦🇪';
+
+  @override
+  String get onboarding_pride_title_us =>
+      'संयुक्त राज्य अमेरिका के लिए निर्मित 🇺🇸';
+
+  @override
+  String get onboarding_pride_title_gb => 'यूनाइटेड किंगडम के लिए तैयार 🇬🇧';
+
+  @override
+  String get onboarding_pride_title_sa =>
+      'सऊदी अरब के लिए विशेष रूप से तैयार 🇸🇦';
+
+  @override
+  String get onboarding_pride_title_ca => 'कनाडा के लिए तैयार 🇨🇦';
+
+  @override
+  String get onboarding_pride_title_au => 'ऑस्ट्रेलिया के लिए अनुकूलित 🇦🇺';
+
+  @override
+  String get onboarding_pride_title_sg => 'सिंगापुर के लिए तैयार 🇸🇬';
+
+  @override
+  String get onboarding_pride_title_pk => 'पाकिस्तान के लिए तैयार 🇵🇰';
+
+  @override
+  String get onboarding_pride_title_bd => 'बांग्लादेश के लिए तैयार 🇧🇩';
+
+  @override
+  String get onboarding_pride_title_ng => 'नाइजीरिया के लिए तैयार 🇳🇬';
+
+  @override
+  String get onboarding_pride_title_ke => 'केन्या के लिए तैयार 🇰🇪';
+
+  @override
+  String get onboarding_pride_title_de => 'जर्मनी के लिए अनुकूलित 🇩🇪';
+
+  @override
+  String get onboarding_pride_title_fr => 'फ्रांस के लिए अनुकूलित 🇫🇷';
+
+  @override
+  String get onboarding_pride_title_jp => 'जापान के लिए तैयार 🇯🇵';
+
+  @override
+  String get onboarding_pride_title_br => 'ब्राजील के लिए तैयार 🇧🇷';
+
+  @override
+  String onboarding_pride_title_generic(String name, String flag) {
+    return '$name $flag के लिए तैयार';
+  }
+
+  @override
+  String get onboarding_pride_sub_in =>
+      '₹ (INR) में UPI और 40+ भारतीय बैंकों का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_ae =>
+      'AED में ENBD, ADCB, FAB और कार्ड्स का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_us =>
+      '\$ में Chase, BoA, Amex और Apple Pay का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_gb =>
+      '£ में Monzo, Barclays, Revolut और कार्ड्स का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_sa =>
+      'SAR में Al Rajhi, SNB, Riyad और mada का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_ca =>
+      'CA\$ में RBC, TD, Scotiabank और Interac का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_au =>
+      'A\$ में CommBank, ANZ, NAB और कार्ड्स का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_sg =>
+      'S\$ में DBS, OCBC, UOB और PayNow का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_pk =>
+      'Rs में HBL, Meezan, Raast और JazzCash का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_bd =>
+      '৳ में bKash, Nagad और स्थानीय बैंकों का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_ng =>
+      '₦ में GTBank, Access, Zenith और ट्रांसफ़र का ऑटो-डिटेक्शन';
+
+  @override
+  String get onboarding_pride_sub_ke =>
+      'KSh में M-PESA और केन्याई बैंक अलर्ट का ऑटो-डिटेक्शन';
+
+  @override
+  String onboarding_pride_sub_generic(String symbol, String code) {
+    return '$symbol ($code) में 100% ऑन-डिवाइस निजी ट्रैकिंग';
+  }
+
+  @override
+  String get category_food_and_dining => 'भोजन व खानपान';
+
+  @override
+  String get category_groceries => 'किराना';
+
+  @override
+  String get category_transport => 'परिवहन';
+
+  @override
+  String get category_fuel => 'ईंधन';
+
+  @override
+  String get category_gym_and_fitness => 'जिम और फिटनेस';
+
+  @override
+  String get category_medical => 'चिकित्सा';
+
+  @override
+  String get category_education => 'शिक्षा';
+
+  @override
+  String get category_rent => 'किराया';
+
+  @override
+  String get category_bills_and_utilities => 'बिल व उपयोगिताएँ';
+
+  @override
+  String get category_recharge => 'रिचार्ज';
+
+  @override
+  String get category_coffee => 'कॉफ़ी';
+
+  @override
+  String get category_travel => 'यात्रा';
+
+  @override
+  String get category_party => 'पार्टी';
+
+  @override
+  String get category_gifts_and_charity => 'उपहार और दान';
+
+  @override
+  String get category_subscriptions => 'सदस्यताएँ';
+
+  @override
+  String get category_local_food => 'स्थानीय भोजन';
+
+  @override
+  String get category_wifi => 'वाई-फ़ाई';
+
+  @override
+  String get category_lending => 'उधार दिया';
+
+  @override
+  String get category_salary => 'वेतन';
+
+  @override
+  String get category_freelance => 'फ़्रीलांस';
+
+  @override
+  String get category_business => 'व्यापार';
+
+  @override
+  String get category_investment => 'निवेश';
+
+  @override
+  String get category_interest => 'ब्याज';
+
+  @override
+  String get category_refund => 'रिफंड';
+
+  @override
+  String get category_gift => 'उपहार';
+
+  @override
+  String get category_cashback => 'कैशबैक';
+
+  @override
+  String get category_rental_income => 'किराया आय';
+
+  @override
+  String get category_borrowing => 'उधार लिया';
+
+  @override
+  String get category_other => 'अन्य';
+
+  @override
+  String get type_income => 'आय';
+
+  @override
+  String get type_expense => 'व्यय';
+
+  @override
+  String onboarding_step_indicator(int current, int total) {
+    return 'चरण $current का $total';
+  }
 }

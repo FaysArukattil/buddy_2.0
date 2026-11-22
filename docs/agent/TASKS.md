@@ -361,7 +361,7 @@
 - [x] 3.6 Commit
 
 ### PHASE 4 — Migrate Every Screen to ARB Strings (one screen per commit)
-- [ ] 4.1 `onboarding_screen.dart` — extract all visible strings to ARB
+- [x] 4.1 `onboarding_screen.dart` — extract all visible strings to ARB ← `lib/features/onboarding/onboarding_screen.dart`
 - [ ] 4.2 `login_screen.dart` + `signup_screen.dart` + `auth_shell.dart`
 - [ ] 4.3 `home_screen.dart`
 - [ ] 4.4 `add_transaction_screen.dart`
@@ -378,7 +378,7 @@
 - [ ] 4.15 `notification_service.dart` / `notification_helper.dart` Dart-side text
 - [ ] 4.16 `pdf_service.dart` — PDF report labels
 - [ ] 4.17 `support_service.dart` / `feedback_service.dart`
-- [ ] 4.18 Create `lib/utils/category_l10n.dart` with `localizedCategoryName(BuildContext, String storedName)`
+- [x] 4.18 Create `lib/utils/category_l10n.dart` with `localizedCategoryName(BuildContext, String storedName)` ← `lib/utils/category_l10n.dart`
 - [ ] 4.19 Add `tool/find_hardcoded_strings.dart` linter test; wire into `flutter test`
 
 ### PHASE 5 — RTL, Fonts, Numbers/Dates, PDF

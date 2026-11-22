@@ -452,4 +452,409 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get csv_import_quota_warning =>
       'قد يستهلك الاستيراد الكبير جزءاً كبيراً من الحصة اليومية المجانية لـ Firebase';
+
+  @override
+  String get common_skip => 'تخطي';
+
+  @override
+  String get common_continue => 'متابعة';
+
+  @override
+  String get common_now => 'الآن';
+
+  @override
+  String get common_just_now => 'الآن';
+
+  @override
+  String get common_not_now => 'ليس الآن';
+
+  @override
+  String get auth_already_have_account => 'لديك حساب بالفعل؟  ';
+
+  @override
+  String get auth_sign_in => 'تسجيل الدخول';
+
+  @override
+  String get onboarding_step0_headline => 'اختر لغتك';
+
+  @override
+  String get onboarding_step0_body => 'يمكنك تغيير هذا في أي وقت من الإعدادات.';
+
+  @override
+  String get onboarding_step1_headline => 'أين تقيم؟\nاختر عملتك.';
+
+  @override
+  String get onboarding_step1_body =>
+      'سيتم ضبط التتبع التلقائي ورموز العملة خصيصاً لبلدك.';
+
+  @override
+  String get onboarding_step2_headline => 'مصاريفك\nتسجل نفسها بنفسها.';
+
+  @override
+  String get onboarding_step2_body =>
+      'ادفع بأي بنك أو محفظة كالمعتاد. يتعرف بادي على إشعار الدفع ويسجله لك.';
+
+  @override
+  String get onboarding_step3_headline =>
+      'نحن لا نقرأ\nرموز OTP الخاصة بك أبداً.';
+
+  @override
+  String get onboarding_step3_body =>
+      'تتم تصفية التنبيهات على هاتفك محلياً. يتم تجاهل رموز OTP والرسائل الشخصية.';
+
+  @override
+  String onboarding_step4_headline(String symbol) {
+    return 'كل أدوات المحترفين.\n${symbol}0 للأبد.';
+  }
+
+  @override
+  String get onboarding_step4_body =>
+      'الخرائط الحرارية، وتحليلات الفئات، وتتبع ديون الأصدقاء متاحة من اليوم الأول.';
+
+  @override
+  String get onboarding_step4_cta => 'ابدأ التتبع مجاناً';
+
+  @override
+  String get onboarding_footer_free_forever =>
+      'مجاني للأبد. بدون إعلانات. خصوصية تامة بالتصميم.';
+
+  @override
+  String get onboarding_permission_title => 'السماح بالوصول إلى الإشعارات';
+
+  @override
+  String get onboarding_permission_body =>
+      'يقرأ بادي تنبيهات الدفع البنكية وتنبيهات UPI على هاتفك لتسجيل المصاريف نيابة عنك. يتم تجاهل رموز OTP والمحادثات الشخصية، ويمكنك إيقاف هذا في أي وقت من الإعدادات.';
+
+  @override
+  String get onboarding_permission_allow => 'سماح ومتابعة';
+
+  @override
+  String get onboarding_stage_bank_alert => 'تنبيه بنكي';
+
+  @override
+  String onboarding_sample_paid(
+    String amount,
+    String merchant,
+    String channel,
+  ) {
+    return 'تم دفع $amount إلى $merchant عبر $channel';
+  }
+
+  @override
+  String get onboarding_categorized_and_logged => 'تم التصنيف والتسجيل';
+
+  @override
+  String get onboarding_reading_alert => 'قراءة التنبيه…';
+
+  @override
+  String get onboarding_filter_active_title => 'التصفية على الجهاز نشطة';
+
+  @override
+  String get onboarding_filter_active_subtitle =>
+      'تُستخدم تنبيهات الدفع فقط. لا شيء آخر.';
+
+  @override
+  String get onboarding_sample_otp_title =>
+      'رمز تسجيل الدخول OTP الخاص بك هو 482910';
+
+  @override
+  String get onboarding_sample_otp_sub => 'رسائل OTP وكلمات المرور';
+
+  @override
+  String get onboarding_badge_ignored => 'تم التجاهل';
+
+  @override
+  String get onboarding_sample_chat_title => 'مرحباً، هل سنلتقي لتناول الغداء؟';
+
+  @override
+  String get onboarding_sample_chat_sub => 'محادثة شخصية';
+
+  @override
+  String get onboarding_sample_bank_sub => 'تنبيه معاملة بنكية موثق';
+
+  @override
+  String get onboarding_badge_logged => 'تم التسجيل';
+
+  @override
+  String get onboarding_tab_heatmaps => 'الخرائط الحرارية';
+
+  @override
+  String get onboarding_tab_borrow_lend => 'الاستدانة والإقراض';
+
+  @override
+  String get onboarding_tab_categories => 'الفئات';
+
+  @override
+  String onboarding_heatmap_title(String month) {
+    return 'خريطة إنفاق شهر $month';
+  }
+
+  @override
+  String get onboarding_heatmap_daily_avg => 'المعدل اليومي';
+
+  @override
+  String onboarding_heatmap_peak(String monthShort) {
+    return 'الذروة ($monthShort 5)';
+  }
+
+  @override
+  String get onboarding_debt_tracker_title => 'متتبع الديون والإقراض';
+
+  @override
+  String get onboarding_sample_debt_sub => 'مُقرض • تقاسم فاتورة العشاء';
+
+  @override
+  String get onboarding_sample_debt_due => 'مستحق خلال 3 أيام';
+
+  @override
+  String get onboarding_sample_debt_settle => 'تسوية بلمسة واحدة';
+
+  @override
+  String get onboarding_top_categories_title => 'أعلى فئات الإنفاق';
+
+  @override
+  String onboarding_categories_total(String symbol, String amount) {
+    return 'الإجمالي $symbol$amount';
+  }
+
+  @override
+  String onboarding_category_pct_summary(int pct, int count) {
+    return '$pct% من الإجمالي • $count معاملة';
+  }
+
+  @override
+  String onboarding_zero_forever(String symbol) {
+    return '${symbol}0 / للأبد';
+  }
+
+  @override
+  String get onboarding_no_subscriptions => 'لا اشتراكات. لا إعلانات.';
+
+  @override
+  String get onboarding_pro_unlocked =>
+      'كل ميزة احترافية متاحة من اليوم الأول.';
+
+  @override
+  String get onboarding_country_title => 'أين تقيم؟\nاختر عملتك.';
+
+  @override
+  String get onboarding_country_search_hint =>
+      'ابحث في أكثر من 195 دولة أو عملة...';
+
+  @override
+  String get onboarding_country_no_match => 'لم يتم العثور على بلد مطابق';
+
+  @override
+  String get onboarding_country_no_match_hint =>
+      'اضغط على \"أخرى\" في الخيارات أعلاه أو تحقق من الإملاء';
+
+  @override
+  String onboarding_country_private_badge(String symbol) {
+    return 'خصوصية 100% • بدون تسجيل دخول بنكي • ${symbol}0 للأبد';
+  }
+
+  @override
+  String get onboarding_pride_title_in => 'مضبوط بكل فخر للهند 🇮🇳';
+
+  @override
+  String get onboarding_pride_title_ae => 'مُحسّن للإمارات 🇦🇪';
+
+  @override
+  String get onboarding_pride_title_us => 'مُصمم للولايات المتحدة 🇺🇸';
+
+  @override
+  String get onboarding_pride_title_gb => 'مضبوط للمملكة المتحدة 🇬🇧';
+
+  @override
+  String get onboarding_pride_title_sa =>
+      'صُنع بفخر للمملكة العربية السعودية 🇸🇦';
+
+  @override
+  String get onboarding_pride_title_ca => 'مضبوط لكندا 🇨🇦';
+
+  @override
+  String get onboarding_pride_title_au => 'مُحسّن لأستراليا 🇦🇺';
+
+  @override
+  String get onboarding_pride_title_sg => 'مضبوط لسنغافورة 🇸🇬';
+
+  @override
+  String get onboarding_pride_title_pk => 'مضبوط لباكستان 🇵🇰';
+
+  @override
+  String get onboarding_pride_title_bd => 'مضبوط لبنغلاديش 🇧🇩';
+
+  @override
+  String get onboarding_pride_title_ng => 'مضبوط لنيجيريا 🇳🇬';
+
+  @override
+  String get onboarding_pride_title_ke => 'مضبوط لكينيا 🇰🇪';
+
+  @override
+  String get onboarding_pride_title_de => 'مُحسّن لألمانيا 🇩🇪';
+
+  @override
+  String get onboarding_pride_title_fr => 'مُحسّن لفرنسا 🇫🇷';
+
+  @override
+  String get onboarding_pride_title_jp => 'مضبوط لليابان 🇯🇵';
+
+  @override
+  String get onboarding_pride_title_br => 'مضبوط للبرازيل 🇧🇷';
+
+  @override
+  String onboarding_pride_title_generic(String name, String flag) {
+    return 'مضبوط لـ $name $flag';
+  }
+
+  @override
+  String get onboarding_pride_sub_in =>
+      'يكتشف تلقائياً UPI وأكثر من 40 بنكاً هندياً بـ ₹ (INR)';
+
+  @override
+  String get onboarding_pride_sub_ae =>
+      'يكتشف تلقائياً ENBD و ADCB و FAB والبطاقات بـ AED';
+
+  @override
+  String get onboarding_pride_sub_us =>
+      'يكتشف تلقائياً Chase و BoA و Amex و Apple Pay بـ \$';
+
+  @override
+  String get onboarding_pride_sub_gb =>
+      'يكتشف تلقائياً Monzo و Barclays و Revolut والبطاقات بـ £';
+
+  @override
+  String get onboarding_pride_sub_sa =>
+      'يكتشف تلقائياً الراجحي، الأهلي، الرياض ومدى بـ SAR';
+
+  @override
+  String get onboarding_pride_sub_ca =>
+      'يكتشف تلقائياً RBC و TD و Scotiabank و Interac بـ CA\$';
+
+  @override
+  String get onboarding_pride_sub_au =>
+      'يكتشف تلقائياً CommBank و ANZ و NAB والبطاقات بـ A\$';
+
+  @override
+  String get onboarding_pride_sub_sg =>
+      'يكتشف تلقائياً DBS و OCBC و UOB و PayNow بـ S\$';
+
+  @override
+  String get onboarding_pride_sub_pk =>
+      'يكتشف تلقائياً HBL و Meezan و Raast و JazzCash بـ Rs';
+
+  @override
+  String get onboarding_pride_sub_bd =>
+      'يكتشف تلقائياً bKash و Nagad والبنوك المحلية بـ ৳';
+
+  @override
+  String get onboarding_pride_sub_ng =>
+      'يكتشف تلقائياً GTBank و Access و Zenith والتحويلات بـ ₦';
+
+  @override
+  String get onboarding_pride_sub_ke =>
+      'يكتشف تلقائياً M-PESA وتنبيهات البنوك الكينية بـ KSh';
+
+  @override
+  String onboarding_pride_sub_generic(String symbol, String code) {
+    return 'تتبع خاص 100% على الجهاز بـ $symbol ($code)';
+  }
+
+  @override
+  String get category_food_and_dining => 'الطعام وتناول الطعام';
+
+  @override
+  String get category_groceries => 'البقالة';
+
+  @override
+  String get category_transport => 'المواصلات';
+
+  @override
+  String get category_fuel => 'الوقود';
+
+  @override
+  String get category_gym_and_fitness => 'اللياقة والرياضة';
+
+  @override
+  String get category_medical => 'الصحة والطب';
+
+  @override
+  String get category_education => 'التعليم';
+
+  @override
+  String get category_rent => 'الإيجار';
+
+  @override
+  String get category_bills_and_utilities => 'الفواتير والخدمات';
+
+  @override
+  String get category_recharge => 'شحن الرصيد';
+
+  @override
+  String get category_coffee => 'القهوة';
+
+  @override
+  String get category_travel => 'السفر';
+
+  @override
+  String get category_party => 'الحفلات';
+
+  @override
+  String get category_gifts_and_charity => 'الهدايا والتبرعات';
+
+  @override
+  String get category_subscriptions => 'الاشتراكات';
+
+  @override
+  String get category_local_food => 'طعام محلي';
+
+  @override
+  String get category_wifi => 'واي فاي';
+
+  @override
+  String get category_lending => 'إقراض';
+
+  @override
+  String get category_salary => 'الراتب';
+
+  @override
+  String get category_freelance => 'عمل حر';
+
+  @override
+  String get category_business => 'الأعمال';
+
+  @override
+  String get category_investment => 'الاستثمار';
+
+  @override
+  String get category_interest => 'الفائدة';
+
+  @override
+  String get category_refund => 'استرداد الأموال';
+
+  @override
+  String get category_gift => 'هدية';
+
+  @override
+  String get category_cashback => 'استرداد نقدي';
+
+  @override
+  String get category_rental_income => 'دخل الإيجار';
+
+  @override
+  String get category_borrowing => 'استدانة';
+
+  @override
+  String get category_other => 'أخرى';
+
+  @override
+  String get type_income => 'دخل';
+
+  @override
+  String get type_expense => 'مصروف';
+
+  @override
+  String onboarding_step_indicator(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
 }

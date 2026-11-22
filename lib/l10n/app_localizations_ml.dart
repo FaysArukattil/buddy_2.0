@@ -422,4 +422,423 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get csv_import_quota_warning =>
       'വലിയ ഫയലുകൾ ഇമ്പോർട്ട് ചെയ്യുന്നത് ദൈനംദിന ഫയർബേസ് പരിധി കവിയാനിടയുണ്ട്';
+
+  @override
+  String get common_skip => 'ഒഴിവാക്കുക';
+
+  @override
+  String get common_continue => 'തുടരുക';
+
+  @override
+  String get common_now => 'ഇപ്പോൾ';
+
+  @override
+  String get common_just_now => 'ഇപ്പോൾ തന്നെ';
+
+  @override
+  String get common_not_now => 'ഇപ്പോൾ വേണ്ട';
+
+  @override
+  String get auth_already_have_account =>
+      'നിങ്ങൾക്ക് ഇതിനകം ഒരു അക്കൗണ്ട് ഉണ്ടോ?  ';
+
+  @override
+  String get auth_sign_in => 'സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get onboarding_step0_headline => 'നിങ്ങളുടെ ഭാഷ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get onboarding_step0_body =>
+      'നിങ്ങൾക്ക് ക്രമീകരണങ്ങളിൽ ഇത് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.';
+
+  @override
+  String get onboarding_step1_headline =>
+      'നിങ്ങൾ എവിടെയാണ് താമസിക്കുന്നത്?\nനിങ്ങളുടെ കറൻസി തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get onboarding_step1_body =>
+      'ഓട്ടോ-ട്രാക്കിംഗും കറൻസി ചിഹ്നങ്ങളും നിങ്ങളുടെ രാജ്യത്തിനനുസൃതമായി സജ്ജീകരിക്കും.';
+
+  @override
+  String get onboarding_step2_headline =>
+      'നിങ്ങളുടെ ചെലവുകൾ\nസ്വയം രേഖപ്പെടുത്തുന്നു.';
+
+  @override
+  String get onboarding_step2_body =>
+      'എപ്പോഴും പോലെ ഏത് ബാങ്കിൽ നിന്നോ വാലറ്റിൽ നിന്നോ പണമടയ്ക്കുക. ബഡി പേയ്‌മെൻ്റ് അലേർട്ട് കണ്ടെത്തി രേഖപ്പെടുത്തുന്നു.';
+
+  @override
+  String get onboarding_step3_headline =>
+      'ഞങ്ങൾ ഒരിക്കലും നിങ്ങളുടെ\nഒടിപികൾ വായിക്കില്ല.';
+
+  @override
+  String get onboarding_step3_body =>
+      'അലേർട്ടുകൾ നിങ്ങളുടെ ഫോണിൽ തന്നെ ഫിൽട്ടർ ചെയ്യപ്പെടുന്നു. ബാങ്ക് ഒടിപികളും വ്യക്തിഗത സന്ദേശങ്ങളും അവഗണിക്കുന്നു.';
+
+  @override
+  String onboarding_step4_headline(String symbol) {
+    return 'എല്ലാ പ്രോ ഫീച്ചറുകളും.\n${symbol}0 എന്നേക്കുമായി.';
+  }
+
+  @override
+  String get onboarding_step4_body =>
+      'ഹീറ്റ്‌മാപ്പുകൾ, കാറ്റഗറി അനലിറ്റിക്സ്, സുഹൃത്തുക്കളുമായുള്ള കടം ട്രാക്കിംഗ് എന്നിവ ആദ്യ ദിവസം മുതൽ ലഭ്യമാണ്.';
+
+  @override
+  String get onboarding_step4_cta => 'സൗജന്യമായി ട്രാക്കിംഗ് ആരംഭിക്കുക';
+
+  @override
+  String get onboarding_footer_free_forever =>
+      'എന്നേക്കും സൗജന്യം. പരസ്യങ്ങളില്ല. തികച്ചും സ്വകാര്യം.';
+
+  @override
+  String get onboarding_permission_title =>
+      'അറിയിപ്പുകൾ ആക്‌സസ് ചെയ്യാൻ അനുവദിക്കുക';
+
+  @override
+  String get onboarding_permission_body =>
+      'ചെലവുകൾ രേഖപ്പെടുത്താൻ നിങ്ങളുടെ ഫോണിലെ ബാങ്ക്, യുപിഐ പേയ്‌മെൻ്റ് അലേർട്ടുകൾ ബഡി വായിക്കുന്നു. ഒടിപികളും വ്യക്തിഗത ചാറ്റുകളും അവഗണിക്കപ്പെടുന്നു, ക്രമീകരണങ്ങളിൽ എപ്പോൾ വേണമെങ്കിലും ഇത് ഓഫാക്കാം.';
+
+  @override
+  String get onboarding_permission_allow => 'അനുവദിച്ചു തുടരുക';
+
+  @override
+  String get onboarding_stage_bank_alert => 'ബാങ്ക് അലേർട്ട്';
+
+  @override
+  String onboarding_sample_paid(
+    String amount,
+    String merchant,
+    String channel,
+  ) {
+    return '$channel വഴി $merchant-ലേക്ക് $amount നൽകി';
+  }
+
+  @override
+  String get onboarding_categorized_and_logged => 'തരംതിരിച്ച് രേഖപ്പെടുത്തി';
+
+  @override
+  String get onboarding_reading_alert => 'അലേർട്ട് വായിക്കുന്നു…';
+
+  @override
+  String get onboarding_filter_active_title => 'ഓൺ-ഡിവൈസ് ഫിൽട്ടർ സജീവം';
+
+  @override
+  String get onboarding_filter_active_subtitle =>
+      'പേയ്‌മെൻ്റ് അലേർട്ടുകൾ മാത്രമേ ഉപയോഗിക്കൂ. മറ്റൊന്നുമില്ല.';
+
+  @override
+  String get onboarding_sample_otp_title => 'നിങ്ങളുടെ ലോഗിൻ ഒടിപി 482910 ആണ്';
+
+  @override
+  String get onboarding_sample_otp_sub => 'ഒടിപിയും പാസ്‌വേഡ് എസ്എംഎസും';
+
+  @override
+  String get onboarding_badge_ignored => 'അവഗണിച്ചു';
+
+  @override
+  String get onboarding_sample_chat_title => 'നമുക്ക് ഉച്ചഭക്ഷണത്തിന് കാണാമോ?';
+
+  @override
+  String get onboarding_sample_chat_sub => 'വ്യക്തിഗത സന്ദേശം';
+
+  @override
+  String get onboarding_sample_bank_sub =>
+      'സ്ഥിരീകരിച്ച ബാങ്ക് ഇടപാട് അലേർട്ട്';
+
+  @override
+  String get onboarding_badge_logged => 'രേഖപ്പെടുത്തി';
+
+  @override
+  String get onboarding_tab_heatmaps => 'ഹീറ്റ്‌മാപ്പുകൾ';
+
+  @override
+  String get onboarding_tab_borrow_lend => 'കടം കൊടുക്കൽ & വാങ്ങൽ';
+
+  @override
+  String get onboarding_tab_categories => 'വിഭാഗങ്ങൾ';
+
+  @override
+  String onboarding_heatmap_title(String month) {
+    return '$month മാസത്തെ ചെലവ് ഹീറ്റ്‌മാപ്പ്';
+  }
+
+  @override
+  String get onboarding_heatmap_daily_avg => 'പ്രതിദിന ശരാശരി';
+
+  @override
+  String onboarding_heatmap_peak(String monthShort) {
+    return 'ഉയർന്നത് ($monthShort 5)';
+  }
+
+  @override
+  String get onboarding_debt_tracker_title => 'കടം കൊടുക്കൽ-വാങ്ങൽ ട്രാക്കർ';
+
+  @override
+  String get onboarding_sample_debt_sub => 'നൽകിയത് • ഡിന്നർ ബിൽ വിഭജനം';
+
+  @override
+  String get onboarding_sample_debt_due => '3 ദിവസത്തിനകം നൽകണം';
+
+  @override
+  String get onboarding_sample_debt_settle => 'ഒറ്റ ടാപ്പിൽ തീർപ്പാക്കുക';
+
+  @override
+  String get onboarding_top_categories_title => 'കൂടുതൽ ചെലവായ വിഭാഗങ്ങൾ';
+
+  @override
+  String onboarding_categories_total(String symbol, String amount) {
+    return 'ആകെ $symbol$amount';
+  }
+
+  @override
+  String onboarding_category_pct_summary(int pct, int count) {
+    return 'ആകെയുള്ളതിൻ്റെ $pct% • $count ഇടപാടുകൾ';
+  }
+
+  @override
+  String onboarding_zero_forever(String symbol) {
+    return '${symbol}0 / എന്നേക്കുമായി';
+  }
+
+  @override
+  String get onboarding_no_subscriptions =>
+      'സബ്‌സ്‌ക്രിപ്ഷനുകളില്ല. പരസ്യങ്ങളില്ല.';
+
+  @override
+  String get onboarding_pro_unlocked =>
+      'എല്ലാ പ്രോ ഫീച്ചറുകളും ആദ്യ ദിനം മുതൽ അൺലോക്ക്ഡ്.';
+
+  @override
+  String get onboarding_country_title =>
+      'നിങ്ങൾ എവിടെയാണ് താമസിക്കുന്നത്?\nനിങ്ങളുടെ കറൻസി തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get onboarding_country_search_hint =>
+      '195-ലധികം രാജ്യങ്ങളോ കറൻസികളോ തിരയുക...';
+
+  @override
+  String get onboarding_country_no_match =>
+      'പൊരുത്തപ്പെടുന്ന രാജ്യം കണ്ടെത്തിയില്ല';
+
+  @override
+  String get onboarding_country_no_match_hint =>
+      'മുകളിലെ ചിപ്‌സിൽ \"മറ്റുള്ളവ\" ടാപ്പ് ചെയ്യുക അല്ലെങ്കിൽ അക്ഷരവിന്യാസം പരിശോധിക്കുക';
+
+  @override
+  String onboarding_country_private_badge(String symbol) {
+    return '100% സ്വകാര്യം • ബാങ്ക് ലോഗിൻ ആവശ്യമില്ല • ${symbol}0 എന്നേക്കും';
+  }
+
+  @override
+  String get onboarding_pride_title_in =>
+      'അഭിമാനത്തോടെ ഇന്ത്യക്കായി സജ്ജമാക്കിയത് 🇮🇳';
+
+  @override
+  String get onboarding_pride_title_ae => 'യുഎഇക്കായി ഒപ്റ്റിമൈസ് ചെയ്തത് 🇦🇪';
+
+  @override
+  String get onboarding_pride_title_us =>
+      'യുണൈറ്റഡ് സ്റ്റേറ്റ്സിനായി രൂപകൽപ്പന ചെയ്തത് 🇺🇸';
+
+  @override
+  String get onboarding_pride_title_gb =>
+      'യുണൈറ്റഡ് കിംഗ്ഡത്തിനായി സജ്ജമാക്കിയത് 🇬🇧';
+
+  @override
+  String get onboarding_pride_title_sa =>
+      'സൗദി അറേബ്യയ്ക്കായി പ്രത്യേകം തയ്യാറാക്കിയത് 🇸🇦';
+
+  @override
+  String get onboarding_pride_title_ca => 'കാനഡയ്ക്കായി സജ്ജമാക്കിയത് 🇨🇦';
+
+  @override
+  String get onboarding_pride_title_au =>
+      'ഓസ്ട്രേലിയക്കായി ഒപ്റ്റിമൈസ് ചെയ്തത് 🇦🇺';
+
+  @override
+  String get onboarding_pride_title_sg => 'സിംഗപ്പൂരിനായി സജ്ജമാക്കിയത് 🇸🇬';
+
+  @override
+  String get onboarding_pride_title_pk => 'പാകിസ്ഥാനായി സജ്ജമാക്കിയത് 🇵🇰';
+
+  @override
+  String get onboarding_pride_title_bd => 'ബംഗ്ലാദേശിനായി സജ്ജമാക്കിയത് 🇧🇩';
+
+  @override
+  String get onboarding_pride_title_ng => 'നൈജീരിയയ്ക്കായി സജ്ജമാക്കിയത് 🇳🇬';
+
+  @override
+  String get onboarding_pride_title_ke => 'കെനിയയ്ക്കായി സജ്ജമാക്കിയത് 🇰🇪';
+
+  @override
+  String get onboarding_pride_title_de =>
+      'ജർമ്മനിക്കായി ഒപ്റ്റിമൈസ് ചെയ്തത് 🇩🇪';
+
+  @override
+  String get onboarding_pride_title_fr =>
+      'ഫ്രാൻസിനായി ഒപ്റ്റിമൈസ് ചെയ്തത് 🇫🇷';
+
+  @override
+  String get onboarding_pride_title_jp => 'ജപ്പാനായി സജ്ജമാക്കിയത് 🇯🇵';
+
+  @override
+  String get onboarding_pride_title_br => 'ബ്രസീലിനായി സജ്ജമാക്കിയത് 🇧🇷';
+
+  @override
+  String onboarding_pride_title_generic(String name, String flag) {
+    return '$name $flag-നായി സജ്ജമാക്കിയത്';
+  }
+
+  @override
+  String get onboarding_pride_sub_in =>
+      '₹ (INR)-ൽ യുപിഐയും 40+ ഇന്ത്യൻ ബാങ്കുകളും സ്വയമേവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_ae =>
+      'AED-ൽ ENBD, ADCB, FAB, കാർഡുകൾ എന്നിവ സ്വയമേവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_us =>
+      '\$-ൽ ചേസ്, ബിഒഎ, ആമെക്സ്, ആപ്പിൾ പേ എന്നിവ സ്വയമേവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_gb =>
+      '£-ൽ മോൺസോ, ബാർക്ലേയ്‌സ്, റെവലൂട്ട് എന്നിവ സ്വയമേവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_sa =>
+      'SAR-ൽ അൽ രാജ്ഹി, എസ്എൻബി, റിയാദ്, മാഡ എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_ca =>
+      'CA\$-ൽ RBC, TD, സ്കോഷ്യബാങ്ക്, ഇൻ്ററാക് എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_au =>
+      'A\$-ൽ കോംബാങ്ക്, ANZ, NAB എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_sg =>
+      'S\$-ൽ DBS, OCBC, UOB, പേനൗ എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_pk =>
+      'Rs-ൽ HBL, മീസാൻ, റാസ്ത്, ജാസ്ക്യാഷ് എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_bd =>
+      '৳-ൽ ബികാഷ്, നഗദ്, ലോക്കൽ ബാങ്കുകൾ എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_ng =>
+      '₦-ൽ ജിടിബാങ്ക്, ആക്സസ്, സെനിത്ത് എന്നിവ കണ്ടെത്തുന്നു';
+
+  @override
+  String get onboarding_pride_sub_ke =>
+      'KSh-ൽ എം-പെസയും കെനിയൻ ബാങ്ക് അലേർട്ടുകളും കണ്ടെത്തുന്നു';
+
+  @override
+  String onboarding_pride_sub_generic(String symbol, String code) {
+    return '$symbol ($code)-ൽ 100% സ്വകാര്യ ഓൺ-ഡിവൈസ് ട്രാക്കിംഗ്';
+  }
+
+  @override
+  String get category_food_and_dining => 'ഭക്ഷണവും ഡൈനിംഗും';
+
+  @override
+  String get category_groceries => 'പലചരക്ക്';
+
+  @override
+  String get category_transport => 'ഗതാഗതം';
+
+  @override
+  String get category_fuel => 'ഇന്ധനം';
+
+  @override
+  String get category_gym_and_fitness => 'ജിമ്മും ഫിറ്റ്‌നസും';
+
+  @override
+  String get category_medical => 'ചികിത്സ';
+
+  @override
+  String get category_education => 'വിദ്യാഭ്യാസം';
+
+  @override
+  String get category_rent => 'വാടക';
+
+  @override
+  String get category_bills_and_utilities => 'ബില്ലുകളും യൂട്ടിലിറ്റികളും';
+
+  @override
+  String get category_recharge => 'റീചാർജ്';
+
+  @override
+  String get category_coffee => 'കോഫി';
+
+  @override
+  String get category_travel => 'യാത്ര';
+
+  @override
+  String get category_party => 'പാർട്ടി';
+
+  @override
+  String get category_gifts_and_charity => 'സമ്മാനങ്ങളും ദാനങ്ങളും';
+
+  @override
+  String get category_subscriptions => 'സബ്‌സ്‌ക്രിപ്ഷനുകൾ';
+
+  @override
+  String get category_local_food => 'പ്രാദേശിക ഭക്ഷണം';
+
+  @override
+  String get category_wifi => 'വൈഫൈ';
+
+  @override
+  String get category_lending => 'കടം കൊടുത്തത്';
+
+  @override
+  String get category_salary => 'ശമ്പളം';
+
+  @override
+  String get category_freelance => 'ഫ്രീലാൻസ്';
+
+  @override
+  String get category_business => 'ബിസിനസ്സ്';
+
+  @override
+  String get category_investment => 'നിക്ഷേപം';
+
+  @override
+  String get category_interest => 'പലിശ';
+
+  @override
+  String get category_refund => 'റീഫണ്ട്';
+
+  @override
+  String get category_gift => 'സമ്മാനം';
+
+  @override
+  String get category_cashback => 'ക്യാഷ്ബാക്ക്';
+
+  @override
+  String get category_rental_income => 'വാടക വരുമാനം';
+
+  @override
+  String get category_borrowing => 'കടം വാങ്ങിയത്';
+
+  @override
+  String get category_other => 'മറ്റുള്ളവ';
+
+  @override
+  String get type_income => 'വരുമാനം';
+
+  @override
+  String get type_expense => 'ചെലവ്';
+
+  @override
+  String onboarding_step_indicator(int current, int total) {
+    return 'ഘട്ടം $current/$total';
+  }
 }
