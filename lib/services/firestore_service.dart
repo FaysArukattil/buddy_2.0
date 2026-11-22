@@ -7,6 +7,7 @@ import 'package:buddy/models/category.dart' as cat;
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/icon_helper.dart';
 import 'package:buddy/services/widget_service.dart';
+import 'package:buddy/services/csv_import/commit_service.dart';
 
 class FirestoreService {
   static final FirestoreService instance = FirestoreService._();
@@ -135,9 +136,13 @@ class FirestoreService {
   /// Global flag to pause stream listener emissions during large batch imports
   static bool isBatchImportActive = false;
 
-  /// Resets the batch import active state (e.g. on app resume or unexpected interruptions)
-  static void resetBatchImportState() {
-    isBatchImportActive = false;
+  /// Resets the batch import active state on app resume or interruptions,
+  /// but ONLY if no import is actively executing in memory.
+  /// Pass [force] = true to force reset unconditionally.
+  static void resetBatchImportState({bool force = false}) {
+    if (force || !CommitService.isImportInProgress) {
+      isBatchImportActive = false;
+    }
   }
 
   static void updateCache(List<TransactionModel> txns) {

@@ -204,6 +204,18 @@ abstract class AppLocalizations {
   /// **'Continue'**
   String get lang_picker_continue;
 
+  /// Settings tile title for display language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settings_language;
+
+  /// Settings tile subtitle describing display language.
+  ///
+  /// In en, this message translates to:
+  /// **'Select app display language'**
+  String get settings_language_subtitle;
+
   /// Settings tile title to export transactions to CSV.
   ///
   /// In en, this message translates to:

@@ -7,6 +7,9 @@ import 'package:buddy/utils/colors.dart';
 import 'package:buddy/views/screens/onboarding/auth_wrapper.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/data/countries_data.dart';
+import 'package:buddy/l10n/supported_languages.dart';
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/services/preference_service.dart';
 
 /// Buddy Onboarding v6 — same visual language as the Home screen.
 ///
@@ -14,19 +17,25 @@ import 'package:buddy/data/countries_data.dart';
 /// to Home's balance header) holding the product preview, then copy + CTA on
 /// the themed page background.
 ///
-/// 1. HOOK    – "Your spending logs itself."  (alert -> real transaction tile)
-/// 2. TRUST   – "We never read your OTPs."    (filter rows reveal once, hold)
-/// 3. PAYOFF  – "Every pro tool. ₹0 forever." (feature tabs + ₹0 pill + CTA)
+/// 0. LANGUAGE – Choose language (English default, switches app instantly)
+/// 1. COUNTRY  – "Where are you based? Choose your currency."
+/// 2. HOOK     – "Your spending logs itself."  (alert -> real transaction tile)
+/// 3. TRUST    – "We never read your OTPs."    (filter rows reveal once, hold)
+/// 4. PAYOFF   – "Every pro tool. ₹0 forever." (feature tabs + ₹0 pill + CTA)
 ///
 /// Finish -> permission primer sheet (explains WHY) -> system permission -> Auth.
 class OnboardingScreen extends StatefulWidget {
   final VoidCallback? onFinishOnboarding;
   final Future<void> Function()? onNotificationPermissionRequested;
+  final int initialPage;
+  final bool? isExistingUser;
 
   const OnboardingScreen({
     super.key,
     this.onFinishOnboarding,
     this.onNotificationPermissionRequested,
+    this.initialPage = 0,
+    this.isExistingUser,
   });
 
   @override
@@ -80,8 +89,13 @@ class _StepMeta {
   });
 }
 
-// Short CTAs on steps 1-3 keep momentum; the last CTA is the conversion moment.
+// Short CTAs on steps 1-4 keep momentum; the last CTA is the conversion moment.
 const List<_StepMeta> _steps = [
+  _StepMeta(
+    headline: 'Choose your language',
+    body: 'You can change this anytime in Settings.',
+    cta: 'Continue',
+  ),
   _StepMeta(
     headline: 'Where are you based?\nChoose your currency.',
     body:
@@ -110,7 +124,7 @@ const List<_StepMeta> _steps = [
 
 class _OnboardingScreenState extends State<OnboardingScreen>
     with TickerProviderStateMixin {
-  static const int _pageCount = 4;
+  static const int _pageCount = 5;
 
   int _page = 0;
   int _direction = 1; // 1 = forward, -1 = backward
@@ -136,6 +150,19 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   @override
   void initState() {
     super.initState();
+
+    // Existing users who have already seen onboarding must never see the language step
+    final hasSeenOnboarding = widget.isExistingUser ??
+        (PreferenceService.hasSeenOnboarding ||
+            LocaleService.hasExplicitlySelectedLanguage);
+    if (widget.initialPage == 0 && hasSeenOnboarding) {
+      _page = 1;
+    } else {
+      _page = widget.initialPage;
+    }
+
+    _checkExistingUserGating();
+
     _selectedCountry =
         CountriesData.findByCountryCode(CurrencyService.countryCode);
     _filteredCountries = List.of(CountriesData.all);
@@ -152,9 +179,23 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       duration: const Duration(seconds: 3),
     )..repeat();
 
-    if (_page == 3) {
+    if (_page == 4) {
       _startHubTimer();
     }
+  }
+
+  void _checkExistingUserGating() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final hasSeen = prefs.getBool('has_seen_onboarding') ?? false;
+      final hasLang =
+          prefs.getBool('has_explicitly_selected_language') ?? false;
+      if ((hasSeen || hasLang) && mounted && _page == 0) {
+        setState(() {
+          _page = 1;
+        });
+      }
+    } catch (_) {}
   }
 
   void _onCountrySearchChanged() {
@@ -204,12 +245,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     super.dispose();
   }
 
-  // ── Page 4 (index 3) auto-cycle (stops as soon as the user touches a tab) ──
+  // ── Page 5 (index 4) auto-cycle (stops as soon as the user touches a tab) ──
   void _startHubTimer() {
     _hubTimer?.cancel();
     if (_reduceMotion) return;
     _hubTimer = Timer.periodic(const Duration(milliseconds: 2800), (_) {
-      if (!mounted || _page != 3) return;
+      if (!mounted || _page != 4) return;
       setState(() => _hubTab = (_hubTab + 1) % 3);
     });
   }
@@ -222,14 +263,14 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     setState(() {
       _direction = target > _page ? 1 : -1;
       _page = target;
-      if (target == 3) _hubTab = 0;
+      if (target == 4) _hubTab = 0;
     });
 
     _hubTimer?.cancel();
-    if (target == 3) _startHubTimer();
+    if (target == 4) _startHubTimer();
 
-    // Stages 1 & 2 use the one-shot timeline; stages 0 & 3 have interactive content
-    if (_reduceMotion || target == 0 || target == 3) {
+    // Stages 2 & 3 use the one-shot timeline; stages 0, 1 & 4 have interactive content
+    if (_reduceMotion || target == 0 || target == 1 || target == 4) {
       _stage.value = 1;
     } else {
       _stage
@@ -383,6 +424,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool('has_seen_onboarding', true);
+      PreferenceService.setHasSeenOnboarding(true);
     } catch (_) {}
 
     if (!mounted) return;
@@ -435,7 +477,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   // ── Build ────────────────────────────────────────────────────
   @override
   Widget build(BuildContext context) {
-    if (_page == 3 && (_hubTimer == null || !_hubTimer!.isActive)) {
+    if (_page == 4 && (_hubTimer == null || !_hubTimer!.isActive)) {
       _startHubTimer();
     }
     final isDark = AppColors.isDark(context);
@@ -446,7 +488,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       maxScaleFactor: 1.15,
       child: Scaffold(
         resizeToAvoidBottomInset: true,
-        backgroundColor: _page == 0
+        backgroundColor: (_page == 0 || _page == 1)
             ? (isDark ? _kHeroDark.first : _kHeroLight.first)
             : AppColors.backgroundOf(context),
         body: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -456,7 +498,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           ),
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onHorizontalDragEnd: _page == 0
+            onHorizontalDragEnd: (_page == 0 || _page == 1)
                 ? null
                 : (details) {
                     final v = details.primaryVelocity ?? 0;
@@ -471,6 +513,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               builder: (context, orientation) {
                 final isLandscape = orientation == Orientation.landscape;
                 if (_page == 0) {
+                  return _buildLanguageSelectionScreen(isDark,
+                      isLandscape: isLandscape);
+                }
+                if (_page == 1) {
                   return _buildCountrySelectionScreen(isDark,
                       isLandscape: isLandscape);
                 }
@@ -835,9 +881,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         },
         child: KeyedSubtree(
           key: ValueKey('stg_$_page'),
-          child: _page == 1
+          child: _page == 2
               ? _stageAutoLog()
-              : (_page == 2 ? _stagePrivacy() : _stageProHub()),
+              : (_page == 3 ? _stagePrivacy() : _stageProHub()),
         ),
       ),
     );
@@ -2940,6 +2986,241 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             ],
           ),
         ],
+      ),
+    );
+  }
+
+  Widget _buildLanguageSelectionScreen(bool isDark, {bool isLandscape = false}) {
+    final colors = isDark ? _kHeroDark : _kHeroLight;
+    final l10n = context.l10n;
+
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: colors,
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+        ),
+      ),
+      child: SafeArea(
+        bottom: true,
+        child: isLandscape
+            ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // Left Column: Top bar, title, subtitle & Continue button
+                    Expanded(
+                      flex: 5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          _buildTopBar(isLandscape: true),
+                          const SizedBox(height: 8),
+                          Text(
+                            l10n.lang_picker_title,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: -0.4,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l10n.lang_picker_subtitle,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Colors.white.withValues(alpha: 0.75),
+                            ),
+                          ),
+                          const Spacer(),
+                          _GradientButton(
+                            label: l10n.lang_picker_continue,
+                            icon: Directionality.of(context) == TextDirection.rtl
+                                ? Icons.arrow_back_rounded
+                                : Icons.arrow_forward_rounded,
+                            height: 46,
+                            onTap: _next,
+                          ),
+                          const SizedBox(height: 6),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 20),
+                    // Right Column: Language list
+                    Expanded(
+                      flex: 5,
+                      child: ValueListenableBuilder<Locale>(
+                        valueListenable: LocaleService.localeNotifier,
+                        builder: (context, currentLocale, _) {
+                          return ListView.separated(
+                            physics: const BouncingScrollPhysics(),
+                            itemCount: supportedLanguages.length,
+                            separatorBuilder: (_, __) => const SizedBox(height: 6),
+                            itemBuilder: (context, index) {
+                              final lang = supportedLanguages[index];
+                              return _buildLanguageOptionCard(
+                                lang: lang,
+                                isSelected: lang.code == currentLocale.languageCode,
+                                isLandscape: true,
+                              );
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+              )
+            : Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _buildTopBar(isLandscape: false),
+                    const SizedBox(height: 14),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.lang_picker_title,
+                            style: const TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: -0.5,
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            l10n.lang_picker_subtitle,
+                            style: TextStyle(
+                              fontSize: 14,
+                              color: Colors.white.withValues(alpha: 0.75),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 20),
+                    Expanded(
+                      child: ValueListenableBuilder<Locale>(
+                        valueListenable: LocaleService.localeNotifier,
+                        builder: (context, currentLocale, _) {
+                          return ListView.separated(
+                            physics: const BouncingScrollPhysics(),
+                            itemCount: supportedLanguages.length,
+                            separatorBuilder: (_, __) => const SizedBox(height: 10),
+                            itemBuilder: (context, index) {
+                              final lang = supportedLanguages[index];
+                              return _buildLanguageOptionCard(
+                                lang: lang,
+                                isSelected: lang.code == currentLocale.languageCode,
+                                isLandscape: false,
+                              );
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    _GradientButton(
+                      label: l10n.lang_picker_continue,
+                      icon: Directionality.of(context) == TextDirection.rtl
+                          ? Icons.arrow_back_rounded
+                          : Icons.arrow_forward_rounded,
+                      height: 56,
+                      onTap: _next,
+                    ),
+                    const SizedBox(height: 10),
+                  ],
+                ),
+              ),
+      ),
+    );
+  }
+
+  Widget _buildLanguageOptionCard({
+    required SupportedLanguage lang,
+    required bool isSelected,
+    required bool isLandscape,
+  }) {
+    return InkWell(
+      onTap: () async {
+        HapticFeedback.selectionClick();
+        await LocaleService.setLocale(lang.code);
+      },
+      borderRadius: BorderRadius.circular(16),
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: 18,
+          vertical: isLandscape ? 10 : 16,
+        ),
+        decoration: BoxDecoration(
+          color: isSelected
+              ? Colors.white.withValues(alpha: 0.18)
+              : Colors.white.withValues(alpha: 0.08),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: isSelected
+                ? Colors.white
+                : Colors.white.withValues(alpha: 0.15),
+            width: isSelected ? 2 : 1,
+          ),
+        ),
+        child: Row(
+          children: [
+            if (lang.flagEmoji != null) ...[
+              Text(
+                lang.flagEmoji!,
+                style: TextStyle(fontSize: isLandscape ? 20 : 26),
+              ),
+              const SizedBox(width: 14),
+            ],
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    lang.nativeName,
+                    style: TextStyle(
+                      fontSize: isLandscape ? 16 : 18,
+                      fontWeight: FontWeight.w700,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    lang.englishName,
+                    style: TextStyle(
+                      fontSize: isLandscape ? 11 : 13,
+                      color: Colors.white.withValues(alpha: 0.7),
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            if (isSelected)
+              const Icon(
+                Icons.check_circle_rounded,
+                color: Colors.white,
+                size: 24,
+              )
+            else
+              Icon(
+                Icons.radio_button_unchecked_rounded,
+                color: Colors.white.withValues(alpha: 0.3),
+                size: 22,
+              ),
+          ],
+        ),
       ),
     );
   }

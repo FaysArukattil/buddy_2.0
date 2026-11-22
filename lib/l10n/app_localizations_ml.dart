@@ -62,6 +62,12 @@ class AppLocalizationsMl extends AppLocalizations {
   String get lang_picker_continue => 'തുടരുക';
 
   @override
+  String get settings_language => 'ഭാഷ';
+
+  @override
+  String get settings_language_subtitle => 'ആപ്പ് പ്രദർശന ഭാഷ തിരഞ്ഞെടുക്കുക';
+
+  @override
   String get settings_export_csv => 'CSV എക്സ്പോർട്ട് ചെയ്യുക';
 
   @override

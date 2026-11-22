@@ -14,6 +14,7 @@ class PreferenceService {
 
   static const String keyIncludeDebts = 'include_debts_in_balance';
   static const String keyHomeBalanceMode = 'home_balance_view_mode';
+  static const String keyHasSeenOnboarding = 'has_seen_onboarding';
 
   /// Reactive notifier for whether loans and debts are reflected on Home Screen.
   static final ValueNotifier<bool> includeDebtsInHomeNotifier =
@@ -23,6 +24,13 @@ class PreferenceService {
   /// (0 = Net Balance, 1 = Income only, 2 = Expense only).
   static final ValueNotifier<int> homeBalanceModeNotifier =
       ValueNotifier<int>(0);
+
+  static bool _hasSeenOnboarding = false;
+  static bool get hasSeenOnboarding => _hasSeenOnboarding;
+
+  static void setHasSeenOnboarding(bool value) {
+    _hasSeenOnboarding = value;
+  }
 
   static bool _initialized = false;
 
@@ -40,6 +48,7 @@ class PreferenceService {
       final prefs = await SharedPreferences.getInstance();
       final savedIncludeDebts = prefs.getBool(keyIncludeDebts) ?? true;
       final savedBalanceMode = prefs.getInt(keyHomeBalanceMode) ?? 0;
+      _hasSeenOnboarding = prefs.getBool(keyHasSeenOnboarding) ?? false;
 
       includeDebtsInHomeNotifier.value = savedIncludeDebts;
       homeBalanceModeNotifier.value = savedBalanceMode.clamp(0, 2);

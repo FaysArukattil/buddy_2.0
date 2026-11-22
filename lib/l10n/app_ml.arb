@@ -55,6 +55,12 @@
   "lang_picker_continue": "തുടരുക",
   "@lang_picker_continue": { "description": "CTA button on language picker step." },
 
+  "settings_language": "ഭാഷ",
+  "@settings_language": { "description": "Settings tile title for display language." },
+
+  "settings_language_subtitle": "ആപ്പ് പ്രദർശന ഭാഷ തിരഞ്ഞെടുക്കുക",
+  "@settings_language_subtitle": { "description": "Settings tile subtitle describing display language." },
+
   "settings_export_csv": "CSV എക്സ്പോർട്ട് ചെയ്യുക",
   "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
 

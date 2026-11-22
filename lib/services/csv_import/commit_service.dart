@@ -224,6 +224,11 @@ class CommitService {
   static const int maxChunkSize = 400;
   static const String prefRecentBatchesKey = 'csv_import_recent_batches';
 
+  static bool _isImportInProgress = false;
+
+  /// Whether an import commit is actively executing in memory.
+  static bool get isImportInProgress => _isImportInProgress;
+
   /// Generates a unique, collision-resistant batch ID.
   static String generateBatchId() {
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -308,6 +313,7 @@ class CommitService {
     final startTime = DateTime.now();
     final createdCategoryIds = <String>[];
 
+    _isImportInProgress = true;
     FirestoreService.isBatchImportActive = true;
     try {
       // 1. Process custom category creations (reusing existing if present)
@@ -467,6 +473,7 @@ class CommitService {
         createdCategoryIds: createdCategoryIds,
       );
     } finally {
+      _isImportInProgress = false;
       FirestoreService.isBatchImportActive = false;
     }
   }

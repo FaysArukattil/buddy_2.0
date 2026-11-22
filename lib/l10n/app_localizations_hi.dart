@@ -60,6 +60,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get lang_picker_continue => 'जारी रखें';
 
   @override
+  String get settings_language => 'भाषा';
+
+  @override
+  String get settings_language_subtitle => 'ऐप की भाषा चुनें';
+
+  @override
   String get settings_export_csv => 'CSV निर्यात करें';
 
   @override

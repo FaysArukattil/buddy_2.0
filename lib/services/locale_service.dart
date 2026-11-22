@@ -24,11 +24,29 @@ class LocaleService {
   LocaleService._();
 
   static const String _keyLanguageCode = 'language_code';
+  static const String _keyHasExplicitlySelectedLanguage =
+      'has_explicitly_selected_language';
 
   /// Reactive notifier. Listen to this to rebuild the app when language changes.
   /// Initial value is English; updated by [initialize] before the first frame is used.
   static final ValueNotifier<Locale> localeNotifier =
       ValueNotifier<Locale>(const Locale('en'));
+
+  static bool _hasExplicitlySelectedLanguage = false;
+  static bool get hasExplicitlySelectedLanguage =>
+      _hasExplicitlySelectedLanguage;
+
+  @visibleForTesting
+  static void setHasExplicitlySelectedLanguageForTesting(bool value) {
+    _hasExplicitlySelectedLanguage = value;
+  }
+
+  @visibleForTesting
+  static void resetForTesting() {
+    localeNotifier.value = const Locale('en');
+    _hasExplicitlySelectedLanguage = false;
+    _initialized = false;
+  }
 
   static bool _initialized = false;
 
@@ -49,6 +67,8 @@ class LocaleService {
     try {
       final prefs = await SharedPreferences.getInstance();
       final savedCode = prefs.getString(_keyLanguageCode) ?? 'en';
+      _hasExplicitlySelectedLanguage =
+          prefs.getBool(_keyHasExplicitlySelectedLanguage) ?? false;
       final resolvedCode = _resolveCode(savedCode);
       localeNotifier.value = Locale(resolvedCode);
       _initialized = true;
@@ -76,10 +96,12 @@ class LocaleService {
   static Future<void> setLocale(String languageCode) async {
     final code = _resolveCode(languageCode);
     localeNotifier.value = Locale(code);
+    _hasExplicitlySelectedLanguage = true;
 
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString(_keyLanguageCode, code);
+      await prefs.setBool(_keyHasExplicitlySelectedLanguage, true);
     } catch (e) {
       debugPrint('⚠️ LocaleService.setLocale SharedPrefs error: $e');
     }
@@ -104,15 +126,34 @@ class LocaleService {
       if (!doc.exists || doc.data() == null) return;
       final data = doc.data()!;
 
+      bool changed = false;
+
+      if (data.containsKey('hasExplicitlySelectedLanguage') &&
+          data['hasExplicitlySelectedLanguage'] is bool) {
+        _hasExplicitlySelectedLanguage =
+            data['hasExplicitlySelectedLanguage'] as bool;
+      } else if (data.containsKey('languageCode') &&
+          data['languageCode'] is String &&
+          (data['languageCode'] as String).isNotEmpty) {
+        _hasExplicitlySelectedLanguage = true;
+      }
+
       if (data.containsKey('languageCode')) {
         final remoteCode = data['languageCode'] as String? ?? 'en';
         final resolved = _resolveCode(remoteCode);
         if (localeNotifier.value.languageCode != resolved) {
           localeNotifier.value = Locale(resolved);
-          final prefs = await SharedPreferences.getInstance();
-          await prefs.setString(_keyLanguageCode, resolved);
+          changed = true;
           debugPrint('🌐 LocaleService: synced from Firestore → "$resolved"');
         }
+      }
+
+      if (changed || _hasExplicitlySelectedLanguage) {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(
+            _keyLanguageCode, localeNotifier.value.languageCode);
+        await prefs.setBool(
+            _keyHasExplicitlySelectedLanguage, _hasExplicitlySelectedLanguage);
       }
     } catch (e) {
       debugPrint('⚠️ LocaleService.syncFromFirestore error: $e');
@@ -127,7 +168,10 @@ class LocaleService {
       await FirebaseFirestore.instance
           .collection('users')
           .doc(uid)
-          .set({'languageCode': code}, SetOptions(merge: true));
+          .set({
+            'languageCode': code,
+            'hasExplicitlySelectedLanguage': true,
+          }, SetOptions(merge: true));
       debugPrint('☁️ LocaleService: synced "$code" to Firestore');
     } catch (e) {
       debugPrint('⚠️ LocaleService Firestore sync error (non-critical): $e');
@@ -159,5 +203,8 @@ class LocaleService {
 ///   ...
 ///   Text(context.l10n.common_save)
 extension AppLocalizationsX on BuildContext {
-  AppLocalizations get l10n => AppLocalizations.of(this);
+  AppLocalizations get l10n {
+    return Localizations.of<AppLocalizations>(this, AppLocalizations) ??
+        lookupAppLocalizations(LocaleService.localeNotifier.value);
+  }
 }

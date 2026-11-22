@@ -352,13 +352,13 @@
 - [x] 2B.9 Tests in `test/csv/`: unit tests per parser, round-trip test, fixtures for Buddy/Money Lover/generic/Arabic content, preview UI tests, commit/undo tests ← `test/csv/csv_import_test.dart`, `test/csv/import_csv_screen_test.dart`, `test/csv/commit_service_test.dart`
 - [x] 2B.10 Commit after each sub-task (Stage B3)
 
-### PHASE 3 — Language Picker (Onboarding + Settings)
-- [ ] 3.1 Create reusable `LanguagePickerSheet` / list widget (searchable if >8 languages; native name large + English small; selected check; RTL-safe)
-- [ ] 3.2 Onboarding: insert Step 0 — Language *before* country step; English pre-selected; locale switches live; update `_pageCount`/step meta/indicators/semantics; respect all fixes in `ONBOARDING_COUNTRY_SELECTION_ARCHITECTURE.md`; update `test/onboarding_country_flow_test.dart`
-- [ ] 3.3 Existing users: never show language step; gate with persisted flag (same pattern as country-prompt gate in Task 8)
-- [ ] 3.4 Settings → Language row in `setting_modal.dart` (next to Currency & region); current native name shown; picker opens; instant app-wide change
-- [ ] 3.5 Persist + sync (LocaleService per 1.4); verify: kill/reopen → language kept; reinstall+login → Firestore restored; widget engine uses saved language
-- [ ] 3.6 Commit
+### PHASE 3 — Language Picker (Onboarding + Settings) ✅ DONE
+- [x] 3.1 Create reusable `LanguagePickerSheet` / list widget (searchable if >8 languages; native name large + English small; selected check; RTL-safe) ← `lib/views/widgets/language_picker_sheet.dart`
+- [x] 3.2 Onboarding: insert Step 0 — Language *before* country step; English pre-selected; locale switches live; update `_pageCount`/step meta/indicators/semantics; respect all fixes in `ONBOARDING_COUNTRY_SELECTION_ARCHITECTURE.md`; update `test/onboarding_country_flow_test.dart` ← `lib/features/onboarding/onboarding_screen.dart`, `test/onboarding_country_flow_test.dart`
+- [x] 3.3 Existing users: never show language step; gate with persisted flag (same pattern as country-prompt gate in Task 8) ← `lib/features/onboarding/onboarding_screen.dart`, `lib/services/locale_service.dart`, `lib/services/preference_service.dart`
+- [x] 3.4 Settings → Language row in `setting_modal.dart` (next to Currency & region); current native name shown; picker opens; instant app-wide change ← `lib/views/widgets/setting_modal.dart`
+- [x] 3.5 Persist + sync (LocaleService per 1.4); verify: kill/reopen → language kept; reinstall+login → Firestore restored; widget engine uses saved language ← `lib/services/locale_service.dart`, `test/l10n/locale_service_test.dart`
+- [x] 3.6 Commit
 
 ### PHASE 4 — Migrate Every Screen to ARB Strings (one screen per commit)
 - [ ] 4.1 `onboarding_screen.dart` — extract all visible strings to ARB

@@ -60,6 +60,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lang_picker_continue => 'Continue';
 
   @override
+  String get settings_language => 'Language';
+
+  @override
+  String get settings_language_subtitle => 'Select app display language';
+
+  @override
   String get settings_export_csv => 'Export CSV';
 
   @override

@@ -6,8 +6,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:buddy/l10n/app_localizations.dart';
 import 'package:buddy/l10n/supported_languages.dart';
 import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/views/widgets/language_picker_sheet.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -97,10 +99,12 @@ void main() {
       expect(LocaleService.localeNotifier.value.languageCode, 'ar');
     });
 
-    test('persists to SharedPreferences', () async {
+    test('persists to SharedPreferences and marks explicitly selected', () async {
       await LocaleService.setLocale('hi');
       final prefs = await SharedPreferences.getInstance();
       expect(prefs.getString('language_code'), 'hi');
+      expect(prefs.getBool('has_explicitly_selected_language'), isTrue);
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
     });
 
     test('falls back to English for unknown code', () async {
@@ -126,6 +130,59 @@ void main() {
     test('returns current languageCode', () {
       LocaleService.localeNotifier.value = const Locale('hi');
       expect(LocaleService.currentCode, 'hi');
+    });
+  });
+
+  // ─── LanguagePickerSheet widget tests ─────────────────────────────────────
+
+  group('LanguagePickerSheet', () {
+    testWidgets('renders all supported languages with native and English names',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: LanguagePickerSheet(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Check all 4 languages are present
+      expect(find.text('English'), findsWidgets);
+      expect(find.text('العربية'), findsOneWidget);
+      expect(find.text('Arabic'), findsOneWidget);
+      expect(find.text('हिन्दी'), findsOneWidget);
+      expect(find.text('Hindi'), findsOneWidget);
+      expect(find.text('മലയാളം'), findsOneWidget);
+      expect(find.text('Malayalam'), findsOneWidget);
+    });
+
+    testWidgets('tapping language option updates LocaleService and fires callback',
+        (WidgetTester tester) async {
+      SupportedLanguage? selected;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: LanguagePickerSheet(
+              onLanguageSelected: (lang) => selected = lang,
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Tap Malayalam
+      final mlTile = find.text('മലയാളം');
+      await tester.tap(mlTile);
+      await tester.pumpAndSettle();
+
+      expect(selected?.code, 'ml');
+      expect(LocaleService.currentCode, 'ml');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
     });
   });
 }

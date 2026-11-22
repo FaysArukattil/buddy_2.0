@@ -755,5 +755,43 @@ void main() {
       expect(receivedEmissions.length, 1);
       expect(receivedEmissions.first.first.importBatchId, 'resumed');
     });
+
+    test('App resume during active import keeps flag true; resume after interrupted import resets it', () async {
+      final backend = MockCommitBackend();
+      final rows = _createSampleRows(5);
+
+      // Start an active commit
+      final commitFuture = CommitService.commit(
+        rows: rows,
+        categoryMappings: {},
+        backend: backend,
+        prefs: prefs,
+      );
+
+      // While import is running in memory
+      expect(CommitService.isImportInProgress, isTrue);
+      expect(FirestoreService.isBatchImportActive, isTrue);
+
+      // Simulate app resume while import is still in progress
+      FirestoreService.resetBatchImportState();
+
+      // Flag MUST remain true because import is actively running
+      expect(FirestoreService.isBatchImportActive, isTrue);
+
+      // Finish the commit
+      await commitFuture;
+      expect(CommitService.isImportInProgress, isFalse);
+      expect(FirestoreService.isBatchImportActive, isFalse);
+
+      // Simulate interrupted state: static flag is true, but no in-memory import is running
+      FirestoreService.isBatchImportActive = true;
+      expect(CommitService.isImportInProgress, isFalse);
+
+      // App resume occurs with no active import
+      FirestoreService.resetBatchImportState();
+
+      // Flag is now safely reset to false
+      expect(FirestoreService.isBatchImportActive, isFalse);
+    });
   });
 }

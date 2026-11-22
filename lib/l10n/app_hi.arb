@@ -55,6 +55,12 @@
   "lang_picker_continue": "जारी रखें",
   "@lang_picker_continue": { "description": "CTA button on language picker step." },
 
+  "settings_language": "भाषा",
+  "@settings_language": { "description": "Settings tile title for display language." },
+
+  "settings_language_subtitle": "ऐप की भाषा चुनें",
+  "@settings_language_subtitle": { "description": "Settings tile subtitle describing display language." },
+
   "settings_export_csv": "CSV निर्यात करें",
   "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
 

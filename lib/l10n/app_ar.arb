@@ -55,6 +55,12 @@
   "lang_picker_continue": "متابعة",
   "@lang_picker_continue": { "description": "CTA button on language picker step." },
 
+  "settings_language": "اللغة",
+  "@settings_language": { "description": "Settings tile title for display language." },
+
+  "settings_language_subtitle": "حدد لغة عرض التطبيق",
+  "@settings_language_subtitle": { "description": "Settings tile subtitle describing display language." },
+
   "settings_export_csv": "تصدير CSV",
   "@settings_export_csv": { "description": "Settings tile title to export transactions to CSV." },
 

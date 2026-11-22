@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T21:18:00+05:30  
-**Status:** Stage B3 Follow-Up COMPLETE ✅ — Awaiting user real-device testing confirmation before Phase 3 (Language Picker)  
+**Last updated:** 2026-11-22T22:04:00+05:30  
+**Status:** Phase 3 (Language Picker: Onboarding + Settings) COMPLETE ✅ — Awaiting user approval before Phase 4  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,14 +9,17 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**STAGE B3 FOLLOW-UP COMPLETE.**
-All 4 follow-up items from the user have been implemented and verified:
-1. Row limit reduced from 20,000 to 2,000 (Spark free tier quota defense), with tests for boundaries 400 / 401 / 850 / 2,000 / 2,001 and UI preview warning banner + disabled button.
-2. Unchecked "Phase 8: Quota-aware sync (rate limiting + local-first writes)" recorded in `TASKS.md` and `DECISIONS.md`.
-3. `FirestoreService.isBatchImportActive` guaranteed reset in `finally` block on every exit path (success, cancel, permission-denied, resource-exhausted, unhandled exception, app resume after kill), with tests proving stream resumption after each path.
-4. "Verified only against mock" section documented below detailing what was tested against `MockCommitBackend` vs real Firestore/emulator.
+**PHASE 3 COMPLETE.**
+All requirements of Phase 3 and the pre-Phase 3 lifecycle fix have been implemented and verified:
+1. Fixed `main.dart` lifecycle resume: `FirestoreService.resetBatchImportState()` only resets when `!CommitService.isImportInProgress` (added test in `test/csv/commit_service_test.dart`).
+2. Reusable `LanguagePickerSheet` (`lib/views/widgets/language_picker_sheet.dart`) created using `supportedLanguages` registry with native name large, English name small, selected checkmark, and RTL safety.
+3. Onboarding updated: Step 0 is now Language Selection with English pre-selected, instant live language switching via `LocaleService.setLocale()`. Total `_pageCount = 5`. Respects all architectural guarantees from `ONBOARDING_COUNTRY_SELECTION_ARCHITECTURE.md` (no `FittedBox` on interactive steps, disabled horizontal drag on steps 0 and 1).
+4. Existing user gating: Existing users (`has_seen_onboarding == true` or `has_explicitly_selected_language == true`) are strictly gated and bypass Step 0 directly to Step 1, remaining on English default.
+5. Settings → Language row in `setting_modal.dart` under "Currency & region" section updates language immediately app-wide.
+6. Persistence: Survives restart (`SharedPreferences`), syncs to Firestore `users/{uid}.languageCode` and `users/{uid}.hasExplicitlySelectedLanguage`, restores on login/reinstall.
+7. Verification: `flutter analyze` has 0 issues; `flutter test` passes all 399/399 tests.
 
-**STOP AND AWAIT USER REAL-DEVICE TESTING CONFIRMATION BEFORE STARTING PHASE 3.**
+**STOP AND AWAIT USER APPROVAL BEFORE STARTING PHASE 4.**
 
 ---
 

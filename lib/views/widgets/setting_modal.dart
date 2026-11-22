@@ -31,6 +31,8 @@ import 'package:buddy/services/csv_import/commit_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/l10n/supported_languages.dart';
+import 'package:buddy/views/widgets/language_picker_sheet.dart';
 
 class SettingsModal extends StatefulWidget {
   final VoidCallback onDataCleared;
@@ -1080,6 +1082,22 @@ class _SettingsModalState extends State<SettingsModal> {
                             children: [
                               _card(
                                 children: [
+                                  ValueListenableBuilder<Locale>(
+                                    valueListenable: LocaleService.localeNotifier,
+                                    builder: (context, currentLocale, _) {
+                                      final currentLang = supportedLanguages.firstWhere(
+                                        (l) => l.code == currentLocale.languageCode,
+                                        orElse: () => supportedLanguages.first,
+                                      );
+                                      return _tile(
+                                        icon: Icons.translate_rounded,
+                                        title: context.l10n.settings_language,
+                                        subtitle: currentLang.nativeName,
+                                        trailingIcon: Icons.chevron_right_rounded,
+                                        onTap: () => LanguagePickerSheet.show(context),
+                                      );
+                                    },
+                                  ),
                                   _tile(
                                     icon: Icons.language_rounded,
                                     title: 'Country & currency',

@@ -60,6 +60,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get lang_picker_continue => 'متابعة';
 
   @override
+  String get settings_language => 'اللغة';
+
+  @override
+  String get settings_language_subtitle => 'حدد لغة عرض التطبيق';
+
+  @override
   String get settings_export_csv => 'تصدير CSV';
 
   @override
