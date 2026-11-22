@@ -7,6 +7,14 @@ enum ImportFormat {
   generic,
 }
 
+/// Encoding of CSV file.
+enum CsvEncoding {
+  utf8,
+  windows1256,
+  windows1252,
+  utf16,
+}
+
 /// Date parsing strategy for ambiguous formats (e.g. 05/06/2026).
 enum DateFormatPreference {
   auto,
@@ -37,6 +45,7 @@ class FormatDetectionResult {
 class ImportRow {
   final int rawRowIndex;
   final DateTime? date;
+  final bool hasTime;
   final double? amount;
   final String? type; // 'expense' or 'income'
   final String? category;
@@ -52,6 +61,7 @@ class ImportRow {
   const ImportRow({
     required this.rawRowIndex,
     this.date,
+    this.hasTime = false,
     this.amount,
     this.type,
     this.category,
@@ -76,6 +86,7 @@ class ImportRow {
   ImportRow copyWith({
     int? rawRowIndex,
     DateTime? date,
+    bool? hasTime,
     double? amount,
     String? type,
     String? category,
@@ -91,6 +102,7 @@ class ImportRow {
     return ImportRow(
       rawRowIndex: rawRowIndex ?? this.rawRowIndex,
       date: date ?? this.date,
+      hasTime: hasTime ?? this.hasTime,
       amount: amount ?? this.amount,
       type: type ?? this.type,
       category: category ?? this.category,
@@ -111,6 +123,8 @@ class ImportPreviewData {
   final ImportFormat format;
   final String delimiter;
   final DateFormatPreference dateFormatPreference;
+  final CsvEncoding encoding;
+  final List<int>? rawBytes;
   final List<ImportRow> rows;
   final Set<String> detectedWallets;
   final Set<String> detectedCurrencies;
@@ -121,6 +135,8 @@ class ImportPreviewData {
     required this.delimiter,
     required this.dateFormatPreference,
     required this.rows,
+    this.encoding = CsvEncoding.utf8,
+    this.rawBytes,
     this.detectedWallets = const {},
     this.detectedCurrencies = const {},
     this.categoryMappings = const {},
@@ -145,6 +161,45 @@ class ImportPreviewData {
 
   List<ImportRow> get errorRows =>
       rows.where((r) => !r.isValid && !r.isTransfer).toList();
+
+  List<ImportRow> get duplicateRows =>
+      rows.where((r) => r.isDuplicate && r.isValid && !r.isTransfer).toList();
+
+  int readyCount({bool includeDuplicates = false}) {
+    return rows
+        .where((r) => r.isValid && (!r.isDuplicate || includeDuplicates) && !r.isTransfer)
+        .length;
+  }
+
+  List<ImportRow> readyRows({bool includeDuplicates = false}) {
+    return rows
+        .where((r) => r.isValid && (!r.isDuplicate || includeDuplicates) && !r.isTransfer)
+        .toList();
+  }
+
+  ImportPreviewData copyWith({
+    ImportFormat? format,
+    String? delimiter,
+    DateFormatPreference? dateFormatPreference,
+    CsvEncoding? encoding,
+    List<int>? rawBytes,
+    List<ImportRow>? rows,
+    Set<String>? detectedWallets,
+    Set<String>? detectedCurrencies,
+    Map<String, String>? categoryMappings,
+  }) {
+    return ImportPreviewData(
+      format: format ?? this.format,
+      delimiter: delimiter ?? this.delimiter,
+      dateFormatPreference: dateFormatPreference ?? this.dateFormatPreference,
+      encoding: encoding ?? this.encoding,
+      rawBytes: rawBytes ?? this.rawBytes,
+      rows: rows ?? this.rows,
+      detectedWallets: detectedWallets ?? this.detectedWallets,
+      detectedCurrencies: detectedCurrencies ?? this.detectedCurrencies,
+      categoryMappings: categoryMappings ?? this.categoryMappings,
+    );
+  }
 }
 
 /// General CSV import exception.

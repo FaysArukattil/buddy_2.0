@@ -346,22 +346,39 @@ void main() {
       expect(preview.rows[1].isDebt, isTrue);
     });
 
-    test('Deduplication skips both intra-file duplicates and existing transactions', () {
+    test('Two identical same-day rows in one file are BOTH kept', () {
+      final csv = '''Date,Category,Amount,Note
+2026-11-22,Food & Dining,15.00,Coffee
+2026-11-22,Food & Dining,15.00,Coffee
+''';
+
+      final preview = CsvImportService.processString(
+        csv,
+        existingTransactions: const [],
+      );
+
+      expect(preview.rows.length, 2);
+      expect(preview.rows[0].isDuplicate, isFalse);
+      expect(preview.rows[1].isDuplicate, isFalse);
+      expect(preview.duplicateRowsCount, 0);
+      expect(preview.validRowsCount, 2);
+    });
+
+    test('Row matching existing Buddy transaction on same calendar day is flagged', () {
       final existing = [
         TransactionModel(
-          amount: 50.00,
+          amount: 15.00,
           type: 'expense',
-          date: DateTime(2026, 11, 22, 12, 0),
+          date: DateTime(2026, 11, 22, 14, 30), // has time 14:30
           category: 'Food & Dining',
           icon: 0xe237,
-          note: 'Pizza',
+          note: 'Coffee',
         ),
       ];
 
-      final csv = '''Date,Time,Type,Category,Amount,Note
-2026-11-22,12:00,expense,Food & Dining,50.00,Pizza
-2026-11-22,12:00,expense,Food & Dining,50.00,Pizza
-2026-11-22,14:00,expense,Transport,15.00,Taxi
+      // File is date-only (no time column)
+      final csv = '''Date,Category,Amount,Note
+2026-11-22,Food & Dining,15.00,Coffee
 ''';
 
       final preview = CsvImportService.processString(
@@ -369,14 +386,86 @@ void main() {
         existingTransactions: existing,
       );
 
-      // Row 1 matches existing transaction -> duplicate
-      // Row 2 matches row 1 intra-file -> duplicate
-      // Row 3 is new
+      expect(preview.rows.first.isDuplicate, isTrue);
+      expect(preview.duplicateRowsCount, 1);
+      expect(preview.validRowsCount, 0);
+    });
+
+    test('Same-day same-amount row with different category or note is NOT flagged', () {
+      final existing = [
+        TransactionModel(
+          amount: 15.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 22, 10, 0),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          note: 'Coffee',
+        ),
+      ];
+
+      final csv = '''Date,Category,Amount,Note
+2026-11-22,Transport,15.00,Coffee
+2026-11-22,Food & Dining,15.00,Tea
+2026-11-22,Food & Dining,20.00,Coffee
+2026-11-23,Food & Dining,15.00,Coffee
+''';
+
+      final preview = CsvImportService.processString(
+        csv,
+        existingTransactions: existing,
+      );
+
+      for (int i = 0; i < 4; i++) {
+        expect(preview.rows[i].isDuplicate, isFalse, reason: 'Row $i should not be duplicate');
+      }
+      expect(preview.duplicateRowsCount, 0);
+      expect(preview.validRowsCount, 4);
+    });
+
+    test('File with real time matches existing transaction within the same minute', () {
+      final existing = [
+        TransactionModel(
+          amount: 50.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 22, 12, 15),
+          category: 'Food & Dining',
+          icon: 0xe237,
+          note: 'Pizza',
+        ),
+      ];
+
+      final csv = '''Date,Time,Type,Category,Amount,Note
+2026-11-22,12:15,expense,Food & Dining,50.00,Pizza
+2026-11-22,12:45,expense,Food & Dining,50.00,Pizza
+''';
+
+      final preview = CsvImportService.processString(
+        csv,
+        existingTransactions: existing,
+      );
+
       expect(preview.rows[0].isDuplicate, isTrue);
-      expect(preview.rows[1].isDuplicate, isTrue);
-      expect(preview.rows[2].isDuplicate, isFalse);
-      expect(preview.duplicateRowsCount, 2);
+      expect(preview.rows[1].isDuplicate, isFalse);
+      expect(preview.duplicateRowsCount, 1);
       expect(preview.validRowsCount, 1);
+    });
+
+    test('Windows-1256 encoding decodes Arabic characters and is auto-detected', () {
+      // "قهوة" in Windows-1256: 0xDE (ق), 0xE5 (ه), 0xE6 (و), 0xC9 (ة)
+      // CSV: Date,Amount,Category,Note\n2026-11-22,15,Food & Dining,قهوة\n
+      final prefix = utf8.encode('Date,Amount,Category,Note\n2026-11-22,15,Food & Dining,');
+      final arabicBytes = [0xDE, 0xE5, 0xE6, 0xC9];
+      final suffix = utf8.encode('\n');
+      final allBytes = [...prefix, ...arabicBytes, ...suffix];
+
+      expect(CsvReader.detectEncoding(allBytes), CsvEncoding.windows1256);
+
+      final decoded = CsvReader.decodeBytes(allBytes, encoding: CsvEncoding.windows1256);
+      expect(decoded.contains('قهوة'), isTrue);
+
+      final preview = CsvImportService.processBytes(allBytes);
+      expect(preview.encoding, CsvEncoding.windows1256);
+      expect(preview.rows.first.note, 'قهوة');
     });
   });
 

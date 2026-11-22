@@ -30,11 +30,11 @@ User decisions confirmed:
   - Buddy export/import round-trip: Exact transaction recovery, Arabic/Unicode text preservation, multiline quoted notes preservation.
   - Formula injection inversion: Leading `'` stripped ONLY when followed by `=`, `+`, `-`, `@`. Ordinary leading apostrophes (`'hello`) preserved intact.
   - Row safety limit: Files with > 20,000 data rows throw `CsvRowLimitExceededException` with typed count.
-  - Encoding detection: UTF-8 with BOM, UTF-8 standard, UTF-16 LE/BE, Latin-1 fallback.
+  - Encoding detection: UTF-8 with BOM, UTF-8 standard, UTF-16 LE/BE, Windows-1256 Arabic candidate detection, and Windows-1252 fallback.
   - Delimiter detection: `,`, `;`, `\t`, `|`.
   - Date parsing: `yyyy-MM-dd`, `dd/MM/yyyy`, `MM/dd/yyyy`, `d MMM yyyy`, ISO-8601, Excel serial integers, full-file ambiguity scanning (day > 12).
   - Amount parsing: Standard (`1234.56`), European (`1.234,56` / `1 234,56`), Arabic-Indic digits (`١٢٣٤٫٥٦`), Arabic comma separators, parentheses negatives `(50.00)`, currency prefixes/suffixes.
-  - Intra-file and cross-Firestore deduplication matching `TransactionModel.deduplicate` (timestamp within ±60s + exact amount + same type).
+  - Corrected Deduplication: Compare imported rows ONLY against existing transactions in Buddy (read-only). Identical rows within the same file are preserved as legitimate transactions. Files with real time match on minute bucket; date-only files match on calendar day (same date + type + category + amount + cleaned note).
   - Note truncation: Long notes clamped at 500 characters.
   - Future dates flagged with warning.
   - Transfers skipped (or flagged) as Buddy has no multi-wallet support. Debt/loan flagged as requiring manual debt recording.

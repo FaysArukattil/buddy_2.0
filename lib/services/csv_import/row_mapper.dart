@@ -67,17 +67,19 @@ class RowMapper {
     }
 
     // 4. Date & Time parsing
-    final parsedDate = CsvDateParser.parse(
+    final parsedDateResult = CsvDateParser.parseWithMeta(
       rawDate: rawDateStr,
       rawTime: rawTimeStr,
       preference: datePreference,
     );
     DateTime? date;
+    bool hasTime = false;
     bool isFuture = false;
-    if (parsedDate == null) {
+    if (parsedDateResult == null) {
       errors.add('Invalid or unparseable date: "$rawDateStr"');
     } else {
-      date = parsedDate;
+      date = parsedDateResult.date;
+      hasTime = parsedDateResult.hasTime;
       final tomorrow = DateTime.now().add(const Duration(days: 1));
       if (date.isAfter(tomorrow)) {
         isFuture = true;
@@ -104,6 +106,7 @@ class RowMapper {
     return ImportRow(
       rawRowIndex: rawRowIndex,
       date: date,
+      hasTime: hasTime,
       amount: amount,
       type: type,
       category: category,

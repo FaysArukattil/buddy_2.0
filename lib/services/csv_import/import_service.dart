@@ -42,16 +42,22 @@ class CsvImportService {
     DateFormatPreference? forcedDatePreference,
     ImportFormat? forcedFormat,
     String? forcedDelimiter,
+    CsvEncoding? forcedEncoding,
     Map<String, String>? customCategoryMappings,
   }) {
-    final text = CsvReader.decodeBytes(bytes);
-    return processString(
+    final encoding = forcedEncoding ?? CsvReader.detectEncoding(bytes);
+    final text = CsvReader.decodeBytes(bytes, encoding: encoding);
+    final preview = processString(
       text,
       existingTransactions: existingTransactions,
       forcedDatePreference: forcedDatePreference,
       forcedFormat: forcedFormat,
       forcedDelimiter: forcedDelimiter,
       customCategoryMappings: customCategoryMappings,
+    );
+    return preview.copyWith(
+      encoding: encoding,
+      rawBytes: bytes,
     );
   }
 
@@ -103,10 +109,19 @@ class CsvImportService {
       datePreference = CsvDateParser.resolveAmbiguity(dateSamples);
     }
 
-    // 3. Build deduplication signature index from existing transactions
-    final existingSignatures = <String>{};
+    // 3. Build deduplication signature indexes from existing transactions ONLY
+    final existingMinuteSignatures = <String>{};
+    final existingDaySignatures = <String>{};
+
     for (final txn in existingTransactions) {
-      existingSignatures.add(computeSignature(
+      existingMinuteSignatures.add(computeMinuteSignature(
+        type: txn.type,
+        category: txn.category,
+        amount: txn.amount,
+        note: txn.note,
+        date: txn.date,
+      ));
+      existingDaySignatures.add(computeDaySignature(
         type: txn.type,
         category: txn.category,
         amount: txn.amount,
@@ -115,9 +130,9 @@ class CsvImportService {
       ));
     }
 
-    // 4. Map data rows and detect duplicates & intra-file duplicates
+    // 4. Map data rows and detect duplicates against existing transactions ONLY.
+    // Rows within the same file are NEVER compared against each other.
     final mappedRows = <ImportRow>[];
-    final intraFileSignatures = <String>{};
     final detectedWallets = <String>{};
     final detectedCurrencies = <String>{};
 
@@ -148,21 +163,27 @@ class CsvImportService {
         }
       }
 
-      // Check for duplicates if row is valid and not a transfer
+      // Check for duplicates ONLY against existing Buddy transactions
       bool isDuplicate = false;
       if (mapped.isValid && mapped.date != null && mapped.amount != null) {
-        final sig = computeSignature(
-          type: mapped.type!,
-          category: mapped.category!,
-          amount: mapped.amount!,
-          note: mapped.note,
-          date: mapped.date!,
-        );
-
-        if (existingSignatures.contains(sig) || intraFileSignatures.contains(sig)) {
-          isDuplicate = true;
+        if (mapped.hasTime) {
+          final sig = computeMinuteSignature(
+            type: mapped.type!,
+            category: mapped.category!,
+            amount: mapped.amount!,
+            note: mapped.note,
+            date: mapped.date!,
+          );
+          isDuplicate = existingMinuteSignatures.contains(sig);
         } else {
-          intraFileSignatures.add(sig);
+          final sig = computeDaySignature(
+            type: mapped.type!,
+            category: mapped.category!,
+            amount: mapped.amount!,
+            note: mapped.note,
+            date: mapped.date!,
+          );
+          isDuplicate = existingDaySignatures.contains(sig);
         }
       }
 
@@ -180,8 +201,8 @@ class CsvImportService {
     );
   }
 
-  /// Calculates deduplication signature identical to [TransactionModel.deduplicate].
-  static String computeSignature({
+  /// For files with a real time component: matches within the same minute.
+  static String computeMinuteSignature({
     required String type,
     required String category,
     required double amount,
@@ -198,4 +219,37 @@ class CsvImportService {
     ).millisecondsSinceEpoch;
     return '${type.toLowerCase().trim()}_${category.toLowerCase().trim()}_${amount.toStringAsFixed(2)}_${clean.toLowerCase()}_$minuteBucket';
   }
+
+  /// For date-only files (no time component): matches within the same calendar day.
+  static String computeDaySignature({
+    required String type,
+    required String category,
+    required double amount,
+    required String? note,
+    required DateTime date,
+  }) {
+    final clean = TransactionModel.cleanNoteText(note) ?? '';
+    final dayBucket = DateTime(
+      date.year,
+      date.month,
+      date.day,
+    ).millisecondsSinceEpoch;
+    return '${type.toLowerCase().trim()}_${category.toLowerCase().trim()}_${amount.toStringAsFixed(2)}_${clean.toLowerCase()}_$dayBucket';
+  }
+
+  /// Deprecated alias for backwards compatibility.
+  static String computeSignature({
+    required String type,
+    required String category,
+    required double amount,
+    required String? note,
+    required DateTime date,
+  }) =>
+      computeMinuteSignature(
+        type: type,
+        category: category,
+        amount: amount,
+        note: note,
+        date: date,
+      );
 }

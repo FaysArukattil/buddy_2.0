@@ -2,6 +2,17 @@
 import 'package:intl/intl.dart';
 import 'csv_models.dart';
 
+/// Result of date parsing including presence of a real time component.
+class ParsedDateResult {
+  final DateTime date;
+  final bool hasTime;
+
+  const ParsedDateResult({
+    required this.date,
+    required this.hasTime,
+  });
+}
+
 /// Robust date & time parser supporting global calendar formats,
 /// Excel serial dates, and ambiguity resolution.
 class CsvDateParser {
@@ -76,14 +87,16 @@ class CsvDateParser {
     return DateFormatPreference.auto;
   }
 
-  /// Parses date string and optional time string into a valid [DateTime].
-  static DateTime? parse({
+  /// Parses date string and optional time string, returning the parsed date and whether time was present.
+  static ParsedDateResult? parseWithMeta({
     required String rawDate,
     String? rawTime,
     DateFormatPreference preference = DateFormatPreference.auto,
   }) {
     final cleanDate = rawDate.trim();
     if (cleanDate.isEmpty) return null;
+
+    final hasExplicitTime = _hasValidTime(rawTime);
 
     // 1. Try Excel numeric serial date (e.g. 45252 or 45252.5)
     final numVal = double.tryParse(cleanDate);
@@ -93,16 +106,25 @@ class CsvDateParser {
       final days = numVal.floor();
       final fraction = numVal - days;
       final millis = (fraction * 86400000).round();
-      return excelEpoch
+      final dt = excelEpoch
           .add(Duration(days: days))
           .add(Duration(milliseconds: millis));
+      final hasFractionTime = fraction > 0.0001;
+      return ParsedDateResult(
+        date: _applyTime(dt, rawTime),
+        hasTime: hasFractionTime || hasExplicitTime,
+      );
     }
 
     // 2. Try native ISO-8601 parser (e.g. 2026-11-22T14:30:00Z)
     try {
       final isoParsed = DateTime.tryParse(cleanDate);
       if (isoParsed != null) {
-        return _applyTime(isoParsed, rawTime);
+        final dateHasTime = cleanDate.contains('T') || cleanDate.contains(':');
+        return ParsedDateResult(
+          date: _applyTime(isoParsed, rawTime),
+          hasTime: dateHasTime || hasExplicitTime,
+        );
       }
     } catch (_) {}
 
@@ -110,7 +132,11 @@ class CsvDateParser {
     for (final fmt in _isoAndStandardFormats) {
       try {
         final parsed = fmt.parseLoose(cleanDate);
-        return _applyTime(parsed, rawTime);
+        final patternHasTime = fmt.pattern?.contains('HH') ?? false;
+        return ParsedDateResult(
+          date: _applyTime(parsed, rawTime),
+          hasTime: patternHasTime || hasExplicitTime,
+        );
       } catch (_) {}
     }
 
@@ -127,11 +153,36 @@ class CsvDateParser {
     for (final fmt in orderedFormats) {
       try {
         final parsed = fmt.parseLoose(cleanDate);
-        return _applyTime(parsed, rawTime);
+        final patternHasTime = fmt.pattern?.contains('HH') ?? false;
+        return ParsedDateResult(
+          date: _applyTime(parsed, rawTime),
+          hasTime: patternHasTime || hasExplicitTime,
+        );
       } catch (_) {}
     }
 
     return null;
+  }
+
+  /// Parses date string and optional time string into a valid [DateTime].
+  static DateTime? parse({
+    required String rawDate,
+    String? rawTime,
+    DateFormatPreference preference = DateFormatPreference.auto,
+  }) {
+    return parseWithMeta(
+      rawDate: rawDate,
+      rawTime: rawTime,
+      preference: preference,
+    )?.date;
+  }
+
+  /// Checks if [rawTime] represents a non-empty, valid time string.
+  static bool _hasValidTime(String? rawTime) {
+    if (rawTime == null || rawTime.trim().isEmpty) return false;
+    final dummy = DateTime(2000, 1, 1);
+    final applied = _applyTime(dummy, rawTime);
+    return applied != dummy || rawTime.trim().contains('00:00');
   }
 
   /// Merges optional time string (HH:mm, HH:mm:ss, hh:mm a) into base [date].
