@@ -1,0 +1,57 @@
+{
+  "@@locale": "hi",
+  "@@last_modified": "2026-11-22",
+
+  "appName": "Buddy",
+  "@appName": {
+    "description": "Application name — do not translate."
+  },
+
+  "common_save": "सहेजें",
+  "@common_save": { "description": "Generic save button label." },
+
+  "common_cancel": "रद्द करें",
+  "@common_cancel": { "description": "Generic cancel button label." },
+
+  "common_delete": "हटाएं",
+  "@common_delete": { "description": "Generic delete button label." },
+
+  "common_edit": "संपादित करें",
+  "@common_edit": { "description": "Generic edit button label." },
+
+  "common_done": "हो गया",
+  "@common_done": { "description": "Generic done/confirm label." },
+
+  "common_ok": "ठीक है",
+  "@common_ok": { "description": "Generic OK button." },
+
+  "common_close": "बंद करें",
+  "@common_close": { "description": "Generic close button." },
+
+  "common_add": "जोड़ें",
+  "@common_add": { "description": "Generic add button label." },
+
+  "common_back": "वापस",
+  "@common_back": { "description": "Generic back navigation label." },
+
+  "common_loading": "लोड हो रहा है…",
+  "@common_loading": { "description": "Generic loading indicator text." },
+
+  "common_error": "कुछ गलत हो गया। कृपया पुनः प्रयास करें।",
+  "@common_error": { "description": "Generic error fallback message." },
+
+  "common_retry": "पुनः प्रयास करें",
+  "@common_retry": { "description": "Generic retry button." },
+
+  "common_confirm": "पुष्टि करें",
+  "@common_confirm": { "description": "Generic confirm button." },
+
+  "lang_picker_title": "भाषा चुनें",
+  "@lang_picker_title": { "description": "Title shown on the language picker step/screen." },
+
+  "lang_picker_subtitle": "आप इसे कभी भी सेटिंग्स में बदल सकते हैं।",
+  "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
+
+  "lang_picker_continue": "जारी रखें",
+  "@lang_picker_continue": { "description": "CTA button on language picker step." }
+}

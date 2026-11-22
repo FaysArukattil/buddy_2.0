@@ -6,6 +6,7 @@ import 'notification_service.dart';
 import 'firestore_service.dart';
 import 'preference_service.dart';
 import 'currency_service.dart';
+import 'locale_service.dart';
 import 'global_parsing_service.dart';
 import '../parsing/parser_registry.dart';
 
@@ -50,6 +51,11 @@ class AppInitHelper {
         await PreferenceService.syncFromFirestore();
         // Sync currency settings from Firestore (after auth)
         await CurrencyService.syncFromFirestore();
+        // Sync language preference from Firestore (after auth).
+        // Non-fatal — absent field defaults to 'en'.
+        LocaleService.syncFromFirestore().catchError((e) {
+          debugPrint('⚠️ LocaleService Firestore sync error (non-critical): $e');
+        });
       }
 
       // 0b. Initialize the bank SMS parser registry (non-India countries).

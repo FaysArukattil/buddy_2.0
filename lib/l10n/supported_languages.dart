@@ -1,0 +1,90 @@
+// lib/l10n/supported_languages.dart
+//
+// Single source of truth for all languages Buddy supports.
+//
+// To add a new language:
+//   1. Create lib/l10n/app_<code>.arb with 100% of the keys from app_en.arb.
+//   2. Add one entry to [supportedLanguages] below.
+//   3. Run `flutter gen-l10n` (or just `flutter pub get`).
+//   Nothing else changes.
+//
+// A language may only appear in the picker if its ARB file is complete.
+// The CI/completeness test in test/l10n/ enforces this.
+
+import 'package:flutter/material.dart';
+
+/// Describes one language the app can display in.
+class SupportedLanguage {
+  /// BCP-47 language code (e.g. 'en', 'ar', 'hi', 'ml').
+  final String code;
+
+  /// Name of the language in English (e.g. 'Arabic').
+  final String englishName;
+
+  /// Name of the language in its own script (e.g. 'العربية').
+  final String nativeName;
+
+  /// Whether this language is written right-to-left.
+  final bool isRtl;
+
+  /// Optional flag emoji (purely cosmetic).
+  final String? flagEmoji;
+
+  const SupportedLanguage({
+    required this.code,
+    required this.englishName,
+    required this.nativeName,
+    required this.isRtl,
+    this.flagEmoji,
+  });
+
+  Locale get locale => Locale(code);
+}
+
+/// The ordered list of languages shipped with this release.
+///
+/// English must always be first (it is the default for new and existing users).
+const List<SupportedLanguage> supportedLanguages = [
+  SupportedLanguage(
+    code: 'en',
+    englishName: 'English',
+    nativeName: 'English',
+    isRtl: false,
+    flagEmoji: '🇬🇧',
+  ),
+  SupportedLanguage(
+    code: 'ar',
+    englishName: 'Arabic',
+    nativeName: 'العربية',
+    isRtl: true,
+    flagEmoji: '🇸🇦',
+  ),
+  SupportedLanguage(
+    code: 'hi',
+    englishName: 'Hindi',
+    nativeName: 'हिन्दी',
+    isRtl: false,
+    flagEmoji: '🇮🇳',
+  ),
+  SupportedLanguage(
+    code: 'ml',
+    englishName: 'Malayalam',
+    nativeName: 'മലയാളം',
+    isRtl: false,
+    flagEmoji: '🇮🇳',
+  ),
+];
+
+/// Convenience list of [Locale] objects, one per supported language.
+/// Used in [MaterialApp.supportedLocales].
+final List<Locale> supportedLocales =
+    supportedLanguages.map((l) => l.locale).toList();
+
+/// Looks up a [SupportedLanguage] by language code.
+/// Returns the English entry if [code] is not found (safe fallback).
+SupportedLanguage languageByCode(String code) {
+  return supportedLanguages.firstWhere(
+    (l) => l.code == code,
+    orElse: () => supportedLanguages.first,
+  );
+}

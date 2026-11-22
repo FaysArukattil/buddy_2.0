@@ -1,0 +1,57 @@
+{
+  "@@locale": "ar",
+  "@@last_modified": "2026-11-22",
+
+  "appName": "Buddy",
+  "@appName": {
+    "description": "Application name — do not translate."
+  },
+
+  "common_save": "حفظ",
+  "@common_save": { "description": "Generic save button label." },
+
+  "common_cancel": "إلغاء",
+  "@common_cancel": { "description": "Generic cancel button label." },
+
+  "common_delete": "حذف",
+  "@common_delete": { "description": "Generic delete button label." },
+
+  "common_edit": "تعديل",
+  "@common_edit": { "description": "Generic edit button label." },
+
+  "common_done": "تم",
+  "@common_done": { "description": "Generic done/confirm label." },
+
+  "common_ok": "موافق",
+  "@common_ok": { "description": "Generic OK button." },
+
+  "common_close": "إغلاق",
+  "@common_close": { "description": "Generic close button." },
+
+  "common_add": "إضافة",
+  "@common_add": { "description": "Generic add button label." },
+
+  "common_back": "رجوع",
+  "@common_back": { "description": "Generic back navigation label." },
+
+  "common_loading": "جارٍ التحميل…",
+  "@common_loading": { "description": "Generic loading indicator text." },
+
+  "common_error": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+  "@common_error": { "description": "Generic error fallback message." },
+
+  "common_retry": "إعادة المحاولة",
+  "@common_retry": { "description": "Generic retry button." },
+
+  "common_confirm": "تأكيد",
+  "@common_confirm": { "description": "Generic confirm button." },
+
+  "lang_picker_title": "اختر اللغة",
+  "@lang_picker_title": { "description": "Title shown on the language picker step/screen." },
+
+  "lang_picker_subtitle": "يمكنك تغيير هذا في أي وقت من الإعدادات.",
+  "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
+
+  "lang_picker_continue": "متابعة",
+  "@lang_picker_continue": { "description": "CTA button on language picker step." }
+}

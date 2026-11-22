@@ -1,0 +1,57 @@
+{
+  "@@locale": "ml",
+  "@@last_modified": "2026-11-22",
+
+  "appName": "Buddy",
+  "@appName": {
+    "description": "Application name — do not translate."
+  },
+
+  "common_save": "സേവ് ചെയ്യുക",
+  "@common_save": { "description": "Generic save button label." },
+
+  "common_cancel": "റദ്ദാക്കുക",
+  "@common_cancel": { "description": "Generic cancel button label." },
+
+  "common_delete": "ഇല്ലാതാക്കുക",
+  "@common_delete": { "description": "Generic delete button label." },
+
+  "common_edit": "എഡിറ്റ് ചെയ്യുക",
+  "@common_edit": { "description": "Generic edit button label." },
+
+  "common_done": "പൂർത്തിയായി",
+  "@common_done": { "description": "Generic done/confirm label." },
+
+  "common_ok": "ശരി",
+  "@common_ok": { "description": "Generic OK button." },
+
+  "common_close": "അടയ്ക്കുക",
+  "@common_close": { "description": "Generic close button." },
+
+  "common_add": "ചേർക്കുക",
+  "@common_add": { "description": "Generic add button label." },
+
+  "common_back": "തിരിക",
+  "@common_back": { "description": "Generic back navigation label." },
+
+  "common_loading": "ലോഡ് ആകുന്നു…",
+  "@common_loading": { "description": "Generic loading indicator text." },
+
+  "common_error": "എന്തോ കുഴപ്പം സംഭവിച്ചു. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
+  "@common_error": { "description": "Generic error fallback message." },
+
+  "common_retry": "വീണ്ടും ശ്രമിക്കുക",
+  "@common_retry": { "description": "Generic retry button." },
+
+  "common_confirm": "സ്ഥിരീകരിക്കുക",
+  "@common_confirm": { "description": "Generic confirm button." },
+
+  "lang_picker_title": "ഭാഷ തിരഞ്ഞെടുക്കുക",
+  "@lang_picker_title": { "description": "Title shown on the language picker step/screen." },
+
+  "lang_picker_subtitle": "നിങ്ങൾക്ക് ഇത് ഏത് സമയത്തും ക്രമീകരണങ്ങളിൽ മാറ്റാം.",
+  "@lang_picker_subtitle": { "description": "Subtitle below the language picker." },
+
+  "lang_picker_continue": "തുടരുക",
+  "@lang_picker_continue": { "description": "CTA button on language picker step." }
+}

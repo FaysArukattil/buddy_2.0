@@ -324,14 +324,14 @@
 - [x] 0.5 Produce `docs/agent/L10N_AUDIT.md` ← **DONE — awaiting user approval before Phase 1**
 
 ### PHASE 1 — Localization Infrastructure (zero visible change)
-- [ ] 1.1 Add `flutter_localizations` (sdk), resolve `intl` version conflict, set `flutter: generate: true`
-- [ ] 1.2 Create `l10n.yaml` (arb-dir, template-arb-file, output-localization-file, nullable-getter: false)
-- [ ] 1.3 Create `lib/l10n/app_en.arb` (template) + `lib/l10n/app_ar.arb` (starter) + `lib/l10n/supported_languages.dart` registry
-- [ ] 1.4 Create `lib/services/locale_service.dart` (ValueNotifier<Locale>, SharedPrefs, Firestore sync to `users/{uid}.languageCode`)
-- [ ] 1.5 Wire `MaterialApp` in both `MyApp` and `WidgetAddApp` (locale, supportedLocales, localizationsDelegates); add `context.l10n` extension
-- [ ] 1.6 Call `initializeDateFormatting()` for supported locales at startup (non-blocking)
-- [ ] 1.7 Update existing tests' `MaterialApp`s to include delegates; all 301 baseline tests pass
-- [ ] 1.8 Commit. App looks and behaves identically to before.
+- [x] 1.1 Add `flutter_localizations` (sdk), resolve `intl` conflict (0.19.x → 0.20.3), `flutter: generate: true` ← `pubspec.yaml`
+- [x] 1.2 Create `l10n.yaml` ← `l10n.yaml`
+- [x] 1.3 Create `lib/l10n/app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb`, `supported_languages.dart` ← `lib/l10n/`
+- [x] 1.4 Create `lib/services/locale_service.dart` ← `lib/services/locale_service.dart`
+- [x] 1.5 Wire both `MaterialApp`s; `context.l10n` extension ← `lib/main.dart`, `lib/services/locale_service.dart`
+- [x] 1.6 Non-blocking `initializeDateFormatting()` post-frame ← `lib/main.dart`
+- [x] 1.7 16 new locale/registry tests; all 317 tests pass ← `test/l10n/locale_service_test.dart`
+- [x] 1.8 Commit. Identical behaviour. `flutter analyze` → 0 · `flutter test` → 317/317
 
 ### PHASE 2 — CSV Export + Import
 

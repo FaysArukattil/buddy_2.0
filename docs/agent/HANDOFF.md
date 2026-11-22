@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T19:30:00+05:30  
-**Status:** Phase 0 of Feature L10N+CSV (v17.6.0) COMPLETE — awaiting user approval of L10N_AUDIT.md before Phase 1  
+**Last updated:** 2026-11-22T19:40:00+05:30  
+**Status:** Phase 1 (Localization Infrastructure) COMPLETE ✅ — Awaiting user review/approval before starting Phase 2  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,12 +9,45 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**USER MUST APPROVE `docs/agent/L10N_AUDIT.md` before agent starts Phase 1.**
+**PHASE 1 COMPLETE.** Review Phase 1 summary below and approve to begin Phase 2 (CSV Export & Import).
 
-Also pending user answers:
-1. **Money Lover sample file** — agent needs a real exported CSV from Money Lover to finalize column mapper (Phase 2B). Agent has built the mapper to be header-driven and tolerant; it will tell you when it needs the real file.
-2. **Final language list** — Spec says English, Arabic, Hindi, Malayalam. Confirm this is the final set, or list additions.
-3. **Arabic PDF** — If the `pdf` package cannot shape Arabic correctly during Phase 5.7, agent will STOP and ask for a decision before shipping.
+User decisions confirmed:
+1. **Money Lover sample file**: User is requesting real export; in the meantime, build header-driven, tolerant detector and label fixtures as assumptions.
+2. **Languages**: Confirmed for this release: English (default), Arabic (RTL), Hindi, Malayalam.
+3. **Arabic PDF (Phase 5.7)**: Try Option A (pre-shaping) first with real sample test. If shaping fails, fall back to Option B.
+
+---
+
+## Phase 1 Completion Summary
+
+### Version changes (Phase 1)
+| Package | Before | After | Reason |
+|---------|--------|-------|--------|
+| `intl` | `^0.19.0` (resolved: `0.19.x`) | `any` → resolved **`0.20.3`** | `flutter_localizations` on Flutter 3.47.7 requires `intl ^0.20.3` |
+| `flutter_localizations` | not present | added (`sdk: flutter`) | Localization infrastructure |
+
+### Breaking change assessment — `intl 0.19 → 0.20.3`
+All 47 `DateFormat`/`NumberFormat` usages in the codebase use standard stable APIs (`DateFormat('dd MMM yyyy')`, `NumberFormat.currency(...)`) that are **unchanged** between `intl 0.19` and `0.20.3`. All 317 tests pass confirming zero regressions.
+
+### Files touched in Phase 1
+| File | Change |
+|------|--------|
+| `pubspec.yaml` | Added `flutter_localizations: sdk: flutter`; changed `intl: ^0.19.0` → `intl: any`; added `flutter: generate: true` |
+| `l10n.yaml` | Created (`arb-dir: lib/l10n`, `template-arb-file: app_en.arb`, `output-localization-file: app_localizations.dart`, `nullable-getter: false`) |
+| `lib/l10n/app_en.arb` | Created (16 keys for common and language picker) |
+| `lib/l10n/app_ar.arb` | Created (Arabic translations for initial keys) |
+| `lib/l10n/app_hi.arb` | Created (Hindi translations for initial keys) |
+| `lib/l10n/app_ml.arb` | Created (Malayalam translations for initial keys) |
+| `lib/l10n/supported_languages.dart` | Created registry with 4 languages (en, ar, hi, ml) |
+| `lib/services/locale_service.dart` | Created `LocaleService` (`ValueNotifier<Locale>`, SharedPreferences cache, Firestore sync, `context.l10n` extension) |
+| `lib/main.dart` | Wired both `MyApp` and `WidgetAddApp` with `locale`, `supportedLocales`, and `localizationsDelegates`; registered `LocaleService.initialize()` in `_initCoreServices()`; non-blocking date formatting pre-warm post-frame |
+| `lib/services/app_init_helper.dart` | Added `LocaleService.syncFromFirestore()` after user auth |
+| `test/l10n/locale_service_test.dart` | Created 16 unit tests for `supportedLanguages` and `LocaleService` |
+
+### Test results (Phase 1)
+- `flutter analyze` → **0 issues found** ✅
+- `flutter test` → **317/317 tests pass** (301 baseline + 16 new locale tests) ✅
+- Zero visible change: existing users default to English, app looks and behaves identically.
 
 ---
 
