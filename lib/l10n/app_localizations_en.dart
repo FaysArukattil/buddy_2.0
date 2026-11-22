@@ -828,4 +828,157 @@ class AppLocalizationsEn extends AppLocalizations {
   String onboarding_step_indicator(int current, int total) {
     return 'Step $current of $total';
   }
+
+  @override
+  String get auth_sign_in_button => 'Sign In';
+
+  @override
+  String get auth_create_account => 'Create Account';
+
+  @override
+  String get auth_no_internet =>
+      'No internet connection. Please check your network.';
+
+  @override
+  String get auth_login_success => 'Logged in successfully!';
+
+  @override
+  String get auth_google_success => 'Signed in with Google successfully!';
+
+  @override
+  String get auth_sign_in_cancelled => 'Sign-in cancelled';
+
+  @override
+  String get auth_guest_success => 'Continuing as guest';
+
+  @override
+  String get auth_enter_email_first =>
+      'Enter your email address in the box above first';
+
+  @override
+  String get auth_password_reset_sent =>
+      'Password reset link sent! Check your inbox.';
+
+  @override
+  String get auth_welcome_back => 'Welcome back';
+
+  @override
+  String get auth_sign_in_subtitle => 'Sign in to your Buddy account';
+
+  @override
+  String get auth_label_email_address => 'EMAIL ADDRESS';
+
+  @override
+  String get auth_hint_email => 'Enter your email ';
+
+  @override
+  String get auth_error_enter_email => 'Please enter your email';
+
+  @override
+  String get auth_error_valid_email => 'Enter a valid email address';
+
+  @override
+  String get auth_label_password => 'PASSWORD';
+
+  @override
+  String get auth_hint_password => 'Enter your password';
+
+  @override
+  String get auth_error_enter_password => 'Please enter your password';
+
+  @override
+  String get auth_error_password_min_length =>
+      'Password must be at least 6 characters';
+
+  @override
+  String get auth_forgot_password => 'Forgot Password?';
+
+  @override
+  String get auth_signing_in => 'Signing in...';
+
+  @override
+  String get auth_or_continue_with => 'OR CONTINUE WITH';
+
+  @override
+  String get auth_google => 'Google';
+
+  @override
+  String get auth_guest => 'Guest';
+
+  @override
+  String get auth_dont_have_account => 'Don\'t have an account? ';
+
+  @override
+  String get auth_signup_success => 'Account created successfully!';
+
+  @override
+  String get auth_signup_subtitle => 'Start tracking your money effortlessly';
+
+  @override
+  String get auth_label_full_name => 'FULL NAME';
+
+  @override
+  String get auth_hint_full_name => 'Enter your full name';
+
+  @override
+  String get auth_error_enter_name => 'Please enter your name';
+
+  @override
+  String get auth_error_name_min_length => 'Name must be at least 2 characters';
+
+  @override
+  String get auth_hint_email_example => 'name@example.com';
+
+  @override
+  String get auth_hint_password_min => 'At least 6 characters';
+
+  @override
+  String get auth_error_enter_password_signup => 'Please enter a password';
+
+  @override
+  String get auth_label_confirm_password => 'CONFIRM PASSWORD';
+
+  @override
+  String get auth_hint_confirm_password => 'Re-enter your password';
+
+  @override
+  String get auth_error_confirm_password => 'Please confirm your password';
+
+  @override
+  String get auth_error_passwords_do_not_match => 'Passwords do not match';
+
+  @override
+  String get auth_creating_account => 'Creating Account...';
+
+  @override
+  String get common_or => 'OR';
+
+  @override
+  String get auth_continue_with_google => 'Continue with Google';
+
+  @override
+  String get auth_already_have_account_prompt => 'Already have an account? ';
+
+  @override
+  String get auth_explore_as_guest => 'Explore as Guest without signing in';
+
+  @override
+  String get auth_password_weak => 'Weak (use 8+ chars & numbers)';
+
+  @override
+  String get auth_password_good => 'Good password';
+
+  @override
+  String get auth_password_strong => 'Strong password';
+
+  @override
+  String get auth_password_min_chars => 'Minimum 6 characters';
+
+  @override
+  String get auth_trust_encryption =>
+      '256-bit AES encryption  •  Offline-first  •  Private';
+
+  @override
+  String get auth_trust_consent =>
+      'Your financial data never leaves your device without consent.';
 }

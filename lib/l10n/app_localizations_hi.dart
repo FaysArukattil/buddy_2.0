@@ -818,4 +818,161 @@ class AppLocalizationsHi extends AppLocalizations {
   String onboarding_step_indicator(int current, int total) {
     return 'चरण $current का $total';
   }
+
+  @override
+  String get auth_sign_in_button => 'साइन इन';
+
+  @override
+  String get auth_create_account => 'खाता बनाएं';
+
+  @override
+  String get auth_no_internet =>
+      'इंटरनेट कनेक्शन नहीं है। कृपया अपना नेटवर्क जांचें।';
+
+  @override
+  String get auth_login_success => 'सफलतापूर्वक लॉगिन हो गया!';
+
+  @override
+  String get auth_google_success =>
+      'Google के साथ सफलतापूर्वक साइन इन किया गया!';
+
+  @override
+  String get auth_sign_in_cancelled => 'साइन-इन रद्द किया गया';
+
+  @override
+  String get auth_guest_success => 'अतिथि के रूप में जारी रख रहे हैं';
+
+  @override
+  String get auth_enter_email_first =>
+      'पहले ऊपर दिए गए बॉक्स में अपना ईमेल दर्ज करें';
+
+  @override
+  String get auth_password_reset_sent =>
+      'पासवर्ड रीसेट लिंक भेज दिया गया! अपना इनबॉक्स जांचें।';
+
+  @override
+  String get auth_welcome_back => 'वापसी पर स्वागत है';
+
+  @override
+  String get auth_sign_in_subtitle => 'अपने Buddy खाते में साइन इन करें';
+
+  @override
+  String get auth_label_email_address => 'ईमेल पता';
+
+  @override
+  String get auth_hint_email => 'अपना ईमेल दर्ज करें ';
+
+  @override
+  String get auth_error_enter_email => 'कृपया अपना ईमेल दर्ज करें';
+
+  @override
+  String get auth_error_valid_email => 'एक मान्य ईमेल पता दर्ज करें';
+
+  @override
+  String get auth_label_password => 'पासवर्ड';
+
+  @override
+  String get auth_hint_password => 'अपना पासवर्ड दर्ज करें';
+
+  @override
+  String get auth_error_enter_password => 'कृपया अपना पासवर्ड दर्ज करें';
+
+  @override
+  String get auth_error_password_min_length =>
+      'पासवर्ड कम से कम 6 अक्षरों का होना चाहिए';
+
+  @override
+  String get auth_forgot_password => 'पासवर्ड भूल गए?';
+
+  @override
+  String get auth_signing_in => 'साइन इन हो रहा है...';
+
+  @override
+  String get auth_or_continue_with => 'या इसके साथ जारी रखें';
+
+  @override
+  String get auth_google => 'Google';
+
+  @override
+  String get auth_guest => 'अतिथि';
+
+  @override
+  String get auth_dont_have_account => 'खाता नहीं है? ';
+
+  @override
+  String get auth_signup_success => 'खाता सफलतापूर्वक बन गया!';
+
+  @override
+  String get auth_signup_subtitle =>
+      'आसानी से अपने पैसों को ट्रैक करना शुरू करें';
+
+  @override
+  String get auth_label_full_name => 'पूरा नाम';
+
+  @override
+  String get auth_hint_full_name => 'अपना पूरा नाम दर्ज करें';
+
+  @override
+  String get auth_error_enter_name => 'कृपया अपना नाम दर्ज करें';
+
+  @override
+  String get auth_error_name_min_length =>
+      'नाम कम से कम 2 अक्षरों का होना चाहिए';
+
+  @override
+  String get auth_hint_email_example => 'name@example.com';
+
+  @override
+  String get auth_hint_password_min => 'कम से कम 6 अक्षर';
+
+  @override
+  String get auth_error_enter_password_signup => 'कृपया एक पासवर्ड दर्ज करें';
+
+  @override
+  String get auth_label_confirm_password => 'पासवर्ड की पुष्टि करें';
+
+  @override
+  String get auth_hint_confirm_password => 'अपना पासवर्ड फिर से दर्ज करें';
+
+  @override
+  String get auth_error_confirm_password => 'कृपया अपने पासवर्ड की पुष्टि करें';
+
+  @override
+  String get auth_error_passwords_do_not_match => 'पासवर्ड मेल नहीं खाते';
+
+  @override
+  String get auth_creating_account => 'खाता बन रहा है...';
+
+  @override
+  String get common_or => 'या';
+
+  @override
+  String get auth_continue_with_google => 'Google के साथ जारी रखें';
+
+  @override
+  String get auth_already_have_account_prompt => 'पहले से एक खाता है? ';
+
+  @override
+  String get auth_explore_as_guest =>
+      'साइन इन किए बिना अतिथि के रूप में एक्सप्लोर करें';
+
+  @override
+  String get auth_password_weak => 'कमज़ोर (8+ वर्ण और संख्याएं उपयोग करें)';
+
+  @override
+  String get auth_password_good => 'अच्छा पासवर्ड';
+
+  @override
+  String get auth_password_strong => 'मजबूत पासवर्ड';
+
+  @override
+  String get auth_password_min_chars => 'कम से कम 6 अक्षर';
+
+  @override
+  String get auth_trust_encryption =>
+      '256-बिट AES एन्क्रिप्शन  •  ऑफलाइन-फर्स्ट  •  निजी';
+
+  @override
+  String get auth_trust_consent =>
+      'आपकी वित्तीय जानकारी आपकी अनुमति के बिना कभी भी आपके डिवाइस से बाहर नहीं जाती।';
 }

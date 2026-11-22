@@ -1409,6 +1409,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Step {current} of {total}'**
   String onboarding_step_indicator(int current, int total);
+
+  /// Sign In button label in auth screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get auth_sign_in_button;
+
+  /// Create Account button label in auth screens.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Account'**
+  String get auth_create_account;
+
+  /// Error banner when internet connection is missing during auth.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your network.'**
+  String get auth_no_internet;
+
+  /// Success banner upon email/password login.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged in successfully!'**
+  String get auth_login_success;
+
+  /// Success banner upon Google sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in with Google successfully!'**
+  String get auth_google_success;
+
+  /// Warning banner when Google sign in is cancelled by user.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in cancelled'**
+  String get auth_sign_in_cancelled;
+
+  /// Success banner when entering guest mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Continuing as guest'**
+  String get auth_guest_success;
+
+  /// Warning banner when user clicks forgot password without email entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email address in the box above first'**
+  String get auth_enter_email_first;
+
+  /// Success banner after sending password reset link.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset link sent! Check your inbox.'**
+  String get auth_password_reset_sent;
+
+  /// Headline on login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back'**
+  String get auth_welcome_back;
+
+  /// Subtitle below login headline.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to your Buddy account'**
+  String get auth_sign_in_subtitle;
+
+  /// Uppercase label for email address field.
+  ///
+  /// In en, this message translates to:
+  /// **'EMAIL ADDRESS'**
+  String get auth_label_email_address;
+
+  /// Hint text for email field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email '**
+  String get auth_hint_email;
+
+  /// Validation error when email field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email'**
+  String get auth_error_enter_email;
+
+  /// Validation error when email does not contain @.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get auth_error_valid_email;
+
+  /// Uppercase label for password field.
+  ///
+  /// In en, this message translates to:
+  /// **'PASSWORD'**
+  String get auth_label_password;
+
+  /// Hint text for password field on login screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get auth_hint_password;
+
+  /// Validation error when password field is empty on login.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password'**
+  String get auth_error_enter_password;
+
+  /// Validation error when password length is under 6 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters'**
+  String get auth_error_password_min_length;
+
+  /// Button to trigger password reset flow.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get auth_forgot_password;
+
+  /// Button loading label while signing in.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing in...'**
+  String get auth_signing_in;
+
+  /// Section divider between direct login and third-party options.
+  ///
+  /// In en, this message translates to:
+  /// **'OR CONTINUE WITH'**
+  String get auth_or_continue_with;
+
+  /// Google authentication option button.
+  ///
+  /// In en, this message translates to:
+  /// **'Google'**
+  String get auth_google;
+
+  /// Guest login button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get auth_guest;
+
+  /// Prompt asking user if they need to register.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account? '**
+  String get auth_dont_have_account;
+
+  /// Success banner when account registration completes.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created successfully!'**
+  String get auth_signup_success;
+
+  /// Subtitle on account registration screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Start tracking your money effortlessly'**
+  String get auth_signup_subtitle;
+
+  /// Uppercase label for full name field.
+  ///
+  /// In en, this message translates to:
+  /// **'FULL NAME'**
+  String get auth_label_full_name;
+
+  /// Hint text for full name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your full name'**
+  String get auth_hint_full_name;
+
+  /// Validation error when full name field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name'**
+  String get auth_error_enter_name;
+
+  /// Validation error when name length is under 2 characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be at least 2 characters'**
+  String get auth_error_name_min_length;
+
+  /// Hint placeholder example for email on signup.
+  ///
+  /// In en, this message translates to:
+  /// **'name@example.com'**
+  String get auth_hint_email_example;
+
+  /// Hint text for password on signup screen.
+  ///
+  /// In en, this message translates to:
+  /// **'At least 6 characters'**
+  String get auth_hint_password_min;
+
+  /// Validation error when password is empty on signup.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a password'**
+  String get auth_error_enter_password_signup;
+
+  /// Uppercase label for confirm password field.
+  ///
+  /// In en, this message translates to:
+  /// **'CONFIRM PASSWORD'**
+  String get auth_label_confirm_password;
+
+  /// Hint text for confirm password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter your password'**
+  String get auth_hint_confirm_password;
+
+  /// Validation error when confirm password field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get auth_error_confirm_password;
+
+  /// Validation error when confirm password does not match password.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get auth_error_passwords_do_not_match;
+
+  /// Loading button label while creating account.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating Account...'**
+  String get auth_creating_account;
+
+  /// Uppercase OR divider.
+  ///
+  /// In en, this message translates to:
+  /// **'OR'**
+  String get common_or;
+
+  /// Google registration button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get auth_continue_with_google;
+
+  /// Prompt on signup asking user if they already have an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get auth_already_have_account_prompt;
+
+  /// Button to explore the app as a guest without signing in.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore as Guest without signing in'**
+  String get auth_explore_as_guest;
+
+  /// Password strength meter label: weak.
+  ///
+  /// In en, this message translates to:
+  /// **'Weak (use 8+ chars & numbers)'**
+  String get auth_password_weak;
+
+  /// Password strength meter label: good.
+  ///
+  /// In en, this message translates to:
+  /// **'Good password'**
+  String get auth_password_good;
+
+  /// Password strength meter label: strong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong password'**
+  String get auth_password_strong;
+
+  /// Password strength meter label: minimum characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum 6 characters'**
+  String get auth_password_min_chars;
+
+  /// Security and encryption trust badge header.
+  ///
+  /// In en, this message translates to:
+  /// **'256-bit AES encryption  •  Offline-first  •  Private'**
+  String get auth_trust_encryption;
+
+  /// Security trust badge description.
+  ///
+  /// In en, this message translates to:
+  /// **'Your financial data never leaves your device without consent.'**
+  String get auth_trust_consent;
 }
 
 class _AppLocalizationsDelegate

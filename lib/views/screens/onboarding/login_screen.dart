@@ -7,6 +7,7 @@ import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/app_snackbar.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
+import 'package:buddy/services/locale_service.dart';
 
 class LoginScreen extends StatefulWidget {
   final String? infoMessage;
@@ -58,7 +59,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) {
         AppSnackbar.showWarning(
           context,
-          'No internet connection. Please check your network.',
+          context.l10n.auth_no_internet,
         );
       }
       return;
@@ -75,7 +76,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (result != null && mounted) {
         AppSnackbar.showSuccess(
           context,
-          'Logged in successfully!',
+          context.l10n.auth_login_success,
           duration: const Duration(milliseconds: 800),
         );
 
@@ -107,7 +108,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) {
         AppSnackbar.showWarning(
           context,
-          'No internet connection. Please check your network.',
+          context.l10n.auth_no_internet,
         );
       }
       return;
@@ -121,7 +122,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (result != null && mounted) {
         AppSnackbar.showSuccess(
           context,
-          'Signed in with Google successfully!',
+          context.l10n.auth_google_success,
           duration: const Duration(milliseconds: 800),
         );
 
@@ -134,7 +135,7 @@ class _LoginScreenState extends State<LoginScreen> {
           );
         }
       } else if (mounted) {
-        AppSnackbar.showWarning(context, 'Sign-in cancelled');
+        AppSnackbar.showWarning(context, context.l10n.auth_sign_in_cancelled);
         setState(() => _isLoading = false);
       }
     } catch (e) {
@@ -156,7 +157,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (result != null && mounted) {
         AppSnackbar.showSuccess(
           context,
-          'Continuing as guest',
+          context.l10n.auth_guest_success,
           duration: const Duration(milliseconds: 800),
         );
 
@@ -186,7 +187,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (email.isEmpty || !email.contains('@')) {
       AppSnackbar.showWarning(
         context,
-        'Enter your email address in the box above first',
+        context.l10n.auth_enter_email_first,
       );
       return;
     }
@@ -196,7 +197,7 @@ class _LoginScreenState extends State<LoginScreen> {
       if (mounted) {
         AppSnackbar.showSuccess(
           context,
-          'Password reset link sent! Check your inbox.',
+          context.l10n.auth_password_reset_sent,
         );
       }
     } catch (e) {
@@ -301,7 +302,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           SizedBox(height: 18 * s),
                           Text(
-                            'Welcome back',
+                            context.l10n.auth_welcome_back,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: (28 * s).clamp(24.0, 32.0),
@@ -312,7 +313,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Sign in to your Buddy account',
+                            context.l10n.auth_sign_in_subtitle,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: (14.5 * s).clamp(13.0, 16.0),
@@ -370,18 +371,18 @@ class _LoginScreenState extends State<LoginScreen> {
                                   // Email Row
                                   _buildBentoField(
                                     context: context,
-                                    label: 'EMAIL ADDRESS',
-                                    hint: 'Enter your email ',
+                                    label: context.l10n.auth_label_email_address,
+                                    hint: context.l10n.auth_hint_email,
                                     controller: _emailController,
                                     icon: Icons.alternate_email_rounded,
                                     keyboardType: TextInputType.emailAddress,
                                     textInputAction: TextInputAction.next,
                                     validator: (val) {
                                       if (val == null || val.trim().isEmpty) {
-                                        return 'Please enter your email';
+                                        return context.l10n.auth_error_enter_email;
                                       }
                                       if (!val.contains('@')) {
-                                        return 'Enter a valid email address';
+                                        return context.l10n.auth_error_valid_email;
                                       }
                                       return null;
                                     },
@@ -399,8 +400,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                   // Password Row
                                   _buildBentoField(
                                     context: context,
-                                    label: 'PASSWORD',
-                                    hint: 'Enter your password',
+                                    label: context.l10n.auth_label_password,
+                                    hint: context.l10n.auth_hint_password,
                                     controller: _passwordController,
                                     icon: Icons.lock_outline_rounded,
                                     isPassword: true,
@@ -415,10 +416,10 @@ class _LoginScreenState extends State<LoginScreen> {
                                     },
                                     validator: (val) {
                                       if (val == null || val.isEmpty) {
-                                        return 'Please enter your password';
+                                        return context.l10n.auth_error_enter_password;
                                       }
                                       if (val.length < 6) {
-                                        return 'Password must be at least 6 characters';
+                                        return context.l10n.auth_error_password_min_length;
                                       }
                                       return null;
                                     },
@@ -437,14 +438,14 @@ class _LoginScreenState extends State<LoginScreen> {
                                     ? null
                                     : _handleForgotPassword,
                                 behavior: HitTestBehavior.opaque,
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
                                     horizontal: 4,
                                     vertical: 4,
                                   ),
                                   child: Text(
-                                    'Forgot Password?',
-                                    style: TextStyle(
+                                    context.l10n.auth_forgot_password,
+                                    style: const TextStyle(
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w700,
                                       color: AppColors.secondary,
@@ -458,8 +459,8 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             // ── Custom Primary Gradient CTA ──
                             _buildPrimaryCTA(
-                              label: 'Sign In',
-                              loadingLabel: 'Signing in...',
+                              label: context.l10n.auth_sign_in_button,
+                              loadingLabel: context.l10n.auth_signing_in,
                               onTap: _handleLogin,
                             ),
 
@@ -479,7 +480,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                     horizontal: 14,
                                   ),
                                   child: Text(
-                                    'OR CONTINUE WITH',
+                                    context.l10n.auth_or_continue_with,
                                     style: TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w800,
@@ -506,7 +507,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   flex: 6,
                                   child: _buildGoogleButton(
                                     context: context,
-                                    label: 'Google',
+                                    label: context.l10n.auth_google,
                                     onTap: _handleGoogleSignIn,
                                   ),
                                 ),
@@ -515,6 +516,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   flex: 5,
                                   child: _buildGuestButton(
                                     context: context,
+                                    label: context.l10n.auth_guest,
                                     onTap: _handleGuestLogin,
                                   ),
                                 ),
@@ -529,7 +531,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  "Don't have an account? ",
+                                  context.l10n.auth_dont_have_account,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
@@ -549,9 +551,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                             ),
                                           );
                                         },
-                                  child: const Text(
-                                    'Create Account',
-                                    style: TextStyle(
+                                  child: Text(
+                                    context.l10n.auth_create_account,
+                                    style: const TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                       color: AppColors.secondary,
@@ -827,6 +829,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
   Widget _buildGuestButton({
     required BuildContext context,
+    required String label,
     required VoidCallback onTap,
   }) {
     return Material(
@@ -852,7 +855,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               const SizedBox(width: 8),
               Text(
-                'Guest',
+                label,
                 style: TextStyle(
                   fontSize: 14.5,
                   fontWeight: FontWeight.w700,

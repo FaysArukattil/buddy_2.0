@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
+import 'package:buddy/services/locale_service.dart';
 
 // Brand tokens matching Onboarding Hero and Home header
 const List<Color> kAuthHeroLight = [
@@ -428,7 +429,7 @@ class AuthSegmentedControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const tabs = ['Sign In', 'Create Account'];
+    final tabs = [context.l10n.auth_sign_in_button, context.l10n.auth_create_account];
     final isDark = AppColors.isDark(context);
 
     return Container(
@@ -699,7 +700,7 @@ class AuthGuestButton extends StatelessWidget {
           color: AppColors.textSecondaryOf(context),
         ),
         label: Text(
-          'Explore as Guest without signing in',
+          context.l10n.auth_explore_as_guest,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -877,16 +878,16 @@ class PasswordStrengthMeter extends StatelessWidget {
     return score;
   }
 
-  String get _label {
+  String _label(BuildContext context) {
     switch (_score) {
       case 1:
-        return 'Weak (use 8+ chars & numbers)';
+        return context.l10n.auth_password_weak;
       case 2:
-        return 'Good password';
+        return context.l10n.auth_password_good;
       case 3:
-        return 'Strong password';
+        return context.l10n.auth_password_strong;
       default:
-        return 'Minimum 6 characters';
+        return context.l10n.auth_password_min_chars;
     }
   }
 
@@ -930,7 +931,7 @@ class PasswordStrengthMeter extends StatelessWidget {
           ),
           const SizedBox(height: 5),
           Text(
-            _label,
+            _label(context),
             style: TextStyle(
               fontSize: 11.5,
               fontWeight: FontWeight.w600,
@@ -1044,7 +1045,7 @@ class AuthTrustBadge extends StatelessWidget {
             ),
             const SizedBox(width: 6),
             Text(
-              '256-bit AES encryption  •  Offline-first  •  Private',
+              context.l10n.auth_trust_encryption,
               style: TextStyle(
                 fontSize: 11.5,
                 fontWeight: FontWeight.w600,
@@ -1055,7 +1056,7 @@ class AuthTrustBadge extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          'Your financial data never leaves your device without consent.',
+          context.l10n.auth_trust_consent,
           style: TextStyle(
             fontSize: 11,
             color: AppColors.textLightOf(context).withValues(alpha: 0.8),

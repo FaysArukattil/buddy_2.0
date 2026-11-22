@@ -7,6 +7,7 @@ import 'package:buddy/views/screens/onboarding/login_screen.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/app_snackbar.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
+import 'package:buddy/services/locale_service.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({super.key});
@@ -63,7 +64,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (mounted) {
         AppSnackbar.showWarning(
           context,
-          'No internet connection. Please check your network.',
+          context.l10n.auth_no_internet,
         );
       }
       return;
@@ -81,7 +82,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (result != null && mounted) {
         AppSnackbar.showSuccess(
           context,
-          'Account created successfully!',
+          context.l10n.auth_signup_success,
           duration: const Duration(milliseconds: 800),
         );
 
@@ -113,7 +114,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (mounted) {
         AppSnackbar.showWarning(
           context,
-          'No internet connection. Please check your network.',
+          context.l10n.auth_no_internet,
         );
       }
       return;
@@ -127,7 +128,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
       if (result != null && mounted) {
         AppSnackbar.showSuccess(
           context,
-          'Signed in with Google successfully!',
+          context.l10n.auth_google_success,
           duration: const Duration(milliseconds: 800),
         );
 
@@ -140,7 +141,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
           );
         }
       } else if (mounted) {
-        AppSnackbar.showWarning(context, 'Sign-in cancelled');
+        AppSnackbar.showWarning(context, context.l10n.auth_sign_in_cancelled);
         setState(() => _isLoading = false);
       }
     } catch (e) {
@@ -243,7 +244,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  'Create Account',
+                                  context.l10n.auth_create_account,
                                   style: TextStyle(
                                     fontSize: (26 * s).clamp(22.0, 30.0),
                                     fontWeight: FontWeight.w900,
@@ -253,7 +254,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                 ),
                                 const SizedBox(height: 4),
                                 Text(
-                                  'Start tracking your money effortlessly',
+                                  context.l10n.auth_signup_subtitle,
                                   style: TextStyle(
                                     fontSize: (13.5 * s).clamp(12.0, 15.0),
                                     fontWeight: FontWeight.w500,
@@ -313,17 +314,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   // Full Name
                                   _buildBentoField(
                                     context: context,
-                                    label: 'FULL NAME',
-                                    hint: 'Enter your full name',
+                                    label: context.l10n.auth_label_full_name,
+                                    hint: context.l10n.auth_hint_full_name,
                                     controller: _nameController,
                                     icon: Icons.person_outline_rounded,
                                     keyboardType: TextInputType.name,
                                     validator: (val) {
                                       if (val == null || val.trim().isEmpty) {
-                                        return 'Please enter your name';
+                                        return context.l10n.auth_error_enter_name;
                                       }
                                       if (val.trim().length < 2) {
-                                        return 'Name must be at least 2 characters';
+                                        return context.l10n.auth_error_name_min_length;
                                       }
                                       return null;
                                     },
@@ -340,17 +341,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   // Email
                                   _buildBentoField(
                                     context: context,
-                                    label: 'EMAIL ADDRESS',
-                                    hint: 'name@example.com',
+                                    label: context.l10n.auth_label_email_address,
+                                    hint: context.l10n.auth_hint_email_example,
                                     controller: _emailController,
                                     icon: Icons.alternate_email_rounded,
                                     keyboardType: TextInputType.emailAddress,
                                     validator: (val) {
                                       if (val == null || val.trim().isEmpty) {
-                                        return 'Please enter your email';
+                                        return context.l10n.auth_error_enter_email;
                                       }
                                       if (!val.contains('@')) {
-                                        return 'Enter a valid email address';
+                                        return context.l10n.auth_error_valid_email;
                                       }
                                       return null;
                                     },
@@ -367,8 +368,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   // Password
                                   _buildBentoField(
                                     context: context,
-                                    label: 'PASSWORD',
-                                    hint: 'At least 6 characters',
+                                    label: context.l10n.auth_label_password,
+                                    hint: context.l10n.auth_hint_password_min,
                                     controller: _passwordController,
                                     icon: Icons.lock_outline_rounded,
                                     isPassword: true,
@@ -381,10 +382,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     },
                                     validator: (val) {
                                       if (val == null || val.isEmpty) {
-                                        return 'Please enter a password';
+                                        return context.l10n.auth_error_enter_password_signup;
                                       }
                                       if (val.length < 6) {
-                                        return 'Password must be at least 6 characters';
+                                        return context.l10n.auth_error_password_min_length;
                                       }
                                       return null;
                                     },
@@ -401,8 +402,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                   // Confirm Password
                                   _buildBentoField(
                                     context: context,
-                                    label: 'CONFIRM PASSWORD',
-                                    hint: 'Re-enter your password',
+                                    label: context.l10n.auth_label_confirm_password,
+                                    hint: context.l10n.auth_hint_confirm_password,
                                     controller: _confirmPasswordController,
                                     icon: Icons.verified_user_outlined,
                                     isPassword: true,
@@ -417,10 +418,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     },
                                     validator: (val) {
                                       if (val == null || val.isEmpty) {
-                                        return 'Please confirm your password';
+                                        return context.l10n.auth_error_confirm_password;
                                       }
                                       if (val != _passwordController.text) {
-                                        return 'Passwords do not match';
+                                        return context.l10n.auth_error_passwords_do_not_match;
                                       }
                                       return null;
                                     },
@@ -433,8 +434,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                             // ── Primary Gradient CTA ──
                             _buildPrimaryCTA(
-                              label: 'Create Account',
-                              loadingLabel: 'Creating Account...',
+                              label: context.l10n.auth_create_account,
+                              loadingLabel: context.l10n.auth_creating_account,
                               onTap: _handleSignUp,
                             ),
 
@@ -454,7 +455,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     horizontal: 14,
                                   ),
                                   child: Text(
-                                    'OR',
+                                    context.l10n.common_or,
                                     style: TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w800,
@@ -477,7 +478,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             // ── Tactile Google Card Button ──
                             _buildGoogleButton(
                               context: context,
-                              label: 'Continue with Google',
+                              label: context.l10n.auth_continue_with_google,
                               onTap: _handleGoogleSignIn,
                             ),
 
@@ -489,7 +490,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 Text(
-                                  'Already have an account? ',
+                                  context.l10n.auth_already_have_account_prompt,
                                   style: TextStyle(
                                     fontSize: 14,
                                     fontWeight: FontWeight.w500,
@@ -509,9 +510,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                             ),
                                           );
                                         },
-                                  child: const Text(
-                                    'Sign In',
-                                    style: TextStyle(
+                                  child: Text(
+                                    context.l10n.auth_sign_in_button,
+                                    style: const TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                       color: AppColors.secondary,

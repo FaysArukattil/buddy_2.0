@@ -857,4 +857,158 @@ class AppLocalizationsAr extends AppLocalizations {
   String onboarding_step_indicator(int current, int total) {
     return 'الخطوة $current من $total';
   }
+
+  @override
+  String get auth_sign_in_button => 'تسجيل الدخول';
+
+  @override
+  String get auth_create_account => 'إنشاء حساب';
+
+  @override
+  String get auth_no_internet =>
+      'لا يوجد اتصال بالإنترنت. يرجى التحقق من الشبكة.';
+
+  @override
+  String get auth_login_success => 'تم تسجيل الدخول بنجاح!';
+
+  @override
+  String get auth_google_success => 'تم تسجيل الدخول عبر Google بنجاح!';
+
+  @override
+  String get auth_sign_in_cancelled => 'تم إلغاء تسجيل الدخول';
+
+  @override
+  String get auth_guest_success => 'المتابعة كضيف';
+
+  @override
+  String get auth_enter_email_first =>
+      'أدخل عنوان بريدك الإلكتروني في المربع أعلاه أولاً';
+
+  @override
+  String get auth_password_reset_sent =>
+      'تم إرسال رابط إعادة تعيين كلمة المرور! تحقق من صندوق الوارد.';
+
+  @override
+  String get auth_welcome_back => 'مرحباً بعودتك';
+
+  @override
+  String get auth_sign_in_subtitle => 'تسجيل الدخول إلى حسابك في Buddy';
+
+  @override
+  String get auth_label_email_address => 'البريد الإلكتروني';
+
+  @override
+  String get auth_hint_email => 'أدخل بريدك الإلكتروني ';
+
+  @override
+  String get auth_error_enter_email => 'يرجى إدخال بريدك الإلكتروني';
+
+  @override
+  String get auth_error_valid_email => 'أدخل عنوان بريد إلكتروني صالح';
+
+  @override
+  String get auth_label_password => 'كلمة المرور';
+
+  @override
+  String get auth_hint_password => 'أدخل كلمة المرور';
+
+  @override
+  String get auth_error_enter_password => 'يرجى إدخال كلمة المرور';
+
+  @override
+  String get auth_error_password_min_length =>
+      'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل';
+
+  @override
+  String get auth_forgot_password => 'نسيت كلمة المرور؟';
+
+  @override
+  String get auth_signing_in => 'جارٍ تسجيل الدخول...';
+
+  @override
+  String get auth_or_continue_with => 'أو المتابعة باستخدام';
+
+  @override
+  String get auth_google => 'Google';
+
+  @override
+  String get auth_guest => 'ضيف';
+
+  @override
+  String get auth_dont_have_account => 'ليس لديك حساب؟ ';
+
+  @override
+  String get auth_signup_success => 'تم إنشاء الحساب بنجاح!';
+
+  @override
+  String get auth_signup_subtitle => 'ابدأ بتتبع أموالك بكل سهولة';
+
+  @override
+  String get auth_label_full_name => 'الاسم الكامل';
+
+  @override
+  String get auth_hint_full_name => 'أدخل اسمك الكامل';
+
+  @override
+  String get auth_error_enter_name => 'يرجى إدخال اسمك';
+
+  @override
+  String get auth_error_name_min_length =>
+      'يجب أن يتكون الاسم من حرفين على الأقل';
+
+  @override
+  String get auth_hint_email_example => 'name@example.com';
+
+  @override
+  String get auth_hint_password_min => '6 أحرف على الأقل';
+
+  @override
+  String get auth_error_enter_password_signup => 'يرجى إدخال كلمة مرور';
+
+  @override
+  String get auth_label_confirm_password => 'تأكيد كلمة المرور';
+
+  @override
+  String get auth_hint_confirm_password => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get auth_error_confirm_password => 'يرجى تأكيد كلمة المرور';
+
+  @override
+  String get auth_error_passwords_do_not_match => 'كلمات المرور غير متطابقة';
+
+  @override
+  String get auth_creating_account => 'جارٍ إنشاء الحساب...';
+
+  @override
+  String get common_or => 'أو';
+
+  @override
+  String get auth_continue_with_google => 'المتابعة باستخدام Google';
+
+  @override
+  String get auth_already_have_account_prompt => 'هل لديك حساب بالفعل؟ ';
+
+  @override
+  String get auth_explore_as_guest => 'استكشف كضيف دون تسجيل الدخول';
+
+  @override
+  String get auth_password_weak => 'ضعيفة (استخدم 8+ أحرف وأرقام)';
+
+  @override
+  String get auth_password_good => 'كلمة مرور جيدة';
+
+  @override
+  String get auth_password_strong => 'كلمة مرور قوية';
+
+  @override
+  String get auth_password_min_chars => 'الحد الأدنى 6 أحرف';
+
+  @override
+  String get auth_trust_encryption =>
+      'تشفير AES 256 بت  •  الأولوية للعمل بلا إنترنت  •  خاص';
+
+  @override
+  String get auth_trust_consent =>
+      'بياناتك المالية لا تغادر جهازك أبدًا بدون موافقتك.';
 }
