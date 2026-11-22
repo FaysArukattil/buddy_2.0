@@ -1104,4 +1104,170 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get home_prompt_btn_maybe_later => 'शायद बाद में';
+
+  @override
+  String get txn_edit_title => 'लेनदेन संपादित करें';
+
+  @override
+  String get txn_new_title => 'नया लेनदेन';
+
+  @override
+  String get txn_record_expense_subtitle => 'अपना किया गया खर्च दर्ज करें';
+
+  @override
+  String get txn_record_income_subtitle => 'अपनी प्राप्त आय दर्ज करें';
+
+  @override
+  String get txn_amount_label => 'राशि';
+
+  @override
+  String get txn_category_label => 'श्रेणी';
+
+  @override
+  String get txn_note_optional_label => 'नोट (वैकल्पिक)';
+
+  @override
+  String get txn_date_label => 'तारीख';
+
+  @override
+  String get txn_note_hint =>
+      'उदा., दोस्तों के साथ दोपहर का भोजन, किराने का सामान...';
+
+  @override
+  String txn_view_all_categories(int count) {
+    return 'सभी देखें ($count)';
+  }
+
+  @override
+  String txn_more_count(int count) {
+    return 'अधिक ($count)';
+  }
+
+  @override
+  String get txn_category_selected => 'चयनित';
+
+  @override
+  String get txn_more_categories => 'अधिक श्रेणियां';
+
+  @override
+  String txn_more_options_count(int count) {
+    return '+$count और विकल्प';
+  }
+
+  @override
+  String get txn_view_all_category_options => 'सभी श्रेणी विकल्प देखें';
+
+  @override
+  String get txn_expense_categories_title => 'खर्च श्रेणियां';
+
+  @override
+  String get txn_income_categories_title => 'आय श्रेणियां';
+
+  @override
+  String txn_categories_available(int count) {
+    return '$count श्रेणियां उपलब्ध';
+  }
+
+  @override
+  String get txn_search_categories_hint => 'श्रेणियां खोजें...';
+
+  @override
+  String get txn_no_categories_found => 'कोई श्रेणी नहीं मिली';
+
+  @override
+  String get txn_delete_category_title => 'श्रेणी हटाएं?';
+
+  @override
+  String txn_delete_category_confirm(String name) {
+    return 'क्या आप वाकई \"$name\" को हटाना चाहते हैं?\n\nइस श्रेणी के मौजूदा लेनदेन बरकरार रहेंगे, लेकिन यह श्रेणी आपकी सूची से हटा दी जाएगी।';
+  }
+
+  @override
+  String txn_category_deleted(String name) {
+    return 'श्रेणी \"$name\" हटा दी गई';
+  }
+
+  @override
+  String txn_delete_category_error(String error) {
+    return 'श्रेणी हटाने में विफल: $error';
+  }
+
+  @override
+  String get txn_update_expense => 'खर्च अपडेट करें';
+
+  @override
+  String get txn_update_income => 'आय अपडेट करें';
+
+  @override
+  String get txn_save_expense => 'खर्च सहेजें';
+
+  @override
+  String get txn_save_income => 'आय सहेजें';
+
+  @override
+  String get txn_error_enter_amount => 'कृपया एक राशि दर्ज करें';
+
+  @override
+  String get txn_error_valid_amount => 'कृपया एक वैध राशि दर्ज करें';
+
+  @override
+  String get txn_error_select_category => 'कृपया एक श्रेणी चुनें';
+
+  @override
+  String get txn_updated_online => 'लेनदेन अपडेट हो गया!';
+
+  @override
+  String get txn_updated_offline =>
+      'लेनदेन स्थानीय रूप से अपडेट हो गया! (ऑनलाइन होने पर सिंक होगा)';
+
+  @override
+  String get txn_saved_online => 'लेनदेन सहेजा गया!';
+
+  @override
+  String get txn_saved_offline =>
+      'लेनदेन स्थानीय रूप से सहेजा गया! (ऑनलाइन होने पर सिंक होगा)';
+
+  @override
+  String get txn_save_failed => 'सहेजने में विफल। कृपया पुन: प्रयास करें।';
+
+  @override
+  String get cat_create_title => 'श्रेणी बनाएं';
+
+  @override
+  String get cat_add_custom_expense => 'एक कस्टम खर्च श्रेणी जोड़ें';
+
+  @override
+  String get cat_add_custom_income => 'एक कस्टम आय श्रेणी जोड़ें';
+
+  @override
+  String get cat_preview_default => 'श्रेणी पूर्वावलोकन';
+
+  @override
+  String get cat_expense_custom_subtitle => 'खर्च • कस्टम श्रेणी';
+
+  @override
+  String get cat_income_custom_subtitle => 'आय • कस्टम श्रेणी';
+
+  @override
+  String get cat_preview_badge => 'पूर्वावलोकन';
+
+  @override
+  String get cat_name_label => 'श्रेणी का नाम';
+
+  @override
+  String get cat_name_hint => 'उदा., स्टारबक्स, किताबें, जिम';
+
+  @override
+  String get cat_color_label => 'श्रेणी का रंग';
+
+  @override
+  String get cat_choose_icon_label => 'आइकन चुनें';
+
+  @override
+  String get cat_save_button => 'श्रेणी सहेजें';
+
+  @override
+  String cat_added_success(String name) {
+    return 'श्रेणी \"$name\" जोड़ी गई';
+  }
 }

@@ -1140,4 +1140,169 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get home_prompt_btn_maybe_later => 'ربما لاحقاً';
+
+  @override
+  String get txn_edit_title => 'تعديل المعاملة';
+
+  @override
+  String get txn_new_title => 'معاملة جديدة';
+
+  @override
+  String get txn_record_expense_subtitle => 'سجل مصروفاً قمت به';
+
+  @override
+  String get txn_record_income_subtitle => 'سجل دخلاً استلمته';
+
+  @override
+  String get txn_amount_label => 'المبلغ';
+
+  @override
+  String get txn_category_label => 'الفئة';
+
+  @override
+  String get txn_note_optional_label => 'ملاحظة (اختياري)';
+
+  @override
+  String get txn_date_label => 'التاريخ';
+
+  @override
+  String get txn_note_hint => 'مثال: غداء مع الأصدقاء، بقالة...';
+
+  @override
+  String txn_view_all_categories(int count) {
+    return 'عرض الكل ($count)';
+  }
+
+  @override
+  String txn_more_count(int count) {
+    return 'المزيد ($count)';
+  }
+
+  @override
+  String get txn_category_selected => 'محدد';
+
+  @override
+  String get txn_more_categories => 'المزيد من الفئات';
+
+  @override
+  String txn_more_options_count(int count) {
+    return '+$count خيارات إضافية';
+  }
+
+  @override
+  String get txn_view_all_category_options => 'عرض جميع خيارات الفئات';
+
+  @override
+  String get txn_expense_categories_title => 'فئات المصاريف';
+
+  @override
+  String get txn_income_categories_title => 'فئات الدخل';
+
+  @override
+  String txn_categories_available(int count) {
+    return '$count فئات متاحة';
+  }
+
+  @override
+  String get txn_search_categories_hint => 'البحث في الفئات...';
+
+  @override
+  String get txn_no_categories_found => 'لم يتم العثور على فئات';
+
+  @override
+  String get txn_delete_category_title => 'حذف الفئة؟';
+
+  @override
+  String txn_delete_category_confirm(String name) {
+    return 'هل أنت متأكد أنك تريد حذف \"$name\"؟\n\nستبقى المعاملات الحالية بهذه الفئة كما هي، ولكن ستتم إزالة هذه الفئة من قائمتك.';
+  }
+
+  @override
+  String txn_category_deleted(String name) {
+    return 'تم حذف الفئة \"$name\"';
+  }
+
+  @override
+  String txn_delete_category_error(String error) {
+    return 'فشل حذف الفئة: $error';
+  }
+
+  @override
+  String get txn_update_expense => 'تحديث المصروف';
+
+  @override
+  String get txn_update_income => 'تحديث الدخل';
+
+  @override
+  String get txn_save_expense => 'حفظ المصروف';
+
+  @override
+  String get txn_save_income => 'حفظ الدخل';
+
+  @override
+  String get txn_error_enter_amount => 'يرجى إدخال مبلغ';
+
+  @override
+  String get txn_error_valid_amount => 'يرجى إدخال مبلغ صالح';
+
+  @override
+  String get txn_error_select_category => 'يرجى تحديد فئة';
+
+  @override
+  String get txn_updated_online => 'تم تحديث المعاملة!';
+
+  @override
+  String get txn_updated_offline =>
+      'تم تحديث المعاملة محليًا! (ستتم المزامنة عند الاتصال بالإنترنت)';
+
+  @override
+  String get txn_saved_online => 'تم حفظ المعاملة!';
+
+  @override
+  String get txn_saved_offline =>
+      'تم حفظ المعاملة محليًا! (ستتم المزامنة عند الاتصال بالإنترنت)';
+
+  @override
+  String get txn_save_failed => 'فشل الحفظ. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get cat_create_title => 'إنشاء فئة';
+
+  @override
+  String get cat_add_custom_expense => 'إضافة فئة مصاريف مخصصة';
+
+  @override
+  String get cat_add_custom_income => 'إضافة فئة دخل مخصصة';
+
+  @override
+  String get cat_preview_default => 'معاينة الفئة';
+
+  @override
+  String get cat_expense_custom_subtitle => 'مصاريف • فئة مخصصة';
+
+  @override
+  String get cat_income_custom_subtitle => 'دخل • فئة مخصصة';
+
+  @override
+  String get cat_preview_badge => 'معاينة';
+
+  @override
+  String get cat_name_label => 'اسم الفئة';
+
+  @override
+  String get cat_name_hint => 'مثال: ستاربكس، كتب، النادي الرياضي';
+
+  @override
+  String get cat_color_label => 'لون الفئة';
+
+  @override
+  String get cat_choose_icon_label => 'اختر أيقونة';
+
+  @override
+  String get cat_save_button => 'حفظ الفئة';
+
+  @override
+  String cat_added_success(String name) {
+    return 'تمت إضافة الفئة \"$name\"';
+  }
 }

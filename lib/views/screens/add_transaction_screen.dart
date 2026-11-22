@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/services/firestore_service.dart';
 import 'package:buddy/models/transaction.dart';
@@ -11,6 +12,8 @@ import 'package:buddy/services/Network_services.dart';
 import 'package:buddy/utils/app_snackbar.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   final Map<String, dynamic>? existingTransaction;
@@ -272,7 +275,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         onPressed: () => Navigator.of(ctx).pop(),
                         child: Text(
-                          'Cancel',
+                          context.l10n.common_cancel,
                           style: TextStyle(
                             color: AppColors.textSecondaryOf(context),
                             decoration: TextDecoration.none,
@@ -285,9 +288,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                           Navigator.of(ctx).pop();
                           setState(() => _selectedDate = temp);
                         },
-                        child: const Text(
-                          'Done',
-                          style: TextStyle(
+                        child: Text(
+                          context.l10n.common_done,
+                          style: const TextStyle(
                             fontWeight: FontWeight.w700,
                             color: AppColors.primary,
                             decoration: TextDecoration.none,
@@ -425,7 +428,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                _isEditing ? 'Edit Transaction' : 'New Transaction',
+                                _isEditing
+                                    ? context.l10n.txn_edit_title
+                                    : context.l10n.txn_new_title,
                                 style: const TextStyle(
                                   fontSize: 19,
                                   fontWeight: FontWeight.w800,
@@ -436,8 +441,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                               const SizedBox(height: 2),
                               Text(
                                 _typeIndex == 0
-                                    ? 'Record an expense you made'
-                                    : 'Record income you received',
+                                    ? context.l10n.txn_record_expense_subtitle
+                                    : context.l10n.txn_record_income_subtitle,
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w500,
@@ -494,7 +499,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                       const SizedBox(height: 14),
 
                       // Note (optional)
-                      _buildSectionLabel('Note (optional)'),
+                      _buildSectionLabel(context.l10n.txn_note_optional_label),
                       const SizedBox(height: 8),
                       _buildNoteField(themeAccent),
                       const SizedBox(height: 14),
@@ -669,7 +674,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      'Expense',
+                                      context.l10n.type_expense,
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: t < 0.5
@@ -707,7 +712,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      'Income',
+                                      context.l10n.type_income,
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: t >= 0.5
@@ -819,7 +824,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 borderRadius: BorderRadius.circular(6),
               ),
               child: Text(
-                'Amount',
+                context.l10n.txn_amount_label,
                 style: TextStyle(
                   color: AppColors.textSecondaryOf(context),
                   fontSize: 11,
@@ -875,13 +880,13 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            _buildSectionLabel('Category'),
+            _buildSectionLabel(context.l10n.txn_category_label),
             GestureDetector(
               onTap: () => _showAllCategoriesSheet(context),
               child: Row(
                 children: [
                   Text(
-                    'View All (${_currentCategories.length})',
+                    context.l10n.txn_view_all_categories(_currentCategories.length),
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w700,
@@ -889,10 +894,13 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                     ),
                   ),
                   const SizedBox(width: 4),
-                  const Icon(
-                    Icons.arrow_forward_rounded,
-                    size: 15,
-                    color: AppColors.primary,
+                  Transform.flip(
+                    flipX: Directionality.of(context) == TextDirection.rtl,
+                    child: const Icon(
+                      Icons.arrow_forward_rounded,
+                      size: 15,
+                      color: AppColors.primary,
+                    ),
                   ),
                 ],
               ),
@@ -1063,7 +1071,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    category.name,
+                    localizedCategoryName(context, category.name),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(
@@ -1076,7 +1084,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                   if (isSelected) ...[
                     const SizedBox(height: 2),
                     Text(
-                      'Selected',
+                      context.l10n.txn_category_selected,
                       style: TextStyle(
                         fontSize: 9.5,
                         fontWeight: FontWeight.w700,
@@ -1161,9 +1169,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text(
-                    'More Categories',
-                    style: TextStyle(
+                  Text(
+                    context.l10n.txn_more_categories,
+                    style: const TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 12.5,
                       color: AppColors.primary,
@@ -1173,8 +1181,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                   const SizedBox(height: 2),
                   Text(
                     remainingCount > 0
-                        ? '+$remainingCount more options'
-                        : 'View all category options',
+                        ? context.l10n.txn_more_options_count(remainingCount)
+                        : context.l10n.txn_view_all_category_options,
                     style: TextStyle(
                       fontSize: 10.5,
                       fontWeight: FontWeight.w500,
@@ -1191,10 +1199,13 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(
-                Icons.arrow_forward_ios_rounded,
-                size: 10,
-                color: AppColors.primary,
+              child: Transform.flip(
+                flipX: Directionality.of(context) == TextDirection.rtl,
+                child: const Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  size: 10,
+                  color: AppColors.primary,
+                ),
               ),
             ),
           ],
@@ -1235,7 +1246,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'More (${_currentCategories.length})',
+                context.l10n.txn_more_count(_currentCategories.length),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
@@ -1353,7 +1364,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    '${_typeIndex == 0 ? 'Expense' : 'Income'} Categories',
+                                    _typeIndex == 0
+                                        ? sheetContext.l10n.txn_expense_categories_title
+                                        : sheetContext.l10n.txn_income_categories_title,
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w800,
@@ -1363,7 +1376,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                   ),
                                   const SizedBox(height: 1),
                                   Text(
-                                    '${filtered.length} categories available',
+                                    sheetContext.l10n.txn_categories_available(filtered.length),
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w500,
@@ -1377,7 +1390,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                             GestureDetector(
                               onTap: () async {
                                 Navigator.pop(sheetContext);
-                                await _showCreateCategory(this.context);
+                                await _showCreateCategory();
                               },
                               child: Container(
                                 padding: const EdgeInsets.symmetric(
@@ -1391,14 +1404,14 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                     color: Colors.white.withValues(alpha: 0.25),
                                   ),
                                 ),
-                                child: const Row(
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
-                                    Icon(Icons.add_rounded, color: Colors.white, size: 16),
-                                    SizedBox(width: 4),
+                                    const Icon(Icons.add_rounded, color: Colors.white, size: 16),
+                                    const SizedBox(width: 4),
                                     Text(
-                                      'Add',
-                                      style: TextStyle(
+                                      sheetContext.l10n.common_add,
+                                      style: const TextStyle(
                                         color: Colors.white,
                                         fontWeight: FontWeight.w700,
                                         fontSize: 12.5,
@@ -1450,7 +1463,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                             ),
                             cursorColor: Colors.white,
                             decoration: InputDecoration(
-                              hintText: 'Search categories...',
+                              hintText: sheetContext.l10n.txn_search_categories_hint,
                               hintStyle: TextStyle(
                                 color: Colors.white.withValues(alpha: 0.60),
                                 fontSize: 13,
@@ -1497,7 +1510,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                 ),
                                 const SizedBox(height: 8),
                                 Text(
-                                  'No categories found',
+                                  sheetContext.l10n.txn_no_categories_found,
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: AppColors.textSecondaryOf(sheetContext),
@@ -1645,7 +1658,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                category.name,
+                localizedCategoryName(context, category.name),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -1722,7 +1735,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Delete Category?',
+                ctx.l10n.txn_delete_category_title,
                 style: TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
@@ -1733,9 +1746,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
           ],
         ),
         content: Text(
-          'Are you sure you want to delete "${category.name}"?\n\n'
-          'Existing transactions with this category will remain intact, '
-          'but this category will be removed from your list.',
+          ctx.l10n.txn_delete_category_confirm(
+            localizedCategoryName(ctx, category.name),
+          ),
           style: TextStyle(
             fontSize: 13.5,
             height: 1.4,
@@ -1746,7 +1759,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
-              'Cancel',
+              ctx.l10n.common_cancel,
               style: TextStyle(
                 color: AppColors.textSecondaryOf(context),
                 fontWeight: FontWeight.w600,
@@ -1762,9 +1775,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text(
-              'Delete',
-              style: TextStyle(fontWeight: FontWeight.w700),
+            child: Text(
+              ctx.l10n.common_delete,
+              style: const TextStyle(fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -1790,11 +1803,19 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         }
       });
       if (mounted) {
-        AppSnackbar.showSuccess(context, 'Category "${category.name}" deleted');
+        AppSnackbar.showSuccess(
+          context,
+          context.l10n.txn_category_deleted(
+            localizedCategoryName(context, category.name),
+          ),
+        );
       }
     } catch (e) {
       if (mounted) {
-        AppSnackbar.showError(context, 'Failed to delete category: $e');
+        AppSnackbar.showError(
+          context,
+          context.l10n.txn_delete_category_error(e.toString()),
+        );
       }
     }
   }
@@ -1852,7 +1873,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         ),
         cursorColor: themeAccent,
         decoration: InputDecoration(
-          hintText: 'e.g., Lunch with friends, Groceries...',
+          hintText: context.l10n.txn_note_hint,
           hintStyle: TextStyle(
             fontSize: 13,
             color: AppColors.textLightOf(context),
@@ -1882,7 +1903,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionLabel('Date'),
+        _buildSectionLabel(context.l10n.txn_date_label),
         const SizedBox(height: 8),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -1893,11 +1914,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  _buildDateChip('Today', isToday, themeAccent, () {
+                  _buildDateChip(context.l10n.date_today, isToday, themeAccent, () {
                     HapticFeedback.selectionClick();
                     setState(() => _selectedDate = now);
                   }),
-                  _buildDateChip('Yesterday', isYesterday, themeAccent, () {
+                  _buildDateChip(context.l10n.date_yesterday, isYesterday, themeAccent, () {
                     HapticFeedback.selectionClick();
                     setState(() => _selectedDate = yesterday);
                   }),
@@ -1908,12 +1929,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
 
             return Row(
               children: [
-                _buildDateChip('Today', isToday, themeAccent, () {
+                _buildDateChip(context.l10n.date_today, isToday, themeAccent, () {
                   HapticFeedback.selectionClick();
                   setState(() => _selectedDate = now);
                 }),
                 const SizedBox(width: 8),
-                _buildDateChip('Yesterday', isYesterday, themeAccent, () {
+                _buildDateChip(context.l10n.date_yesterday, isYesterday, themeAccent, () {
                   HapticFeedback.selectionClick();
                   setState(() => _selectedDate = yesterday);
                 }),
@@ -2035,8 +2056,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
               ? const BuddyLoadingIndicator(size: 22)
               : Text(
                   _isEditing
-                      ? 'Update ${_typeIndex == 0 ? 'Expense' : 'Income'}'
-                      : 'Save ${_typeIndex == 0 ? 'Expense' : 'Income'}',
+                      ? (_typeIndex == 0
+                          ? context.l10n.txn_update_expense
+                          : context.l10n.txn_update_income)
+                      : (_typeIndex == 0
+                          ? context.l10n.txn_save_expense
+                          : context.l10n.txn_save_income),
                   style: const TextStyle(
                     fontWeight: FontWeight.w800,
                     fontSize: 15,
@@ -2051,16 +2076,16 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
   Future<void> _saveTransaction() async {
     final amountStr = _amountController.text.trim();
     if (amountStr.isEmpty) {
-      _showError('Please enter an amount');
+      _showError(context.l10n.txn_error_enter_amount);
       return;
     }
     final amount = double.tryParse(amountStr);
     if (amount == null || amount <= 0) {
-      _showError('Please enter a valid amount');
+      _showError(context.l10n.txn_error_valid_amount);
       return;
     }
     if (_selectedCategoryName == null) {
-      _showError('Please select a category');
+      _showError(context.l10n.txn_error_select_category);
       return;
     }
 
@@ -2098,7 +2123,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         });
         if (!mounted) return;
         final isOnline = NetworkHelper.isOnline.value;
-        _showSuccess(isOnline ? 'Transaction updated!' : 'Transaction updated locally! (Will sync when online)');
+        _showSuccess(
+          isOnline
+              ? context.l10n.txn_updated_online
+              : context.l10n.txn_updated_offline,
+        );
       } else {
         final txn = TransactionModel(
           amount: amount.abs(),
@@ -2111,7 +2140,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         await firestore.addTransaction(txn);
         if (!mounted) return;
         final isOnline = NetworkHelper.isOnline.value;
-        _showSuccess(isOnline ? 'Transaction saved!' : 'Transaction saved locally! (Will sync when online)');
+        _showSuccess(
+          isOnline
+              ? context.l10n.txn_saved_online
+              : context.l10n.txn_saved_offline,
+        );
       }
 
       await Future.delayed(const Duration(milliseconds: 400));
@@ -2121,11 +2154,11 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
       debugPrint('❌ Error saving transaction: $e');
       if (!mounted) return;
       setState(() => _isSaving = false);
-      _showError('Failed to save. Please try again.');
+      _showError(context.l10n.txn_save_failed);
     }
   }
 
-  Future<void> _showCreateCategory(BuildContext context) async {
+  Future<void> _showCreateCategory() async {
     final nameCtrl = TextEditingController();
     IconData? pickedIcon = Icons.restaurant_rounded;
     Color pickedColor = AppColors.curatedCategoryColors.first;
@@ -2196,7 +2229,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Create Category',
+                                    modalCtx.l10n.cat_create_title,
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w700,
@@ -2204,7 +2237,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                     ),
                                   ),
                                   Text(
-                                    'Add a custom ${_typeIndex == 0 ? "expense" : "income"} category',
+                                    _typeIndex == 0
+                                        ? modalCtx.l10n.cat_add_custom_expense
+                                        : modalCtx.l10n.cat_add_custom_income,
                                     style: TextStyle(
                                       fontSize: 12.5,
                                       color: AppColors.textSecondaryOf(modalCtx),
@@ -2272,7 +2307,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      nameCtrl.text.trim().isEmpty ? 'Category Preview' : nameCtrl.text.trim(),
+                                      nameCtrl.text.trim().isEmpty
+                                          ? modalCtx.l10n.cat_preview_default
+                                          : nameCtrl.text.trim(),
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w700,
@@ -2281,7 +2318,9 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      '${_typeIndex == 0 ? "Expense" : "Income"} • Custom Category',
+                                      _typeIndex == 0
+                                          ? modalCtx.l10n.cat_expense_custom_subtitle
+                                          : modalCtx.l10n.cat_income_custom_subtitle,
                                       style: TextStyle(
                                         fontSize: 12,
                                         color: AppColors.textSecondaryOf(modalCtx),
@@ -2297,7 +2336,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Text(
-                                  'PREVIEW',
+                                  modalCtx.l10n.cat_preview_badge,
                                   style: TextStyle(
                                     fontSize: 10,
                                     fontWeight: FontWeight.w800,
@@ -2313,7 +2352,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
 
                         // Category Name field
                         Text(
-                          'Category Name',
+                          modalCtx.l10n.cat_name_label,
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -2330,7 +2369,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                           ),
                           onChanged: (_) => setModalState(() {}),
                           decoration: InputDecoration(
-                            hintText: 'e.g., Starbucks, Books, Gym',
+                            hintText: modalCtx.l10n.cat_name_hint,
                             hintStyle: TextStyle(
                               color: AppColors.textLightOf(modalCtx),
                               fontWeight: FontWeight.w400,
@@ -2376,7 +2415,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
 
                         // Choose Color Section
                         Text(
-                          'Category Color',
+                          modalCtx.l10n.cat_color_label,
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -2436,7 +2475,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
 
                         // Pick Icon Section
                         Text(
-                          'Choose Icon',
+                          modalCtx.l10n.cat_choose_icon_label,
                           style: TextStyle(
                             fontSize: 13,
                             fontWeight: FontWeight.w600,
@@ -2524,14 +2563,14 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                               ),
                               elevation: canSave ? 3 : 0,
                             ),
-                            child: const Row(
+                            child: Row(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
-                                Icon(Icons.add_rounded, size: 20),
-                                SizedBox(width: 8),
+                                const Icon(Icons.add_rounded, size: 20),
+                                const SizedBox(width: 8),
                                 Text(
-                                  'Save Category',
-                                  style: TextStyle(
+                                  modalCtx.l10n.cat_save_button,
+                                  style: const TextStyle(
                                     fontWeight: FontWeight.w700,
                                     fontSize: 16,
                                   ),
@@ -2551,7 +2590,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
       },
     );
 
-    if (result != null && mounted) {
+    if (!mounted) return;
+    if (result != null) {
       setState(() {
         if (_typeIndex == 0) {
           _expenseCategories.add(result);
@@ -2563,7 +2603,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         _selectedCategoryName = result.name;
         _selectedCategoryIcon = result.icon;
       });
-      _showSuccess('Category "${result.name}" added');
+      _showSuccess(context.l10n.cat_added_success(result.name));
     }
   }
 
@@ -2623,11 +2663,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
   }
 
   String _formatDate(DateTime dt) {
-    final months = const [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
+    return DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(dt);
   }
 }
 

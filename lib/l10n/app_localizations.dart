@@ -1949,6 +1949,300 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Maybe Later'**
   String get home_prompt_btn_maybe_later;
+
+  /// Title when editing a transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Transaction'**
+  String get txn_edit_title;
+
+  /// Title when creating a new transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'New Transaction'**
+  String get txn_new_title;
+
+  /// Subtitle on add transaction header for expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an expense you made'**
+  String get txn_record_expense_subtitle;
+
+  /// Subtitle on add transaction header for income.
+  ///
+  /// In en, this message translates to:
+  /// **'Record income you received'**
+  String get txn_record_income_subtitle;
+
+  /// Label and badge for amount field.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get txn_amount_label;
+
+  /// Section label for Category selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get txn_category_label;
+
+  /// Section label for optional note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get txn_note_optional_label;
+
+  /// Section label for date selector.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get txn_date_label;
+
+  /// Hint text for transaction note input.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Lunch with friends, Groceries...'**
+  String get txn_note_hint;
+
+  /// Button to view all categories with total count.
+  ///
+  /// In en, this message translates to:
+  /// **'View All ({count})'**
+  String txn_view_all_categories(int count);
+
+  /// Chip to open all categories with total count.
+  ///
+  /// In en, this message translates to:
+  /// **'More ({count})'**
+  String txn_more_count(int count);
+
+  /// Badge showing category is currently selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected'**
+  String get txn_category_selected;
+
+  /// Chip title to browse additional categories.
+  ///
+  /// In en, this message translates to:
+  /// **'More Categories'**
+  String get txn_more_categories;
+
+  /// Subtitle showing number of additional category options.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more options'**
+  String txn_more_options_count(int count);
+
+  /// Subtitle when remaining count is 0.
+  ///
+  /// In en, this message translates to:
+  /// **'View all category options'**
+  String get txn_view_all_category_options;
+
+  /// Title in all categories sheet for expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Categories'**
+  String get txn_expense_categories_title;
+
+  /// Title in all categories sheet for income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Categories'**
+  String get txn_income_categories_title;
+
+  /// Subtitle showing available category count in sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} categories available'**
+  String txn_categories_available(int count);
+
+  /// Placeholder for category search input.
+  ///
+  /// In en, this message translates to:
+  /// **'Search categories...'**
+  String get txn_search_categories_hint;
+
+  /// Empty state when category search yields no results.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories found'**
+  String get txn_no_categories_found;
+
+  /// Title of delete category confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Category?'**
+  String get txn_delete_category_title;
+
+  /// Message in delete category confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete \"{name}\"?\n\nExisting transactions with this category will remain intact, but this category will be removed from your list.'**
+  String txn_delete_category_confirm(String name);
+
+  /// Snackbar confirming category deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Category \"{name}\" deleted'**
+  String txn_category_deleted(String name);
+
+  /// Snackbar error message when category deletion fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete category: {error}'**
+  String txn_delete_category_error(String error);
+
+  /// Button label to update existing expense transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Expense'**
+  String get txn_update_expense;
+
+  /// Button label to update existing income transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Income'**
+  String get txn_update_income;
+
+  /// Button label to save new expense transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Expense'**
+  String get txn_save_expense;
+
+  /// Button label to save new income transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Income'**
+  String get txn_save_income;
+
+  /// Validation error when amount field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter an amount'**
+  String get txn_error_enter_amount;
+
+  /// Validation error when amount is invalid or zero.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid amount'**
+  String get txn_error_valid_amount;
+
+  /// Validation error when no category is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a category'**
+  String get txn_error_select_category;
+
+  /// Success banner when transaction is updated online.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction updated!'**
+  String get txn_updated_online;
+
+  /// Success banner when transaction is updated while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction updated locally! (Will sync when online)'**
+  String get txn_updated_offline;
+
+  /// Success banner when transaction is saved online.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction saved!'**
+  String get txn_saved_online;
+
+  /// Success banner when transaction is saved while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction saved locally! (Will sync when online)'**
+  String get txn_saved_offline;
+
+  /// Error banner when transaction save fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save. Please try again.'**
+  String get txn_save_failed;
+
+  /// Title of create category modal.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Category'**
+  String get cat_create_title;
+
+  /// Subtitle in create category modal for expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a custom expense category'**
+  String get cat_add_custom_expense;
+
+  /// Subtitle in create category modal for income.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a custom income category'**
+  String get cat_add_custom_income;
+
+  /// Default preview placeholder for category name.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Preview'**
+  String get cat_preview_default;
+
+  /// Subtitle on live preview card for expense category.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense • Custom Category'**
+  String get cat_expense_custom_subtitle;
+
+  /// Subtitle on live preview card for income category.
+  ///
+  /// In en, this message translates to:
+  /// **'Income • Custom Category'**
+  String get cat_income_custom_subtitle;
+
+  /// Badge text on category live preview card.
+  ///
+  /// In en, this message translates to:
+  /// **'PREVIEW'**
+  String get cat_preview_badge;
+
+  /// Label for category name textfield.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Name'**
+  String get cat_name_label;
+
+  /// Hint text for category name input.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g., Starbucks, Books, Gym'**
+  String get cat_name_hint;
+
+  /// Section label for category color palette.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Color'**
+  String get cat_color_label;
+
+  /// Section label for category icon picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose Icon'**
+  String get cat_choose_icon_label;
+
+  /// Button to save newly created category.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Category'**
+  String get cat_save_button;
+
+  /// Snackbar message confirming new category addition.
+  ///
+  /// In en, this message translates to:
+  /// **'Category \"{name}\" added'**
+  String cat_added_success(String name);
 }
 
 class _AppLocalizationsDelegate

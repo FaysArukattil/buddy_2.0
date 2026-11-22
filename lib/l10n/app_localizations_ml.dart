@@ -1132,4 +1132,173 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get home_prompt_btn_maybe_later => 'പിന്നീടാകാം';
+
+  @override
+  String get txn_edit_title => 'ഇടപാട് എഡിറ്റ് ചെയ്യുക';
+
+  @override
+  String get txn_new_title => 'പുതിയ ഇടപാട്';
+
+  @override
+  String get txn_record_expense_subtitle =>
+      'നിങ്ങൾ നടത്തിയ ഒരു ചെലവ് രേഖപ്പെടുത്തുക';
+
+  @override
+  String get txn_record_income_subtitle =>
+      'നിങ്ങൾക്ക് ലഭിച്ച വരുമാനം രേഖപ്പെടുത്തുക';
+
+  @override
+  String get txn_amount_label => 'തുക';
+
+  @override
+  String get txn_category_label => 'വിഭാഗം';
+
+  @override
+  String get txn_note_optional_label => 'കുറിപ്പ് (ഓപ്ഷണൽ)';
+
+  @override
+  String get txn_date_label => 'തീയതി';
+
+  @override
+  String get txn_note_hint =>
+      'ഉദാ., സുഹൃത്തുക്കളുമൊത്തുള്ള ഉച്ചഭക്ഷണം, പലചരക്ക് സാധനങ്ങൾ...';
+
+  @override
+  String txn_view_all_categories(int count) {
+    return 'എല്ലാം കാണുക ($count)';
+  }
+
+  @override
+  String txn_more_count(int count) {
+    return 'കൂടുതൽ ($count)';
+  }
+
+  @override
+  String get txn_category_selected => 'തിരഞ്ഞെടുത്തു';
+
+  @override
+  String get txn_more_categories => 'കൂടുതൽ വിഭാഗങ്ങൾ';
+
+  @override
+  String txn_more_options_count(int count) {
+    return '+$count കൂടുതൽ ഓപ്ഷനുകൾ';
+  }
+
+  @override
+  String get txn_view_all_category_options => 'എല്ലാ വിഭാഗം ഓപ്ഷനുകളും കാണുക';
+
+  @override
+  String get txn_expense_categories_title => 'ചെലവ് വിഭാഗങ്ങൾ';
+
+  @override
+  String get txn_income_categories_title => 'വരുമാന വിഭാഗങ്ങൾ';
+
+  @override
+  String txn_categories_available(int count) {
+    return '$count വിഭാഗങ്ങൾ ലഭ്യമാണ്';
+  }
+
+  @override
+  String get txn_search_categories_hint => 'വിഭാഗങ്ങൾ തിരയുക...';
+
+  @override
+  String get txn_no_categories_found => 'വിഭാഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല';
+
+  @override
+  String get txn_delete_category_title => 'വിഭാഗം ഇല്ലാതാക്കണോ?';
+
+  @override
+  String txn_delete_category_confirm(String name) {
+    return '\"$name\" ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?\n\nഈ വിഭാഗത്തിലുള്ള നിലവിലെ ഇടപാടുകൾ അതേപടി തുടരും, എന്നാൽ ഈ വിഭാഗം നിങ്ങളുടെ ലിസ്റ്റിൽ നിന്ന് നീക്കംചെയ്യപ്പെടും.';
+  }
+
+  @override
+  String txn_category_deleted(String name) {
+    return 'വിഭാഗം \"$name\" ഇല്ലാതാക്കി';
+  }
+
+  @override
+  String txn_delete_category_error(String error) {
+    return 'വിഭാഗം ഇല്ലാതാക്കുന്നതിൽ പരാജയപ്പെട്ടു: $error';
+  }
+
+  @override
+  String get txn_update_expense => 'ചെലവ് പുതുക്കുക';
+
+  @override
+  String get txn_update_income => 'വരുമാനം പുതുക്കുക';
+
+  @override
+  String get txn_save_expense => 'ചെലവ് സംരക്ഷിക്കുക';
+
+  @override
+  String get txn_save_income => 'വരുമാനം സംരക്ഷിക്കുക';
+
+  @override
+  String get txn_error_enter_amount => 'ദയവായി ഒരു തുക നൽകുക';
+
+  @override
+  String get txn_error_valid_amount => 'ദയവായി സാധുവായ ഒരു തുക നൽകുക';
+
+  @override
+  String get txn_error_select_category => 'ദയവായി ഒരു വിഭാഗം തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get txn_updated_online => 'ഇടപാട് പുതുക്കി!';
+
+  @override
+  String get txn_updated_offline =>
+      'ഇടപാട് ഉപകരണത്തിൽ പുതുക്കി! (ഓൺലൈനാകുമ്പോൾ സമന്വയിപ്പിക്കും)';
+
+  @override
+  String get txn_saved_online => 'ഇടപാട് സംരക്ഷിച്ചു!';
+
+  @override
+  String get txn_saved_offline =>
+      'ഇടപാട് ഉപകരണത്തിൽ സംരക്ഷിച്ചു! (ഓൺലൈനാകുമ്പോൾ സമന്വയിപ്പിക്കും)';
+
+  @override
+  String get txn_save_failed =>
+      'സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String get cat_create_title => 'വിഭാഗം സൃഷ്ടിക്കുക';
+
+  @override
+  String get cat_add_custom_expense => 'ഒരു പ്രത്യേക ചെലവ് വിഭാഗം ചേർക്കുക';
+
+  @override
+  String get cat_add_custom_income => 'ഒരു പ്രത്യേക വരുമാന വിഭാഗം ചേർക്കുക';
+
+  @override
+  String get cat_preview_default => 'വിഭാഗം പ്രിവ്യൂ';
+
+  @override
+  String get cat_expense_custom_subtitle => 'ചെലവ് • പ്രത്യേക വിഭാഗം';
+
+  @override
+  String get cat_income_custom_subtitle => 'വരുമാനം • പ്രത്യേക വിഭാഗം';
+
+  @override
+  String get cat_preview_badge => 'പ്രിവ്യൂ';
+
+  @override
+  String get cat_name_label => 'വിഭാഗത്തിന്റെ പേര്';
+
+  @override
+  String get cat_name_hint => 'ഉദാ., സ്റ്റാർബക്സ്, പുസ്തകങ്ങൾ, ജിം';
+
+  @override
+  String get cat_color_label => 'വിഭാഗത്തിന്റെ നിറം';
+
+  @override
+  String get cat_choose_icon_label => 'ഐക്കൺ തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get cat_save_button => 'വിഭാഗം സംരക്ഷിക്കുക';
+
+  @override
+  String cat_added_success(String name) {
+    return 'വിഭാഗം \"$name\" ചേർത്തു';
+  }
 }

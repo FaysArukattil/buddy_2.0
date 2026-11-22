@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T22:04:00+05:30  
-**Status:** Phase 3 (Language Picker: Onboarding + Settings) COMPLETE ✅ — Awaiting user approval before Phase 4  
+**Last updated:** 2026-11-22T23:18:00+05:30  
+**Status:** Phase 4 Checkpoint 1 (CP1) COMPLETE ✅ — Awaiting user approval before Checkpoint 2 (CP2)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,14 +9,45 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 3 COMPLETE & LEGACY-KEY VERIFIED.**
-1. **Legacy-Key Verification (Commit `f918024` on `main`):**
-   - Verified exact keys written by legacy onboarding: `has_seen_onboarding` (set to `true` at `lib/features/onboarding/onboarding_screen.dart:385`).
-   - Confirmed `has_seen_onboarding` is among them. Strengthened gate to also check `is_logged_in` and `has_explicitly_selected_country`.
-   - Added test `Live v17.5.1 user prefs state (has_seen_onboarding, is_logged_in, country_code) skips Step 0` in `test/onboarding_country_flow_test.dart`.
-2. **Phase 4 Checkpoint 1 (CP1) in Progress:**
-   - CP1 Scope: auth (`login_screen.dart`, `signup_screen.dart`, `auth_shell.dart`), onboarding remaining steps, `home_screen.dart`, `add_transaction_screen.dart`.
-   - STOP after CP1 and await user approval before CP2.
+**PHASE 4 CHECKPOINT 1 (CP1) COMPLETE — STOPPED FOR USER APPROVAL.**
+All 4 screens/flows in Checkpoint 1 have been systematically migrated to ARB strings with 0 analyzer issues, full ARB key parity across `en`, `ar`, `hi`, `ml`, and 412/412 tests passing:
+1. `onboarding_screen.dart` (Commit `4d67466`)
+2. `login_screen.dart`, `signup_screen.dart`, `auth_shell.dart` (Commit `b454f33`)
+3. `home_screen.dart` (Commit `9b4097a`)
+4. `add_transaction_screen.dart` (Commit `feat(l10n): migrate add_transaction_screen.dart to ARB strings`)
+
+**Next Step upon Approval:** Proceed to Phase 4 Checkpoint 2 (CP2):
+- `transaction_detail_screen.dart`
+- `filtered_transactions_screen.dart`
+- `statistics_screen.dart`
+
+---
+
+## Phase 4 Checkpoint 1 (CP1) Migration Summary
+
+### 1. Screens Migrated:
+- **`onboarding_screen.dart`:**
+  - Migrated steps 1 to 4 to ARB keys (`onboarding_step1_...` through `onboarding_step4_...`, `onboarding_country_...`).
+  - Added RTL directional chevron flipping and responsive test suite.
+- **`login_screen.dart`, `signup_screen.dart`, `auth_shell.dart`:**
+  - Migrated all auth forms, validation feedback, social sign-in buttons, and terms/privacy links (`auth_...`).
+  - Preserved identical English literals character-for-character.
+- **`home_screen.dart`:**
+  - Migrated hero card, tabs (Balance, Income, Expense), date headers (`_getDateHeader` / `_formatTime` localized with user locale), empty state, category names via `localizedCategoryName(context, category)`, and auto-tracking prompt.
+  - Added `test/views/screens/home_screen_l10n_test.dart` verifying English, Arabic (RTL), Hindi, Malayalam.
+- **`add_transaction_screen.dart`:**
+  - Migrated hero header, type bar (`type_expense`, `type_income`), amount badge, category selector grid & chips, "More Categories", all-categories bottom sheet, create category modal, delete category confirmation dialog, note input hint, date selector (`date_today`, `date_yesterday`, custom date with localized `DateFormat.yMMMd`), bottom save bar (`txn_save_expense`, `txn_save_income`, `txn_update_expense`, `txn_update_income`), and all online/offline/validation snackbars.
+  - Mirrored chevron/arrow icons in RTL mode with `Transform.flip(flipX: Directionality.of(context) == TextDirection.rtl)`.
+  - Added `test/views/screens/add_transaction_screen_l10n_test.dart` verifying all 4 languages.
+
+### 2. Category Storage vs. Display Separation:
+- Canonical English names (`Food & Drinks`, `Shopping`, `Salary`, `expense`, `income`, etc.) remain unchanged in Firestore and models.
+- Display in the UI is strictly translated via `lib/utils/category_l10n.dart` (`localizedCategoryName` and `localizedTransactionType`).
+
+### 3. Test & Analyzer Status:
+- `flutter analyze`: **0 issues found** across the entire project.
+- `flutter test`: **412 / 412 tests passed**.
+- ARB Key Parity: Verified 100% identical keys and non-empty values across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb`.
 
 ---
 

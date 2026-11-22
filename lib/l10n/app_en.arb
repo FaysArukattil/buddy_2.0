@@ -1480,5 +1480,241 @@
   "home_prompt_btn_maybe_later": "Maybe Later",
   "@home_prompt_btn_maybe_later": {
     "description": "Secondary action button to dismiss auto-tracking prompt."
+  },
+  "txn_edit_title": "Edit Transaction",
+  "@txn_edit_title": {
+    "description": "Title when editing a transaction."
+  },
+  "txn_new_title": "New Transaction",
+  "@txn_new_title": {
+    "description": "Title when creating a new transaction."
+  },
+  "txn_record_expense_subtitle": "Record an expense you made",
+  "@txn_record_expense_subtitle": {
+    "description": "Subtitle on add transaction header for expense."
+  },
+  "txn_record_income_subtitle": "Record income you received",
+  "@txn_record_income_subtitle": {
+    "description": "Subtitle on add transaction header for income."
+  },
+  "txn_amount_label": "Amount",
+  "@txn_amount_label": {
+    "description": "Label and badge for amount field."
+  },
+  "txn_category_label": "Category",
+  "@txn_category_label": {
+    "description": "Section label for Category selector."
+  },
+  "txn_note_optional_label": "Note (optional)",
+  "@txn_note_optional_label": {
+    "description": "Section label for optional note field."
+  },
+  "txn_date_label": "Date",
+  "@txn_date_label": {
+    "description": "Section label for date selector."
+  },
+  "txn_note_hint": "e.g., Lunch with friends, Groceries...",
+  "@txn_note_hint": {
+    "description": "Hint text for transaction note input."
+  },
+  "txn_view_all_categories": "View All ({count})",
+  "@txn_view_all_categories": {
+    "description": "Button to view all categories with total count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txn_more_count": "More ({count})",
+  "@txn_more_count": {
+    "description": "Chip to open all categories with total count.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txn_category_selected": "Selected",
+  "@txn_category_selected": {
+    "description": "Badge showing category is currently selected."
+  },
+  "txn_more_categories": "More Categories",
+  "@txn_more_categories": {
+    "description": "Chip title to browse additional categories."
+  },
+  "txn_more_options_count": "+{count} more options",
+  "@txn_more_options_count": {
+    "description": "Subtitle showing number of additional category options.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txn_view_all_category_options": "View all category options",
+  "@txn_view_all_category_options": {
+    "description": "Subtitle when remaining count is 0."
+  },
+  "txn_expense_categories_title": "Expense Categories",
+  "@txn_expense_categories_title": {
+    "description": "Title in all categories sheet for expense."
+  },
+  "txn_income_categories_title": "Income Categories",
+  "@txn_income_categories_title": {
+    "description": "Title in all categories sheet for income."
+  },
+  "txn_categories_available": "{count} categories available",
+  "@txn_categories_available": {
+    "description": "Subtitle showing available category count in sheet.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "txn_search_categories_hint": "Search categories...",
+  "@txn_search_categories_hint": {
+    "description": "Placeholder for category search input."
+  },
+  "txn_no_categories_found": "No categories found",
+  "@txn_no_categories_found": {
+    "description": "Empty state when category search yields no results."
+  },
+  "txn_delete_category_title": "Delete Category?",
+  "@txn_delete_category_title": {
+    "description": "Title of delete category confirmation dialog."
+  },
+  "txn_delete_category_confirm": "Are you sure you want to delete \"{name}\"?\n\nExisting transactions with this category will remain intact, but this category will be removed from your list.",
+  "@txn_delete_category_confirm": {
+    "description": "Message in delete category confirmation dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "txn_category_deleted": "Category \"{name}\" deleted",
+  "@txn_category_deleted": {
+    "description": "Snackbar confirming category deletion.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "txn_delete_category_error": "Failed to delete category: {error}",
+  "@txn_delete_category_error": {
+    "description": "Snackbar error message when category deletion fails.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "txn_update_expense": "Update Expense",
+  "@txn_update_expense": {
+    "description": "Button label to update existing expense transaction."
+  },
+  "txn_update_income": "Update Income",
+  "@txn_update_income": {
+    "description": "Button label to update existing income transaction."
+  },
+  "txn_save_expense": "Save Expense",
+  "@txn_save_expense": {
+    "description": "Button label to save new expense transaction."
+  },
+  "txn_save_income": "Save Income",
+  "@txn_save_income": {
+    "description": "Button label to save new income transaction."
+  },
+  "txn_error_enter_amount": "Please enter an amount",
+  "@txn_error_enter_amount": {
+    "description": "Validation error when amount field is empty."
+  },
+  "txn_error_valid_amount": "Please enter a valid amount",
+  "@txn_error_valid_amount": {
+    "description": "Validation error when amount is invalid or zero."
+  },
+  "txn_error_select_category": "Please select a category",
+  "@txn_error_select_category": {
+    "description": "Validation error when no category is selected."
+  },
+  "txn_updated_online": "Transaction updated!",
+  "@txn_updated_online": {
+    "description": "Success banner when transaction is updated online."
+  },
+  "txn_updated_offline": "Transaction updated locally! (Will sync when online)",
+  "@txn_updated_offline": {
+    "description": "Success banner when transaction is updated while offline."
+  },
+  "txn_saved_online": "Transaction saved!",
+  "@txn_saved_online": {
+    "description": "Success banner when transaction is saved online."
+  },
+  "txn_saved_offline": "Transaction saved locally! (Will sync when online)",
+  "@txn_saved_offline": {
+    "description": "Success banner when transaction is saved while offline."
+  },
+  "txn_save_failed": "Failed to save. Please try again.",
+  "@txn_save_failed": {
+    "description": "Error banner when transaction save fails."
+  },
+  "cat_create_title": "Create Category",
+  "@cat_create_title": {
+    "description": "Title of create category modal."
+  },
+  "cat_add_custom_expense": "Add a custom expense category",
+  "@cat_add_custom_expense": {
+    "description": "Subtitle in create category modal for expense."
+  },
+  "cat_add_custom_income": "Add a custom income category",
+  "@cat_add_custom_income": {
+    "description": "Subtitle in create category modal for income."
+  },
+  "cat_preview_default": "Category Preview",
+  "@cat_preview_default": {
+    "description": "Default preview placeholder for category name."
+  },
+  "cat_expense_custom_subtitle": "Expense • Custom Category",
+  "@cat_expense_custom_subtitle": {
+    "description": "Subtitle on live preview card for expense category."
+  },
+  "cat_income_custom_subtitle": "Income • Custom Category",
+  "@cat_income_custom_subtitle": {
+    "description": "Subtitle on live preview card for income category."
+  },
+  "cat_preview_badge": "PREVIEW",
+  "@cat_preview_badge": {
+    "description": "Badge text on category live preview card."
+  },
+  "cat_name_label": "Category Name",
+  "@cat_name_label": {
+    "description": "Label for category name textfield."
+  },
+  "cat_name_hint": "e.g., Starbucks, Books, Gym",
+  "@cat_name_hint": {
+    "description": "Hint text for category name input."
+  },
+  "cat_color_label": "Category Color",
+  "@cat_color_label": {
+    "description": "Section label for category color palette."
+  },
+  "cat_choose_icon_label": "Choose Icon",
+  "@cat_choose_icon_label": {
+    "description": "Section label for category icon picker."
+  },
+  "cat_save_button": "Save Category",
+  "@cat_save_button": {
+    "description": "Button to save newly created category."
+  },
+  "cat_added_success": "Category \"{name}\" added",
+  "@cat_added_success": {
+    "description": "Snackbar message confirming new category addition.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

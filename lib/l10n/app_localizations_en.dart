@@ -1111,4 +1111,169 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get home_prompt_btn_maybe_later => 'Maybe Later';
+
+  @override
+  String get txn_edit_title => 'Edit Transaction';
+
+  @override
+  String get txn_new_title => 'New Transaction';
+
+  @override
+  String get txn_record_expense_subtitle => 'Record an expense you made';
+
+  @override
+  String get txn_record_income_subtitle => 'Record income you received';
+
+  @override
+  String get txn_amount_label => 'Amount';
+
+  @override
+  String get txn_category_label => 'Category';
+
+  @override
+  String get txn_note_optional_label => 'Note (optional)';
+
+  @override
+  String get txn_date_label => 'Date';
+
+  @override
+  String get txn_note_hint => 'e.g., Lunch with friends, Groceries...';
+
+  @override
+  String txn_view_all_categories(int count) {
+    return 'View All ($count)';
+  }
+
+  @override
+  String txn_more_count(int count) {
+    return 'More ($count)';
+  }
+
+  @override
+  String get txn_category_selected => 'Selected';
+
+  @override
+  String get txn_more_categories => 'More Categories';
+
+  @override
+  String txn_more_options_count(int count) {
+    return '+$count more options';
+  }
+
+  @override
+  String get txn_view_all_category_options => 'View all category options';
+
+  @override
+  String get txn_expense_categories_title => 'Expense Categories';
+
+  @override
+  String get txn_income_categories_title => 'Income Categories';
+
+  @override
+  String txn_categories_available(int count) {
+    return '$count categories available';
+  }
+
+  @override
+  String get txn_search_categories_hint => 'Search categories...';
+
+  @override
+  String get txn_no_categories_found => 'No categories found';
+
+  @override
+  String get txn_delete_category_title => 'Delete Category?';
+
+  @override
+  String txn_delete_category_confirm(String name) {
+    return 'Are you sure you want to delete \"$name\"?\n\nExisting transactions with this category will remain intact, but this category will be removed from your list.';
+  }
+
+  @override
+  String txn_category_deleted(String name) {
+    return 'Category \"$name\" deleted';
+  }
+
+  @override
+  String txn_delete_category_error(String error) {
+    return 'Failed to delete category: $error';
+  }
+
+  @override
+  String get txn_update_expense => 'Update Expense';
+
+  @override
+  String get txn_update_income => 'Update Income';
+
+  @override
+  String get txn_save_expense => 'Save Expense';
+
+  @override
+  String get txn_save_income => 'Save Income';
+
+  @override
+  String get txn_error_enter_amount => 'Please enter an amount';
+
+  @override
+  String get txn_error_valid_amount => 'Please enter a valid amount';
+
+  @override
+  String get txn_error_select_category => 'Please select a category';
+
+  @override
+  String get txn_updated_online => 'Transaction updated!';
+
+  @override
+  String get txn_updated_offline =>
+      'Transaction updated locally! (Will sync when online)';
+
+  @override
+  String get txn_saved_online => 'Transaction saved!';
+
+  @override
+  String get txn_saved_offline =>
+      'Transaction saved locally! (Will sync when online)';
+
+  @override
+  String get txn_save_failed => 'Failed to save. Please try again.';
+
+  @override
+  String get cat_create_title => 'Create Category';
+
+  @override
+  String get cat_add_custom_expense => 'Add a custom expense category';
+
+  @override
+  String get cat_add_custom_income => 'Add a custom income category';
+
+  @override
+  String get cat_preview_default => 'Category Preview';
+
+  @override
+  String get cat_expense_custom_subtitle => 'Expense • Custom Category';
+
+  @override
+  String get cat_income_custom_subtitle => 'Income • Custom Category';
+
+  @override
+  String get cat_preview_badge => 'PREVIEW';
+
+  @override
+  String get cat_name_label => 'Category Name';
+
+  @override
+  String get cat_name_hint => 'e.g., Starbucks, Books, Gym';
+
+  @override
+  String get cat_color_label => 'Category Color';
+
+  @override
+  String get cat_choose_icon_label => 'Choose Icon';
+
+  @override
+  String get cat_save_button => 'Save Category';
+
+  @override
+  String cat_added_success(String name) {
+    return 'Category \"$name\" added';
+  }
 }
