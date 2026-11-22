@@ -51,6 +51,16 @@ class CurrencyService {
   static bool get hasExplicitlySelectedCountry => _hasExplicitlySelectedCountry;
   static bool get isInitialized => _initialized;
 
+  @visibleForTesting
+  static void resetForTesting() {
+    _countryCode = defaultCountryCode;
+    _currencyCode = defaultCurrencyCode;
+    _localeCode = defaultLocaleCode;
+    _currencySymbol = defaultCurrencySymbol;
+    _hasExplicitlySelectedCountry = false;
+    _initialized = false;
+  }
+
   /// Whether the current currency uses the Indian numbering system (Lakh/Crore).
   static bool get usesIndianNumbering => _currencyCode == 'INR';
 

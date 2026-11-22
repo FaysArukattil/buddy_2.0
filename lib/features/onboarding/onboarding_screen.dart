@@ -154,7 +154,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     // Existing users who have already seen onboarding must never see the language step
     final hasSeenOnboarding = widget.isExistingUser ??
         (PreferenceService.hasSeenOnboarding ||
-            LocaleService.hasExplicitlySelectedLanguage);
+            LocaleService.hasExplicitlySelectedLanguage ||
+            CurrencyService.hasExplicitlySelectedCountry);
     if (widget.initialPage == 0 && hasSeenOnboarding) {
       _page = 1;
     } else {
@@ -190,7 +191,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       final hasSeen = prefs.getBool('has_seen_onboarding') ?? false;
       final hasLang =
           prefs.getBool('has_explicitly_selected_language') ?? false;
-      if ((hasSeen || hasLang) && mounted && _page == 0) {
+      final isLoggedIn = prefs.getBool('is_logged_in') ?? false;
+      final hasCountry =
+          prefs.getBool('has_explicitly_selected_country') ?? false;
+      if ((hasSeen || hasLang || isLoggedIn || hasCountry) &&
+          mounted &&
+          _page == 0) {
         setState(() {
           _page = 1;
         });

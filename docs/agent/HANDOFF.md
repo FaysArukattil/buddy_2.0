@@ -9,17 +9,56 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 3 COMPLETE.**
-All requirements of Phase 3 and the pre-Phase 3 lifecycle fix have been implemented and verified:
-1. Fixed `main.dart` lifecycle resume: `FirestoreService.resetBatchImportState()` only resets when `!CommitService.isImportInProgress` (added test in `test/csv/commit_service_test.dart`).
-2. Reusable `LanguagePickerSheet` (`lib/views/widgets/language_picker_sheet.dart`) created using `supportedLanguages` registry with native name large, English name small, selected checkmark, and RTL safety.
-3. Onboarding updated: Step 0 is now Language Selection with English pre-selected, instant live language switching via `LocaleService.setLocale()`. Total `_pageCount = 5`. Respects all architectural guarantees from `ONBOARDING_COUNTRY_SELECTION_ARCHITECTURE.md` (no `FittedBox` on interactive steps, disabled horizontal drag on steps 0 and 1).
-4. Existing user gating: Existing users (`has_seen_onboarding == true` or `has_explicitly_selected_language == true`) are strictly gated and bypass Step 0 directly to Step 1, remaining on English default.
-5. Settings → Language row in `setting_modal.dart` under "Currency & region" section updates language immediately app-wide.
-6. Persistence: Survives restart (`SharedPreferences`), syncs to Firestore `users/{uid}.languageCode` and `users/{uid}.hasExplicitlySelectedLanguage`, restores on login/reinstall.
-7. Verification: `flutter analyze` has 0 issues; `flutter test` passes all 399/399 tests.
+**PHASE 3 COMPLETE & LEGACY-KEY VERIFIED.**
+1. **Legacy-Key Verification (Commit `f918024` on `main`):**
+   - Verified exact keys written by legacy onboarding: `has_seen_onboarding` (set to `true` at `lib/features/onboarding/onboarding_screen.dart:385`).
+   - Confirmed `has_seen_onboarding` is among them. Strengthened gate to also check `is_logged_in` and `has_explicitly_selected_country`.
+   - Added test `Live v17.5.1 user prefs state (has_seen_onboarding, is_logged_in, country_code) skips Step 0` in `test/onboarding_country_flow_test.dart`.
+2. **Phase 4 Checkpoint 1 (CP1) in Progress:**
+   - CP1 Scope: auth (`login_screen.dart`, `signup_screen.dart`, `auth_shell.dart`), onboarding remaining steps, `home_screen.dart`, `add_transaction_screen.dart`.
+   - STOP after CP1 and await user approval before CP2.
 
-**STOP AND AWAIT USER APPROVAL BEFORE STARTING PHASE 4.**
+---
+
+## Legacy-Key Verification Evidence (Live v17.5.1 on `main` / `f918024`)
+
+A codebase inspection of commit `f918024` on `main` (the current live Play Store release) confirmed the exact `SharedPreferences` write behavior:
+
+```dart
+// f918024:lib/features/onboarding/onboarding_screen.dart:383-386
+try {
+  final prefs = await SharedPreferences.getInstance();
+  await prefs.setBool('has_seen_onboarding', true);
+} catch (_) {}
+```
+
+### Complete list of keys written by the legacy flow:
+1. **Onboarding completion (`OnboardingScreen._finish`):**
+   - `'has_seen_onboarding'` (bool: `true`)
+2. **Splash navigation check (`SplashScreen.initState`):**
+   - Reads `prefs.getBool('has_seen_onboarding') ?? false`. If `true`, routes immediately to `AuthWrapper()` (completely skipping `OnboardingScreen`).
+3. **Subsequent Auth / Login writes (`AuthService`):**
+   - `'is_logged_in'` (bool: `true`)
+   - `'isGuest'` (bool)
+   - `'userId'` (String: UID)
+   - `'name'` (String)
+   - `'email'` (String)
+4. **Currency / Region writes (`CurrencyService`):**
+   - `'country_code'` (String)
+   - `'currency_code'` (String)
+   - `'locale_code'` (String)
+   - `'currency_symbol'` (String)
+   - `'has_explicitly_selected_country'` (bool)
+
+### Gate Implementation:
+In [`lib/features/onboarding/onboarding_screen.dart`](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/lib/features/onboarding/onboarding_screen.dart):
+- `hasSeenOnboarding` synchronously checks: `widget.isExistingUser ?? (PreferenceService.hasSeenOnboarding || LocaleService.hasExplicitlySelectedLanguage || CurrencyService.hasExplicitlySelectedCountry)`.
+- `_checkExistingUserGating()` asynchronously checks `SharedPreferences`: `has_seen_onboarding || has_explicitly_selected_language || is_logged_in || has_explicitly_selected_country`.
+- If any are `true`, `_page = 1`, completely skipping Step 0 (Language Selection).
+
+### Verification Test:
+In [`test/onboarding_country_flow_test.dart`](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/onboarding_country_flow_test.dart):
+`Live v17.5.1 user prefs state (has_seen_onboarding, is_logged_in, country_code) skips Step 0` constructs the exact mock preferences of an installed v17.5.1 user, pumps `OnboardingScreen`, and asserts that `"Choose language"` is `findsNothing` and that the app stays in English (`en`). Test passed in 00:01!
 
 ---
 

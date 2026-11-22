@@ -34,12 +34,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     PreferenceService.setHasSeenOnboarding(false);
     LocaleService.resetForTesting();
-    await CurrencyService.setCountry(
-      countryCode: CurrencyService.defaultCountryCode,
-      currencyCode: CurrencyService.defaultCurrencyCode,
-      currencySymbol: CurrencyService.defaultCurrencySymbol,
-      localeCode: CurrencyService.defaultLocaleCode,
-    );
+    CurrencyService.resetForTesting();
   });
 
   group('Onboarding Flow — Step 0: Language Selection Tests (Phase 3)', () {
@@ -146,6 +141,41 @@ void main() {
       // Language step (Step 0) is bypassed
       expect(find.text('Choose language'), findsNothing);
       expect(find.textContaining('Where are you based?'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Live v17.5.1 user prefs state (has_seen_onboarding, is_logged_in, country_code) skips Step 0',
+        (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({
+        'has_seen_onboarding': true,
+        'is_logged_in': true,
+        'isGuest': false,
+        'userId': 'legacy_user_123',
+        'name': 'Existing User',
+        'email': 'existing@buddy.app',
+        'country_code': 'IN',
+        'currency_code': 'INR',
+        'locale_code': 'en_IN',
+        'currency_symbol': '₹',
+        'has_explicitly_selected_country': true,
+        'include_debts_in_balance': true,
+        'home_balance_view_mode': 0,
+        'auto_detect_transactions': true,
+      });
+      // Initialize core services as a real 17.5.1 app launch does
+      await PreferenceService.init();
+      await CurrencyService.initialize();
+      await LocaleService.initialize();
+
+      await tester.pumpWidget(_buildTestApp());
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Step 0 (Language selection) is strictly skipped
+      expect(find.text('Choose language'), findsNothing);
+      expect(find.textContaining('Where are you based?'), findsOneWidget);
+
+      // Language remains English default
+      expect(LocaleService.currentCode, 'en');
     });
   });
 
