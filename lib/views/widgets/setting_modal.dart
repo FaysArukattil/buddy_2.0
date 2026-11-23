@@ -32,6 +32,7 @@ import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/l10n/supported_languages.dart';
+import 'package:buddy/l10n/app_localizations.dart';
 import 'package:buddy/views/widgets/language_picker_sheet.dart';
 
 class SettingsModal extends StatefulWidget {
@@ -51,7 +52,7 @@ class _SettingsModalState extends State<SettingsModal> {
   bool _isAccountActionLoading = false;
   // Non-India auto-detection status (loaded asynchronously)
   bool _globalParsingEnabled = false;
-  String _accountActionMessage = 'Please wait...';
+  String? _accountActionMessage;
   String _appVersion = 'v1.0.0';
   final AuthService _authService = AuthService();
 
@@ -749,9 +750,11 @@ class _SettingsModalState extends State<SettingsModal> {
   // ── Logout ──
 
   Future<void> _handleLogout() async {
+    final l10n = AppLocalizations.of(context);
     final confirmed = await _showConfirmDialog(
-      title: 'Log Out?',
-      message: 'You will need to sign in again to access your data.',
+      title: l10n.settings_logout_dialog_title,
+      message: l10n.settings_logout_dialog_msg,
+      confirmLabel: l10n.settings_btn_logout,
       icon: Icons.logout_rounded,
     );
 
@@ -759,7 +762,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
     setState(() {
       _isAccountActionLoading = true;
-      _accountActionMessage = 'Logging out...';
+      _accountActionMessage = l10n.settings_action_msg_logging_out;
     });
 
     try {
@@ -782,12 +785,11 @@ class _SettingsModalState extends State<SettingsModal> {
   // ── Delete Account (2-step) ──
 
   Future<void> _handleDeleteAccount() async {
+    final l10n = AppLocalizations.of(context);
     // Step 1: First confirmation
     final firstConfirm = await _showConfirmDialog(
-      title: 'Delete Account?',
-      message:
-          'This will permanently delete your account and ALL your data '
-          '(transactions, categories, debts, settings). This action CANNOT be undone.',
+      title: l10n.settings_delete_account_dialog_title,
+      message: l10n.settings_delete_account_dialog_msg,
       isDangerous: true,
       icon: Icons.person_remove_rounded,
     );
@@ -801,7 +803,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
     setState(() {
       _isAccountActionLoading = true;
-      _accountActionMessage = 'Deleting account...';
+      _accountActionMessage = l10n.settings_action_msg_deleting;
     });
 
     try {
@@ -812,8 +814,8 @@ class _SettingsModalState extends State<SettingsModal> {
       // Navigate to login and clear all routes
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => const LoginScreen(
-            infoMessage: 'Account deleted successfully',
+          builder: (_) => LoginScreen(
+            infoMessage: l10n.settings_snack_account_deleted,
           ),
         ),
         (route) => false,
@@ -832,6 +834,7 @@ class _SettingsModalState extends State<SettingsModal> {
   }
 
   Future<void> _handleReauthAndDelete() async {
+    final l10n = AppLocalizations.of(context);
     final user = FirebaseAuth.instance.currentUser;
     if (user == null) return;
 
@@ -839,16 +842,15 @@ class _SettingsModalState extends State<SettingsModal> {
 
     if (providers.contains('google.com')) {
       final proceed = await _showConfirmDialog(
-        title: 'Verification Required',
-        message:
-            'Google requires identity verification to delete your account. Would you like to verify with Google now?',
-        confirmLabel: 'Verify & Delete',
+        title: l10n.settings_reauth_dialog_title,
+        message: l10n.settings_reauth_dialog_msg,
+        confirmLabel: l10n.settings_btn_verify_delete,
         isDangerous: true,
         icon: Icons.security_rounded,
       );
       if (!proceed) {
         if (mounted) {
-          AppSnackbar.showWarning(context, 'Account deletion cancelled.');
+          AppSnackbar.showWarning(context, l10n.settings_snack_deletion_cancelled);
         }
         return;
       }
@@ -856,7 +858,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
       setState(() {
         _isAccountActionLoading = true;
-        _accountActionMessage = 'Verifying identity...';
+        _accountActionMessage = l10n.settings_action_msg_verifying_identity;
       });
 
       bool success = false;
@@ -874,7 +876,7 @@ class _SettingsModalState extends State<SettingsModal> {
         setState(() => _isAccountActionLoading = false);
         AppSnackbar.showWarning(
           context,
-          'Google verification cancelled. Account was not deleted.',
+          l10n.settings_snack_google_cancelled,
         );
         return;
       }
@@ -882,15 +884,15 @@ class _SettingsModalState extends State<SettingsModal> {
       if (mounted) {
         setState(() {
           _isAccountActionLoading = true;
-          _accountActionMessage = 'Deleting account...';
+          _accountActionMessage = l10n.settings_action_msg_deleting;
         });
         try {
           await _authService.deleteAccount(skipReauth: true);
           if (!mounted) return;
           Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
-              builder: (_) => const LoginScreen(
-                infoMessage: 'Account deleted successfully',
+              builder: (_) => LoginScreen(
+                infoMessage: l10n.settings_snack_account_deleted,
               ),
             ),
             (route) => false,
@@ -906,7 +908,7 @@ class _SettingsModalState extends State<SettingsModal> {
       final password = await _showPasswordDialog();
       if (password == null) {
         if (mounted) {
-          AppSnackbar.showWarning(context, 'Account deletion cancelled.');
+          AppSnackbar.showWarning(context, l10n.settings_snack_deletion_cancelled);
         }
         return;
       }
@@ -914,7 +916,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
       setState(() {
         _isAccountActionLoading = true;
-        _accountActionMessage = 'Verifying password...';
+        _accountActionMessage = l10n.settings_action_msg_verifying_password;
       });
 
       bool success = false;
@@ -935,7 +937,7 @@ class _SettingsModalState extends State<SettingsModal> {
           setState(() => _isAccountActionLoading = false);
           AppSnackbar.showError(
             context,
-            'Incorrect password. Account not deleted.',
+            l10n.settings_snack_incorrect_password,
           );
         }
         return;
@@ -944,15 +946,15 @@ class _SettingsModalState extends State<SettingsModal> {
       if (mounted) {
         setState(() {
           _isAccountActionLoading = true;
-          _accountActionMessage = 'Deleting account...';
+          _accountActionMessage = l10n.settings_action_msg_deleting;
         });
         try {
           await _authService.deleteAccount(skipReauth: true);
           if (!mounted) return;
           Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
-              builder: (_) => const LoginScreen(
-                infoMessage: 'Account deleted successfully',
+              builder: (_) => LoginScreen(
+                infoMessage: l10n.settings_snack_account_deleted,
               ),
             ),
             (route) => false,
@@ -970,8 +972,8 @@ class _SettingsModalState extends State<SettingsModal> {
         if (!mounted) return;
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(
-            builder: (_) => const LoginScreen(
-              infoMessage: 'Account deleted successfully',
+            builder: (_) => LoginScreen(
+              infoMessage: l10n.settings_snack_account_deleted,
             ),
           ),
           (route) => false,
@@ -998,7 +1000,11 @@ class _SettingsModalState extends State<SettingsModal> {
       builder: (context) => _ConfirmDialog(
         title: title,
         message: message,
-        confirmLabel: confirmLabel ?? (isDangerous ? 'Delete' : 'Confirm'),
+        confirmLabel:
+            confirmLabel ??
+            (isDangerous
+                ? AppLocalizations.of(context).settings_btn_delete
+                : AppLocalizations.of(context).settings_btn_confirm),
         isDangerous: isDangerous,
         icon:
             icon ??
@@ -1232,13 +1238,14 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Help & support ──
-                      _sectionLabel('Help & support'),
+                      _sectionLabel(context.l10n.settings_section_help_support),
                       _card(
                         children: [
                           _tile(
                             icon: Icons.star_rate_rounded,
-                            title: 'Rate on Google Play',
-                            subtitle: 'Share a review & rating on Play Store',
+                            title: context.l10n.settings_rate_play_title,
+                            subtitle:
+                                context.l10n.settings_rate_play_subtitle,
                             color: const Color(0xFFFFB300),
                             tintOnly: true,
                             onTap: () => FeedbackService.openPlayStore(context),
@@ -1246,23 +1253,26 @@ class _SettingsModalState extends State<SettingsModal> {
                           _divider(),
                           _tile(
                             icon: Icons.bug_report_outlined,
-                            title: 'Report a bug',
-                            subtitle: 'Email diagnostics directly to developer',
+                            title: context.l10n.settings_report_bug_title,
+                            subtitle:
+                                context.l10n.settings_report_bug_subtitle,
                             onTap: () => FeedbackService.reportBug(context),
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.lightbulb_outline_rounded,
-                            title: 'Request a feature',
-                            subtitle: 'Share your ideas to improve Buddy',
+                            title: context.l10n.settings_request_feature_title,
+                            subtitle:
+                                context.l10n.settings_request_feature_subtitle,
                             onTap: () =>
                                 FeedbackService.requestFeature(context),
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.local_cafe_outlined,
-                            title: 'Buy the developer a chai ☕',
-                            subtitle: 'Support Buddy\'s development',
+                            title: context.l10n.settings_buy_chai_title,
+                            subtitle:
+                                context.l10n.settings_buy_chai_subtitle,
                             color: const Color(0xFFFF9800),
                             tintOnly: true,
                             onTap: () => SupportService.openBuyMeChai(context),
@@ -1270,16 +1280,18 @@ class _SettingsModalState extends State<SettingsModal> {
                           _divider(),
                           _tile(
                             icon: Icons.privacy_tip_outlined,
-                            title: 'Privacy policy',
-                            subtitle: 'How Buddy protects your data & notifications',
+                            title: context.l10n.settings_privacy_policy_title,
+                            subtitle:
+                                context.l10n.settings_privacy_policy_subtitle,
                             trailingIcon: Icons.open_in_new_rounded,
                             onTap: () => LegalService.openPrivacyPolicy(context),
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.description_outlined,
-                            title: 'Terms of service',
-                            subtitle: 'Application terms and conditions',
+                            title: context.l10n.settings_terms_title,
+                            subtitle:
+                                context.l10n.settings_terms_subtitle,
                             trailingIcon: Icons.open_in_new_rounded,
                             onTap: () => LegalService.openTerms(context),
                           ),
@@ -1288,14 +1300,15 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Account ──
-                      _sectionLabel('Account'),
+                      _sectionLabel(context.l10n.settings_section_account),
                       _card(
                         children: [
                           if (FirebaseAuth.instance.currentUser?.isAnonymous == true) ...[
                             _tile(
                               icon: Icons.cloud_done_rounded,
-                              title: 'Sign In / Save Account',
-                              subtitle: 'Preserve all your guest data permanently',
+                              title: context.l10n.settings_save_account_title,
+                              subtitle:
+                                  context.l10n.settings_save_account_subtitle,
                               color: AppColors.primary,
                               onTap: () {
                                 Navigator.pop(context);
@@ -1306,8 +1319,9 @@ class _SettingsModalState extends State<SettingsModal> {
                           ],
                           _tile(
                             icon: Icons.logout_rounded,
-                            title: 'Sign out',
-                            subtitle: 'Safely sign out of your account',
+                            title: context.l10n.settings_sign_out_title,
+                            subtitle:
+                                context.l10n.settings_sign_out_subtitle,
                             onTap: _isAccountActionLoading
                                 ? null
                                 : _handleLogout,
@@ -1315,8 +1329,9 @@ class _SettingsModalState extends State<SettingsModal> {
                           _divider(),
                           _tile(
                             icon: Icons.person_remove_outlined,
-                            title: 'Delete account',
-                            subtitle: 'Permanently remove account & cloud data',
+                            title: context.l10n.settings_delete_account_title,
+                            subtitle:
+                                context.l10n.settings_delete_account_subtitle,
                             color: AppColors.expense,
                             onTap: _isAccountActionLoading
                                 ? null
@@ -1331,7 +1346,7 @@ class _SettingsModalState extends State<SettingsModal> {
                         child: Column(
                           children: [
                             Text(
-                              'Buddy $_appVersion',
+                              context.l10n.settings_footer_version(_appVersion),
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w700,
@@ -1343,7 +1358,7 @@ class _SettingsModalState extends State<SettingsModal> {
                             ),
                             const SizedBox(height: 3),
                             Text(
-                              'Crafted for effortless personal finance',
+                              context.l10n.settings_footer_tagline,
                               style: TextStyle(
                                 fontSize: 11,
                                 color: AppColors.textSecondaryOf(
@@ -1391,7 +1406,8 @@ class _SettingsModalState extends State<SettingsModal> {
                           const BuddyLoadingIndicator(size: 72),
                           const SizedBox(height: 16),
                           Text(
-                            _accountActionMessage,
+                            _accountActionMessage ??
+                                context.l10n.settings_action_msg_wait,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 17,
@@ -1402,7 +1418,7 @@ class _SettingsModalState extends State<SettingsModal> {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'Please wait a moment...',
+                            context.l10n.settings_action_msg_wait_moment,
                             textAlign: TextAlign.center,
                             style: TextStyle(
                               fontSize: 13,
@@ -2290,7 +2306,7 @@ class _ConfirmDialog extends StatelessWidget {
         children: [
           Expanded(
             child: _DialogButton(
-              label: 'Cancel',
+              label: AppLocalizations.of(context).settings_btn_cancel,
               onTap: () => Navigator.pop(context, false),
             ),
           ),
@@ -2336,12 +2352,13 @@ class _TypeToConfirmDialogState extends State<_TypeToConfirmDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     const danger = _SettingsModalState._danger;
 
     return _DialogShell(
       icon: Icons.warning_amber_rounded,
       accent: danger,
-      title: 'Final Confirmation',
+      title: l10n.settings_type_delete_title,
       body: [
         RichText(
           textAlign: TextAlign.center,
@@ -2351,18 +2368,18 @@ class _TypeToConfirmDialogState extends State<_TypeToConfirmDialog> {
               fontSize: 13.5,
               height: 1.45,
             ),
-            children: const [
-              TextSpan(text: 'Type '),
+            children: [
+              TextSpan(text: l10n.settings_type_delete_prefix),
               TextSpan(
-                text: 'DELETE',
-                style: TextStyle(
+                text: l10n.settings_type_delete_keyword,
+                style: const TextStyle(
                   color: danger,
                   fontWeight: FontWeight.w800,
                   letterSpacing: 1.2,
                 ),
               ),
               TextSpan(
-                text: ' to permanently remove your account and all data.',
+                text: l10n.settings_type_delete_suffix,
               ),
             ],
           ),
@@ -2381,7 +2398,7 @@ class _TypeToConfirmDialogState extends State<_TypeToConfirmDialog> {
           ),
           decoration: _dialogFieldDecoration(
             context,
-            hint: 'DELETE',
+            hint: l10n.settings_type_delete_hint,
             letterSpacing: 3,
             focusColor: danger,
           ),
@@ -2391,14 +2408,14 @@ class _TypeToConfirmDialogState extends State<_TypeToConfirmDialog> {
         children: [
           Expanded(
             child: _DialogButton(
-              label: 'Cancel',
+              label: l10n.settings_btn_cancel,
               onTap: () => Navigator.pop(context, false),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: _DialogButton(
-              label: 'Delete Forever',
+              label: l10n.settings_btn_delete_forever,
               fill: danger,
               onTap: _isValid ? () => Navigator.pop(context, true) : null,
             ),
@@ -2428,15 +2445,16 @@ class _PasswordDialogState extends State<_PasswordDialog> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     const danger = _SettingsModalState._danger;
 
     return _DialogShell(
       icon: Icons.lock_outline_rounded,
       accent: danger,
-      title: 'Re-enter Password',
+      title: l10n.settings_password_dialog_title,
       body: [
         Text(
-          'For security, please re-enter your password to confirm account deletion.',
+          l10n.settings_password_dialog_msg,
           textAlign: TextAlign.center,
           style: TextStyle(
             color: AppColors.textSecondaryOf(context),
@@ -2456,7 +2474,7 @@ class _PasswordDialogState extends State<_PasswordDialog> {
           ),
           decoration: _dialogFieldDecoration(
             context,
-            hint: 'Password',
+            hint: l10n.settings_password_dialog_hint,
             focusColor: danger,
             prefixIcon: const Icon(Icons.key_rounded, size: 20, color: danger),
             suffixIcon: IconButton(
@@ -2476,14 +2494,14 @@ class _PasswordDialogState extends State<_PasswordDialog> {
         children: [
           Expanded(
             child: _DialogButton(
-              label: 'Cancel',
+              label: l10n.settings_btn_cancel,
               onTap: () => Navigator.pop(context, null),
             ),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: _DialogButton(
-              label: 'Confirm',
+              label: l10n.settings_btn_confirm,
               fill: danger,
               onTap: () => Navigator.pop(context, _controller.text),
             ),

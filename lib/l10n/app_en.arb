@@ -283,6 +283,220 @@
       }
     }
   },
+  "settings_section_help_support": "Help & support",
+  "@settings_section_help_support": {
+    "description": "Settings section header for help and support."
+  },
+  "settings_rate_play_title": "Rate on Google Play",
+  "@settings_rate_play_title": {
+    "description": "Settings tile title to rate app on Google Play."
+  },
+  "settings_rate_play_subtitle": "Share a review & rating on Play Store",
+  "@settings_rate_play_subtitle": {
+    "description": "Settings tile subtitle describing rating on Play Store."
+  },
+  "settings_report_bug_title": "Report a bug",
+  "@settings_report_bug_title": {
+    "description": "Settings tile title to report a bug."
+  },
+  "settings_report_bug_subtitle": "Email diagnostics directly to developer",
+  "@settings_report_bug_subtitle": {
+    "description": "Settings tile subtitle describing emailing diagnostics."
+  },
+  "settings_request_feature_title": "Request a feature",
+  "@settings_request_feature_title": {
+    "description": "Settings tile title to request a feature."
+  },
+  "settings_request_feature_subtitle": "Share your ideas to improve Buddy",
+  "@settings_request_feature_subtitle": {
+    "description": "Settings tile subtitle describing feature requests."
+  },
+  "settings_buy_chai_title": "Buy the developer a chai ☕",
+  "@settings_buy_chai_title": {
+    "description": "Settings tile title to support the developer."
+  },
+  "settings_buy_chai_subtitle": "Support Buddy's development",
+  "@settings_buy_chai_subtitle": {
+    "description": "Settings tile subtitle describing developer support."
+  },
+  "settings_privacy_policy_title": "Privacy policy",
+  "@settings_privacy_policy_title": {
+    "description": "Settings tile title for privacy policy."
+  },
+  "settings_privacy_policy_subtitle": "How Buddy protects your data & notifications",
+  "@settings_privacy_policy_subtitle": {
+    "description": "Settings tile subtitle describing privacy policy."
+  },
+  "settings_terms_title": "Terms of service",
+  "@settings_terms_title": {
+    "description": "Settings tile title for terms of service."
+  },
+  "settings_terms_subtitle": "Application terms and conditions",
+  "@settings_terms_subtitle": {
+    "description": "Settings tile subtitle describing terms of service."
+  },
+  "settings_section_account": "Account",
+  "@settings_section_account": {
+    "description": "Settings section header for account management."
+  },
+  "settings_save_account_title": "Sign In / Save Account",
+  "@settings_save_account_title": {
+    "description": "Settings tile title to sign in or save guest account."
+  },
+  "settings_save_account_subtitle": "Preserve all your guest data permanently",
+  "@settings_save_account_subtitle": {
+    "description": "Settings tile subtitle describing preserving guest data."
+  },
+  "settings_sign_out_title": "Sign out",
+  "@settings_sign_out_title": {
+    "description": "Settings tile title to sign out."
+  },
+  "settings_sign_out_subtitle": "Safely sign out of your account",
+  "@settings_sign_out_subtitle": {
+    "description": "Settings tile subtitle describing signing out."
+  },
+  "settings_delete_account_title": "Delete account",
+  "@settings_delete_account_title": {
+    "description": "Settings tile title to delete account."
+  },
+  "settings_delete_account_subtitle": "Permanently remove account & cloud data",
+  "@settings_delete_account_subtitle": {
+    "description": "Settings tile subtitle describing account deletion."
+  },
+  "settings_action_msg_wait": "Please wait...",
+  "@settings_action_msg_wait": {
+    "description": "Progress message while performing an account action."
+  },
+  "settings_action_msg_wait_moment": "Please wait a moment...",
+  "@settings_action_msg_wait_moment": {
+    "description": "Secondary progress message while performing an account action."
+  },
+  "settings_logout_dialog_title": "Log Out?",
+  "@settings_logout_dialog_title": {
+    "description": "Title of logout confirmation dialog."
+  },
+  "settings_logout_dialog_msg": "You will need to sign in again to access your data.",
+  "@settings_logout_dialog_msg": {
+    "description": "Message of logout confirmation dialog."
+  },
+  "settings_btn_logout": "Log Out",
+  "@settings_btn_logout": {
+    "description": "Confirm button label on logout dialog."
+  },
+  "settings_action_msg_logging_out": "Logging out...",
+  "@settings_action_msg_logging_out": {
+    "description": "Loading message when signing out."
+  },
+  "settings_delete_account_dialog_title": "Delete Account?",
+  "@settings_delete_account_dialog_title": {
+    "description": "Title of delete account confirmation dialog."
+  },
+  "settings_delete_account_dialog_msg": "This will permanently delete your account and ALL your data (transactions, categories, debts, settings). This action CANNOT be undone.",
+  "@settings_delete_account_dialog_msg": {
+    "description": "Message of delete account confirmation dialog."
+  },
+  "settings_action_msg_deleting": "Deleting account...",
+  "@settings_action_msg_deleting": {
+    "description": "Loading message when deleting account."
+  },
+  "settings_snack_account_deleted": "Account deleted successfully",
+  "@settings_snack_account_deleted": {
+    "description": "Snackbar message confirming account was deleted."
+  },
+  "settings_reauth_dialog_title": "Verification Required",
+  "@settings_reauth_dialog_title": {
+    "description": "Title of re-authentication dialog."
+  },
+  "settings_reauth_dialog_msg": "Google requires identity verification to delete your account. Would you like to verify with Google now?",
+  "@settings_reauth_dialog_msg": {
+    "description": "Message of re-authentication dialog."
+  },
+  "settings_btn_verify_delete": "Verify & Delete",
+  "@settings_btn_verify_delete": {
+    "description": "Confirm button label on re-authentication dialog."
+  },
+  "settings_snack_deletion_cancelled": "Account deletion cancelled.",
+  "@settings_snack_deletion_cancelled": {
+    "description": "Snackbar message when account deletion is cancelled."
+  },
+  "settings_action_msg_verifying_identity": "Verifying identity...",
+  "@settings_action_msg_verifying_identity": {
+    "description": "Loading message when verifying identity."
+  },
+  "settings_snack_google_cancelled": "Google verification cancelled. Account was not deleted.",
+  "@settings_snack_google_cancelled": {
+    "description": "Snackbar message when Google verification is cancelled."
+  },
+  "settings_action_msg_verifying_password": "Verifying password...",
+  "@settings_action_msg_verifying_password": {
+    "description": "Loading message when verifying password."
+  },
+  "settings_snack_incorrect_password": "Incorrect password. Account not deleted.",
+  "@settings_snack_incorrect_password": {
+    "description": "Snackbar message when incorrect password is entered."
+  },
+  "settings_btn_cancel": "Cancel",
+  "@settings_btn_cancel": {
+    "description": "Cancel button label on dialogs."
+  },
+  "settings_btn_delete": "Delete",
+  "@settings_btn_delete": {
+    "description": "Delete button label on dialogs."
+  },
+  "settings_btn_confirm": "Confirm",
+  "@settings_btn_confirm": {
+    "description": "Confirm button label on dialogs."
+  },
+  "settings_type_delete_title": "Final Confirmation",
+  "@settings_type_delete_title": {
+    "description": "Title of type-to-confirm dialog."
+  },
+  "settings_type_delete_prefix": "Type ",
+  "@settings_type_delete_prefix": {
+    "description": "Prefix text in type-to-confirm dialog."
+  },
+  "settings_type_delete_keyword": "DELETE",
+  "@settings_type_delete_keyword": {
+    "description": "Expected canonical token in type-to-confirm dialog."
+  },
+  "settings_type_delete_suffix": " to permanently remove your account and all data.",
+  "@settings_type_delete_suffix": {
+    "description": "Suffix text in type-to-confirm dialog."
+  },
+  "settings_type_delete_hint": "DELETE",
+  "@settings_type_delete_hint": {
+    "description": "Hint text for type-to-confirm input field."
+  },
+  "settings_btn_delete_forever": "Delete Forever",
+  "@settings_btn_delete_forever": {
+    "description": "Action button to permanently delete in type-to-confirm dialog."
+  },
+  "settings_password_dialog_title": "Re-enter Password",
+  "@settings_password_dialog_title": {
+    "description": "Title of password re-entry dialog."
+  },
+  "settings_password_dialog_msg": "For security, please re-enter your password to confirm account deletion.",
+  "@settings_password_dialog_msg": {
+    "description": "Message of password re-entry dialog."
+  },
+  "settings_password_dialog_hint": "Password",
+  "@settings_password_dialog_hint": {
+    "description": "Hint text for password field."
+  },
+  "settings_footer_version": "Buddy {version}",
+  "@settings_footer_version": {
+    "description": "Footer app version text.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "v1.0.0"
+      }
+    }
+  },
+  "settings_footer_tagline": "Crafted for effortless personal finance",
+  "@settings_footer_tagline": {
+    "description": "Footer tagline text."
+  },
   "settings_export_csv": "Export CSV",
   "@settings_export_csv": {
     "description": "Settings tile title to export transactions to CSV."
