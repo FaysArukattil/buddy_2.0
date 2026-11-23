@@ -157,6 +157,68 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get settings_section_data => 'डेटा';
+
+  @override
+  String get settings_clear_today_title => 'आज का डेटा साफ़ करें';
+
+  @override
+  String get settings_clear_today_subtitle =>
+      'केवल आज दर्ज किए गए रिकॉर्ड हटाएं';
+
+  @override
+  String get settings_clear_today_dialog_title => 'आज का डेटा साफ़ करें?';
+
+  @override
+  String get settings_clear_today_dialog_msg =>
+      'यह आज के सभी लेनदेन को हटा देगा। इसे पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String settings_snack_deleted_today(int count) {
+    return 'आज से $count लेनदेन हटा दिए गए';
+  }
+
+  @override
+  String get settings_clear_month_title => 'इस महीने का डेटा साफ़ करें';
+
+  @override
+  String get settings_clear_month_subtitle =>
+      'इस महीने दर्ज किए गए रिकॉर्ड हटाएं';
+
+  @override
+  String get settings_clear_month_dialog_title => 'इस महीने का डेटा साफ़ करें?';
+
+  @override
+  String get settings_clear_month_dialog_msg =>
+      'यह इस महीने के सभी लेनदेन को हटा देगा। इसे पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String settings_snack_deleted_month(int count) {
+    return 'इस महीने से $count लेनदेन हटा दिए गए';
+  }
+
+  @override
+  String get settings_clear_all_title => 'सभी डेटा साफ़ करें';
+
+  @override
+  String get settings_clear_all_subtitle => 'हर लेनदेन को स्थायी रूप से मिटाएं';
+
+  @override
+  String get settings_clear_all_dialog_title => 'सभी डेटा साफ़ करें?';
+
+  @override
+  String get settings_clear_all_dialog_msg =>
+      'यह सभी लेनदेन को स्थायी रूप से हटा देगा। इसे पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String get settings_snack_all_data_cleared => 'सभी डेटा साफ़ कर दिया गया';
+
+  @override
+  String settings_undo_import_failed(String error) {
+    return 'पूर्ववत करना विफल रहा: $error';
+  }
+
+  @override
   String get settings_export_csv => 'CSV निर्यात करें';
 
   @override

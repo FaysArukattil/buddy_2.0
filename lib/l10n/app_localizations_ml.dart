@@ -164,6 +164,69 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get settings_section_data => 'ഡാറ്റ';
+
+  @override
+  String get settings_clear_today_title => 'ഇന്നത്തെ ഡാറ്റ മായ്ക്കുക';
+
+  @override
+  String get settings_clear_today_subtitle =>
+      'ഇന്ന് രേഖപ്പെടുത്തിയ ഇടപാടുകൾ മാത്രം ഇല്ലാതാക്കുക';
+
+  @override
+  String get settings_clear_today_dialog_title => 'ഇന്നത്തെ ഡാറ്റ മായ്‌ക്കണോ?';
+
+  @override
+  String get settings_clear_today_dialog_msg =>
+      'ഇത് ഇന്നത്തെ എല്ലാ ഇടപാടുകളും ഇല്ലാതാക്കും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String settings_snack_deleted_today(int count) {
+    return 'ഇന്നത്തെ $count ഇടപാടുകൾ ഇല്ലാതാക്കി';
+  }
+
+  @override
+  String get settings_clear_month_title => 'ഈ മാസത്തെ ഡാറ്റ മായ്ക്കുക';
+
+  @override
+  String get settings_clear_month_subtitle =>
+      'ഈ മാസം രേഖപ്പെടുത്തിയ ഇടപാടുകൾ ഇല്ലാതാക്കുക';
+
+  @override
+  String get settings_clear_month_dialog_title => 'ഈ മാസത്തെ ഡാറ്റ മായ്‌ക്കണോ?';
+
+  @override
+  String get settings_clear_month_dialog_msg =>
+      'ഇത് ഈ മാസത്തെ എല്ലാ ഇടപാടുകളും ഇല്ലാതാക്കും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String settings_snack_deleted_month(int count) {
+    return 'ഈ മാസത്തെ $count ഇടപാടുകൾ ഇല്ലാതാക്കി';
+  }
+
+  @override
+  String get settings_clear_all_title => 'എല്ലാ ഡാറ്റയും മായ്ക്കുക';
+
+  @override
+  String get settings_clear_all_subtitle =>
+      'എല്ലാ ഇടപാടുകളും ശാശ്വതമായി മായ്ക്കുക';
+
+  @override
+  String get settings_clear_all_dialog_title => 'എല്ലാ ഡാറ്റയും മായ്‌ക്കണോ?';
+
+  @override
+  String get settings_clear_all_dialog_msg =>
+      'ഇത് എല്ലാ ഇടപാടുകളും ശാശ്വതമായി ഇല്ലാതാക്കും. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get settings_snack_all_data_cleared => 'എല്ലാ ഡാറ്റയും മായ്‌ച്ചു';
+
+  @override
+  String settings_undo_import_failed(String error) {
+    return 'പഴയപടിയാക്കൽ പരാജയപ്പെട്ടു: $error';
+  }
+
+  @override
   String get settings_export_csv => 'CSV എക്സ്പോർട്ട് ചെയ്യുക';
 
   @override

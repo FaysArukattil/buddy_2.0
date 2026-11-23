@@ -156,6 +156,69 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settings_section_data => 'Data';
+
+  @override
+  String get settings_clear_today_title => 'Clear today\'s data';
+
+  @override
+  String get settings_clear_today_subtitle =>
+      'Delete records logged today only';
+
+  @override
+  String get settings_clear_today_dialog_title => 'Clear Today\'s Data?';
+
+  @override
+  String get settings_clear_today_dialog_msg =>
+      'This will delete all transactions from today. This cannot be undone.';
+
+  @override
+  String settings_snack_deleted_today(int count) {
+    return 'Deleted $count transaction(s) from today';
+  }
+
+  @override
+  String get settings_clear_month_title => 'Clear this month';
+
+  @override
+  String get settings_clear_month_subtitle =>
+      'Delete records logged this month';
+
+  @override
+  String get settings_clear_month_dialog_title => 'Clear This Month\'s Data?';
+
+  @override
+  String get settings_clear_month_dialog_msg =>
+      'This will delete all transactions from this month. This cannot be undone.';
+
+  @override
+  String settings_snack_deleted_month(int count) {
+    return 'Deleted $count transaction(s) from this month';
+  }
+
+  @override
+  String get settings_clear_all_title => 'Clear all data';
+
+  @override
+  String get settings_clear_all_subtitle =>
+      'Permanently wipe every transaction';
+
+  @override
+  String get settings_clear_all_dialog_title => 'Clear All Data?';
+
+  @override
+  String get settings_clear_all_dialog_msg =>
+      'This will delete ALL transactions permanently. This cannot be undone.';
+
+  @override
+  String get settings_snack_all_data_cleared => 'All data cleared';
+
+  @override
+  String settings_undo_import_failed(String error) {
+    return 'Undo failed: $error';
+  }
+
+  @override
   String get settings_export_csv => 'Export CSV';
 
   @override

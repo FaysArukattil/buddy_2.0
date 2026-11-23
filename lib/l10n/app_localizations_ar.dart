@@ -154,6 +154,67 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get settings_section_data => 'البيانات';
+
+  @override
+  String get settings_clear_today_title => 'مسح بيانات اليوم';
+
+  @override
+  String get settings_clear_today_subtitle => 'حذف السجلات المسجلة اليوم فقط';
+
+  @override
+  String get settings_clear_today_dialog_title => 'هل تريد مسح بيانات اليوم؟';
+
+  @override
+  String get settings_clear_today_dialog_msg =>
+      'سيؤدي هذا إلى حذف جميع معاملات اليوم. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String settings_snack_deleted_today(int count) {
+    return 'تم حذف $count معاملة من اليوم';
+  }
+
+  @override
+  String get settings_clear_month_title => 'مسح بيانات هذا الشهر';
+
+  @override
+  String get settings_clear_month_subtitle => 'حذف السجلات المسجلة هذا الشهر';
+
+  @override
+  String get settings_clear_month_dialog_title =>
+      'هل تريد مسح بيانات هذا الشهر؟';
+
+  @override
+  String get settings_clear_month_dialog_msg =>
+      'سيؤدي هذا إلى حذف جميع معاملات هذا الشهر. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String settings_snack_deleted_month(int count) {
+    return 'تم حذف $count معاملة من هذا الشهر';
+  }
+
+  @override
+  String get settings_clear_all_title => 'مسح جميع البيانات';
+
+  @override
+  String get settings_clear_all_subtitle => 'مسح كل معاملة نهائيًا';
+
+  @override
+  String get settings_clear_all_dialog_title => 'هل تريد مسح جميع البيانات؟';
+
+  @override
+  String get settings_clear_all_dialog_msg =>
+      'سيؤدي هذا إلى حذف جميع المعاملات نهائيًا. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get settings_snack_all_data_cleared => 'تم مسح جميع البيانات';
+
+  @override
+  String settings_undo_import_failed(String error) {
+    return 'فشل التراجع: $error';
+  }
+
+  @override
   String get settings_export_csv => 'تصدير CSV';
 
   @override

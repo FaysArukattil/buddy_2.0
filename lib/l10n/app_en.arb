@@ -197,6 +197,92 @@
       }
     }
   },
+  "settings_section_data": "Data",
+  "@settings_section_data": {
+    "description": "Settings section header for data management."
+  },
+  "settings_clear_today_title": "Clear today's data",
+  "@settings_clear_today_title": {
+    "description": "Settings tile title to clear today's transactions."
+  },
+  "settings_clear_today_subtitle": "Delete records logged today only",
+  "@settings_clear_today_subtitle": {
+    "description": "Settings tile subtitle describing clearing today's transactions."
+  },
+  "settings_clear_today_dialog_title": "Clear Today's Data?",
+  "@settings_clear_today_dialog_title": {
+    "description": "Title of confirmation dialog to clear today's data."
+  },
+  "settings_clear_today_dialog_msg": "This will delete all transactions from today. This cannot be undone.",
+  "@settings_clear_today_dialog_msg": {
+    "description": "Message of confirmation dialog to clear today's data."
+  },
+  "settings_snack_deleted_today": "Deleted {count} transaction(s) from today",
+  "@settings_snack_deleted_today": {
+    "description": "Snackbar message confirming count of today's deleted transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "settings_clear_month_title": "Clear this month",
+  "@settings_clear_month_title": {
+    "description": "Settings tile title to clear this month's transactions."
+  },
+  "settings_clear_month_subtitle": "Delete records logged this month",
+  "@settings_clear_month_subtitle": {
+    "description": "Settings tile subtitle describing clearing this month's transactions."
+  },
+  "settings_clear_month_dialog_title": "Clear This Month's Data?",
+  "@settings_clear_month_dialog_title": {
+    "description": "Title of confirmation dialog to clear this month's data."
+  },
+  "settings_clear_month_dialog_msg": "This will delete all transactions from this month. This cannot be undone.",
+  "@settings_clear_month_dialog_msg": {
+    "description": "Message of confirmation dialog to clear this month's data."
+  },
+  "settings_snack_deleted_month": "Deleted {count} transaction(s) from this month",
+  "@settings_snack_deleted_month": {
+    "description": "Snackbar message confirming count of this month's deleted transactions.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "settings_clear_all_title": "Clear all data",
+  "@settings_clear_all_title": {
+    "description": "Settings tile title to wipe all data."
+  },
+  "settings_clear_all_subtitle": "Permanently wipe every transaction",
+  "@settings_clear_all_subtitle": {
+    "description": "Settings tile subtitle describing wiping all data."
+  },
+  "settings_clear_all_dialog_title": "Clear All Data?",
+  "@settings_clear_all_dialog_title": {
+    "description": "Title of confirmation dialog to clear all transactions."
+  },
+  "settings_clear_all_dialog_msg": "This will delete ALL transactions permanently. This cannot be undone.",
+  "@settings_clear_all_dialog_msg": {
+    "description": "Message of confirmation dialog to clear all transactions."
+  },
+  "settings_snack_all_data_cleared": "All data cleared",
+  "@settings_snack_all_data_cleared": {
+    "description": "Snackbar message confirming all user data was cleared."
+  },
+  "settings_undo_import_failed": "Undo failed: {error}",
+  "@settings_undo_import_failed": {
+    "description": "Snackbar message when CSV undo import fails.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
   "settings_export_csv": "Export CSV",
   "@settings_export_csv": {
     "description": "Settings tile title to export transactions to CSV."

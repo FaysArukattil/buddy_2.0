@@ -372,6 +372,108 @@ abstract class AppLocalizations {
   /// **'Error: {error}'**
   String settings_snack_error_toggle(String error);
 
+  /// Settings section header for data management.
+  ///
+  /// In en, this message translates to:
+  /// **'Data'**
+  String get settings_section_data;
+
+  /// Settings tile title to clear today's transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear today\'s data'**
+  String get settings_clear_today_title;
+
+  /// Settings tile subtitle describing clearing today's transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete records logged today only'**
+  String get settings_clear_today_subtitle;
+
+  /// Title of confirmation dialog to clear today's data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear Today\'s Data?'**
+  String get settings_clear_today_dialog_title;
+
+  /// Message of confirmation dialog to clear today's data.
+  ///
+  /// In en, this message translates to:
+  /// **'This will delete all transactions from today. This cannot be undone.'**
+  String get settings_clear_today_dialog_msg;
+
+  /// Snackbar message confirming count of today's deleted transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {count} transaction(s) from today'**
+  String settings_snack_deleted_today(int count);
+
+  /// Settings tile title to clear this month's transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this month'**
+  String get settings_clear_month_title;
+
+  /// Settings tile subtitle describing clearing this month's transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete records logged this month'**
+  String get settings_clear_month_subtitle;
+
+  /// Title of confirmation dialog to clear this month's data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear This Month\'s Data?'**
+  String get settings_clear_month_dialog_title;
+
+  /// Message of confirmation dialog to clear this month's data.
+  ///
+  /// In en, this message translates to:
+  /// **'This will delete all transactions from this month. This cannot be undone.'**
+  String get settings_clear_month_dialog_msg;
+
+  /// Snackbar message confirming count of this month's deleted transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleted {count} transaction(s) from this month'**
+  String settings_snack_deleted_month(int count);
+
+  /// Settings tile title to wipe all data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all data'**
+  String get settings_clear_all_title;
+
+  /// Settings tile subtitle describing wiping all data.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently wipe every transaction'**
+  String get settings_clear_all_subtitle;
+
+  /// Title of confirmation dialog to clear all transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear All Data?'**
+  String get settings_clear_all_dialog_title;
+
+  /// Message of confirmation dialog to clear all transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'This will delete ALL transactions permanently. This cannot be undone.'**
+  String get settings_clear_all_dialog_msg;
+
+  /// Snackbar message confirming all user data was cleared.
+  ///
+  /// In en, this message translates to:
+  /// **'All data cleared'**
+  String get settings_snack_all_data_cleared;
+
+  /// Snackbar message when CSV undo import fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo failed: {error}'**
+  String settings_undo_import_failed(String error);
+
   /// Settings tile title to export transactions to CSV.
   ///
   /// In en, this message translates to:

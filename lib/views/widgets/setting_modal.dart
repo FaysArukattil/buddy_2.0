@@ -641,15 +641,14 @@ class _SettingsModalState extends State<SettingsModal> {
       widget.onDataCleared();
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Undo failed: $e');
+      AppSnackbar.showError(context, context.l10n.settings_undo_import_failed(e.toString()));
     }
   }
 
   Future<void> _clearTodayData() async {
     final confirmed = await _showConfirmDialog(
-      title: 'Clear Today\'s Data?',
-      message:
-          'This will delete all transactions from today. This cannot be undone.',
+      title: context.l10n.settings_clear_today_dialog_title,
+      message: context.l10n.settings_clear_today_dialog_msg,
       icon: Icons.today_rounded,
     );
 
@@ -677,7 +676,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
       AppSnackbar.showSuccess(
         context,
-        'Deleted $deletedCount transaction(s) from today',
+        context.l10n.settings_snack_deleted_today(deletedCount),
       );
     } catch (e) {
       if (!mounted) return;
@@ -687,9 +686,8 @@ class _SettingsModalState extends State<SettingsModal> {
 
   Future<void> _clearThisMonthData() async {
     final confirmed = await _showConfirmDialog(
-      title: 'Clear This Month\'s Data?',
-      message:
-          'This will delete all transactions from this month. This cannot be undone.',
+      title: context.l10n.settings_clear_month_dialog_title,
+      message: context.l10n.settings_clear_month_dialog_msg,
       icon: Icons.calendar_month_rounded,
     );
 
@@ -715,7 +713,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
       AppSnackbar.showSuccess(
         context,
-        'Deleted $deletedCount transaction(s) from this month',
+        context.l10n.settings_snack_deleted_month(deletedCount),
       );
     } catch (e) {
       if (!mounted) return;
@@ -725,9 +723,8 @@ class _SettingsModalState extends State<SettingsModal> {
 
   Future<void> _clearAllData() async {
     final confirmed = await _showConfirmDialog(
-      title: 'Clear All Data?',
-      message:
-          'This will delete ALL transactions permanently. This cannot be undone.',
+      title: context.l10n.settings_clear_all_dialog_title,
+      message: context.l10n.settings_clear_all_dialog_msg,
       isDangerous: true,
       icon: Icons.delete_forever_rounded,
     );
@@ -742,7 +739,7 @@ class _SettingsModalState extends State<SettingsModal> {
       Navigator.pop(context);
       widget.onDataCleared();
 
-      AppSnackbar.showSuccess(context, 'All data cleared');
+      AppSnackbar.showSuccess(context, context.l10n.settings_snack_all_data_cleared);
     } catch (e) {
       if (!mounted) return;
       AppSnackbar.showError(context, 'Error: $e');
@@ -1185,7 +1182,7 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Data ──
-                      _sectionLabel('Data'),
+                      _sectionLabel(context.l10n.settings_section_data),
                       _card(
                         children: [
                           _tile(
@@ -1211,22 +1208,22 @@ class _SettingsModalState extends State<SettingsModal> {
                           _divider(),
                           _tile(
                             icon: Icons.today_rounded,
-                            title: 'Clear today\'s data',
-                            subtitle: 'Delete records logged today only',
+                            title: context.l10n.settings_clear_today_title,
+                            subtitle: context.l10n.settings_clear_today_subtitle,
                             onTap: _clearTodayData,
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.calendar_month_rounded,
-                            title: 'Clear this month',
-                            subtitle: 'Delete records logged this month',
+                            title: context.l10n.settings_clear_month_title,
+                            subtitle: context.l10n.settings_clear_month_subtitle,
                             onTap: _clearThisMonthData,
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.delete_sweep_rounded,
-                            title: 'Clear all data',
-                            subtitle: 'Permanently wipe every transaction',
+                            title: context.l10n.settings_clear_all_title,
+                            subtitle: context.l10n.settings_clear_all_subtitle,
                             color: AppColors.expense,
                             onTap: _clearAllData,
                           ),
