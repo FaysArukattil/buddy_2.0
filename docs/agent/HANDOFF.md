@@ -500,6 +500,28 @@ User decisions confirmed:
 
 ---
 
+## Phase 4 Checkpoint 4a (CP4a) Completion Summary
+
+### Deliverables Completed
+1. **Widgets & Sheets Migrated in `lib/views/widgets/`:**
+   - `offline_banner.dart` (5 keys: `offline_banner_title`, `offline_banner_desc`, `offline_banner_retry`, `offline_banner_dismiss`, `offline_banner_connected`)
+   - `currency_picker_sheet.dart` (5 keys: `currency_picker_title`, `currency_picker_search_hint`, `currency_picker_empty`, `currency_picker_popular_header`, `currency_picker_all_header`)
+   - `save_guest_account_modal.dart` (25 keys across Google sign-in, email/password form, validation, loading, warnings, and success)
+   - Zero hardcoded strings confirmed in pure pass-through widgets: `auth_textfield.dart`, `animated_money_text.dart`, `custom_button_filled.dart`, `custom_button_outlined.dart`, `buddy_loading_indicator.dart`, `buddy_refresh_control.dart`, `app_snackbar.dart`.
+2. **Screen Migrated:**
+   - `profile_screen.dart` (72 keys across Header, Profile Card, Stats Row, Appearance, Help & Support, Account, and 4 dialog components: `_ModernConfirmDialog`, `_ModernEditNameDialog`, `_ModernTypeToConfirmDialog`, `_ModernPasswordDialog`).
+   - Pure localized category resolution via `localizedCategoryName(context, _topCategory)` in stats.
+   - Format invariance: internal canonical values (`'Income'`, `'Expense'`, `DateTime` formats, SharedPreferences keys) remain untouched.
+3. **Parity & Tests:**
+   - Total ARB keys across all 4 languages: **727 keys**.
+   - `tool/verify_english_arb.dart`: **727 / 727 verified** against legacy commit `f918024` on `main` (**100% exact character-for-character parity**, 0 mismatches).
+   - `test/views/screens/profile_screen_l10n_test.dart` added: comprehensive tests for English, Arabic RTL, Hindi, and Malayalam.
+   - `test/l10n/hardcoded_string_detector_test.dart`: moved `profile_screen.dart` and `save_guest_account_modal.dart` to `migratedScreenPaths` (0 hardcoded Text literals remaining).
+   - `flutter analyze` → **0 issues found**.
+   - `flutter test` → **442 / 442 passed** (100% passing across all suites).
+
+---
+
 ## Phase 1 Completion Summary
 
 ### Version changes (Phase 1)
