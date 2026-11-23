@@ -12,6 +12,7 @@ import 'package:buddy/views/screens/add_transaction_screen.dart';
 import 'package:buddy/services/app_init_helper.dart';
 import 'package:buddy/services/support_service.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/views/widgets/offline_banner.dart';
 
 class BottomNavbarScreen extends StatefulWidget {
@@ -83,6 +84,21 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
       label: 'Profile',
     ),
   ];
+
+  String _navLabel(BuildContext context, int index) {
+    switch (index) {
+      case 0:
+        return context.l10n.nav_home;
+      case 1:
+        return context.l10n.nav_stats;
+      case 2:
+        return context.l10n.nav_debts;
+      case 3:
+        return context.l10n.nav_profile;
+      default:
+        return _navItems[index].label;
+    }
+  }
 
   @override
   void initState() {
@@ -411,7 +427,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                                         child: Padding(
                                                           padding: EdgeInsets.only(left: 4.5 * s),
                                                           child: Text(
-                                                            _navItems[i].label,
+                                                            _navLabel(context, i),
                                                             style: TextStyle(
                                                               color: Colors.white.withValues(
                                                                 alpha: growFactor.clamp(0.0, 1.0),
