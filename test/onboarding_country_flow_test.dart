@@ -73,7 +73,7 @@ void main() {
   });
 
   group('Onboarding Flow — Step 0: Language Selection Tests (Phase 3)', () {
-    testWidgets('Step 0 displays Language Selection first with all 4 languages',
+    testWidgets('Step 0 displays Language Selection first with enabled languages (en, ar)',
         (WidgetTester tester) async {
       await tester.pumpWidget(_buildTestApp());
       await tester.pump(const Duration(milliseconds: 500));
@@ -82,11 +82,12 @@ void main() {
       expect(find.text('Choose language'), findsOneWidget);
       expect(find.text('You can change this anytime in Settings.'), findsOneWidget);
 
-      // 4 supported languages check (native names + English names)
+      // Enabled languages check (native names + English names)
       expect(find.text('English'), findsWidgets);
       expect(find.text('العربية'), findsOneWidget);
-      expect(find.text('हिन्दी'), findsOneWidget);
-      expect(find.text('മലയാളം'), findsOneWidget);
+      // Disabled languages (hi, ml) are hidden for this release
+      expect(find.text('हिन्दी'), findsNothing);
+      expect(find.text('മലയാളം'), findsNothing);
 
       // Default language is English
       expect(LocaleService.currentCode, 'en');

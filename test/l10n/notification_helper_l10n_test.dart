@@ -133,8 +133,8 @@ void main() {
     test(
         'Simulates language change in main isolate and read in background isolate with reload()',
         () async {
-      // 1. Main isolate changes language to Malayalam
-      await LocaleService.setLocale('ml');
+      // 1. Main isolate changes language to Arabic
+      await LocaleService.setLocale('ar');
 
       // 2. Simulate background isolate where LocaleService was never initialized
       LocaleService.resetForTesting();
@@ -143,9 +143,17 @@ void main() {
       // 3. Background notification helper calls reload() and resolves SharedPreferences
       final l10n = await NotificationHelper.getL10nForTesting();
 
-      expect(l10n.notif_added_title, '✅ ഇടപാട് ചേർത്തു');
-      expect(l10n.notif_action_yes, '✅ അതെ, ചേർക്കുക');
-      expect(l10n.notif_action_no, '❌ അല്ല, അവഗണിക്കുക');
+      expect(l10n.notif_added_title, '✅ تمت إضافة المعاملة');
+      expect(l10n.notif_action_yes, '✅ نعم، أضف');
+      expect(l10n.notif_action_no, '❌ لا، تجاهل');
+    });
+
+    test('Disabled language setting falls back to English', () async {
+      // Disabled language (ml) falls back to en
+      await LocaleService.setLocale('ml');
+      LocaleService.resetForTesting();
+      final l10n = await NotificationHelper.getL10nForTesting();
+      expect(l10n.notif_added_title, '✅ Transaction Added');
     });
   });
 }
