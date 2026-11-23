@@ -256,9 +256,9 @@ class _OfflineBannerState extends State<OfflineBanner> {
                   )
                 // ── Sleek Collapsed Corner Icon Badge ──
                 : Align(
-                    alignment: Alignment.topRight,
+                    alignment: AlignmentDirectional.topEnd,
                     child: Padding(
-                      padding: const EdgeInsets.fromLTRB(0, 8, 16, 0),
+                      padding: const EdgeInsetsDirectional.fromSTEB(0, 8, 16, 0),
                       child: GestureDetector(
                         key: const ValueKey('corner_cut_icon'),
                         onTap: _expandTemporarily,

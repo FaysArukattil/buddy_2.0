@@ -563,13 +563,16 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text(
-                                      '${isTxIncome ? '+' : '-'}${_formatCurrency((tx['amount'] as num).toDouble())}',
-                                      style: TextStyle(
-                                        color: isTxIncome ? AppColors.income : AppColors.expense,
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 15.5,
-                                        letterSpacing: -0.3,
+                                    Directionality(
+                                      textDirection: TextDirection.ltr,
+                                      child: Text(
+                                        '${isTxIncome ? '+' : '-'}${_formatCurrency((tx['amount'] as num).toDouble())}',
+                                        style: TextStyle(
+                                          color: isTxIncome ? AppColors.income : AppColors.expense,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 15.5,
+                                          letterSpacing: -0.3,
+                                        ),
                                       ),
                                     ),
                                     const SizedBox(height: 2),
@@ -614,9 +617,9 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
-                      borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(16),
-                        bottomRight: Radius.circular(8),
+                      borderRadius: const BorderRadiusDirectional.only(
+                        topStart: Radius.circular(16),
+                        bottomEnd: Radius.circular(8),
                       ),
                       boxShadow: [
                         BoxShadow(
@@ -993,16 +996,19 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                         ),
                       ),
                       Flexible(
-                        child: Text(
-                          _formatCurrency(_total),
-                          style: TextStyle(
-                            color: textTotalColor,
-                            fontSize: 24,
-                            fontWeight: FontWeight.bold,
-                            letterSpacing: -0.5,
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            _formatCurrency(_total),
+                            style: TextStyle(
+                              color: textTotalColor,
+                              fontSize: 24,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: -0.5,
+                            ),
+                            overflow: TextOverflow.ellipsis,
+                            maxLines: 1,
                           ),
-                          overflow: TextOverflow.ellipsis,
-                          maxLines: 1,
                         ),
                       ),
                     ],

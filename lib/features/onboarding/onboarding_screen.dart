@@ -1017,7 +1017,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
     return Container(
       width: double.infinity,
       constraints: BoxConstraints(minHeight: minHeight),
-      alignment: minHeight > 0 ? Alignment.centerLeft : null,
+      alignment: minHeight > 0 ? AlignmentDirectional.centerStart : null,
       padding: padding,
       decoration: BoxDecoration(
         color: AppColors.cardOf(context),
@@ -1073,7 +1073,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         child: Stack(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(18.5, 16, 14, 13),
+              padding: const EdgeInsetsDirectional.fromSTEB(18.5, 16, 14, 13),
               child: Row(
                 children: [
                   Container(
@@ -1175,9 +1175,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ),
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(16),
-                      bottomRight: Radius.circular(8),
+                    borderRadius: BorderRadiusDirectional.only(
+                      topStart: Radius.circular(16),
+                      bottomEnd: Radius.circular(8),
                     ),
                   ),
                   child: const Row(
@@ -1458,7 +1458,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   children: [
                     FittedBox(
                       fit: BoxFit.scaleDown,
-                      alignment: Alignment.centerLeft,
+                      alignment: AlignmentDirectional.centerStart,
                       child: Text(
                         title,
                         maxLines: 1,
@@ -2025,7 +2025,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               child: Stack(
                 children: [
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+                    padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 12, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [

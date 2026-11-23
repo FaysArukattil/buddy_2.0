@@ -15,7 +15,7 @@ import 'dart:math' as math;
 import 'dart:async';
 // ignore: depend_on_referenced_packages
 import 'package:fl_chart/fl_chart.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
 import 'package:buddy/utils/icon_helper.dart';
@@ -1130,13 +1130,17 @@ class StatisticsScreenState extends State<StatisticsScreen>
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  context.l10n.stats_appbar_title,
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: (26 * s).clamp(22.0, 28.0),
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.6,
+                Expanded(
+                  child: Text(
+                    context.l10n.stats_appbar_title,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: (26 * s).clamp(22.0, 28.0),
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: -0.6,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 GestureDetector(
@@ -1802,51 +1806,54 @@ class StatisticsScreenState extends State<StatisticsScreen>
           child: Stack(
             alignment: Alignment.center,
             children: [
-              PieChart(
-                PieChartData(
-                  startDegreeOffset: -90,
-                  borderData: FlBorderData(show: false),
-                  sectionsSpace: 3,
-                  centerSpaceRadius: (68 * s).clamp(60.0, 76.0),
-                  pieTouchData: PieTouchData(
-                    touchCallback: (FlTouchEvent event, pieTouchResponse) {
-                      if (!event.isInterestedForInteractions) return;
-                      if (event is FlTapDownEvent || event is FlTapUpEvent) {
-                        _stopAutoCycle();
-                        final section = pieTouchResponse?.touchedSection;
-                        final i = section?.touchedSectionIndex ?? -1;
-                        if (i >= 0 && i < slices.length) {
-                          _lastSliceTapTime =
-                              DateTime.now().millisecondsSinceEpoch;
-                          HapticFeedback.selectionClick();
-                          setState(() {
-                            _touchedPieIndex = (_touchedPieIndex == i) ? -1 : i;
-                          });
-                        } else if (_touchedPieIndex != -1) {
-                          _lastSliceTapTime =
-                              DateTime.now().millisecondsSinceEpoch;
-                          HapticFeedback.selectionClick();
-                          setState(() => _touchedPieIndex = -1);
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: PieChart(
+                  PieChartData(
+                    startDegreeOffset: -90,
+                    borderData: FlBorderData(show: false),
+                    sectionsSpace: 3,
+                    centerSpaceRadius: (68 * s).clamp(60.0, 76.0),
+                    pieTouchData: PieTouchData(
+                      touchCallback: (FlTouchEvent event, pieTouchResponse) {
+                        if (!event.isInterestedForInteractions) return;
+                        if (event is FlTapDownEvent || event is FlTapUpEvent) {
+                          _stopAutoCycle();
+                          final section = pieTouchResponse?.touchedSection;
+                          final i = section?.touchedSectionIndex ?? -1;
+                          if (i >= 0 && i < slices.length) {
+                            _lastSliceTapTime =
+                                DateTime.now().millisecondsSinceEpoch;
+                            HapticFeedback.selectionClick();
+                            setState(() {
+                              _touchedPieIndex = (_touchedPieIndex == i) ? -1 : i;
+                            });
+                          } else if (_touchedPieIndex != -1) {
+                            _lastSliceTapTime =
+                                DateTime.now().millisecondsSinceEpoch;
+                            HapticFeedback.selectionClick();
+                            setState(() => _touchedPieIndex = -1);
+                          }
                         }
-                      }
-                    },
+                      },
+                    ),
+                    sections: List.generate(slices.length, (i) {
+                      final sItem = slices[i];
+                      final selected = i == _touchedPieIndex;
+                      final dim = hasTouch && !selected;
+                      return PieChartSectionData(
+                        value: sItem.amount,
+                        showTitle: false,
+                        radius: selected ? 22 : 15,
+                        color: dim
+                            ? sItem.color.withValues(alpha: 0.28)
+                            : sItem.color,
+                      );
+                    }),
                   ),
-                  sections: List.generate(slices.length, (i) {
-                    final sItem = slices[i];
-                    final selected = i == _touchedPieIndex;
-                    final dim = hasTouch && !selected;
-                    return PieChartSectionData(
-                      value: sItem.amount,
-                      showTitle: false,
-                      radius: selected ? 22 : 15,
-                      color: dim
-                          ? sItem.color.withValues(alpha: 0.28)
-                          : sItem.color,
-                    );
-                  }),
+                  swapAnimationDuration: const Duration(milliseconds: 350),
+                  swapAnimationCurve: Curves.easeOutCubic,
                 ),
-                swapAnimationDuration: const Duration(milliseconds: 350),
-                swapAnimationCurve: Curves.easeOutCubic,
               ),
               GestureDetector(
                 behavior: HitTestBehavior.opaque,
@@ -1877,13 +1884,16 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       const SizedBox(height: 2),
                       FittedBox(
                         fit: BoxFit.scaleDown,
-                        child: Text(
-                          centerValue,
-                          style: TextStyle(
-                            fontSize: 25,
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: -0.8,
-                            color: centerColor,
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            centerValue,
+                            style: TextStyle(
+                              fontSize: 25,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: -0.8,
+                              color: centerColor,
+                            ),
                           ),
                         ),
                       ),
@@ -2836,7 +2846,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
               SizedBox(height: (8 * s).clamp(6.0, 10.0)),
               FittedBox(
                 fit: BoxFit.scaleDown,
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
                 child: Text(
                   value,
                   style: TextStyle(

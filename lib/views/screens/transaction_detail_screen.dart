@@ -748,24 +748,27 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         color: Colors.white.withValues(alpha: 0.22),
                       ),
                     ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.check_circle_rounded,
-                          size: 14,
-                          color: incomeAccent,
-                        ),
-                        const SizedBox(width: 6),
-                        Text(
-                          context.l10n.detail_recorded_in_buddy,
-                          style: TextStyle(
-                            fontSize: 11.5,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white.withValues(alpha: 0.9),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            Icons.check_circle_rounded,
+                            size: 14,
+                            color: incomeAccent,
                           ),
-                        ),
-                      ],
+                          const SizedBox(width: 6),
+                          Text(
+                            context.l10n.detail_recorded_in_buddy,
+                            style: TextStyle(
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w600,
+                              color: Colors.white.withValues(alpha: 0.9),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
 
@@ -903,13 +906,17 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                             ),
                           ),
                           const SizedBox(width: 8),
-                          Text(
-                            context.l10n.detail_notes_and_remarks,
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.bold,
-                              color: AppColors.textSecondaryOf(context),
-                              letterSpacing: 0.8,
+                          Expanded(
+                            child: Text(
+                              context.l10n.detail_notes_and_remarks,
+                              style: TextStyle(
+                                fontSize: 11,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textSecondaryOf(context),
+                                letterSpacing: 0.8,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -1331,12 +1338,15 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                           ],
                         ),
                       ),
-                      Text(
-                        CurrencyService.formatSigned(_parsedAmount, isIncome: _isIncome),
-                        style: TextStyle(
-                          fontSize: 14.5,
-                          fontWeight: FontWeight.w800,
-                          color: statusColor,
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          CurrencyService.formatSigned(_parsedAmount, isIncome: _isIncome),
+                          style: TextStyle(
+                            fontSize: 14.5,
+                            fontWeight: FontWeight.w800,
+                            color: statusColor,
+                          ),
                         ),
                       ),
                     ],

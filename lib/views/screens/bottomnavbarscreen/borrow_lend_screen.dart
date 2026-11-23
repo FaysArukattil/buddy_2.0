@@ -664,55 +664,64 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                     if (mode == 0) {
                       // Page 0: Net Balance
                       return Center(
-                        child: Text(
-                          isAllSettled
-                              ? CurrencyService.formatFull(0)
-                              : '${netBalance >= 0 ? '+' : '-'}${_formatAmount(netBalance.abs())}',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: (30 * s).clamp(26.0, 36.0),
-                            fontWeight: FontWeight.w900,
-                            color: Colors.white,
-                            letterSpacing: -0.8,
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            isAllSettled
+                                ? CurrencyService.formatFull(0)
+                                : '${netBalance >= 0 ? '+' : '-'}${_formatAmount(netBalance.abs())}',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: (30 * s).clamp(26.0, 36.0),
+                              fontWeight: FontWeight.w900,
+                              color: Colors.white,
+                              letterSpacing: -0.8,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       );
                     } else if (mode == 1) {
                       // Page 1: To Receive (Lent)
                       return Center(
-                        child: Text(
-                          totalLentPending < 0.01
-                              ? CurrencyService.formatFull(0)
-                              : '+${_formatAmount(totalLentPending)}',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: (30 * s).clamp(26.0, 36.0),
-                            fontWeight: FontWeight.w900,
-                            color: const Color(0xFF69F0AE),
-                            letterSpacing: -0.8,
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            totalLentPending < 0.01
+                                ? CurrencyService.formatFull(0)
+                                : '+${_formatAmount(totalLentPending)}',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: (30 * s).clamp(26.0, 36.0),
+                              fontWeight: FontWeight.w900,
+                              color: const Color(0xFF69F0AE),
+                              letterSpacing: -0.8,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       );
                     } else {
                       // Page 2: To Pay (Borrowed)
                       return Center(
-                        child: Text(
-                          totalBorrowedPending < 0.01
-                              ? CurrencyService.formatFull(0)
-                              : '-${_formatAmount(totalBorrowedPending)}',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: (30 * s).clamp(26.0, 36.0),
-                            fontWeight: FontWeight.w900,
-                            color: const Color(0xFFFF8A80),
-                            letterSpacing: -0.8,
+                        child: Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: Text(
+                            totalBorrowedPending < 0.01
+                                ? CurrencyService.formatFull(0)
+                                : '-${_formatAmount(totalBorrowedPending)}',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: (30 * s).clamp(26.0, 36.0),
+                              fontWeight: FontWeight.w900,
+                              color: const Color(0xFFFF8A80),
+                              letterSpacing: -0.8,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
                         ),
                       );
                     }
@@ -916,24 +925,27 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
 
     return Transform.translate(
       offset: Offset(translateX, 0),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            icon,
-            size: 13,
-            color: color.withValues(alpha: opacity.clamp(0.0, 1.0)),
-          ),
-          const SizedBox(width: 4),
-          Text(
-            text,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              icon,
+              size: 13,
               color: color.withValues(alpha: opacity.clamp(0.0, 1.0)),
             ),
-          ),
-        ],
+            const SizedBox(width: 4),
+            Text(
+              text,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: color.withValues(alpha: opacity.clamp(0.0, 1.0)),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1916,7 +1928,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                 borderRadius: BorderRadius.circular(18),
                 onTap: () => _showDebtDetailModal(context, debt),
                 child: Padding(
-                  padding: const EdgeInsets.only(left: 18.5, right: 14, top: 14, bottom: 14),
+                  padding: const EdgeInsetsDirectional.only(start: 18.5, end: 14, top: 14, bottom: 14),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -2038,23 +2050,27 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              Text(
-                                isRepaid
-                                    ? '${isLend ? '+' : '-'}${_formatAmount(debt.originalAmount)}'
-                                    : '${isLend ? '+' : '-'}${_formatAmount(debt.amount)}',
-                                style: TextStyle(
-                                  fontSize: 16.5,
-                                  fontWeight: FontWeight.w900,
-                                  color: isRepaid
-                                      ? (isDark ? Colors.white70 : AppColors.textSecondary)
-                                      : (isLend
-                                          ? AppColors.income
-                                          : AppColors.expense),
-                                  letterSpacing: -0.4,
+                              Directionality(
+                                textDirection: TextDirection.ltr,
+                                child: Text(
+                                  isRepaid
+                                      ? '${isLend ? '+' : '-'}${_formatAmount(debt.originalAmount)}'
+                                      : '${isLend ? '+' : '-'}${_formatAmount(debt.amount)}',
+                                  style: TextStyle(
+                                    fontSize: 16.5,
+                                    fontWeight: FontWeight.w900,
+                                    color: isRepaid
+                                        ? (isDark ? Colors.white70 : AppColors.textSecondary)
+                                        : (isLend
+                                            ? AppColors.income
+                                            : AppColors.expense),
+                                    letterSpacing: -0.4,
+                                  ),
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Container(
+                                constraints: const BoxConstraints(maxWidth: 100),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 7,
                                   vertical: 2.5,
@@ -2068,12 +2084,16 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                   children: [
                                     Icon(statusIcon, size: 10, color: statusColor),
                                     const SizedBox(width: 3.5),
-                                    Text(
-                                      statusText,
-                                      style: TextStyle(
-                                        fontSize: 9.5,
-                                        fontWeight: FontWeight.w700,
-                                        color: statusColor,
+                                    Flexible(
+                                      child: Text(
+                                        statusText,
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(
+                                          fontSize: 9.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: statusColor,
+                                        ),
                                       ),
                                     ),
                                   ],
@@ -2175,11 +2195,12 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                             ],
                           ),
 
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
                             children: [
                               // Remind Button (Only for Lent and Pending)
-                              if (isLend && !isRepaid) ...[
+                              if (isLend && !isRepaid)
                                 _buildActionChip(
                                   icon: Icons.chat_bubble_outline_rounded,
                                   label: l10n.debt_action_remind,
@@ -2188,8 +2209,6 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                   borderColor: const Color(0xFF25D366).withValues(alpha: 0.3),
                                   onTap: () => _sendReminder(debt),
                                 ),
-                                const SizedBox(width: 6),
-                              ],
 
                               // Settle button — opens partial settle sheet for pending, reopen for settled
                               if (!isRepaid)
@@ -2440,7 +2459,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                     children: [
                       // ── Unified Modal Header ──
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(20, 12, 16, 12),
+                        padding: const EdgeInsetsDirectional.fromSTEB(20, 12, 16, 12),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
@@ -3599,12 +3618,15 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                         const SizedBox(width: 8),
                                         FittedBox(
                                           fit: BoxFit.scaleDown,
-                                          child: Text(
-                                            '+${_formatAmount(s.amount)}',
-                                            style: const TextStyle(
-                                              fontSize: 13.5,
-                                              fontWeight: FontWeight.w800,
-                                              color: AppColors.income,
+                                          child: Directionality(
+                                            textDirection: TextDirection.ltr,
+                                            child: Text(
+                                              '+${_formatAmount(s.amount)}',
+                                              style: const TextStyle(
+                                                fontSize: 13.5,
+                                                fontWeight: FontWeight.w800,
+                                                color: AppColors.income,
+                                              ),
                                             ),
                                           ),
                                         ),
@@ -5126,7 +5148,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                               },
                               child: Container(
                                 padding: const EdgeInsets.all(4),
-                                margin: const EdgeInsets.only(right: 4),
+                                margin: const EdgeInsetsDirectional.only(end: 4),
                                 decoration: BoxDecoration(
                                   color: AppColors.borderOf(context)
                                       .withValues(alpha: 0.5),

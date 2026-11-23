@@ -432,7 +432,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
                             // Forgot Password Row
                             Align(
-                              alignment: Alignment.centerRight,
+                              alignment: AlignmentDirectional.centerEnd,
                               child: GestureDetector(
                                 onTap: _isLoading
                                     ? null
@@ -527,40 +527,43 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 28),
 
                             // ── Bottom Switch Link ──
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  context.l10n.auth_dont_have_account,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColors.textSecondaryOf(context),
-                                  ),
-                                ),
-                                GestureDetector(
-                                  onTap: _isLoading
-                                      ? null
-                                      : () {
-                                          HapticFeedback.lightImpact();
-                                          Navigator.pushReplacement(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (context) =>
-                                                  const SignUpScreen(),
-                                            ),
-                                          );
-                                        },
-                                  child: Text(
-                                    context.l10n.auth_create_account,
-                                    style: const TextStyle(
+                            FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Text(
+                                    context.l10n.auth_dont_have_account,
+                                    style: TextStyle(
                                       fontSize: 14,
-                                      fontWeight: FontWeight.w800,
-                                      color: AppColors.secondary,
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColors.textSecondaryOf(context),
                                     ),
                                   ),
-                                ),
-                              ],
+                                  GestureDetector(
+                                    onTap: _isLoading
+                                        ? null
+                                        : () {
+                                            HapticFeedback.lightImpact();
+                                            Navigator.pushReplacement(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (context) =>
+                                                    const SignUpScreen(),
+                                              ),
+                                            );
+                                          },
+                                    child: Text(
+                                      context.l10n.auth_create_account,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w800,
+                                        color: AppColors.secondary,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
@@ -669,7 +672,7 @@ class _LoginScreenState extends State<LoginScreen> {
               onTap: onToggleVisibility,
               behavior: HitTestBehavior.opaque,
               child: Padding(
-                padding: const EdgeInsets.only(left: 8),
+                padding: const EdgeInsetsDirectional.only(start: 8),
                 child: Icon(
                   obscureText
                       ? Icons.visibility_off_outlined
@@ -697,8 +700,8 @@ class _LoginScreenState extends State<LoginScreen> {
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [Color(0xFF0F3632), Color(0xFF1E5D57), Color(0xFF2C7A72)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
+            begin: AlignmentDirectional.centerStart,
+            end: AlignmentDirectional.centerEnd,
           ),
           borderRadius: BorderRadius.circular(18),
           boxShadow: [

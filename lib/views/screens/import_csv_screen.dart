@@ -1021,14 +1021,30 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               ],
             ),
           ),
-          TextButton(
-            onPressed: _openCategoryMappingSheet,
-            style: TextButton.styleFrom(
-              foregroundColor: AppColors.primary,
-              textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+          if (l10n.csv_import_category_mapping_button.length > 15)
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 125),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: TextButton(
+                  onPressed: _openCategoryMappingSheet,
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.primary,
+                    textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                  ),
+                  child: Text(l10n.csv_import_category_mapping_button),
+                ),
+              ),
+            )
+          else
+            TextButton(
+              onPressed: _openCategoryMappingSheet,
+              style: TextButton.styleFrom(
+                foregroundColor: AppColors.primary,
+                textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              ),
+              child: Text(l10n.csv_import_category_mapping_button),
             ),
-            child: Text(l10n.csv_import_category_mapping_button),
-          ),
         ],
       ),
     );
@@ -1404,14 +1420,28 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  l10n.csv_import_writes_count(totalWrites),
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white70 : AppColors.textSecondary,
+                if (l10n.csv_import_writes_count(totalWrites).length > 15)
+                  Expanded(
+                    child: Text(
+                      l10n.csv_import_writes_count(totalWrites),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white70 : AppColors.textSecondary,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  )
+                else
+                  Text(
+                    l10n.csv_import_writes_count(totalWrites),
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white70 : AppColors.textSecondary,
+                    ),
                   ),
-                ),
                 TextButton(
                   onPressed: () async {
                     if (_isImporting) {

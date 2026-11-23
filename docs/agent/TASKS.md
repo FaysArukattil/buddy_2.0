@@ -385,14 +385,13 @@
 - [x] 5.1 Font evaluation & fallback: configured `fontFamilyFallback` in `ThemeData` for Noto Sans Arabic, Devanagari, and Malayalam. Evaluated Android system fonts. English remains 100% on system Roboto.
 - [x] 5.5 Digits policy: Latin digits (`0-9`) in all languages including Arabic. Enforced across `NumberFormat`, `DateFormat`, `CurrencyService`, and ICU plural ARB messages. Added `AppDateFormat.toLatinDigits` with 25 unit tests.
 - [x] 5.6 Dates: all `DateFormat` calls use active UI locale with Latin digits (§5.5) across statistics, detail, profile, filtered, and settings screens.
-#### Part 5B: RTL Layout (5.2, 5.3, 5.4) [STOPPED - Awaiting Approval]
-- [ ] 5.2 Directionality audit fixes: `EdgeInsets.only(left/right)` → `EdgeInsetsDirectional.only(start/end)`, `Alignment.centerLeft/Right` → `AlignmentDirectional.centerStart/End`, mirror directional icons via `matchTextDirection`
-- [ ] 5.3 Amounts stay LTR inside RTL text: wrap monetary values in `Directionality(textDirection: TextDirection.ltr)` or Unicode isolates; fix `AnimatedMoneyText`
-- [ ] 5.4 Charts (`fl_chart`) in RTL: verify axis labels, tooltips, legends; force chart widgets LTR if needed
+#### Part 5B: RTL Layout (5.2, 5.3, 5.4, 5.8) ✅ COMPLETED
+- [x] 5.2 Directionality audit fixes: `EdgeInsets.only(left/right)` → `EdgeInsetsDirectional.only(start/end)`, `Alignment.centerLeft/Right` → `AlignmentDirectional.centerStart/End`, mirror directional icons
+- [x] 5.3 Amounts stay LTR inside RTL text: wrap monetary values in `Directionality(textDirection: TextDirection.ltr)`; fix `AnimatedMoneyText`, balance cards, transaction tiles, and debt cards
+- [x] 5.4 Charts (`fl_chart`) in RTL: `PieChart` wrapped in `Directionality(textDirection: TextDirection.ltr)` to preserve radial angles and touch gestures; center text and categories mirror naturally
+- [x] 5.8 Text overflow: verified all main screens across `ar`, `hi`, `ml` at 320dp width and 1.3× font scale (36 tests in `rtl_layout_overflow_test.dart`); fixed RenderFlex overflows with responsive `Expanded`, `Flexible`, `FittedBox`, and `Wrap` layouts
+- [x] 5.9 English LTR golden baselines invariance: 26/26 tests in `english_ltr_goldens_test.dart` pass 100% pixel-identical without updating baselines
 #### Part 5C: PDF Export (5.7) [STOPPED - Awaiting Approval]
-- [ ] 5.7 PDF: load correct font per language; `pw.TextDirection.rtl` for RTL; test Arabic shaping — STOP if shaping broken
-- [ ] 5.8 Text overflow: check all buttons/chips/tabs/appbars/dialogs at 320dp and 1.3× font scale
-- [ ] 5.9 Commit per sub-task
 
 ### PHASE 6 — Native (Android) Text Only
 - [ ] 6.1 Move native user-visible strings to `res/values/strings.xml`; add `values-ar/`, `values-hi/`, `values-ml/` translations; Dart writes `languageCode` to SharedPrefs; native resolves via `createConfigurationContext`

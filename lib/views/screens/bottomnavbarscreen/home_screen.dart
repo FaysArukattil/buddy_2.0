@@ -1089,51 +1089,60 @@ class HomeScreenState extends State<HomeScreen>
                             if (mode == 0) {
                               // Net Balance Page
                               return Center(
-                                child: Text(
-                                  FormatUtils.formatCurrency(_totalBalance, compact: false),
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: _totalBalance >= 0
-                                        ? Colors.white
-                                        : Colors.red.shade300,
-                                    fontSize: (38 * s).clamp(30.0, 46.0),
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -1.0,
+                                child: Directionality(
+                                  textDirection: TextDirection.ltr,
+                                  child: Text(
+                                    FormatUtils.formatCurrency(_totalBalance, compact: false),
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: _totalBalance >= 0
+                                          ? Colors.white
+                                          : Colors.red.shade300,
+                                      fontSize: (38 * s).clamp(30.0, 46.0),
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: -1.0,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
                                 ),
                               );
                             } else if (mode == 1) {
                               // Income Page
                               return Center(
-                                child: Text(
-                                  '+${FormatUtils.formatCurrency(_income, compact: false)}',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: const Color(0xFF69F0AE),
-                                    fontSize: (38 * s).clamp(30.0, 46.0),
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -1.0,
+                                child: Directionality(
+                                  textDirection: TextDirection.ltr,
+                                  child: Text(
+                                    '+${FormatUtils.formatCurrency(_income, compact: false)}',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: const Color(0xFF69F0AE),
+                                      fontSize: (38 * s).clamp(30.0, 46.0),
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: -1.0,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
                                 ),
                               );
                             } else {
                               // Expense Page
                               return Center(
-                                child: Text(
-                                  '-${FormatUtils.formatCurrency(_expenses, compact: false)}',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: const Color(0xFFFF8A80),
-                                    fontSize: (38 * s).clamp(30.0, 46.0),
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: -1.0,
+                                child: Directionality(
+                                  textDirection: TextDirection.ltr,
+                                  child: Text(
+                                    '-${FormatUtils.formatCurrency(_expenses, compact: false)}',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: const Color(0xFFFF8A80),
+                                      fontSize: (38 * s).clamp(30.0, 46.0),
+                                      fontWeight: FontWeight.w900,
+                                      letterSpacing: -1.0,
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
                                 ),
                               );
                             }
@@ -2108,18 +2117,22 @@ class HomeScreenState extends State<HomeScreen>
                                       const SizedBox(height: 4),
                                       Row(
                                         children: [
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              color: catColor.withValues(alpha: 0.12),
-                                              borderRadius: BorderRadius.circular(6),
-                                            ),
-                                            child: Text(
-                                              localizedCategoryName(context, txn.category),
-                                              style: TextStyle(
-                                                color: catColor,
-                                                fontSize: 10.5,
-                                                fontWeight: FontWeight.w700,
+                                          Flexible(
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: catColor.withValues(alpha: 0.12),
+                                                borderRadius: BorderRadius.circular(6),
+                                              ),
+                                              child: Text(
+                                                localizedCategoryName(context, txn.category),
+                                                style: TextStyle(
+                                                  color: catColor,
+                                                  fontSize: 10.5,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
                                               ),
                                             ),
                                           ),
@@ -2142,13 +2155,16 @@ class HomeScreenState extends State<HomeScreen>
                                   crossAxisAlignment: CrossAxisAlignment.end,
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    Text(
-                                      '${isIncome ? '+' : '-'}${FormatUtils.formatCurrency(txn.amount, compact: false)}',
-                                      style: TextStyle(
-                                        color: isIncome ? AppColors.income : AppColors.expense,
-                                        fontWeight: FontWeight.w800,
-                                        fontSize: 15.5,
-                                        letterSpacing: -0.3,
+                                    Directionality(
+                                      textDirection: TextDirection.ltr,
+                                      child: Text(
+                                        '${isIncome ? '+' : '-'}${FormatUtils.formatCurrency(txn.amount, compact: false)}',
+                                        style: TextStyle(
+                                          color: isIncome ? AppColors.income : AppColors.expense,
+                                          fontWeight: FontWeight.w800,
+                                          fontSize: 15.5,
+                                          letterSpacing: -0.3,
+                                        ),
                                       ),
                                     ),
                                     const SizedBox(height: 2),

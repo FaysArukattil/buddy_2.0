@@ -30,12 +30,15 @@ class AnimatedMoneyText extends StatelessWidget {
             : FormatUtils.formatCurrencyFull(animatedValue.abs());
         return FittedBox(
           fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(
-            '$sign$formatted',
-            style: style,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+          alignment: AlignmentDirectional.centerStart,
+          child: Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(
+              '$sign$formatted',
+              style: style,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         );
       },

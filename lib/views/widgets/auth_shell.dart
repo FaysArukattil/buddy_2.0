@@ -285,7 +285,7 @@ class AuthShell extends StatelessWidget {
                     children: [
                       if (canPop)
                         Padding(
-                          padding: const EdgeInsets.only(right: 10),
+                          padding: const EdgeInsetsDirectional.only(end: 10),
                           child: InkWell(
                             onTap: () => Navigator.of(context).pop(),
                             borderRadius: BorderRadius.circular(12),
@@ -920,7 +920,7 @@ class PasswordStrengthMeter extends StatelessWidget {
                 Expanded(
                   child: Container(
                     height: 3.5,
-                    margin: EdgeInsets.only(right: i < 2 ? 6 : 0),
+                    margin: EdgeInsetsDirectional.only(end: i < 2 ? 6 : 0),
                     decoration: BoxDecoration(
                       color: _barColor(i),
                       borderRadius: BorderRadius.circular(2),

@@ -486,8 +486,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             const SizedBox(height: 24),
 
                             // ── Bottom Switch Link ──
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
                               children: [
                                 Text(
                                   context.l10n.auth_already_have_account_prompt,
@@ -497,6 +498,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                                     color: AppColors.textSecondaryOf(context),
                                   ),
                                 ),
+                                const SizedBox(width: 4),
                                 GestureDetector(
                                   onTap: _isLoading
                                       ? null
@@ -628,7 +630,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
               onTap: onToggleVisibility,
               behavior: HitTestBehavior.opaque,
               child: Padding(
-                padding: const EdgeInsets.only(left: 8),
+                padding: const EdgeInsetsDirectional.only(start: 8),
                 child: Icon(
                   obscureText
                       ? Icons.visibility_off_outlined
@@ -656,8 +658,8 @@ class _SignUpScreenState extends State<SignUpScreen> {
         decoration: BoxDecoration(
           gradient: const LinearGradient(
             colors: [Color(0xFF0F3632), Color(0xFF1E5D57), Color(0xFF2C7A72)],
-            begin: Alignment.centerLeft,
-            end: Alignment.centerRight,
+            begin: AlignmentDirectional.centerStart,
+            end: AlignmentDirectional.centerEnd,
           ),
           borderRadius: BorderRadius.circular(18),
           boxShadow: [
