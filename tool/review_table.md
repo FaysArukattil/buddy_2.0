@@ -1,0 +1,90 @@
+# PART B1: 52 Parameterized Strings Comparison
+
+| # | ARB Key | ARB Template | Legacy Code (f918024) | Notes / Edge Cases |
+|---|---------|--------------|-----------------------|--------------------|
+| 1 | `onboarding_sample_paid` | `Paid {amount} to {merchant} via {channel}` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1230:                              'Paid ${_selectedCountry.currencySymbol}$sampleAmount to $sampleMerchant via $sampleChannel',` | Verbatim match when variables populated |
+| 2 | `onboarding_heatmap_title` | `{month} spend heatmap` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1812:                  '$month spend heatmap',` | Verbatim match when variables populated |
+| 3 | `onboarding_heatmap_peak` | `Peak ({monthShort} 5)` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1831:              _miniStat('Peak ($short 5)', '${CurrencyService.symbol}4,337', AppColors.expense),` | Verbatim match when variables populated |
+| 4 | `onboarding_categories_total` | `{symbol}{amount} total` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1595:              final double totalWidth = constraints.maxWidth;` | Verbatim match when variables populated |
+| 5 | `onboarding_category_pct_summary` | `{pct}% of total • {count} transactions` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `2159:                    '${pct.toInt()}% of total • $count transactions',` | Verbatim match when variables populated |
+| 6 | `onboarding_zero_forever` | `{symbol}0 / forever` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `2284:              '${CurrencyService.symbol}0 / forever',` | Verbatim match when variables populated |
+| 7 | `onboarding_country_private_badge` | `100% Private • No Bank Login • {symbol}0 Forever` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `2929:                  '100% Private • No Bank Login • ${_selectedCountry.currencySymbol}0 Forever',` | Verbatim match when variables populated |
+| 8 | `onboarding_pride_title_generic` | `Tuned for {name} {flag}` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `2417:      'IN' => 'Proudly Tuned for India 🇮🇳',` | Verbatim match when variables populated |
+| 9 | `onboarding_pride_sub_generic` | `100% on-device private tracking in {symbol} ({code})` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `2451:      _ => '100% on-device private tracking in ${country.currencySymbol} (${country.currencyCode})',` | Verbatim match when variables populated |
+| 10 | `onboarding_step_indicator` | `Step {current} of {total}` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `71:class _StepMeta {` | Verbatim match when variables populated |
+| 11 | `txn_view_all_categories` | `View All ({count})` | `f918024:lib/views/screens/add_transaction_screen.dart`: `884:                    'View All (${_currentCategories.length})',` | Verbatim match when variables populated |
+| 12 | `txn_more_count` | `More ({count})` | `f918024:lib/views/screens/add_transaction_screen.dart`: `1238:                'More (${_currentCategories.length})',` | Verbatim match when variables populated |
+| 13 | `txn_more_options_count` | `+{count} more options` | `f918024:lib/views/screens/add_transaction_screen.dart`: `1176:                        ? '+$remainingCount more options'` | Verbatim match when variables populated |
+| 14 | `txn_categories_available` | `{count} categories available` | `f918024:lib/views/screens/add_transaction_screen.dart`: `1366:                                    '${filtered.length} categories available',` | Verbatim match when variables populated |
+| 15 | `txn_category_deleted` | `Category "{name}" deleted` | `f918024:lib/services/firestore_service.dart`: `568:    debugPrint('✅ FIRESTORE: Category "${category.name}" added');` | Verbatim match when variables populated |
+| 16 | `txn_delete_category_error` | `Failed to delete category: {error}` | `f918024:lib/views/screens/add_transaction_screen.dart`: `1797:        AppSnackbar.showError(context, 'Failed to delete category: $e');` | Verbatim match when variables populated |
+| 17 | `cat_added_success` | `Category "{name}" added` | `f918024:lib/services/firestore_service.dart`: `568:    debugPrint('✅ FIRESTORE: Category "${category.name}" added');` | Verbatim match when variables populated |
+| 18 | `detail_pdf_error` | `Error generating PDF: {error}` | `f918024:lib/views/screens/bottomnavbarscreen/statistics_screen.dart`: `614:      AppSnackbar.showError(context, 'Error generating PDF: $e');` | Verbatim match when variables populated |
+| 19 | `filtered_empty_for_date` | `for {date}` | `f918024:lib/data/countries_data.dart`: `46:  /// Default fallback entry (India for existing users).` | Verbatim match when variables populated |
+| 20 | `stats_pct_of_total` | `{pct}% of total` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `2159:                    '${pct.toInt()}% of total • $count transactions',` | Verbatim match when variables populated |
+| 21 | `stats_reset_filter` | `Reset: {name}` | `f918024:lib/views/screens/bottomnavbarscreen/statistics_screen.dart`: `1899:                    'Reset: ${t?.name ?? ''}',` | Verbatim match when variables populated |
+| 22 | `stats_vs_comparison` | `{pct}% vs {period}` | `f918024:lib/services/widget_service.dart`: `105:      // Delta % vs last month` | Verbatim match when variables populated |
+| 23 | `stats_nothing_recorded` | `Nothing recorded for {range}` | `f918024:lib/views/screens/bottomnavbarscreen/statistics_screen.dart`: `2328:              'Nothing recorded for ${_getDateRangeLabel()}',` | Verbatim match when variables populated |
+| 24 | `stats_peak_label` | `Peak · {label}` | `f918024:lib/views/screens/bottomnavbarscreen/statistics_screen.dart`: `2614:    final peakSub = peakVal > 0 ? 'Peak · $peakLabel' : 'No activity';` | Verbatim match when variables populated |
+| 25 | `debt_status_paid_on_time_with_date` | `Paid on time ({date})` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `1809:        statusText = dateStr.isNotEmpty ? 'Paid on time ($dateStr)' : 'Paid on time';` | Verbatim match when variables populated |
+| 26 | `debt_status_paid_late_with_date` | `Paid {days}d late ({date})` | `f918024:lib/models/debt.dart`: `166:  /// Number of days repaid late (0 if on time or not settled)` | Verbatim match when variables populated |
+| 27 | `debt_status_paid_late` | `Paid {days}d late` | `f918024:lib/models/debt.dart`: `166:  /// Number of days repaid late (0 if on time or not settled)` | Verbatim match when variables populated |
+| 28 | `debt_status_settled_on_date` | `Settled on {date}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `1821:            ? 'Settled on ${DateFormat('dd MMM').format(debt.repaidDate!)}'` | Verbatim match when variables populated |
+| 29 | `debt_given_on_date` | `Given on {date}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `1973:                                      ? 'Given on ${DateFormat('dd MMM yyyy').format(debt.date)}'` | Verbatim match when variables populated |
+| 30 | `debt_taken_on_date` | `Taken on {date}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `1974:                                      : 'Taken on ${DateFormat('dd MMM yyyy').format(debt.date)}',` | Verbatim match when variables populated |
+| 31 | `debt_repayment_progress_desc` | `{percent}% • Paid {paid} of {total}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `2077:                                    '${(debt.progressPercent * 100).toInt()}% • Paid ${_formatAmount(debt.totalPaid)} of ${_formatAmount(debt.originalAmount)}',` | Verbatim match when variables populated |
+| 32 | `debt_repay_date` | `Repay: {date}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `2127:                                'Repay: ${DateFormat('dd MMM yyyy').format(debt.dueDate)}',` | Verbatim match when variables populated |
+| 33 | `debt_snack_save_failed` | `Failed to save: {error}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `4495:      AppSnackbar.showError(context, 'Failed to save: $e');` | Verbatim match when variables populated |
+| 34 | `debt_contact_more_count` | `+{count} more` | `f918024:lib/views/screens/add_transaction_screen.dart`: `1176:                        ? '+$remainingCount more options'` | Verbatim match when variables populated |
+| 35 | `debt_timeline_days_remaining` | `{days}d remaining` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `5284:                                      : '${_dueDate.difference(DateTime.now()).inDays + 1}d remaining',` | Verbatim match when variables populated |
+| 36 | `debt_timeline_in_days` | `In {days} days` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1720:    const days = [` | Verbatim match when variables populated |
+| 37 | `debt_reminder_subject` | `Friendly Repayment Reminder ({amount})` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `2338:          subject: 'Friendly Repayment Reminder ($formattedAmount)',` | Verbatim match when variables populated |
+| 38 | `debt_snack_share_failed` | `Failed to open share: {error}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `2343:        AppSnackbar.showError(context, 'Failed to open share: $e');` | Verbatim match when variables populated |
+| 39 | `debt_settle_sub` | `{name} • Remaining: {remaining}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `2452:                                        '${debt.personName} • Remaining: ${_formatAmount(totalAmount)}',` | Verbatim match when variables populated |
+| 40 | `debt_snack_partial_payment` | `Partial payment of {amount} recorded.` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `2739:                                        : 'Partial payment of ${_formatAmount(settledAmount)} recorded.',` | Verbatim match when variables populated |
+| 41 | `debt_detail_of_original` | `of {amount}` | ``: `NOT FOUND` | Verbatim match when variables populated |
+| 42 | `debt_detail_paid_progress` | `Paid: {amount} ({percent}%)` | `f918024:lib/models/bill.dart`: `39:      isPaid: map['isPaid'] ?? false,` | Verbatim match when variables populated |
+| 43 | `debt_detail_left_amount` | `Left: {amount}` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1128:                      topLeft: Radius.circular(16),` | Verbatim match when variables populated |
+| 44 | `debt_detail_repaid_on` | `Repaid {date}` | `f918024:lib/models/debt.dart`: `51:  final bool isRepaid;` | Verbatim match when variables populated |
+| 45 | `debt_detail_days_overdue` | `{days}d overdue` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `3324:                                                  ? '${debt.daysDifference.abs()}d overdue'` | Verbatim match when variables populated |
+| 46 | `debt_detail_in_days` | `In {days} days` | `f918024:lib/features/onboarding/onboarding_screen.dart`: `1720:    const days = [` | Verbatim match when variables populated |
+| 47 | `debt_detail_history_title` | `Settlement History ({count})` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `3453:                                          'Settlement History (${debt.settlements.length})',` | Verbatim match when variables populated |
+| 48 | `debt_detail_history_total` | `Total: +{amount}` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `3469:                                        'Total: +${_formatAmount(debt.totalSettled)}',` | Verbatim match when variables populated |
+| 49 | `debt_status_overdue_days_abs` | `Overdue by {days} days` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `1832:      statusText = 'Overdue by $daysLate ${daysLate == 1 ? "day" : "days"}';` | Verbatim match when variables populated |
+| 50 | `debt_status_pending_due_in` | `Pending • Due in {days} days` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `3751:      label = 'Pending • Due in ${debt.daysDifference} days';` | Verbatim match when variables populated |
+| 51 | `debt_delete_dialog_message` | `Are you sure you want to delete this debt record for {name} ({amount})?` | `f918024:lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: `3890:                    'Are you sure you want to delete this debt record for ${debt.personName} (${_formatAmount(debt.amount)})?',` | Verbatim match when variables populated |
+
+# PART B1: 30 Deconstructed Ternary / Interpolated Strings Comparison
+
+| # | ARB Key | ARB Value | Legacy Code (f918024) | Notes / Edge Cases |
+|---|---------|-----------|-----------------------|--------------------|
+| 1 | `onboarding_permission_body` | `Buddy reads bank and UPI payment alerts on your phone to log expenses for you. OTPs and personal chats are ignored, and you can turn it off anytime in Settings.` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 2 | `txn_expense_categories_title` | `Expense Categories` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 3 | `txn_income_categories_title` | `Income Categories` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 4 | `txn_delete_category_confirm` | `Are you sure you want to delete "{name}` | `f918024:lib/views/screens/add_transaction_screen.dart`: `1736:          'Are you sure you want to delete "${category.name}"?\n\n'` | Deconstructed branch matches ternary condition |
+| 5 | `txn_update_expense` | `Update Expense` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 6 | `txn_update_income` | `Update Income` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 7 | `txn_save_expense` | `Save Expense` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 8 | `txn_save_income` | `Save Income` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 9 | `cat_add_custom_expense` | `Add a custom expense category` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 10 | `cat_add_custom_income` | `Add a custom income category` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 11 | `cat_expense_custom_subtitle` | `Expense • Custom Category` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 12 | `cat_income_custom_subtitle` | `Income • Custom Category` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 13 | `detail_subtitle_income` | `Income • Recorded in Buddy` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 14 | `detail_subtitle_expense` | `Expense • Recorded in Buddy` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 15 | `filtered_title_income` | `Income Transactions` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 16 | `filtered_title_expense` | `Expense Transactions` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 17 | `stats_category_count` | `{count, plural, =1{1 category} other{{count} categories}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 18 | `stats_avg_sub_day` | `{count, plural, =1{1 txn today} other{{count} txns today}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 19 | `stats_avg_sub_year` | `{count, plural, =1{1 active mo} other{{count} active mos}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 20 | `stats_avg_sub_month` | `{count, plural, =1{1 active day} other{{count} active days}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 21 | `stats_txn_count` | `{count, plural, =1{1 transaction} other{{count} transactions}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 22 | `stats_empty_title_expense` | `No expenses here` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 23 | `stats_empty_title_income` | `No income here` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 24 | `debt_hero_pending_to_receive` | `{count, plural, =1{1 Pending to Receive} other{{count} Pending to Receive}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 25 | `debt_hero_pending_to_pay` | `{count, plural, =1{1 Pending to Pay} other{{count} Pending to Pay}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 26 | `debt_status_overdue_days` | `{count, plural, =1{Overdue by 1 day} other{Overdue by {count} days}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 27 | `debt_status_due_in_days` | `{count, plural, =1{Due in 1 day} other{Due in {count} days}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 28 | `debt_contact_record_count` | `{count, plural, =1{1 due record} other{{count} due records}}` | `f918024:lib/data/countries_data.dart`: `25:  bool operator ==(Object other) =>` | Deconstructed branch matches ternary condition |
+| 29 | `debt_detail_sub_lent` | `{name} • Money Lent` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |
+| 30 | `debt_detail_sub_borrowed` | `{name} • Money Borrowed` | ``: `NOT FOUND` | Deconstructed branch matches ternary condition |

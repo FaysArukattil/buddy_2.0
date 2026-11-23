@@ -15,11 +15,12 @@ void main() {
       'lib/views/screens/filtered_transactions_screen.dart',
       'lib/views/screens/bottomnavbarscreen/statistics_screen.dart',
       'lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart',
+      'lib/views/screens/bottomnavbarscreen/profile_screen.dart',
+      'lib/views/widgets/save_guest_account_modal.dart',
     ];
 
     // Screens pending migration in upcoming checkpoints (CP4)
     final pendingMigrationScreenPaths = [
-      'lib/views/screens/bottomnavbarscreen/profile_screen.dart', // CP4
       'lib/views/widgets/setting_modal.dart', // CP4
     ];
 
