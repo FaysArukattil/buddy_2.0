@@ -1646,17 +1646,21 @@ class NotificationListener : NotificationListenerService() {
             android.app.PendingIntent.FLAG_UPDATE_CURRENT or android.app.PendingIntent.FLAG_IMMUTABLE
         )
 
+        val notifTitle = LocaleHelper.getString(this, R.string.notif_duplicate_detected_title, sym, formattedAmount)
+        val notifContent = LocaleHelper.getString(this, R.string.notif_duplicate_detected_body, typeIcon, sym, formattedAmount, transaction.category)
+        val notifBigText = LocaleHelper.getString(this, R.string.notif_duplicate_big_text, typeIcon, sym, formattedAmount, transaction.category, typeLabel)
+        val actionAdd = LocaleHelper.getString(this, R.string.notif_action_add)
+        val actionIgnore = LocaleHelper.getString(this, R.string.notif_action_ignore)
+
         val notification = androidx.core.app.NotificationCompat.Builder(this, channelId)
-            .setContentTitle("⚠️ Same amount detected today: $sym$formattedAmount")
-            .setContentText("$typeIcon $sym$formattedAmount (${transaction.category}) — Not added automatically. Tap Add if new.")
-            .setStyle(androidx.core.app.NotificationCompat.BigTextStyle()
-                .bigText("$typeIcon $sym$formattedAmount - ${transaction.category} ($typeLabel)\n\nThis amount was already recorded today. To prevent duplicates, it was NOT added automatically.\n\nIf this is a separate transaction, tap \"Add\" below.")
-            )
+            .setContentTitle(notifTitle)
+            .setContentText(notifContent)
+            .setStyle(androidx.core.app.NotificationCompat.BigTextStyle().bigText(notifBigText))
             .setSmallIcon(android.R.drawable.ic_dialog_alert)
             .setPriority(androidx.core.app.NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(false)
-            .addAction(android.R.drawable.ic_input_add, "➕ Add", yesPendingIntent)
-            .addAction(android.R.drawable.ic_delete, "✕ Ignore", noPendingIntent)
+            .addAction(android.R.drawable.ic_input_add, actionAdd, yesPendingIntent)
+            .addAction(android.R.drawable.ic_delete, actionIgnore, noPendingIntent)
             .build()
 
         val notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as android.app.NotificationManager
@@ -1675,9 +1679,12 @@ class NotificationListener : NotificationListenerService() {
             "%.2f".format(transaction.amount)
         }
 
+        val notifTitle = LocaleHelper.getString(this, R.string.notif_transaction_added_title)
+        val notifContent = LocaleHelper.getString(this, R.string.notif_transaction_added_body, typeIcon, sym, formattedAmount, transaction.category)
+
         val notification = androidx.core.app.NotificationCompat.Builder(this, channelId)
-            .setContentTitle("✅ Transaction Added")
-            .setContentText("$typeIcon $sym$formattedAmount - ${transaction.category}")
+            .setContentTitle(notifTitle)
+            .setContentText(notifContent)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setPriority(androidx.core.app.NotificationCompat.PRIORITY_DEFAULT)
             .setAutoCancel(true)

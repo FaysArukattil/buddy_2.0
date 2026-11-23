@@ -135,9 +135,19 @@ class NotificationActionReceiver : BroadcastReceiver() {
             val channelId = "transaction_added"
             createNotificationChannelIfNeeded(context, channelId)
 
+            val notifTitle = LocaleHelper.getString(context, R.string.notif_transaction_added_title)
+            val notifContent = LocaleHelper.getString(
+                context,
+                R.string.notif_transaction_added_body,
+                typeIcon,
+                currSymbol,
+                amount.toString(),
+                category
+            )
+
             val notification = NotificationCompat.Builder(context, channelId)
-                .setContentTitle("✅ Transaction Added")
-                .setContentText("$typeIcon $currSymbol$amount - $category")
+                .setContentTitle(notifTitle)
+                .setContentText(notifContent)
                 .setSmallIcon(android.R.drawable.ic_dialog_info)
                 .setPriority(NotificationCompat.PRIORITY_DEFAULT)
                 .setAutoCancel(true)

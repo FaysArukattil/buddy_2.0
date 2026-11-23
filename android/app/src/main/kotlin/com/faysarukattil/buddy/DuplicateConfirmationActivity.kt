@@ -71,32 +71,42 @@ class DuplicateConfirmationActivity : Activity() {
         note: String
     ) {
         val typeIcon = if (type == "expense") "💸" else "💰"
-        val typeText = if (type == "expense") "Expense" else "Income"
+        val typeText = LocaleHelper.getString(
+            this,
+            if (type == "expense") R.string.type_expense_label else R.string.type_income_label
+        )
 
         // Read currency symbol from SharedPreferences (set by Flutter/CurrencyService)
         val prefs = getSharedPreferences(packageName + "_HomeWidgetPlugin", Context.MODE_PRIVATE)
         val currSymbol = prefs.getString("currency_symbol", "₹") ?: "₹"
 
+        val header = LocaleHelper.getString(this, R.string.dialog_duplicate_header)
+        val amountLine = LocaleHelper.getString(this, R.string.dialog_duplicate_amount, typeIcon, currSymbol, amount.toString())
+        val categoryLine = LocaleHelper.getString(this, R.string.dialog_duplicate_category, category)
+        val typeLine = LocaleHelper.getString(this, R.string.dialog_duplicate_type, typeText)
+        val similarLine = LocaleHelper.getString(this, R.string.dialog_duplicate_similar, similarCount)
+        val promptLine = LocaleHelper.getString(this, R.string.dialog_duplicate_prompt)
+
         val message = """
-            |⚠️ Possible Duplicate Transaction
+            |$header
             |
-            |$typeIcon Amount: $currSymbol$amount
-            |📁 Category: $category
-            |📊 Type: $typeText
+            |$amountLine
+            |$categoryLine
+            |$typeLine
             |
-            |🔄 Found $similarCount similar transaction(s) in the last 24 hours
+            |$similarLine
             |
-            |${if (note.isNotEmpty()) "📝 $note\n\n" else ""}Is this a NEW transaction?
+            |${if (note.isNotEmpty()) "📝 $note\n\n" else ""}$promptLine
         """.trimMargin()
 
         val dialog = AlertDialog.Builder(this)
-            .setTitle("Duplicate Transaction?")
+            .setTitle(LocaleHelper.getString(this, R.string.dialog_duplicate_title))
             .setMessage(message)
             .setCancelable(false)
-            .setPositiveButton("✅ Yes, Add It") { _, _ ->
+            .setPositiveButton(LocaleHelper.getString(this, R.string.dialog_duplicate_yes)) { _, _ ->
                 handleUserResponse(true)
             }
-            .setNegativeButton("❌ No, Ignore") { _, _ ->
+            .setNegativeButton(LocaleHelper.getString(this, R.string.dialog_duplicate_no)) { _, _ ->
                 handleUserResponse(false)
             }
             .create()
