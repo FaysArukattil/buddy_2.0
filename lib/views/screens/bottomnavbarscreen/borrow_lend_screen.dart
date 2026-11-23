@@ -25,7 +25,9 @@ import '../../widgets/buddy_loading_indicator.dart';
 import '../../widgets/buddy_refresh_control.dart';
 
 class BorrowLendScreen extends StatefulWidget {
-  const BorrowLendScreen({super.key});
+  final Stream<List<DebtModel>>? debtsStreamForTesting;
+
+  const BorrowLendScreen({super.key, this.debtsStreamForTesting});
 
   /// Returns localized display string for canonical settlement history notes ('Full settlement', 'Partial payment').
   /// If [note] is a custom user note or unrecognized, returns it unchanged.
@@ -91,10 +93,14 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
       lowerBound: 0.0,
       upperBound: 2.0,
     );
-    try {
-      _debtsStream = _debtService.getDebtsStream();
-    } catch (_) {
-      _debtsStream = const Stream.empty();
+    if (widget.debtsStreamForTesting != null) {
+      _debtsStream = widget.debtsStreamForTesting!;
+    } else {
+      try {
+        _debtsStream = _debtService.getDebtsStream();
+      } catch (_) {
+        _debtsStream = const Stream.empty();
+      }
     }
     _includeDebtsInHome = PreferenceService.includeDebtsInHome;
     PreferenceService.includeDebtsInHomeNotifier.addListener(_onPreferenceChanged);
@@ -208,10 +214,14 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
   }
 
   Future<void> refreshData() async {
-    try {
-      _debtsStream = _debtService.getDebtsStream();
-    } catch (_) {
-      _debtsStream = const Stream.empty();
+    if (widget.debtsStreamForTesting != null) {
+      _debtsStream = widget.debtsStreamForTesting!;
+    } else {
+      try {
+        _debtsStream = _debtService.getDebtsStream();
+      } catch (_) {
+        _debtsStream = const Stream.empty();
+      }
     }
     await _loadHomeSyncPreference();
     if (mounted) setState(() {});
@@ -2897,6 +2907,10 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
   }
 
   // ─── DEBT DETAIL MODAL ───
+  @visibleForTesting
+  void showDebtDetailModalForTesting(BuildContext context, DebtModel debt) =>
+      _showDebtDetailModal(context, debt);
+
   void _showDebtDetailModal(BuildContext context, DebtModel debt) {
     HapticFeedback.lightImpact();
     final isDark = Theme.of(context).brightness == Brightness.dark;

@@ -98,3 +98,55 @@
 
 - **ARB Key Parity:** Maintained by `test/l10n/arb_key_parity_test.dart`.
 - **Hardcoded String Detector:** Maintained by `test/l10n/hardcoded_string_detector_test.dart` with explicit allowlist for pending screens in CP2–CP4.
+
+---
+
+## 6. Non-English CSV Import Aliases (For Native Review)
+
+The following multilingual synonyms are mapped in `CategoryMapper` (`lib/services/csv_import/category_mapper.dart`) to assist users importing CSV data from non-English apps and banking exports. All aliases strictly map to real canonical defaults on `main`, respecting transaction type (`expense` vs `income`).
+
+### Arabic (`ar`) Aliases
+| Arabic Term | Mapped Canonical Target | Type | Meaning / Context |
+|---|---|---|---|
+| `طعام` | `Food & Dining` | Expense | Food / Dining |
+| `مطعم` | `Food & Dining` | Expense | Restaurant |
+| `بقالة` | `Groceries` | Expense | Grocery store |
+| `مواصلات` | `Transport` | Expense | Public transportation / Transit |
+| `وقود` | `Fuel` | Expense | Fuel / Petrol |
+| `فاتورة` | `Bills & Utilities` | Expense | Bill / Invoice |
+| `كهرباء` | `Bills & Utilities` | Expense | Electricity |
+| `إيجار` | `Rent` | Expense | Rent |
+| `صحة` | `Medical` | Expense | Health |
+| `علاج` | `Medical` | Expense | Medical treatment |
+| `رياضة` | `Gym & Fitness` | Expense | Sports / Fitness |
+| `سفر` | `Travel` | Expense | Travel |
+| `تعليم` | `Education` | Expense | Education |
+| `راتب` | `Salary` | Income | Salary |
+| `سلفة` | `Borrowing` | Income | Advance / Loan received |
+| `قرض` | `Borrowing` | Income | Loan received |
+| `تحويل` | `Transfer` | Special | Internal transfer (skipped from expense/income) |
+
+### Hindi (`hi`) Aliases
+| Hindi Term | Mapped Canonical Target | Type | Meaning / Context |
+|---|---|---|---|
+| `भोजन` | `Food & Dining` | Expense | Food / Dining |
+| `किराना` | `Groceries` | Expense | Groceries / Kirana store |
+| `परिवहन` | `Transport` | Expense | Transport / Commute |
+| `बिल` | `Bills & Utilities` | Expense | Utility Bill |
+| `किराया` | `Rent` | Expense | Rent |
+| `दवा` | `Medical` | Expense | Medicine / Pharmacy |
+| `यात्रा` | `Travel` | Expense | Travel / Trip |
+| `शिक्षा` | `Education` | Expense | Education / Tuition |
+| `वेतन` | `Salary` | Income | Salary / Wages |
+| `अंतरण` | `Transfer` | Special | Internal transfer (skipped from expense/income) |
+
+### Malayalam (`ml`) Aliases
+| Malayalam Term | Mapped Canonical Target | Type | Meaning / Context |
+|---|---|---|---|
+| `ഭക്ഷണം` | `Food & Dining` | Expense | Food / Dining |
+| `പലചരക്ക്` | `Groceries` | Expense | Groceries / Provisions |
+| `യാത്ര` | `Transport` | Expense | Travel / Commute |
+| `വാടക` | `Rent` | Expense | Rent |
+| `ചികിത്സ` | `Medical` | Expense | Medical treatment |
+| `ശമ്പളം` | `Salary` | Income | Salary / Wages |
+

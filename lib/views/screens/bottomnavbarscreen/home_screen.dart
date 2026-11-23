@@ -29,7 +29,9 @@ import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/views/widgets/currency_picker_sheet.dart';
 
 class HomeScreen extends StatefulWidget {
-  const HomeScreen({super.key});
+  final Stream<List<TransactionModel>>? transactionsStreamForTesting;
+
+  const HomeScreen({super.key, this.transactionsStreamForTesting});
 
   /// Groups transactions strictly by canonical calendar date (DateTime(year, month, day)).
   /// This grouping is mathematical and does NOT accept or depend on any locale.
@@ -238,8 +240,9 @@ class HomeScreenState extends State<HomeScreen>
       if (_txnSubscription != null) {
         return;
       }
-      _txnSubscription =
-          FirestoreService.instance.getTransactionsStream().listen(
+      final stream = widget.transactionsStreamForTesting ??
+          FirestoreService.instance.getTransactionsStream();
+      _txnSubscription = stream.listen(
         (transactions) {
           if (!mounted) return;
 

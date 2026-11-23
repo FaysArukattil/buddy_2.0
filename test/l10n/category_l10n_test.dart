@@ -198,6 +198,120 @@ void main() {
       }
     });
 
+    test('Alias type safety: every alias tested for BOTH expense and income produces valid category for that type or UNMATCHED', () {
+      final defaultExpenses = FirestoreService.defaultExpenseCategoryNames.toSet();
+      final defaultIncomes = FirestoreService.defaultIncomeCategoryNames.toSet();
+      final aliasMap = CategoryMapper.aliasMap;
+
+      for (final entry in aliasMap.entries) {
+        final alias = entry.key;
+        final target = entry.value;
+
+        final resExpense = CategoryMapper.map(alias, type: 'expense');
+        final resIncome = CategoryMapper.map(alias, type: 'income');
+
+        if (target == 'Transfer') {
+          expect(resExpense.isTransfer, isTrue);
+          expect(resIncome.isTransfer, isTrue);
+          expect(resExpense.mappedCategory, 'Transfer');
+          expect(resIncome.mappedCategory, 'Transfer');
+          continue;
+        }
+
+        final isTargetExpense = defaultExpenses.contains(target);
+        final isTargetIncome = defaultIncomes.contains(target);
+
+        // Expense type check
+        if (isTargetExpense) {
+          expect(
+            resExpense.mappedCategory,
+            target,
+            reason: 'Alias "$alias" should map to expense category "$target"',
+          );
+          expect(resExpense.isAliasMatch || resExpense.isExactMatch, isTrue);
+          expect(defaultExpenses.contains(resExpense.mappedCategory), isTrue);
+        } else {
+          // Cross-type: alias target is income-only (e.g. Investment, Interest, Gift, Borrowing)
+          // When type is expense, it MUST be unmatched!
+          expect(
+            resExpense.isAliasMatch,
+            isFalse,
+            reason: 'Income-only alias "$alias" (targets "$target") must NOT match as an expense!',
+          );
+          expect(
+            resExpense.isExactMatch,
+            isFalse,
+            reason: 'Income-only alias "$alias" must NOT exact-match as an expense!',
+          );
+          expect(
+            resExpense.mappedCategory,
+            alias,
+            reason: 'Income-only alias "$alias" must return raw name when type is expense',
+          );
+        }
+
+        // Income type check
+        if (isTargetIncome) {
+          expect(
+            resIncome.mappedCategory,
+            target,
+            reason: 'Alias "$alias" should map to income category "$target"',
+          );
+          expect(resIncome.isAliasMatch || resIncome.isExactMatch, isTrue);
+          expect(defaultIncomes.contains(resIncome.mappedCategory), isTrue);
+        } else {
+          // Cross-type: alias target is expense-only (e.g. Lending, Food & Dining, Groceries)
+          // When type is income, it MUST be unmatched!
+          expect(
+            resIncome.isAliasMatch,
+            isFalse,
+            reason: 'Expense-only alias "$alias" (targets "$target") must NOT match as an income!',
+          );
+          expect(
+            resIncome.isExactMatch,
+            isFalse,
+            reason: 'Expense-only alias "$alias" must NOT exact-match as an income!',
+          );
+          expect(
+            resIncome.mappedCategory,
+            alias,
+            reason: 'Expense-only alias "$alias" must return raw name when type is income',
+          );
+        }
+      }
+    });
+
+    test('Transfer handling: custom category named "Transfer" vs skip classification', () {
+      // 1. Without user custom category, "Transfer" is classified as a transfer to skip
+      final defaultMapping = CategoryMapper.map('Transfer', type: 'expense');
+      expect(defaultMapping.isTransfer, isTrue);
+      expect(defaultMapping.mappedCategory, 'Transfer');
+      expect(defaultMapping.isExactMatch, isFalse);
+
+      // Multilingual transfer keywords are also flagged as transfer to skip
+      expect(CategoryMapper.map('تحويل', type: 'expense').isTransfer, isTrue);
+      expect(CategoryMapper.map('अंतरण', type: 'income').isTransfer, isTrue);
+
+      // 2. When a user has an explicit custom category named "Transfer", it is treated as a NORMAL category
+      final userCustomMapping = CategoryMapper.map(
+        'Transfer',
+        type: 'expense',
+        userCategories: ['Transfer', 'Pet Care'],
+      );
+      expect(userCustomMapping.isTransfer, isFalse);
+      expect(userCustomMapping.isExactMatch, isTrue);
+      expect(userCustomMapping.mappedCategory, 'Transfer');
+
+      final userIncomeMapping = CategoryMapper.map(
+        'Transfer',
+        type: 'income',
+        userCategories: ['Salary', 'Transfer'],
+      );
+      expect(userIncomeMapping.isTransfer, isFalse);
+      expect(userIncomeMapping.isExactMatch, isTrue);
+      expect(userIncomeMapping.mappedCategory, 'Transfer');
+    });
+
     testWidgets('Transaction types are localized and fallback safely',
         (WidgetTester tester) async {
       late BuildContext testContext;

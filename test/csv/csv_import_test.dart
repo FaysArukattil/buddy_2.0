@@ -333,10 +333,10 @@ void main() {
       expect(preview.rows[1].isTransfer, isTrue);
     });
 
-    test('Debts/loans are mapped to Borrowing or Lending', () {
+    test('Debts/loans are mapped to Borrowing or Lending with type safety', () {
       final csv = '''Date,Category,Amount,Type
-22/11/2026,Loan,1000.00,expense
-21/11/2026,Debt Collection,500.00,income
+22/11/2026,Lend,1000.00,expense
+21/11/2026,Borrow,500.00,income
 ''';
       final preview = CsvImportService.processString(csv);
       expect(preview.rows[0].category, 'Lending');

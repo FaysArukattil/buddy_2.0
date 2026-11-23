@@ -206,7 +206,21 @@ class CategoryMapper {
     final lower = clean.toLowerCase();
     final isIncome = type.toLowerCase() == 'income';
 
-    // 1. Check for Transfer keywords
+    // 1. Exact match against user's categories of the SAME type
+    // If a user has a custom category named 'Transfer', it is handled as a normal category (exact match), NOT skipped as a transfer!
+    if (userCategories != null) {
+      for (final userCat in userCategories) {
+        if (userCat.toLowerCase() == lower) {
+          return CategoryMappingResult(
+            mappedCategory: userCat,
+            rawSourceCategory: rawCategory,
+            isExactMatch: true,
+          );
+        }
+      }
+    }
+
+    // 2. Check for Transfer keywords (when user has no custom category named Transfer)
     if (lower == 'transfer' ||
         lower == 'internal transfer' ||
         lower == 'wallet transfer' ||
@@ -220,34 +234,7 @@ class CategoryMapper {
       );
     }
 
-    // 2. Check for Debt / Loan keywords
-    if (lower.contains('debt') ||
-        lower.contains('loan') ||
-        lower.contains('lend') ||
-        lower.contains('borrow') ||
-        lower.contains('قرض') ||
-        lower.contains('سلفة')) {
-      return CategoryMappingResult(
-        mappedCategory: isIncome ? 'Borrowing' : 'Lending',
-        rawSourceCategory: rawCategory,
-        isDebt: true,
-      );
-    }
-
-    // 3. Exact match against user's categories of the SAME type
-    if (userCategories != null) {
-      for (final userCat in userCategories) {
-        if (userCat.toLowerCase() == lower) {
-          return CategoryMappingResult(
-            mappedCategory: userCat,
-            rawSourceCategory: rawCategory,
-            isExactMatch: true,
-          );
-        }
-      }
-    }
-
-    // 4. Exact case-insensitive match against canonical list for this type ONLY
+    // 3. Exact case-insensitive match against canonical list for this type ONLY
     final canonicals = isIncome
         ? canonicalIncomeCategories
         : canonicalExpenseCategories;
@@ -258,13 +245,22 @@ class CategoryMapper {
           mappedCategory: canonical,
           rawSourceCategory: rawCategory,
           isExactMatch: true,
+          isDebt: canonical == 'Lending' || canonical == 'Borrowing',
         );
       }
     }
 
-    // 5. Check Alias Map for matching type
+    // 4. Check Alias Map for matching type
     if (_aliasMap.containsKey(lower)) {
       final aliasTarget = _aliasMap[lower]!;
+      if (aliasTarget == 'Transfer') {
+        return CategoryMappingResult(
+          mappedCategory: 'Transfer',
+          rawSourceCategory: rawCategory,
+          isTransfer: true,
+        );
+      }
+
       // Verify that aliasTarget belongs to this type (or user categories of this type)
       final isValidForType = canonicals.contains(aliasTarget) ||
           (userCategories?.contains(aliasTarget) ?? false);
@@ -273,11 +269,12 @@ class CategoryMapper {
           mappedCategory: aliasTarget,
           rawSourceCategory: rawCategory,
           isAliasMatch: true,
+          isDebt: aliasTarget == 'Lending' || aliasTarget == 'Borrowing',
         );
       }
     }
 
-    // 6. No match -> Keep original category name as custom category candidate
+    // 5. No match -> Keep original category name as custom category candidate
     return CategoryMappingResult(
       mappedCategory: clean,
       rawSourceCategory: rawCategory,
