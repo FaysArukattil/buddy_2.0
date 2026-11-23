@@ -1899,4 +1899,164 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get debt_empty_add_first => 'पहला रिकॉर्ड जोड़ें';
+
+  @override
+  String get debt_tab_lent => 'उधार दिया';
+
+  @override
+  String get debt_tab_borrowed => 'उधार लिया';
+
+  @override
+  String get debt_sheet_edit_title => 'बकाया रिकॉर्ड संपादित करें';
+
+  @override
+  String get debt_sheet_new_lent_title => 'नया उधार दिया रिकॉर्ड';
+
+  @override
+  String get debt_sheet_new_borrow_title => 'नया उधार लिया रिकॉर्ड';
+
+  @override
+  String get debt_sheet_lent_sub => 'बाद में लेने के लिए दिए गए पैसे दर्ज करें';
+
+  @override
+  String get debt_sheet_borrow_sub =>
+      'बाद में चुकाने के लिए उधार लिए गए पैसे दर्ज करें';
+
+  @override
+  String get debt_contact_select_title => 'पिछला संपर्क चुनें';
+
+  @override
+  String get debt_contact_search_hint => 'संपर्क नाम खोजें...';
+
+  @override
+  String get debt_contact_empty => 'कोई संपर्क नहीं मिला';
+
+  @override
+  String debt_contact_record_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बकाया रिकॉर्ड',
+      one: '1 बकाया रिकॉर्ड',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_date_repayment => 'चुकौती तिथि';
+
+  @override
+  String get debt_date_lent => 'उधार देने की तिथि';
+
+  @override
+  String get debt_date_borrowed => 'उधार लेने की तिथि';
+
+  @override
+  String get debt_error_enter_valid_amount => 'कृपया एक वैध राशि दर्ज करें';
+
+  @override
+  String get debt_error_enter_contact => 'कृपया संपर्क नाम दर्ज करें';
+
+  @override
+  String get debt_snack_updated_offline =>
+      'रिकॉर्ड स्थानीय रूप से अपडेट किया गया! (ऑनलाइन होने पर सिंक होगा)';
+
+  @override
+  String get debt_snack_saved_offline =>
+      'रिकॉर्ड स्थानीय रूप से सहेजा गया! (ऑनलाइन होने पर सिंक होगा)';
+
+  @override
+  String get debt_snack_updated => 'रिकॉर्ड अपडेट हो गया!';
+
+  @override
+  String get debt_snack_lent_saved => 'उधार दिया रिकॉर्ड सहेजा गया!';
+
+  @override
+  String get debt_snack_borrow_saved => 'उधार लिया रिकॉर्ड सहेजा गया!';
+
+  @override
+  String debt_snack_save_failed(String error) {
+    return 'सहेजने में विफल: $error';
+  }
+
+  @override
+  String get debt_error_enter_amount => 'राशि दर्ज करें';
+
+  @override
+  String get debt_error_enter_valid_number => 'वैध संख्या दर्ज करें';
+
+  @override
+  String get debt_amount_label => 'राशि';
+
+  @override
+  String get debt_contact_hint_lent => 'मित्र या संपर्क का नाम';
+
+  @override
+  String get debt_contact_hint_borrow => 'ऋणदाता या संपर्क का नाम';
+
+  @override
+  String get debt_error_contact_required => 'संपर्क नाम आवश्यक है';
+
+  @override
+  String get debt_contact_recent_label => 'हाल ही में:';
+
+  @override
+  String get debt_contact_suggestions_label => 'सुझाव:';
+
+  @override
+  String debt_contact_more_count(int count) {
+    return '+$count और';
+  }
+
+  @override
+  String get debt_timeline_title => 'चुकौती समयरेखा';
+
+  @override
+  String get debt_timeline_overdue => 'अतिदेय';
+
+  @override
+  String debt_timeline_days_remaining(int days) {
+    return '$days दिन शेष';
+  }
+
+  @override
+  String debt_timeline_in_days(int days) {
+    return '$days दिनों में';
+  }
+
+  @override
+  String get debt_quick_3_days => '+3 दिन';
+
+  @override
+  String get debt_quick_1_week => '+1 सप्ताह';
+
+  @override
+  String get debt_quick_2_weeks => '+2 सप्ताह';
+
+  @override
+  String get debt_quick_1_month => '+1 महीना';
+
+  @override
+  String get debt_urgency_flexible => 'लचीला';
+
+  @override
+  String get debt_urgency_normal => 'सामान्य';
+
+  @override
+  String get debt_urgency_strict => 'सख्त';
+
+  @override
+  String get debt_note_hint => 'नोट या कारण (वैकल्पिक)';
+
+  @override
+  String get debt_remind_switch_label => 'चुकौती के दिन याद दिलाएं';
+
+  @override
+  String get debt_btn_update => 'रिकॉर्ड अपडेट करें';
+
+  @override
+  String get debt_btn_save_lent => 'उधार दिया रिकॉर्ड सहेजें';
+
+  @override
+  String get debt_btn_save_borrow => 'उधार लिया रिकॉर्ड सहेजें';
 }

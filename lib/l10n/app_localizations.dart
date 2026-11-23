@@ -3197,6 +3197,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add First Record'**
   String get debt_empty_add_first;
+
+  /// Lent type option.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get debt_tab_lent;
+
+  /// Borrowed type option.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get debt_tab_borrowed;
+
+  /// Title of add/edit debt sheet when editing.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Due Record'**
+  String get debt_sheet_edit_title;
+
+  /// Title of add/edit debt sheet when creating new lent record.
+  ///
+  /// In en, this message translates to:
+  /// **'New Lent Record'**
+  String get debt_sheet_new_lent_title;
+
+  /// Title of add/edit debt sheet when creating new borrow record.
+  ///
+  /// In en, this message translates to:
+  /// **'New Borrow Record'**
+  String get debt_sheet_new_borrow_title;
+
+  /// Subtitle of add/edit debt sheet for lent record.
+  ///
+  /// In en, this message translates to:
+  /// **'Record money you gave to collect later'**
+  String get debt_sheet_lent_sub;
+
+  /// Subtitle of add/edit debt sheet for borrow record.
+  ///
+  /// In en, this message translates to:
+  /// **'Record money you borrowed to repay later'**
+  String get debt_sheet_borrow_sub;
+
+  /// Title of contact picker modal sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Past Contact'**
+  String get debt_contact_select_title;
+
+  /// Hint text in contact picker search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search contact name...'**
+  String get debt_contact_search_hint;
+
+  /// Empty state in contact picker when no contacts match.
+  ///
+  /// In en, this message translates to:
+  /// **'No contacts found'**
+  String get debt_contact_empty;
+
+  /// Count of due records for contact.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 due record} other{{count} due records}}'**
+  String debt_contact_record_count(int count);
+
+  /// Repayment date title in date picker and timeline card.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment Date'**
+  String get debt_date_repayment;
+
+  /// Lent date title in date picker and timeline card.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent Date'**
+  String get debt_date_lent;
+
+  /// Borrowed date title in date picker and timeline card.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed Date'**
+  String get debt_date_borrowed;
+
+  /// Snackbar error when entered amount is invalid or <= 0.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid amount'**
+  String get debt_error_enter_valid_amount;
+
+  /// Snackbar error when contact name is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter contact name'**
+  String get debt_error_enter_contact;
+
+  /// Snackbar when debt record is updated while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Record updated locally! (Will sync when online)'**
+  String get debt_snack_updated_offline;
+
+  /// Snackbar when debt record is saved while offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Record saved locally! (Will sync when online)'**
+  String get debt_snack_saved_offline;
+
+  /// Snackbar when debt record is updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Record updated!'**
+  String get debt_snack_updated;
+
+  /// Snackbar when lent debt record is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Lent record saved!'**
+  String get debt_snack_lent_saved;
+
+  /// Snackbar when borrow debt record is saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow record saved!'**
+  String get debt_snack_borrow_saved;
+
+  /// Snackbar when saving debt record fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save: {error}'**
+  String debt_snack_save_failed(String error);
+
+  /// Validation error when amount field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter amount'**
+  String get debt_error_enter_amount;
+
+  /// Validation error when amount field is not a number.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid number'**
+  String get debt_error_enter_valid_number;
+
+  /// Label for amount input field.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get debt_amount_label;
+
+  /// Hint in contact name input field for lent record.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend or Contact name'**
+  String get debt_contact_hint_lent;
+
+  /// Hint in contact name input field for borrow record.
+  ///
+  /// In en, this message translates to:
+  /// **'Lender or Contact name'**
+  String get debt_contact_hint_borrow;
+
+  /// Validation error when contact name field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact name is required'**
+  String get debt_error_contact_required;
+
+  /// Label for recent contacts chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent:'**
+  String get debt_contact_recent_label;
+
+  /// Label for suggested contacts chips.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions:'**
+  String get debt_contact_suggestions_label;
+
+  /// Button to open contact modal showing additional contact count.
+  ///
+  /// In en, this message translates to:
+  /// **'+{count} more'**
+  String debt_contact_more_count(int count);
+
+  /// Title of repayment timeline card.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment Timeline'**
+  String get debt_timeline_title;
+
+  /// Timeline card overdue badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get debt_timeline_overdue;
+
+  /// Timeline card badge showing days remaining until due date.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d remaining'**
+  String debt_timeline_days_remaining(int days);
+
+  /// Timeline card subtitle showing days remaining until due date.
+  ///
+  /// In en, this message translates to:
+  /// **'In {days} days'**
+  String debt_timeline_in_days(int days);
+
+  /// Quick due date button for +3 days.
+  ///
+  /// In en, this message translates to:
+  /// **'+3 Days'**
+  String get debt_quick_3_days;
+
+  /// Quick due date button for +1 week.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 Week'**
+  String get debt_quick_1_week;
+
+  /// Quick due date button for +2 weeks.
+  ///
+  /// In en, this message translates to:
+  /// **'+2 Weeks'**
+  String get debt_quick_2_weeks;
+
+  /// Quick due date button for +1 month.
+  ///
+  /// In en, this message translates to:
+  /// **'+1 Month'**
+  String get debt_quick_1_month;
+
+  /// Urgency option: flexible.
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible'**
+  String get debt_urgency_flexible;
+
+  /// Urgency option: normal.
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get debt_urgency_normal;
+
+  /// Urgency option: strict.
+  ///
+  /// In en, this message translates to:
+  /// **'Strict'**
+  String get debt_urgency_strict;
+
+  /// Hint text for optional note input.
+  ///
+  /// In en, this message translates to:
+  /// **'Note or reason (optional)'**
+  String get debt_note_hint;
+
+  /// Label for remind on repayment day switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind on repayment day'**
+  String get debt_remind_switch_label;
+
+  /// Save button text when editing record.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Record'**
+  String get debt_btn_update;
+
+  /// Save button text when saving new lent record.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Lent Record'**
+  String get debt_btn_save_lent;
+
+  /// Save button text when saving new borrow record.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Borrow Record'**
+  String get debt_btn_save_borrow;
 }
 
 class _AppLocalizationsDelegate

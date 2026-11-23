@@ -168,6 +168,8 @@ void main() async {
       'debt_hero_pending_to_pay': ['Pending to Pay'],
       'debt_status_overdue_days': ['Overdue by', 'day', 'days'],
       'debt_status_due_in_days': ['Due in', 'days'],
+      'debt_contact_record_count': ['due record'],
+      'debt_timeline_days_remaining': ['d remaining'],
     };
 
     if (ternaryDeconstructions.containsKey(key)) {

@@ -2491,5 +2491,223 @@
   "debt_empty_add_first": "Add First Record",
   "@debt_empty_add_first": {
     "description": "Button to add the first debt record."
+  },
+  "debt_tab_lent": "Lent",
+  "@debt_tab_lent": {
+    "description": "Lent type option."
+  },
+  "debt_tab_borrowed": "Borrowed",
+  "@debt_tab_borrowed": {
+    "description": "Borrowed type option."
+  },
+  "debt_sheet_edit_title": "Edit Due Record",
+  "@debt_sheet_edit_title": {
+    "description": "Title of add/edit debt sheet when editing."
+  },
+  "debt_sheet_new_lent_title": "New Lent Record",
+  "@debt_sheet_new_lent_title": {
+    "description": "Title of add/edit debt sheet when creating new lent record."
+  },
+  "debt_sheet_new_borrow_title": "New Borrow Record",
+  "@debt_sheet_new_borrow_title": {
+    "description": "Title of add/edit debt sheet when creating new borrow record."
+  },
+  "debt_sheet_lent_sub": "Record money you gave to collect later",
+  "@debt_sheet_lent_sub": {
+    "description": "Subtitle of add/edit debt sheet for lent record."
+  },
+  "debt_sheet_borrow_sub": "Record money you borrowed to repay later",
+  "@debt_sheet_borrow_sub": {
+    "description": "Subtitle of add/edit debt sheet for borrow record."
+  },
+  "debt_contact_select_title": "Select Past Contact",
+  "@debt_contact_select_title": {
+    "description": "Title of contact picker modal sheet."
+  },
+  "debt_contact_search_hint": "Search contact name...",
+  "@debt_contact_search_hint": {
+    "description": "Hint text in contact picker search field."
+  },
+  "debt_contact_empty": "No contacts found",
+  "@debt_contact_empty": {
+    "description": "Empty state in contact picker when no contacts match."
+  },
+  "debt_contact_record_count": "{count, plural, =1{1 due record} other{{count} due records}}",
+  "@debt_contact_record_count": {
+    "description": "Count of due records for contact.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "debt_date_repayment": "Repayment Date",
+  "@debt_date_repayment": {
+    "description": "Repayment date title in date picker and timeline card."
+  },
+  "debt_date_lent": "Lent Date",
+  "@debt_date_lent": {
+    "description": "Lent date title in date picker and timeline card."
+  },
+  "debt_date_borrowed": "Borrowed Date",
+  "@debt_date_borrowed": {
+    "description": "Borrowed date title in date picker and timeline card."
+  },
+  "debt_error_enter_valid_amount": "Please enter a valid amount",
+  "@debt_error_enter_valid_amount": {
+    "description": "Snackbar error when entered amount is invalid or <= 0."
+  },
+  "debt_error_enter_contact": "Please enter contact name",
+  "@debt_error_enter_contact": {
+    "description": "Snackbar error when contact name is empty."
+  },
+  "debt_snack_updated_offline": "Record updated locally! (Will sync when online)",
+  "@debt_snack_updated_offline": {
+    "description": "Snackbar when debt record is updated while offline."
+  },
+  "debt_snack_saved_offline": "Record saved locally! (Will sync when online)",
+  "@debt_snack_saved_offline": {
+    "description": "Snackbar when debt record is saved while offline."
+  },
+  "debt_snack_updated": "Record updated!",
+  "@debt_snack_updated": {
+    "description": "Snackbar when debt record is updated."
+  },
+  "debt_snack_lent_saved": "Lent record saved!",
+  "@debt_snack_lent_saved": {
+    "description": "Snackbar when lent debt record is saved."
+  },
+  "debt_snack_borrow_saved": "Borrow record saved!",
+  "@debt_snack_borrow_saved": {
+    "description": "Snackbar when borrow debt record is saved."
+  },
+  "debt_snack_save_failed": "Failed to save: {error}",
+  "@debt_snack_save_failed": {
+    "description": "Snackbar when saving debt record fails.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "debt_error_enter_amount": "Enter amount",
+  "@debt_error_enter_amount": {
+    "description": "Validation error when amount field is empty."
+  },
+  "debt_error_enter_valid_number": "Enter valid number",
+  "@debt_error_enter_valid_number": {
+    "description": "Validation error when amount field is not a number."
+  },
+  "debt_amount_label": "Amount",
+  "@debt_amount_label": {
+    "description": "Label for amount input field."
+  },
+  "debt_contact_hint_lent": "Friend or Contact name",
+  "@debt_contact_hint_lent": {
+    "description": "Hint in contact name input field for lent record."
+  },
+  "debt_contact_hint_borrow": "Lender or Contact name",
+  "@debt_contact_hint_borrow": {
+    "description": "Hint in contact name input field for borrow record."
+  },
+  "debt_error_contact_required": "Contact name is required",
+  "@debt_error_contact_required": {
+    "description": "Validation error when contact name field is empty."
+  },
+  "debt_contact_recent_label": "Recent:",
+  "@debt_contact_recent_label": {
+    "description": "Label for recent contacts chips."
+  },
+  "debt_contact_suggestions_label": "Suggestions:",
+  "@debt_contact_suggestions_label": {
+    "description": "Label for suggested contacts chips."
+  },
+  "debt_contact_more_count": "+{count} more",
+  "@debt_contact_more_count": {
+    "description": "Button to open contact modal showing additional contact count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "debt_timeline_title": "Repayment Timeline",
+  "@debt_timeline_title": {
+    "description": "Title of repayment timeline card."
+  },
+  "debt_timeline_overdue": "Overdue",
+  "@debt_timeline_overdue": {
+    "description": "Timeline card overdue badge."
+  },
+  "debt_timeline_days_remaining": "{days}d remaining",
+  "@debt_timeline_days_remaining": {
+    "description": "Timeline card badge showing days remaining until due date.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "debt_timeline_in_days": "In {days} days",
+  "@debt_timeline_in_days": {
+    "description": "Timeline card subtitle showing days remaining until due date.",
+    "placeholders": {
+      "days": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "debt_quick_3_days": "+3 Days",
+  "@debt_quick_3_days": {
+    "description": "Quick due date button for +3 days."
+  },
+  "debt_quick_1_week": "+1 Week",
+  "@debt_quick_1_week": {
+    "description": "Quick due date button for +1 week."
+  },
+  "debt_quick_2_weeks": "+2 Weeks",
+  "@debt_quick_2_weeks": {
+    "description": "Quick due date button for +2 weeks."
+  },
+  "debt_quick_1_month": "+1 Month",
+  "@debt_quick_1_month": {
+    "description": "Quick due date button for +1 month."
+  },
+  "debt_urgency_flexible": "Flexible",
+  "@debt_urgency_flexible": {
+    "description": "Urgency option: flexible."
+  },
+  "debt_urgency_normal": "Normal",
+  "@debt_urgency_normal": {
+    "description": "Urgency option: normal."
+  },
+  "debt_urgency_strict": "Strict",
+  "@debt_urgency_strict": {
+    "description": "Urgency option: strict."
+  },
+  "debt_note_hint": "Note or reason (optional)",
+  "@debt_note_hint": {
+    "description": "Hint text for optional note input."
+  },
+  "debt_remind_switch_label": "Remind on repayment day",
+  "@debt_remind_switch_label": {
+    "description": "Label for remind on repayment day switch."
+  },
+  "debt_btn_update": "Update Record",
+  "@debt_btn_update": {
+    "description": "Save button text when editing record."
+  },
+  "debt_btn_save_lent": "Save Lent Record",
+  "@debt_btn_save_lent": {
+    "description": "Save button text when saving new lent record."
+  },
+  "debt_btn_save_borrow": "Save Borrow Record",
+  "@debt_btn_save_borrow": {
+    "description": "Save button text when saving new borrow record."
   }
 }

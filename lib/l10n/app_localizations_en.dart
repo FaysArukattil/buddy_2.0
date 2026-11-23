@@ -1903,4 +1903,164 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debt_empty_add_first => 'Add First Record';
+
+  @override
+  String get debt_tab_lent => 'Lent';
+
+  @override
+  String get debt_tab_borrowed => 'Borrowed';
+
+  @override
+  String get debt_sheet_edit_title => 'Edit Due Record';
+
+  @override
+  String get debt_sheet_new_lent_title => 'New Lent Record';
+
+  @override
+  String get debt_sheet_new_borrow_title => 'New Borrow Record';
+
+  @override
+  String get debt_sheet_lent_sub => 'Record money you gave to collect later';
+
+  @override
+  String get debt_sheet_borrow_sub =>
+      'Record money you borrowed to repay later';
+
+  @override
+  String get debt_contact_select_title => 'Select Past Contact';
+
+  @override
+  String get debt_contact_search_hint => 'Search contact name...';
+
+  @override
+  String get debt_contact_empty => 'No contacts found';
+
+  @override
+  String debt_contact_record_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count due records',
+      one: '1 due record',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_date_repayment => 'Repayment Date';
+
+  @override
+  String get debt_date_lent => 'Lent Date';
+
+  @override
+  String get debt_date_borrowed => 'Borrowed Date';
+
+  @override
+  String get debt_error_enter_valid_amount => 'Please enter a valid amount';
+
+  @override
+  String get debt_error_enter_contact => 'Please enter contact name';
+
+  @override
+  String get debt_snack_updated_offline =>
+      'Record updated locally! (Will sync when online)';
+
+  @override
+  String get debt_snack_saved_offline =>
+      'Record saved locally! (Will sync when online)';
+
+  @override
+  String get debt_snack_updated => 'Record updated!';
+
+  @override
+  String get debt_snack_lent_saved => 'Lent record saved!';
+
+  @override
+  String get debt_snack_borrow_saved => 'Borrow record saved!';
+
+  @override
+  String debt_snack_save_failed(String error) {
+    return 'Failed to save: $error';
+  }
+
+  @override
+  String get debt_error_enter_amount => 'Enter amount';
+
+  @override
+  String get debt_error_enter_valid_number => 'Enter valid number';
+
+  @override
+  String get debt_amount_label => 'Amount';
+
+  @override
+  String get debt_contact_hint_lent => 'Friend or Contact name';
+
+  @override
+  String get debt_contact_hint_borrow => 'Lender or Contact name';
+
+  @override
+  String get debt_error_contact_required => 'Contact name is required';
+
+  @override
+  String get debt_contact_recent_label => 'Recent:';
+
+  @override
+  String get debt_contact_suggestions_label => 'Suggestions:';
+
+  @override
+  String debt_contact_more_count(int count) {
+    return '+$count more';
+  }
+
+  @override
+  String get debt_timeline_title => 'Repayment Timeline';
+
+  @override
+  String get debt_timeline_overdue => 'Overdue';
+
+  @override
+  String debt_timeline_days_remaining(int days) {
+    return '${days}d remaining';
+  }
+
+  @override
+  String debt_timeline_in_days(int days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get debt_quick_3_days => '+3 Days';
+
+  @override
+  String get debt_quick_1_week => '+1 Week';
+
+  @override
+  String get debt_quick_2_weeks => '+2 Weeks';
+
+  @override
+  String get debt_quick_1_month => '+1 Month';
+
+  @override
+  String get debt_urgency_flexible => 'Flexible';
+
+  @override
+  String get debt_urgency_normal => 'Normal';
+
+  @override
+  String get debt_urgency_strict => 'Strict';
+
+  @override
+  String get debt_note_hint => 'Note or reason (optional)';
+
+  @override
+  String get debt_remind_switch_label => 'Remind on repayment day';
+
+  @override
+  String get debt_btn_update => 'Update Record';
+
+  @override
+  String get debt_btn_save_lent => 'Save Lent Record';
+
+  @override
+  String get debt_btn_save_borrow => 'Save Borrow Record';
 }

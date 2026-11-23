@@ -1945,4 +1945,168 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get debt_empty_add_first => 'إضافة أول سجل';
+
+  @override
+  String get debt_tab_lent => 'مُقرض';
+
+  @override
+  String get debt_tab_borrowed => 'مُقترض';
+
+  @override
+  String get debt_sheet_edit_title => 'تعديل سجل المستحقات';
+
+  @override
+  String get debt_sheet_new_lent_title => 'سجل إقراض جديد';
+
+  @override
+  String get debt_sheet_new_borrow_title => 'سجل اقتراض جديد';
+
+  @override
+  String get debt_sheet_lent_sub => 'سجّل الأموال التي أعطيتها لتحصيلها لاحقاً';
+
+  @override
+  String get debt_sheet_borrow_sub =>
+      'سجّل الأموال التي اقترضتها لسدادها لاحقاً';
+
+  @override
+  String get debt_contact_select_title => 'اختر جهة اتصال سابقة';
+
+  @override
+  String get debt_contact_search_hint => 'ابحث عن اسم جهة الاتصال...';
+
+  @override
+  String get debt_contact_empty => 'لم يتم العثور على جهات اتصال';
+
+  @override
+  String debt_contact_record_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count سجل مستحق',
+      many: '$count سجلاً مستحقاً',
+      few: '$count سجلات مستحقة',
+      two: 'سجلان مستحقان',
+      one: 'سجل مستحق واحد',
+      zero: 'لا توجد سجلات مستحقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_date_repayment => 'تاريخ السداد';
+
+  @override
+  String get debt_date_lent => 'تاريخ الإقراض';
+
+  @override
+  String get debt_date_borrowed => 'تاريخ الاقتراض';
+
+  @override
+  String get debt_error_enter_valid_amount => 'يرجى إدخال مبلغ صحيح';
+
+  @override
+  String get debt_error_enter_contact => 'يرجى إدخال اسم جهة الاتصال';
+
+  @override
+  String get debt_snack_updated_offline =>
+      'تم تحديث السجل محلياً! (سيتمت المزامنة عند الاتصال)';
+
+  @override
+  String get debt_snack_saved_offline =>
+      'تم حفظ السجل محلياً! (سيتمت المزامنة عند الاتصال)';
+
+  @override
+  String get debt_snack_updated => 'تم تحديث السجل!';
+
+  @override
+  String get debt_snack_lent_saved => 'تم حفظ سجل الإقراض!';
+
+  @override
+  String get debt_snack_borrow_saved => 'تم حفظ سجل الاقتراض!';
+
+  @override
+  String debt_snack_save_failed(String error) {
+    return 'فشل الحفظ: $error';
+  }
+
+  @override
+  String get debt_error_enter_amount => 'أدخل المبلغ';
+
+  @override
+  String get debt_error_enter_valid_number => 'أدخل رقماً صحيحاً';
+
+  @override
+  String get debt_amount_label => 'المبلغ';
+
+  @override
+  String get debt_contact_hint_lent => 'اسم الصديق أو جهة الاتصال';
+
+  @override
+  String get debt_contact_hint_borrow => 'اسم المقرض أو جهة الاتصال';
+
+  @override
+  String get debt_error_contact_required => 'اسم جهة الاتصال مطلوب';
+
+  @override
+  String get debt_contact_recent_label => 'الأخيرة:';
+
+  @override
+  String get debt_contact_suggestions_label => 'اقتراحات:';
+
+  @override
+  String debt_contact_more_count(int count) {
+    return '+$count المزيد';
+  }
+
+  @override
+  String get debt_timeline_title => 'الجدول الزمني للسداد';
+
+  @override
+  String get debt_timeline_overdue => 'متأخر';
+
+  @override
+  String debt_timeline_days_remaining(int days) {
+    return 'متبقٍ $days يوم';
+  }
+
+  @override
+  String debt_timeline_in_days(int days) {
+    return 'خلال $days يوم';
+  }
+
+  @override
+  String get debt_quick_3_days => '+3 أيام';
+
+  @override
+  String get debt_quick_1_week => '+أسبوع';
+
+  @override
+  String get debt_quick_2_weeks => '+أسبوعان';
+
+  @override
+  String get debt_quick_1_month => '+شهر';
+
+  @override
+  String get debt_urgency_flexible => 'مرن';
+
+  @override
+  String get debt_urgency_normal => 'عادي';
+
+  @override
+  String get debt_urgency_strict => 'صارم';
+
+  @override
+  String get debt_note_hint => 'ملاحظة أو سبب (اختياري)';
+
+  @override
+  String get debt_remind_switch_label => 'تذكير في يوم السداد';
+
+  @override
+  String get debt_btn_update => 'تحديث السجل';
+
+  @override
+  String get debt_btn_save_lent => 'حفظ سجل الإقراض';
+
+  @override
+  String get debt_btn_save_borrow => 'حفظ سجل الاقتراض';
 }

@@ -4159,7 +4159,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Select Past Contact',
+                        context.l10n.debt_contact_select_title,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w800,
@@ -4210,7 +4210,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                               color: AppColors.textPrimaryOf(ctx),
                             ),
                             decoration: InputDecoration(
-                              hintText: 'Search contact name...',
+                              hintText: context.l10n.debt_contact_search_hint,
                               hintStyle: TextStyle(
                                 fontSize: 13,
                                 color: AppColors.textLightOf(ctx),
@@ -4231,7 +4231,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                     child: filtered.isEmpty
                         ? Center(
                             child: Text(
-                              'No contacts found',
+                              context.l10n.debt_contact_empty,
                               style: TextStyle(
                                 color: AppColors.textLightOf(ctx),
                                 fontSize: 13,
@@ -4282,7 +4282,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                   ),
                                 ),
                                 subtitle: Text(
-                                  '$count due record${count > 1 ? 's' : ''}',
+                                  context.l10n.debt_contact_record_count(count),
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: AppColors.textSecondaryOf(ctx),
@@ -4345,7 +4345,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                           padding: EdgeInsets.zero,
                           onPressed: () => Navigator.of(ctx).pop(),
                           child: Text(
-                            'Cancel',
+                            context.l10n.common_cancel,
                             style: TextStyle(
                               decoration: TextDecoration.none,
                               color: AppColors.textSecondaryOf(context),
@@ -4355,8 +4355,10 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                         ),
                         Text(
                           isDueDate
-                              ? 'Repayment Date'
-                              : (isLend ? 'Lent Date' : 'Borrowed Date'),
+                              ? context.l10n.debt_date_repayment
+                              : (isLend
+                                  ? context.l10n.debt_date_lent
+                                  : context.l10n.debt_date_borrowed),
                           style: TextStyle(
                             decoration: TextDecoration.none,
                             fontWeight: FontWeight.w700,
@@ -4378,7 +4380,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                             HapticFeedback.selectionClick();
                           },
                           child: Text(
-                            'Done',
+                            context.l10n.common_done,
                             style: TextStyle(
                               decoration: TextDecoration.none,
                               fontWeight: FontWeight.w700,
@@ -4444,13 +4446,13 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
 
     final amount = double.tryParse(_amountController.text.trim());
     if (amount == null || amount <= 0) {
-      AppSnackbar.showError(context, 'Please enter a valid amount');
+      AppSnackbar.showError(context, context.l10n.debt_error_enter_valid_amount);
       return;
     }
 
     final personName = _personController.text.trim();
     if (personName.isEmpty) {
-      AppSnackbar.showError(context, 'Please enter contact name');
+      AppSnackbar.showError(context, context.l10n.debt_error_enter_contact);
       return;
     }
 
@@ -4498,17 +4500,17 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
         context,
         !isOnline
             ? (isEditing
-                ? 'Record updated locally! (Will sync when online)'
-                : 'Record saved locally! (Will sync when online)')
+                ? context.l10n.debt_snack_updated_offline
+                : context.l10n.debt_snack_saved_offline)
             : (isEditing
-                ? 'Record updated!'
+                ? context.l10n.debt_snack_updated
                 : (_typeIndex == 0
-                    ? 'Lent record saved!'
-                    : 'Borrow record saved!')),
+                    ? context.l10n.debt_snack_lent_saved
+                    : context.l10n.debt_snack_borrow_saved)),
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Failed to save: $e');
+      AppSnackbar.showError(context, context.l10n.debt_snack_save_failed(e.toString()));
     } finally {
       if (mounted) setState(() => _isSaving = false);
     }
@@ -4638,7 +4640,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      'Lent',
+                                      context.l10n.debt_tab_lent,
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: t < 0.5
@@ -4676,7 +4678,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                     ),
                                     const SizedBox(width: 5),
                                     Text(
-                                      'Borrowed',
+                                      context.l10n.debt_tab_borrowed,
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: t >= 0.5
@@ -4817,8 +4819,10 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                           children: [
                             Text(
                               isEditing
-                                  ? 'Edit Due Record'
-                                  : (isLend ? 'New Lent Record' : 'New Borrow Record'),
+                                  ? context.l10n.debt_sheet_edit_title
+                                  : (isLend
+                                      ? context.l10n.debt_sheet_new_lent_title
+                                      : context.l10n.debt_sheet_new_borrow_title),
                               style: const TextStyle(
                                 fontSize: 19,
                                 fontWeight: FontWeight.w800,
@@ -4829,8 +4833,8 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                             const SizedBox(height: 2),
                             Text(
                               isLend
-                                  ? 'Record money you gave to collect later'
-                                  : 'Record money you borrowed to repay later',
+                                  ? context.l10n.debt_sheet_lent_sub
+                                  : context.l10n.debt_sheet_borrow_sub,
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
@@ -4933,10 +4937,10 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                               onChanged: (_) => setState(() {}),
                               validator: (val) {
                                 if (val == null || val.trim().isEmpty) {
-                                  return 'Enter amount';
+                                  return context.l10n.debt_error_enter_amount;
                                 }
                                 if (double.tryParse(val.trim()) == null) {
-                                  return 'Enter valid number';
+                                  return context.l10n.debt_error_enter_valid_number;
                                 }
                                 return null;
                               },
@@ -4972,7 +4976,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(
-                                'Amount',
+                                context.l10n.debt_amount_label,
                                 style: TextStyle(
                                   color: AppColors.textSecondaryOf(context),
                                   fontSize: 11,
@@ -5045,8 +5049,8 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                               cursorColor: themeAccent,
                               decoration: InputDecoration(
                                 hintText: isLend
-                                    ? 'Friend or Contact name'
-                                    : 'Lender or Contact name',
+                                    ? context.l10n.debt_contact_hint_lent
+                                    : context.l10n.debt_contact_hint_borrow,
                                 hintStyle: TextStyle(
                                   color: AppColors.textLightOf(context),
                                   fontSize: 13.5,
@@ -5059,7 +5063,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                               onChanged: (_) => setState(() {}),
                               validator: (val) {
                                 if (val == null || val.trim().isEmpty) {
-                                  return 'Contact name is required';
+                                  return context.l10n.debt_error_contact_required;
                                 }
                                 return null;
                               },
@@ -5119,8 +5123,8 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                           const SizedBox(width: 4),
                           Text(
                             _personController.text.trim().isEmpty
-                                ? 'Recent:'
-                                : 'Suggestions:',
+                                ? context.l10n.debt_contact_recent_label
+                                : context.l10n.debt_contact_suggestions_label,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
@@ -5159,7 +5163,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Text(
-                                              '+$moreCount more',
+                                              context.l10n.debt_contact_more_count(moreCount),
                                               style: TextStyle(
                                                 fontSize: 11,
                                                 fontWeight: FontWeight.w600,
@@ -5278,7 +5282,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                   ),
                                   const SizedBox(width: 6),
                                   Text(
-                                    'Repayment Timeline',
+                                    context.l10n.debt_timeline_title,
                                     style: TextStyle(
                                       fontSize: 12.5,
                                       fontWeight: FontWeight.w700,
@@ -5296,8 +5300,10 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                 ),
                                 child: Text(
                                   _dueDate.isBefore(DateTime.now())
-                                      ? 'Overdue'
-                                      : '${_dueDate.difference(DateTime.now()).inDays + 1}d remaining',
+                                      ? context.l10n.debt_timeline_overdue
+                                      : context.l10n.debt_timeline_days_remaining(
+                                          _dueDate.difference(DateTime.now()).inDays + 1,
+                                        ),
                                   style: TextStyle(
                                     fontSize: 10.5,
                                     fontWeight: FontWeight.w700,
@@ -5333,8 +5339,8 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                       children: [
                                         Text(
                                           isLend
-                                              ? 'Lent Date'
-                                              : 'Borrowed Date',
+                                              ? context.l10n.debt_date_lent
+                                              : context.l10n.debt_date_borrowed,
                                           style: TextStyle(
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w600,
@@ -5395,7 +5401,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          'Repayment Date',
+                                          context.l10n.debt_date_repayment,
                                           style: TextStyle(
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w700,
@@ -5414,7 +5420,9 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           ),
                                         ),
                                         Text(
-                                          'In ${_dueDate.difference(DateTime.now()).inDays + 1} days',
+                                          context.l10n.debt_timeline_in_days(
+                                            _dueDate.difference(DateTime.now()).inDays + 1,
+                                          ),
                                           style: TextStyle(
                                             fontSize: 10,
                                             fontWeight: FontWeight.w600,
@@ -5433,13 +5441,13 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                           // Refined Days / Week Quick Options
                           Row(
                             children: [
-                              _buildQuickDateChip('+3 Days', 3, isLend),
+                              _buildQuickDateChip(context.l10n.debt_quick_3_days, 3, isLend),
                               const SizedBox(width: 6),
-                              _buildQuickDateChip('+1 Week', 7, isLend),
+                              _buildQuickDateChip(context.l10n.debt_quick_1_week, 7, isLend),
                               const SizedBox(width: 6),
-                              _buildQuickDateChip('+2 Weeks', 14, isLend),
+                              _buildQuickDateChip(context.l10n.debt_quick_2_weeks, 14, isLend),
                               const SizedBox(width: 6),
-                              _buildQuickDateChip('+1 Month', 30, isLend),
+                              _buildQuickDateChip(context.l10n.debt_quick_1_month, 30, isLend),
                             ],
                           ),
                         ],
@@ -5453,21 +5461,21 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                       children: [
                         _buildUrgencyOption(
                           value: 'low',
-                          label: 'Flexible',
+                          label: context.l10n.debt_urgency_flexible,
                           color: const Color(0xFF10B981),
                           icon: Icons.spa_rounded,
                         ),
                         const SizedBox(width: 6),
                         _buildUrgencyOption(
                           value: 'medium',
-                          label: 'Normal',
+                          label: context.l10n.debt_urgency_normal,
                           color: const Color(0xFFF59E0B),
                           icon: Icons.schedule_rounded,
                         ),
                         const SizedBox(width: 6),
                         _buildUrgencyOption(
                           value: 'high',
-                          label: 'Strict',
+                          label: context.l10n.debt_urgency_strict,
                           color: const Color(0xFFEF4444),
                           icon: Icons.bolt_rounded,
                         ),
@@ -5507,7 +5515,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                 color: AppColors.textPrimaryOf(context),
                               ),
                               decoration: InputDecoration(
-                                hintText: 'Note or reason (optional)',
+                                hintText: context.l10n.debt_note_hint,
                                 hintStyle: TextStyle(
                                   fontSize: 13,
                                   color: AppColors.textLightOf(context),
@@ -5547,7 +5555,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                'Remind on repayment day',
+                                context.l10n.debt_remind_switch_label,
                                 style: TextStyle(
                                   fontSize: 12.5,
                                   fontWeight: FontWeight.w600,
@@ -5584,10 +5592,10 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                             ? const BuddyLoadingIndicator(size: 22)
                             : Text(
                                 isEditing
-                                    ? 'Update Record'
+                                    ? context.l10n.debt_btn_update
                                     : (isLend
-                                        ? 'Save Lent Record'
-                                        : 'Save Borrow Record'),
+                                        ? context.l10n.debt_btn_save_lent
+                                        : context.l10n.debt_btn_save_borrow),
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w800,
                                   fontSize: 14.5,

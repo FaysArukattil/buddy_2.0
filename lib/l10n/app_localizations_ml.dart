@@ -1937,4 +1937,167 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get debt_empty_add_first => 'ആദ്യ റെക്കോർഡ് ചേർക്കുക';
+
+  @override
+  String get debt_tab_lent => 'നൽകിയത്';
+
+  @override
+  String get debt_tab_borrowed => 'വാങ്ങിയത്';
+
+  @override
+  String get debt_sheet_edit_title => 'കുടിശ്ശിക റെക്കോർഡ് എഡിറ്റ് ചെയ്യുക';
+
+  @override
+  String get debt_sheet_new_lent_title => 'പുതിയ വായ്പ നൽകിയ റെക്കോർഡ്';
+
+  @override
+  String get debt_sheet_new_borrow_title => 'പുതിയ വായ്പ വാങ്ങിയ റെക്കോർഡ്';
+
+  @override
+  String get debt_sheet_lent_sub =>
+      'പിന്നീട് തിരികെ വാങ്ങാൻ നൽകിയ പണം രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_sheet_borrow_sub =>
+      'പിന്നീട് തിരിച്ചടയ്ക്കാൻ വാങ്ങിയ പണം രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_contact_select_title => 'മുൻ കോൺടാക്റ്റ് തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get debt_contact_search_hint => 'കോൺടാക്റ്റ് പേര് തിരയുക...';
+
+  @override
+  String get debt_contact_empty => 'കോൺടാക്റ്റുകളൊന്നും കണ്ടെത്തിയില്ല';
+
+  @override
+  String debt_contact_record_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count കുടിശ്ശിക റെക്കോർഡുകൾ',
+      one: '1 കുടിശ്ശിക റെക്കോർഡ്',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_date_repayment => 'തിരിച്ചടവ് തീയതി';
+
+  @override
+  String get debt_date_lent => 'നൽകിയ തീയതി';
+
+  @override
+  String get debt_date_borrowed => 'വാങ്ങിയ തീയതി';
+
+  @override
+  String get debt_error_enter_valid_amount => 'സാധുവായ തുക നൽകുക';
+
+  @override
+  String get debt_error_enter_contact => 'കോൺടാക്റ്റ് പേര് നൽകുക';
+
+  @override
+  String get debt_snack_updated_offline =>
+      'റെക്കോർഡ് ലോക്കലായി അപ്ഡേറ്റ് ചെയ്തു! (ഓൺലൈനാകുമ്പോൾ സമന്വയിപ്പിക്കും)';
+
+  @override
+  String get debt_snack_saved_offline =>
+      'റെക്കോർഡ് ലോക്കലായി സംരക്ഷിച്ചു! (ഓൺലൈനാകുമ്പോൾ സമന്വയിപ്പിക്കും)';
+
+  @override
+  String get debt_snack_updated => 'റെക്കോർഡ് അപ്ഡേറ്റ് ചെയ്തു!';
+
+  @override
+  String get debt_snack_lent_saved => 'നൽകിയ റെക്കോർഡ് സംരക്ഷിച്ചു!';
+
+  @override
+  String get debt_snack_borrow_saved => 'വാങ്ങിയ റെക്കോർഡ് സംരക്ഷിച്ചു!';
+
+  @override
+  String debt_snack_save_failed(String error) {
+    return 'സംരക്ഷിക്കുന്നതിൽ പരാജയപ്പെട്ടു: $error';
+  }
+
+  @override
+  String get debt_error_enter_amount => 'തുക നൽകുക';
+
+  @override
+  String get debt_error_enter_valid_number => 'സാധുവായ സംഖ്യ നൽകുക';
+
+  @override
+  String get debt_amount_label => 'തുക';
+
+  @override
+  String get debt_contact_hint_lent =>
+      'സുഹൃത്തിന്റെ അല്ലെങ്കിൽ കോൺടാക്റ്റിന്റെ പേര്';
+
+  @override
+  String get debt_contact_hint_borrow =>
+      'കടം തന്നയാളുടെ അല്ലെങ്കിൽ കോൺടാക്റ്റിന്റെ പേര്';
+
+  @override
+  String get debt_error_contact_required => 'കോൺടാക്റ്റ് പേര് ആവശ്യമാണ്';
+
+  @override
+  String get debt_contact_recent_label => 'സമീപകാലത്ത്:';
+
+  @override
+  String get debt_contact_suggestions_label => 'നിർദ്ദേശങ്ങൾ:';
+
+  @override
+  String debt_contact_more_count(int count) {
+    return '+$count കൂടുതൽ';
+  }
+
+  @override
+  String get debt_timeline_title => 'തിരിച്ചടവ് സമയക്രമം';
+
+  @override
+  String get debt_timeline_overdue => 'കാലഹരണപ്പെട്ടു';
+
+  @override
+  String debt_timeline_days_remaining(int days) {
+    return '$days ദിവസം ബാക്കി';
+  }
+
+  @override
+  String debt_timeline_in_days(int days) {
+    return '$days ദിവസത്തിനുള്ളിൽ';
+  }
+
+  @override
+  String get debt_quick_3_days => '+3 ദിവസം';
+
+  @override
+  String get debt_quick_1_week => '+1 ആഴ്ച';
+
+  @override
+  String get debt_quick_2_weeks => '+2 ആഴ്ച';
+
+  @override
+  String get debt_quick_1_month => '+1 മാസം';
+
+  @override
+  String get debt_urgency_flexible => 'ഫ്ലെക്സിബിൾ';
+
+  @override
+  String get debt_urgency_normal => 'സാധാരണ';
+
+  @override
+  String get debt_urgency_strict => 'കർശനമായത്';
+
+  @override
+  String get debt_note_hint => 'കുറിപ്പ് അല്ലെങ്കിൽ കാരണം (ഐച്ഛികം)';
+
+  @override
+  String get debt_remind_switch_label => 'തിരിച്ചടവ് ദിവസം ഓർമ്മിപ്പിക്കുക';
+
+  @override
+  String get debt_btn_update => 'റെക്കോർഡ് അപ്ഡേറ്റ് ചെയ്യുക';
+
+  @override
+  String get debt_btn_save_lent => 'നൽകിയ റെക്കോർഡ് സംരക്ഷിക്കുക';
+
+  @override
+  String get debt_btn_save_borrow => 'വാങ്ങിയ റെക്കോർഡ് സംരക്ഷിക്കുക';
 }
