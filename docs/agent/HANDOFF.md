@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-22T23:18:00+05:30  
-**Status:** Phase 4 Checkpoint 1 (CP1) COMPLETE ✅ — Awaiting user approval before Checkpoint 2 (CP2)  
+**Last updated:** 2026-11-23T12:23:00+05:30  
+**Status:** Phase 4 Checkpoint 2 (CP2) COMPLETE ✅ — Awaiting user approval before Checkpoint 3 (CP3)  
 **Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,17 +9,49 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 4 CHECKPOINT 1 (CP1) COMPLETE — STOPPED FOR USER APPROVAL.**
-All 4 screens/flows in Checkpoint 1 have been systematically migrated to ARB strings with 0 analyzer issues, full ARB key parity across `en`, `ar`, `hi`, `ml`, and 412/412 tests passing:
-1. `onboarding_screen.dart` (Commit `4d67466`)
-2. `login_screen.dart`, `signup_screen.dart`, `auth_shell.dart` (Commit `b454f33`)
-3. `home_screen.dart` (Commit `9b4097a`)
-4. `add_transaction_screen.dart` (Commit `feat(l10n): migrate add_transaction_screen.dart to ARB strings`)
+**PHASE 4 CHECKPOINT 2 (CP2) COMPLETE — STOPPED FOR USER APPROVAL.**
+All 3 screens in Checkpoint 2 have been systematically migrated to ARB strings with 0 analyzer issues, full ARB key parity across `en`, `ar`, `hi`, `ml`, and 431/431 tests passing:
+1. `transaction_detail_screen.dart` (Commit `53ff108`)
+2. `filtered_transactions_screen.dart` (Commit `4d4a76a`)
+3. `statistics_screen.dart` (Commit `330e4b1`)
 
-**Next Step upon Approval:** Proceed to Phase 4 Checkpoint 2 (CP2):
-- `transaction_detail_screen.dart`
-- `filtered_transactions_screen.dart`
-- `statistics_screen.dart`
+**Next Step upon Approval:** Proceed to Phase 4 Checkpoint 3 (CP3):
+- `borrow_lend_screen.dart` (split into at least 3 commits by section: Section A - debt list & headers, Section B - add/edit debt sheet, Section C - settlement, reminder, detail).
+
+---
+
+## Phase 4 Checkpoint 2 (CP2) Migration Summary
+
+### 1. Screens Migrated:
+- **`transaction_detail_screen.dart` (Commit `53ff108`):**
+  - Added 37 ARB keys across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb`.
+  - Replaced all visible strings: AppBar titles, subtitles, source info tiles, transaction preview chip, receipt & export sheet actions, PDF error snackbar, and delete confirmation dialog.
+  - Preserved 100% exact English strings character-for-character.
+  - Added widget test: `test/views/screens/transaction_detail_screen_l10n_test.dart` (covers all 4 locales).
+  - Updated `test/l10n/hardcoded_string_detector_test.dart` (moved `transaction_detail_screen.dart` to `migratedScreenPaths`).
+
+- **`filtered_transactions_screen.dart` (Commit `4d4a76a`):**
+  - Added 10 ARB keys across all 4 ARB files (`filtered_title_*`, `filtered_toggle_*`, `filtered_total_label`, `filtered_empty_*`).
+  - Converted `_firestore` to a getter (`FirestoreService get _firestore => FirestoreService.instance`) so Firebase initialization is safely deferred.
+  - Localized filter controls, summary card labels, date/month navigation formatters, transaction card category pills & types, and empty state strings.
+  - Preserved canonical keys in database queries and models.
+  - Added widget test: `test/views/screens/filtered_transactions_screen_l10n_test.dart` (covers all 4 locales).
+  - Updated `test/l10n/hardcoded_string_detector_test.dart` (allowlisted `'AI'` badge, moved `filtered_transactions_screen.dart` to `migratedScreenPaths`).
+
+- **`statistics_screen.dart` (Commit `330e4b1`):**
+  - Added 53 ARB keys across all 4 ARB files (`stats_*`).
+  - Converted `_firestore` to a getter (`FirestoreService get _firestore => FirestoreService.instance`).
+  - Removed unused `_tabs` field; added `_tabLabel(context, i)` helper.
+  - Localized: PDF export titles, snackbar messages, date/period pickers, period tabs, visual mode selector (`Chart` / `Calendar`), Donut center labels & percentages, comparison pills, reset filter pill, empty states, insight tiles (`Avg / Txn`, `Daily Avg`, `Monthly Avg`, `Peak Spend`/`Peak Income`), category breakdown ledger rows, and transaction detail sheets.
+  - Category aggregation maps, slice values, and chart calculations preserved 100% canonical.
+  - Added widget test: `test/views/screens/statistics_screen_l10n_test.dart` (covers all 4 locales).
+  - Updated `test/l10n/hardcoded_string_detector_test.dart` (allowlisted weekday initials `M`, `T`, `W`, `F`, `S`, moved `statistics_screen.dart` to `migratedScreenPaths`).
+
+### 2. Quality Gates & Test Status:
+- `flutter analyze`: **0 issues found** across the entire workspace.
+- `flutter test`: **431 / 431 tests passed** (100%).
+- ARB Key Parity: **100% identical keys and non-empty values** across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb`.
+- Hardcoded String Detector: **0 unallowlisted hardcoded text literals** across all 9 migrated screens.
 
 ---
 
