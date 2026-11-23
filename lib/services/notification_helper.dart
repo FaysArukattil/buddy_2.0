@@ -5,6 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'dart:convert';
+import 'package:buddy/l10n/app_localizations.dart';
+import 'package:buddy/services/locale_service.dart';
 import 'firestore_service.dart';
 import 'currency_service.dart';
 import '../models/transaction.dart';
@@ -14,6 +16,25 @@ class NotificationHelper {
       FlutterLocalNotificationsPlugin();
 
   static bool _isInitialized = false;
+
+  /// Resolves AppLocalizations without requiring a BuildContext.
+  /// Works in background isolates or before runApp by falling back to SharedPreferences.
+  static Future<AppLocalizations> _getL10n() async {
+    try {
+      return lookupAppLocalizations(LocaleService.currentLocale);
+    } catch (_) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        final code = prefs.getString('language_code') ?? 'en';
+        return lookupAppLocalizations(Locale(code));
+      } catch (_) {
+        return lookupAppLocalizations(const Locale('en'));
+      }
+    }
+  }
+
+  @visibleForTesting
+  static Future<AppLocalizations> getL10nForTesting() => _getL10n();
 
   static Future<void> initialize() async {
     if (_isInitialized) return;
@@ -200,6 +221,10 @@ class NotificationHelper {
   }) async {
     await initialize();
 
+    final l10n = await _getL10n();
+    final formattedAmount = CurrencyService.formatFull(amount);
+    final typeIcon = type == 'expense' ? '💸' : '💰';
+
     const channelId = 'duplicate_confirmations';
     const channelName = 'Transaction Confirmations';
     const channelDesc = 'Notifications to confirm duplicate transactions';
@@ -221,31 +246,35 @@ class NotificationHelper {
       actions: <AndroidNotificationAction>[
         AndroidNotificationAction(
           'action_yes', // Changed from 'yes' to 'action_yes'
-          '✅ Yes, Add',
+          l10n.notif_action_yes,
           titleColor: const Color(0xFF4CAF50),
           showsUserInterface: true, // Changed to true
           cancelNotification: true, // Auto-dismiss after tap
         ),
         AndroidNotificationAction(
           'action_no', // Changed from 'no' to 'action_no'
-          '❌ No, Ignore',
+          l10n.notif_action_no,
           titleColor: const Color(0xFFf44336),
           showsUserInterface: true, // Changed to true
           cancelNotification: true, // Auto-dismiss after tap
         ),
       ],
       styleInformation: BigTextStyleInformation(
-        'Found $similarCount similar transaction(s) in last 24 hours.\n\nTap "Yes" to add this transaction or "No" to ignore it.',
-        contentTitle: '⚠️ Possible Duplicate',
-        summaryText: '$type: ${CurrencyService.formatFull(amount)}',
+        l10n.notif_duplicate_big_text(similarCount),
+        contentTitle: l10n.notif_duplicate_big_title,
+        summaryText: l10n.notif_duplicate_summary(type, formattedAmount),
       ),
     );
 
     final notificationDetails = NotificationDetails(android: androidDetails);
 
-    final typeIcon = type == 'expense' ? '💸' : '💰';
-    final title = '⚠️ Duplicate Transaction?';
-    final body = '$typeIcon ${CurrencyService.formatFull(amount)} ($category) - Found $similarCount similar';
+    final title = l10n.notif_duplicate_title;
+    final body = l10n.notif_duplicate_body(
+      typeIcon,
+      formattedAmount,
+      category,
+      similarCount,
+    );
 
     await _notifications.show(
       transactionHash.hashCode,
@@ -268,6 +297,10 @@ class NotificationHelper {
   }) async {
     await initialize();
 
+    final l10n = await _getL10n();
+    final formattedAmount = CurrencyService.formatFull(amount);
+    final typeIcon = type == 'expense' ? '💸' : '💰';
+
     const channelId = 'transaction_added';
     const channelName = 'Transaction Added';
     const channelDesc = 'Notifications when transactions are auto-detected';
@@ -282,17 +315,16 @@ class NotificationHelper {
       enableVibration: true,
       autoCancel: true,
       styleInformation: BigTextStyleInformation(
-        'Your transaction has been automatically added to your expense tracker.',
-        contentTitle: '✅ Transaction Added',
-        summaryText: '$type: ${CurrencyService.formatFull(amount)}',
+        l10n.notif_added_big_text,
+        contentTitle: l10n.notif_added_title,
+        summaryText: l10n.notif_added_summary(type, formattedAmount),
       ),
     );
 
     final notificationDetails = NotificationDetails(android: androidDetails);
 
-    final typeIcon = type == 'expense' ? '💸' : '💰';
-    final title = '✅ Transaction Added';
-    final body = '$typeIcon ${CurrencyService.formatFull(amount)} - $category';
+    final title = l10n.notif_added_title;
+    final body = l10n.notif_added_body(typeIcon, formattedAmount, category);
 
     await _notifications.show(
       DateTime.now().millisecondsSinceEpoch % 100000,
@@ -314,6 +346,7 @@ class NotificationHelper {
   }) async {
     await initialize();
 
+    final l10n = await _getL10n();
     final now = DateTime.now();
     final isLend = type.toLowerCase() == 'lend';
     final formattedAmount = CurrencyService.formatFull(amount);
@@ -330,11 +363,11 @@ class NotificationHelper {
 
     if (advanceDate.isAfter(now)) {
       final advanceTitle = isLend
-          ? '📅 Upcoming: $personName owes $formattedAmount'
-          : '📅 Upcoming: You owe $formattedAmount to $personName';
+          ? l10n.notif_debt_advance_title_lend(personName, formattedAmount)
+          : l10n.notif_debt_advance_title_borrow(personName, formattedAmount);
       final advanceBody = isLend
-          ? '$personName is scheduled to repay $formattedAmount in 2 days. You may want to send a reminder!'
-          : 'Your repayment of $formattedAmount to $personName is due in 2 days. Plan ahead!';
+          ? l10n.notif_debt_advance_body_lend(personName, formattedAmount)
+          : l10n.notif_debt_advance_body_borrow(personName, formattedAmount);
 
       final advanceAndroid = AndroidNotificationDetails(
         channelId,
@@ -347,7 +380,7 @@ class NotificationHelper {
         styleInformation: BigTextStyleInformation(
           advanceBody,
           contentTitle: advanceTitle,
-          summaryText: 'Due in 2 days',
+          summaryText: l10n.notif_debt_advance_summary,
         ),
       );
 
@@ -370,11 +403,11 @@ class NotificationHelper {
 
     // ── 2. Schedule due-date reminder ──
     final dueDayTitle = isLend
-        ? '💰 Repayment Due Today: $personName'
-        : '🔔 Repayment Due Today: $personName';
+        ? l10n.notif_debt_due_title_lend(personName)
+        : l10n.notif_debt_due_title_borrow(personName);
     final dueDayBody = isLend
-        ? '$personName is scheduled to repay $formattedAmount today. Tap to check details!'
-        : 'Today is your scheduled date to repay $formattedAmount to $personName.';
+        ? l10n.notif_debt_due_body_lend(personName, formattedAmount)
+        : l10n.notif_debt_due_body_borrow(personName, formattedAmount);
 
     final dueAndroid = AndroidNotificationDetails(
       channelId,
@@ -387,7 +420,9 @@ class NotificationHelper {
       styleInformation: BigTextStyleInformation(
         dueDayBody,
         contentTitle: dueDayTitle,
-        summaryText: isLend ? 'Borrower Repayment Due' : 'Lender Repayment Due',
+        summaryText: isLend
+            ? l10n.notif_debt_due_summary_lend
+            : l10n.notif_debt_due_summary_borrow,
       ),
     );
 
