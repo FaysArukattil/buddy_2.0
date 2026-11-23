@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:buddy/utils/app_snackbar.dart';
+import 'package:buddy/services/locale_service.dart';
 
 class LegalService {
   static const String privacyPolicyUrl =
@@ -36,11 +37,14 @@ class LegalService {
         mode: LaunchMode.externalApplication,
       );
       if (!launched && context.mounted) {
-        AppSnackbar.showError(context, 'Could not open $label');
+        AppSnackbar.showError(context, context.l10n.legal_err_cannot_open(label));
       }
     } catch (e) {
       if (context.mounted) {
-        AppSnackbar.showError(context, 'Error opening $label: $e');
+        AppSnackbar.showError(
+          context,
+          context.l10n.legal_err_opening(label, e.toString()),
+        );
       }
     }
   }
