@@ -2849,6 +2849,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No transactions found.'**
   String get stats_no_txns_found;
+
+  /// Snackbar message when separate debt mode is turned on.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate Mode ON: Dues won\'t affect your main wallet balance'**
+  String get debt_snack_separate_on;
+
+  /// Snackbar message when combined debt mode is turned on.
+  ///
+  /// In en, this message translates to:
+  /// **'Combined Mode: Dues are added to your main wallet balance'**
+  String get debt_snack_separate_off;
+
+  /// Title of the Borrow & Lend screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow & Lend'**
+  String get debt_title;
+
+  /// Subtitle of the Borrow & Lend screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Track friend dues, debts & repayments'**
+  String get debt_subtitle;
+
+  /// Label for the separate dues toggle switch in header.
+  ///
+  /// In en, this message translates to:
+  /// **'Separate'**
+  String get debt_separate_toggle;
+
+  /// Hero label for net balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Net Balance'**
+  String get debt_hero_net_balance;
+
+  /// Hero label for lent amount.
+  ///
+  /// In en, this message translates to:
+  /// **'To Receive (Lent)'**
+  String get debt_hero_to_receive_lent;
+
+  /// Hero label for borrowed amount.
+  ///
+  /// In en, this message translates to:
+  /// **'To Pay (Borrowed)'**
+  String get debt_hero_to_pay_borrowed;
+
+  /// Hero trend badge when net balance is zero.
+  ///
+  /// In en, this message translates to:
+  /// **'All Settled'**
+  String get debt_hero_all_settled;
+
+  /// Hero trend badge when user is owed net.
+  ///
+  /// In en, this message translates to:
+  /// **'You are owed net'**
+  String get debt_hero_you_are_owed_net;
+
+  /// Hero trend badge when user owes net.
+  ///
+  /// In en, this message translates to:
+  /// **'You owe net'**
+  String get debt_hero_you_owe_net;
+
+  /// Hero trend badge when no dues pending.
+  ///
+  /// In en, this message translates to:
+  /// **'No Pending Dues'**
+  String get debt_hero_no_pending_dues;
+
+  /// Hero badge for count of pending lent debts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Pending to Receive} other{{count} Pending to Receive}}'**
+  String debt_hero_pending_to_receive(num count);
+
+  /// Hero badge for count of pending borrowed debts.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 Pending to Pay} other{{count} Pending to Pay}}'**
+  String debt_hero_pending_to_pay(num count);
+
+  /// Tab label for lent dues to receive.
+  ///
+  /// In en, this message translates to:
+  /// **'To Receive'**
+  String get debt_tab_to_receive;
+
+  /// Tab label for borrowed dues to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'To Pay'**
+  String get debt_tab_to_pay;
+
+  /// Title of the separate vs combined dues info sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Dues Separate?'**
+  String get debt_sync_dialog_title;
+
+  /// Subtitle of the separate vs combined dues info sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose if personal borrow & lend money changes your main wallet balance.'**
+  String get debt_sync_dialog_subtitle;
+
+  /// Title of switch inside sync dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Separate'**
+  String get debt_sync_keep_separate;
+
+  /// Description when separate mode is on.
+  ///
+  /// In en, this message translates to:
+  /// **'ON: Dues stay only in this tab'**
+  String get debt_sync_on_desc;
+
+  /// Description when separate mode is off.
+  ///
+  /// In en, this message translates to:
+  /// **'OFF (Default): Dues are combined with your wallet balance'**
+  String get debt_sync_off_desc;
+
+  /// Bullet 1 title in info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'When OFF (Default — Combined)'**
+  String get debt_sync_bullet1_title;
+
+  /// Bullet 1 description in info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Money friends owe you is added to your total balance. Money you owe others is taken out. Both reflect in Home and Statistics.'**
+  String get debt_sync_bullet1_desc;
+
+  /// Bullet 2 title in info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'When ON (Separate)'**
+  String get debt_sync_bullet2_title;
+
+  /// Bullet 2 description in info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrow & Lend stays only in this tab. Your main wallet balance and statistics will ignore your friend dues completely.'**
+  String get debt_sync_bullet2_desc;
+
+  /// Bullet 3 title in info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Your Account'**
+  String get debt_sync_bullet3_title;
+
+  /// Bullet 3 description in info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choice is automatically remembered across app restarts and re-installs.'**
+  String get debt_sync_bullet3_desc;
+
+  /// Dismiss button for info dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Got It'**
+  String get debt_sync_got_it;
+
+  /// Status slider tab for all debts.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get debt_status_all;
+
+  /// Status slider tab for pending debts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get debt_status_pending;
+
+  /// Status slider tab for settled debts.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debt_status_settled;
+
+  /// Debt status pill when paid on time with date.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on time ({date})'**
+  String debt_status_paid_on_time_with_date(String date);
+
+  /// Debt status pill when paid on time without date.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on time'**
+  String get debt_status_paid_on_time;
+
+  /// Debt status pill when paid late with date.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {days}d late ({date})'**
+  String debt_status_paid_late_with_date(num days, String date);
+
+  /// Debt status pill when paid late without date.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {days}d late'**
+  String debt_status_paid_late(num days);
+
+  /// Debt status pill settled with date.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled on {date}'**
+  String debt_status_settled_on_date(String date);
+
+  /// Debt status pill settled alone.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debt_status_settled_alone;
+
+  /// Debt status pill for due today.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Today!'**
+  String get debt_status_due_today;
+
+  /// Debt status pill for overdue days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Overdue by 1 day} other{Overdue by {count} days}}'**
+  String debt_status_overdue_days(num count);
+
+  /// Debt status pill due tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Due tomorrow'**
+  String get debt_status_due_tomorrow;
+
+  /// Debt status pill due in days.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Due in 1 day} other{Due in {count} days}}'**
+  String debt_status_due_in_days(num count);
+
+  /// Fallback name when person name is empty for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend (Lent)'**
+  String get debt_fallback_friend_lent;
+
+  /// Fallback name when person name is empty for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend (Borrowed)'**
+  String get debt_fallback_friend_borrowed;
+
+  /// Given on date subtitle for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Given on {date}'**
+  String debt_given_on_date(String date);
+
+  /// Taken on date subtitle for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken on {date}'**
+  String debt_taken_on_date(String date);
+
+  /// Repayment progress section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Repayment Progress'**
+  String get debt_repayment_progress;
+
+  /// Repayment progress detail text.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% • Paid {paid} of {total}'**
+  String debt_repayment_progress_desc(num percent, String paid, String total);
+
+  /// Repay date chip label.
+  ///
+  /// In en, this message translates to:
+  /// **'Repay: {date}'**
+  String debt_repay_date(String date);
+
+  /// Action button to remind friend on WhatsApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind'**
+  String get debt_action_remind;
+
+  /// Action button to settle lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle'**
+  String get debt_action_settle;
+
+  /// Action button to repay borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Repay'**
+  String get debt_action_repay;
+
+  /// Action button to reopen settled debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get debt_action_reopen;
+
+  /// Empty state title when filter returns 0 records.
+  ///
+  /// In en, this message translates to:
+  /// **'No matching records'**
+  String get debt_empty_filtered_title;
+
+  /// Empty state title when there are no records.
+  ///
+  /// In en, this message translates to:
+  /// **'No borrow or lend records yet'**
+  String get debt_empty_title;
+
+  /// Empty state subtitle when filter returns 0 records.
+  ///
+  /// In en, this message translates to:
+  /// **'Try selecting a different filter above'**
+  String get debt_empty_filtered_subtitle;
+
+  /// Empty state subtitle when there are no records.
+  ///
+  /// In en, this message translates to:
+  /// **'Lend money to friends or track what you owe.\nAutomatic expense & income tracking built-in!'**
+  String get debt_empty_subtitle;
+
+  /// Button to clear filters and show all records.
+  ///
+  /// In en, this message translates to:
+  /// **'Show All Records'**
+  String get debt_empty_show_all;
+
+  /// Button to add the first debt record.
+  ///
+  /// In en, this message translates to:
+  /// **'Add First Record'**
+  String get debt_empty_add_first;
 }
 
 class _AppLocalizationsDelegate

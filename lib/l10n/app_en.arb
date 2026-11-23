@@ -2188,5 +2188,308 @@
   "stats_no_txns_found": "No transactions found.",
   "@stats_no_txns_found": {
     "description": "Empty state inside transactions sheet."
+  },
+  "debt_snack_separate_on": "Separate Mode ON: Dues won't affect your main wallet balance",
+  "@debt_snack_separate_on": {
+    "description": "Snackbar message when separate debt mode is turned on."
+  },
+  "debt_snack_separate_off": "Combined Mode: Dues are added to your main wallet balance",
+  "@debt_snack_separate_off": {
+    "description": "Snackbar message when combined debt mode is turned on."
+  },
+  "debt_title": "Borrow & Lend",
+  "@debt_title": {
+    "description": "Title of the Borrow & Lend screen."
+  },
+  "debt_subtitle": "Track friend dues, debts & repayments",
+  "@debt_subtitle": {
+    "description": "Subtitle of the Borrow & Lend screen."
+  },
+  "debt_separate_toggle": "Separate",
+  "@debt_separate_toggle": {
+    "description": "Label for the separate dues toggle switch in header."
+  },
+  "debt_hero_net_balance": "Net Balance",
+  "@debt_hero_net_balance": {
+    "description": "Hero label for net balance."
+  },
+  "debt_hero_to_receive_lent": "To Receive (Lent)",
+  "@debt_hero_to_receive_lent": {
+    "description": "Hero label for lent amount."
+  },
+  "debt_hero_to_pay_borrowed": "To Pay (Borrowed)",
+  "@debt_hero_to_pay_borrowed": {
+    "description": "Hero label for borrowed amount."
+  },
+  "debt_hero_all_settled": "All Settled",
+  "@debt_hero_all_settled": {
+    "description": "Hero trend badge when net balance is zero."
+  },
+  "debt_hero_you_are_owed_net": "You are owed net",
+  "@debt_hero_you_are_owed_net": {
+    "description": "Hero trend badge when user is owed net."
+  },
+  "debt_hero_you_owe_net": "You owe net",
+  "@debt_hero_you_owe_net": {
+    "description": "Hero trend badge when user owes net."
+  },
+  "debt_hero_no_pending_dues": "No Pending Dues",
+  "@debt_hero_no_pending_dues": {
+    "description": "Hero trend badge when no dues pending."
+  },
+  "debt_hero_pending_to_receive": "{count, plural, =1{1 Pending to Receive} other{{count} Pending to Receive}}",
+  "@debt_hero_pending_to_receive": {
+    "description": "Hero badge for count of pending lent debts.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "debt_hero_pending_to_pay": "{count, plural, =1{1 Pending to Pay} other{{count} Pending to Pay}}",
+  "@debt_hero_pending_to_pay": {
+    "description": "Hero badge for count of pending borrowed debts.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "debt_tab_to_receive": "To Receive",
+  "@debt_tab_to_receive": {
+    "description": "Tab label for lent dues to receive."
+  },
+  "debt_tab_to_pay": "To Pay",
+  "@debt_tab_to_pay": {
+    "description": "Tab label for borrowed dues to pay."
+  },
+  "debt_sync_dialog_title": "Keep Dues Separate?",
+  "@debt_sync_dialog_title": {
+    "description": "Title of the separate vs combined dues info sheet."
+  },
+  "debt_sync_dialog_subtitle": "Choose if personal borrow & lend money changes your main wallet balance.",
+  "@debt_sync_dialog_subtitle": {
+    "description": "Subtitle of the separate vs combined dues info sheet."
+  },
+  "debt_sync_keep_separate": "Keep Separate",
+  "@debt_sync_keep_separate": {
+    "description": "Title of switch inside sync dialog."
+  },
+  "debt_sync_on_desc": "ON: Dues stay only in this tab",
+  "@debt_sync_on_desc": {
+    "description": "Description when separate mode is on."
+  },
+  "debt_sync_off_desc": "OFF (Default): Dues are combined with your wallet balance",
+  "@debt_sync_off_desc": {
+    "description": "Description when separate mode is off."
+  },
+  "debt_sync_bullet1_title": "When OFF (Default — Combined)",
+  "@debt_sync_bullet1_title": {
+    "description": "Bullet 1 title in info dialog."
+  },
+  "debt_sync_bullet1_desc": "Money friends owe you is added to your total balance. Money you owe others is taken out. Both reflect in Home and Statistics.",
+  "@debt_sync_bullet1_desc": {
+    "description": "Bullet 1 description in info dialog."
+  },
+  "debt_sync_bullet2_title": "When ON (Separate)",
+  "@debt_sync_bullet2_title": {
+    "description": "Bullet 2 title in info dialog."
+  },
+  "debt_sync_bullet2_desc": "Borrow & Lend stays only in this tab. Your main wallet balance and statistics will ignore your friend dues completely.",
+  "@debt_sync_bullet2_desc": {
+    "description": "Bullet 2 description in info dialog."
+  },
+  "debt_sync_bullet3_title": "Saved to Your Account",
+  "@debt_sync_bullet3_title": {
+    "description": "Bullet 3 title in info dialog."
+  },
+  "debt_sync_bullet3_desc": "Your choice is automatically remembered across app restarts and re-installs.",
+  "@debt_sync_bullet3_desc": {
+    "description": "Bullet 3 description in info dialog."
+  },
+  "debt_sync_got_it": "Got It",
+  "@debt_sync_got_it": {
+    "description": "Dismiss button for info dialog."
+  },
+  "debt_status_all": "All",
+  "@debt_status_all": {
+    "description": "Status slider tab for all debts."
+  },
+  "debt_status_pending": "Pending",
+  "@debt_status_pending": {
+    "description": "Status slider tab for pending debts."
+  },
+  "debt_status_settled": "Settled",
+  "@debt_status_settled": {
+    "description": "Status slider tab for settled debts."
+  },
+  "debt_status_paid_on_time_with_date": "Paid on time ({date})",
+  "@debt_status_paid_on_time_with_date": {
+    "description": "Debt status pill when paid on time with date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_status_paid_on_time": "Paid on time",
+  "@debt_status_paid_on_time": {
+    "description": "Debt status pill when paid on time without date."
+  },
+  "debt_status_paid_late_with_date": "Paid {days}d late ({date})",
+  "@debt_status_paid_late_with_date": {
+    "description": "Debt status pill when paid late with date.",
+    "placeholders": {
+      "days": {
+        "type": "num"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_status_paid_late": "Paid {days}d late",
+  "@debt_status_paid_late": {
+    "description": "Debt status pill when paid late without date.",
+    "placeholders": {
+      "days": {
+        "type": "num"
+      }
+    }
+  },
+  "debt_status_settled_on_date": "Settled on {date}",
+  "@debt_status_settled_on_date": {
+    "description": "Debt status pill settled with date.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_status_settled_alone": "Settled",
+  "@debt_status_settled_alone": {
+    "description": "Debt status pill settled alone."
+  },
+  "debt_status_due_today": "Due Today!",
+  "@debt_status_due_today": {
+    "description": "Debt status pill for due today."
+  },
+  "debt_status_overdue_days": "{count, plural, =1{Overdue by 1 day} other{Overdue by {count} days}}",
+  "@debt_status_overdue_days": {
+    "description": "Debt status pill for overdue days.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "debt_status_due_tomorrow": "Due tomorrow",
+  "@debt_status_due_tomorrow": {
+    "description": "Debt status pill due tomorrow."
+  },
+  "debt_status_due_in_days": "{count, plural, =1{Due in 1 day} other{Due in {count} days}}",
+  "@debt_status_due_in_days": {
+    "description": "Debt status pill due in days.",
+    "placeholders": {
+      "count": {
+        "type": "num"
+      }
+    }
+  },
+  "debt_fallback_friend_lent": "Friend (Lent)",
+  "@debt_fallback_friend_lent": {
+    "description": "Fallback name when person name is empty for lent debt."
+  },
+  "debt_fallback_friend_borrowed": "Friend (Borrowed)",
+  "@debt_fallback_friend_borrowed": {
+    "description": "Fallback name when person name is empty for borrowed debt."
+  },
+  "debt_given_on_date": "Given on {date}",
+  "@debt_given_on_date": {
+    "description": "Given on date subtitle for lent debt.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_taken_on_date": "Taken on {date}",
+  "@debt_taken_on_date": {
+    "description": "Taken on date subtitle for borrowed debt.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_repayment_progress": "Repayment Progress",
+  "@debt_repayment_progress": {
+    "description": "Repayment progress section title."
+  },
+  "debt_repayment_progress_desc": "{percent}% • Paid {paid} of {total}",
+  "@debt_repayment_progress_desc": {
+    "description": "Repayment progress detail text.",
+    "placeholders": {
+      "percent": {
+        "type": "num"
+      },
+      "paid": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_repay_date": "Repay: {date}",
+  "@debt_repay_date": {
+    "description": "Repay date chip label.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debt_action_remind": "Remind",
+  "@debt_action_remind": {
+    "description": "Action button to remind friend on WhatsApp."
+  },
+  "debt_action_settle": "Settle",
+  "@debt_action_settle": {
+    "description": "Action button to settle lent debt."
+  },
+  "debt_action_repay": "Repay",
+  "@debt_action_repay": {
+    "description": "Action button to repay borrowed debt."
+  },
+  "debt_action_reopen": "Reopen",
+  "@debt_action_reopen": {
+    "description": "Action button to reopen settled debt."
+  },
+  "debt_empty_filtered_title": "No matching records",
+  "@debt_empty_filtered_title": {
+    "description": "Empty state title when filter returns 0 records."
+  },
+  "debt_empty_title": "No borrow or lend records yet",
+  "@debt_empty_title": {
+    "description": "Empty state title when there are no records."
+  },
+  "debt_empty_filtered_subtitle": "Try selecting a different filter above",
+  "@debt_empty_filtered_subtitle": {
+    "description": "Empty state subtitle when filter returns 0 records."
+  },
+  "debt_empty_subtitle": "Lend money to friends or track what you owe.\nAutomatic expense & income tracking built-in!",
+  "@debt_empty_subtitle": {
+    "description": "Empty state subtitle when there are no records."
+  },
+  "debt_empty_show_all": "Show All Records",
+  "@debt_empty_show_all": {
+    "description": "Button to clear filters and show all records."
+  },
+  "debt_empty_add_first": "Add First Record",
+  "@debt_empty_add_first": {
+    "description": "Button to add the first debt record."
   }
 }

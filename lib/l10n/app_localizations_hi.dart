@@ -1657,4 +1657,246 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get stats_no_txns_found => 'कोई लेनदेन नहीं मिला।';
+
+  @override
+  String get debt_snack_separate_on =>
+      'अलग मोड चालू: बकाया राशि आपके मुख्य वॉलेट बैलेंस को प्रभावित नहीं करेगी';
+
+  @override
+  String get debt_snack_separate_off =>
+      'संयुक्त मोड: बकाया राशि आपके मुख्य वॉलेट बैलेंस में जोड़ी जाती है';
+
+  @override
+  String get debt_title => 'उधार और ऋण';
+
+  @override
+  String get debt_subtitle =>
+      'दोस्तों के बकाए, ऋण और पुनर्भुगतान को ट्रैक करें';
+
+  @override
+  String get debt_separate_toggle => 'अलग';
+
+  @override
+  String get debt_hero_net_balance => 'शुद्ध शेष (नेट बैलेंस)';
+
+  @override
+  String get debt_hero_to_receive_lent => 'प्राप्त करना है (उधार दिया)';
+
+  @override
+  String get debt_hero_to_pay_borrowed => 'भुगतान करना है (उधार लिया)';
+
+  @override
+  String get debt_hero_all_settled => 'सब चुकता';
+
+  @override
+  String get debt_hero_you_are_owed_net => 'आपको कुल बकाया मिलना है';
+
+  @override
+  String get debt_hero_you_owe_net => 'आपको कुल बकाया देना है';
+
+  @override
+  String get debt_hero_no_pending_dues => 'कोई बकाया नहीं';
+
+  @override
+  String debt_hero_pending_to_receive(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString प्राप्त करने के लिए लंबित',
+      one: '1 प्राप्त करने के लिए लंबित',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String debt_hero_pending_to_pay(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString भुगतान के लिए लंबित',
+      one: '1 भुगतान के लिए लंबित',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_tab_to_receive => 'प्राप्त करना है';
+
+  @override
+  String get debt_tab_to_pay => 'भुगतान करना है';
+
+  @override
+  String get debt_sync_dialog_title => 'क्या बकाए को अलग रखना चाहते हैं?';
+
+  @override
+  String get debt_sync_dialog_subtitle =>
+      'चुनें कि क्या व्यक्तिगत उधार व ऋण का पैसा आपके मुख्य वॉलेट बैलेंस को बदलता है।';
+
+  @override
+  String get debt_sync_keep_separate => 'अलग रखें';
+
+  @override
+  String get debt_sync_on_desc => 'चालू: बकाया केवल इसी टैब में रहेगा';
+
+  @override
+  String get debt_sync_off_desc =>
+      'बंद (डिफ़ॉल्ट): बकाया आपके वॉलेट बैलेंस के साथ संयुक्त होगा';
+
+  @override
+  String get debt_sync_bullet1_title => 'जब बंद हो (डिफ़ॉल्ट — संयुक्त)';
+
+  @override
+  String get debt_sync_bullet1_desc =>
+      'दोस्तों द्वारा दिया जाने वाला पैसा आपके कुल बैलेंस में जुड़ता है। जो पैसा आपको देना है वह कट जाता है। दोनों होम और सांख्यिकी में दिखते हैं।';
+
+  @override
+  String get debt_sync_bullet2_title => 'जब चालू हो (अलग)';
+
+  @override
+  String get debt_sync_bullet2_desc =>
+      'उधार और ऋण केवल इसी टैब में रहेगा। आपका मुख्य वॉलेट बैलेंस और सांख्यिकी दोस्तों के बकाए को पूरी तरह अनदेखा करेंगे।';
+
+  @override
+  String get debt_sync_bullet3_title => 'आपके खाते में सुरक्षित';
+
+  @override
+  String get debt_sync_bullet3_desc =>
+      'ऐप रीस्टार्ट और री-इंस्टॉल के दौरान आपकी पसंद स्वचालित रूप से याद रखी जाती है।';
+
+  @override
+  String get debt_sync_got_it => 'समझ गया';
+
+  @override
+  String get debt_status_all => 'सभी';
+
+  @override
+  String get debt_status_pending => 'लंबित';
+
+  @override
+  String get debt_status_settled => 'चुकता';
+
+  @override
+  String debt_status_paid_on_time_with_date(String date) {
+    return 'समय पर भुगतान किया ($date)';
+  }
+
+  @override
+  String get debt_status_paid_on_time => 'समय पर भुगतान किया';
+
+  @override
+  String debt_status_paid_late_with_date(num days, String date) {
+    return '$days दिन देर से भुगतान किया ($date)';
+  }
+
+  @override
+  String debt_status_paid_late(num days) {
+    return '$days दिन देर से भुगतान किया';
+  }
+
+  @override
+  String debt_status_settled_on_date(String date) {
+    return '$date को चुकता किया';
+  }
+
+  @override
+  String get debt_status_settled_alone => 'चुकता';
+
+  @override
+  String get debt_status_due_today => 'आज देय है!';
+
+  @override
+  String debt_status_overdue_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों से बकाया',
+      one: '1 दिन से बकाया',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_status_due_tomorrow => 'कल देय है';
+
+  @override
+  String debt_status_due_in_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count दिनों में देय',
+      one: '1 दिन में देय',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_fallback_friend_lent => 'दोस्त (उधार दिया)';
+
+  @override
+  String get debt_fallback_friend_borrowed => 'दोस्त (उधार लिया)';
+
+  @override
+  String debt_given_on_date(String date) {
+    return '$date को दिया';
+  }
+
+  @override
+  String debt_taken_on_date(String date) {
+    return '$date को लिया';
+  }
+
+  @override
+  String get debt_repayment_progress => 'पुनर्भुगतान प्रगति';
+
+  @override
+  String debt_repayment_progress_desc(num percent, String paid, String total) {
+    return '$percent% • $total में से $paid भुगतान किया';
+  }
+
+  @override
+  String debt_repay_date(String date) {
+    return 'चुकता तिथि: $date';
+  }
+
+  @override
+  String get debt_action_remind => 'याद दिलाएं';
+
+  @override
+  String get debt_action_settle => 'चुकता करें';
+
+  @override
+  String get debt_action_repay => 'पुनर्भुगतान करें';
+
+  @override
+  String get debt_action_reopen => 'पुनः खोलें';
+
+  @override
+  String get debt_empty_filtered_title => 'कोई मेल खाता रिकॉर्ड नहीं';
+
+  @override
+  String get debt_empty_title => 'अभी तक कोई उधार या ऋण रिकॉर्ड नहीं है';
+
+  @override
+  String get debt_empty_filtered_subtitle =>
+      'ऊपर एक अलग फ़िल्टर चुनने का प्रयास करें';
+
+  @override
+  String get debt_empty_subtitle =>
+      'दोस्तों को पैसे उधार दें या देखें कि आपको क्या देना है।\nस्वचालित व्यय और आय ट्रैकिंग पहले से शामिल है!';
+
+  @override
+  String get debt_empty_show_all => 'सभी रिकॉर्ड दिखाएं';
+
+  @override
+  String get debt_empty_add_first => 'पहला रिकॉर्ड जोड़ें';
 }

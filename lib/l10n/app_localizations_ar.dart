@@ -1689,4 +1689,260 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stats_no_txns_found => 'لم يتم العثور على أي معاملات.';
+
+  @override
+  String get debt_snack_separate_on =>
+      'وضع الفصل مفعّل: لن تؤثر المستحقات على رصيد محفظتك الرئيسي';
+
+  @override
+  String get debt_snack_separate_off =>
+      'الوضع المدمج: تتم إضافة المستحقات إلى رصيد محفظتك الرئيسي';
+
+  @override
+  String get debt_title => 'الاستدانة والإقراض';
+
+  @override
+  String get debt_subtitle => 'تتبع مستحقات الأصدقاء والديون والسدادات';
+
+  @override
+  String get debt_separate_toggle => 'فصل';
+
+  @override
+  String get debt_hero_net_balance => 'صافي الرصيد';
+
+  @override
+  String get debt_hero_to_receive_lent => 'للاستلام (مُقرض)';
+
+  @override
+  String get debt_hero_to_pay_borrowed => 'للدفع (مستدان)';
+
+  @override
+  String get debt_hero_all_settled => 'تم تسوية الكل';
+
+  @override
+  String get debt_hero_you_are_owed_net => 'أنت مستحق لك بالصافي';
+
+  @override
+  String get debt_hero_you_owe_net => 'أنت مدين بالصافي';
+
+  @override
+  String get debt_hero_no_pending_dues => 'لا توجد مستحقات معلقة';
+
+  @override
+  String debt_hero_pending_to_receive(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString مستحق معلق للاستلام',
+      many: '$countString مستحقاً معلقاً للاستلام',
+      few: '$countString مستحقات معلقة للاستلام',
+      two: 'مستحقان معلقان للاستلام',
+      one: 'مستحق واحد معلق للاستلام',
+      zero: 'لا مستحقات معلقة للاستلام',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String debt_hero_pending_to_pay(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString مستحق معلق للدفع',
+      many: '$countString مستحقاً معلقاً للدفع',
+      few: '$countString مستحقات معلقة للدفع',
+      two: 'مستحقان معلقان للدفع',
+      one: 'مستحق واحد معلق للدفع',
+      zero: 'لا مستحقات معلقة للدفع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_tab_to_receive => 'للاستلام';
+
+  @override
+  String get debt_tab_to_pay => 'للدفع';
+
+  @override
+  String get debt_sync_dialog_title => 'هل تريد فصل المستحقات؟';
+
+  @override
+  String get debt_sync_dialog_subtitle =>
+      'اختر ما إذا كانت أموال الاستدانة والإقراض تغير رصيد محفظتك الرئيسي.';
+
+  @override
+  String get debt_sync_keep_separate => 'إبقاء مفصولاً';
+
+  @override
+  String get debt_sync_on_desc => 'مفعّل: تبقى المستحقات في هذا التبويب فقط';
+
+  @override
+  String get debt_sync_off_desc =>
+      'معطّل (افتراضي): تُدمج المستحقات مع رصيد محفظتك';
+
+  @override
+  String get debt_sync_bullet1_title => 'عند التعطيل (افتراضي — مدمج)';
+
+  @override
+  String get debt_sync_bullet1_desc =>
+      'الأموال التي يدين بها الأصدقاء لك تُضاف إلى رصيدك الإجمالي. والأموال التي تدين بها للآخرين تُخصم. كلاهما ينعكس في الصفحة الرئيسية والإحصائيات.';
+
+  @override
+  String get debt_sync_bullet2_title => 'عند التفعيل (فصل)';
+
+  @override
+  String get debt_sync_bullet2_desc =>
+      'تبقى الاستدانة والإقراض في هذا التبويب فقط. سيتجاهل رصيد محفظتك الرئيسي وإحصائياتك مستحقات الأصدقاء تماماً.';
+
+  @override
+  String get debt_sync_bullet3_title => 'محفوظ في حسابك';
+
+  @override
+  String get debt_sync_bullet3_desc =>
+      'يتم تذكر اختيارك تلقائياً عبر عمليات إعادة تشغيل التطبيق وإعادة التثبيت.';
+
+  @override
+  String get debt_sync_got_it => 'فهمت ذلك';
+
+  @override
+  String get debt_status_all => 'الكل';
+
+  @override
+  String get debt_status_pending => 'معلق';
+
+  @override
+  String get debt_status_settled => 'تمت التسوية';
+
+  @override
+  String debt_status_paid_on_time_with_date(String date) {
+    return 'دُفع في الوقت المحدد ($date)';
+  }
+
+  @override
+  String get debt_status_paid_on_time => 'دُفع في الوقت المحدد';
+
+  @override
+  String debt_status_paid_late_with_date(num days, String date) {
+    return 'دُفع متأخراً $days يوم ($date)';
+  }
+
+  @override
+  String debt_status_paid_late(num days) {
+    return 'دُفع متأخراً $days يوم';
+  }
+
+  @override
+  String debt_status_settled_on_date(String date) {
+    return 'تمت التسوية في $date';
+  }
+
+  @override
+  String get debt_status_settled_alone => 'تمت التسوية';
+
+  @override
+  String get debt_status_due_today => 'مستحق اليوم!';
+
+  @override
+  String debt_status_overdue_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'متأخر بـ $count يوم',
+      many: 'متأخر بـ $count يوماً',
+      few: 'متأخر بـ $count أيام',
+      two: 'متأخر بيومين',
+      one: 'متأخر بيوم واحد',
+      zero: 'متأخر 0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_status_due_tomorrow => 'مستحق غداً';
+
+  @override
+  String debt_status_due_in_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'مستحق خلال $count يوم',
+      many: 'مستحق خلال $count يوماً',
+      few: 'مستحق خلال $count أيام',
+      two: 'مستحق خلال يومين',
+      one: 'مستحق خلال يوم واحد',
+      zero: 'مستحق في 0 يوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_fallback_friend_lent => 'صديق (مُقرض)';
+
+  @override
+  String get debt_fallback_friend_borrowed => 'صديق (مستدان)';
+
+  @override
+  String debt_given_on_date(String date) {
+    return 'أُعطيت في $date';
+  }
+
+  @override
+  String debt_taken_on_date(String date) {
+    return 'أُخذت في $date';
+  }
+
+  @override
+  String get debt_repayment_progress => 'تقدم السداد';
+
+  @override
+  String debt_repayment_progress_desc(num percent, String paid, String total) {
+    return '$percent% • دُفع $paid من $total';
+  }
+
+  @override
+  String debt_repay_date(String date) {
+    return 'السداد: $date';
+  }
+
+  @override
+  String get debt_action_remind => 'تذكير';
+
+  @override
+  String get debt_action_settle => 'تسوية';
+
+  @override
+  String get debt_action_repay => 'سداد';
+
+  @override
+  String get debt_action_reopen => 'إعادة فتح';
+
+  @override
+  String get debt_empty_filtered_title => 'لا توجد سجلات مطابقة';
+
+  @override
+  String get debt_empty_title => 'لا توجد سجلات استدانة أو إقراض بعد';
+
+  @override
+  String get debt_empty_filtered_subtitle => 'جرب اختيار فلتر مختلف أعلاه';
+
+  @override
+  String get debt_empty_subtitle =>
+      'أقرض المال للأصدقاء أو تتبع ما تدين به.\nتتبع المصاريف والدخل التلقائي مدمج!';
+
+  @override
+  String get debt_empty_show_all => 'إظهار كل السجلات';
+
+  @override
+  String get debt_empty_add_first => 'إضافة أول سجل';
 }

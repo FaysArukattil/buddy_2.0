@@ -1,3 +1,4 @@
+// ignore_for_file: avoid_print
 import 'dart:convert';
 import 'dart:io';
 
@@ -163,6 +164,10 @@ void main() async {
         'Existing transactions with this category will remain intact',
         'but this category will be removed from your list.'
       ],
+      'debt_hero_pending_to_receive': ['Pending to Receive'],
+      'debt_hero_pending_to_pay': ['Pending to Pay'],
+      'debt_status_overdue_days': ['Overdue by', 'day', 'days'],
+      'debt_status_due_in_days': ['Due in', 'days'],
     };
 
     if (ternaryDeconstructions.containsKey(key)) {

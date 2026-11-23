@@ -20,6 +20,7 @@ import '../../../services/currency_service.dart';
 import '../../../services/Network_services.dart';
 import '../../../utils/app_snackbar.dart';
 import '../../../services/preference_service.dart';
+import '../../../services/locale_service.dart';
 import '../../widgets/buddy_loading_indicator.dart';
 import '../../widgets/buddy_refresh_control.dart';
 
@@ -32,7 +33,7 @@ class BorrowLendScreen extends StatefulWidget {
 
 class BorrowLendScreenState extends State<BorrowLendScreen>
     with AutomaticKeepAliveClientMixin, TickerProviderStateMixin {
-  final DebtService _debtService = DebtService.instance;
+  DebtService get _debtService => DebtService.instance;
   final ScrollController _scrollController = ScrollController();
 
   late Stream<List<DebtModel>> _debtsStream;
@@ -75,7 +76,11 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
       lowerBound: 0.0,
       upperBound: 2.0,
     );
-    _debtsStream = _debtService.getDebtsStream();
+    try {
+      _debtsStream = _debtService.getDebtsStream();
+    } catch (_) {
+      _debtsStream = const Stream.empty();
+    }
     _includeDebtsInHome = PreferenceService.includeDebtsInHome;
     PreferenceService.includeDebtsInHomeNotifier.addListener(_onPreferenceChanged);
     CurrencyService.currencyNotifier.addListener(_onCurrencyChanged);
@@ -178,16 +183,21 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
     await PreferenceService.setIncludeDebtsInHome(newIncludeInHome);
     if (!mounted) return;
     setState(() => _includeDebtsInHome = newIncludeInHome);
+    final l10n = context.l10n;
     AppSnackbar.showInfo(
       context,
       newSeparate
-          ? 'Separate Mode ON: Dues won\'t affect your main wallet balance'
-          : 'Combined Mode: Dues are added to your main wallet balance',
+          ? l10n.debt_snack_separate_on
+          : l10n.debt_snack_separate_off,
     );
   }
 
   Future<void> refreshData() async {
-    _debtsStream = _debtService.getDebtsStream();
+    try {
+      _debtsStream = _debtService.getDebtsStream();
+    } catch (_) {
+      _debtsStream = const Stream.empty();
+    }
     await _loadHomeSyncPreference();
     if (mounted) setState(() {});
   }
@@ -500,7 +510,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'Borrow & Lend',
+                          context.l10n.debt_title,
                           style: TextStyle(
                             color: Colors.white,
                             fontSize: (24 * s).clamp(21.0, 27.0),
@@ -510,7 +520,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                         ),
                         const SizedBox(height: 2),
                         Text(
-                          'Track friend dues, debts & repayments',
+                          context.l10n.debt_subtitle,
                           style: TextStyle(
                             color: Colors.white.withValues(alpha: 0.72),
                             fontSize: (11.5 * s).clamp(10.5, 12.5),
@@ -551,7 +561,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                         GestureDetector(
                           onTap: () => _toggleSeparatePreference(),
                           child: Text(
-                            'Separate',
+                            context.l10n.debt_separate_toggle,
                             style: TextStyle(
                               color: _isSeparate
                                   ? const Color(0xFF69F0AE)
@@ -601,9 +611,9 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                     return Stack(
                       alignment: Alignment.center,
                       children: [
-                        _buildHeroLabel(0, 'Net Balance', Icons.account_balance_wallet_outlined, currentPage, s),
-                        _buildHeroLabel(1, 'To Receive (Lent)', Icons.north_east_rounded, currentPage, s),
-                        _buildHeroLabel(2, 'To Pay (Borrowed)', Icons.south_west_rounded, currentPage, s),
+                        _buildHeroLabel(0, context.l10n.debt_hero_net_balance, Icons.account_balance_wallet_outlined, currentPage, s),
+                        _buildHeroLabel(1, context.l10n.debt_hero_to_receive_lent, Icons.north_east_rounded, currentPage, s),
+                        _buildHeroLabel(2, context.l10n.debt_hero_to_pay_borrowed, Icons.south_west_rounded, currentPage, s),
                       ],
                     );
                   },
@@ -748,8 +758,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                   ? Icons.arrow_circle_up_rounded
                                   : Icons.arrow_circle_down_rounded),
                           isAllSettled
-                              ? 'All Settled'
-                              : (netBalance >= 0 ? 'You are owed net' : 'You owe net'),
+                              ? context.l10n.debt_hero_all_settled
+                              : (netBalance >= 0 ? context.l10n.debt_hero_you_are_owed_net : context.l10n.debt_hero_you_owe_net),
                           isAllSettled
                               ? Colors.white
                               : (netBalance >= 0
@@ -764,8 +774,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               ? Icons.check_circle_outline_rounded
                               : Icons.arrow_circle_up_rounded,
                           lentPendingCount == 0
-                              ? 'No Pending Dues'
-                              : '$lentPendingCount Pending to Receive',
+                              ? context.l10n.debt_hero_no_pending_dues
+                              : context.l10n.debt_hero_pending_to_receive(lentPendingCount),
                           const Color(0xFF69F0AE),
                           currentPage,
                           s,
@@ -776,8 +786,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               ? Icons.check_circle_outline_rounded
                               : Icons.arrow_circle_down_rounded,
                           borrowPendingCount == 0
-                              ? 'No Pending Dues'
-                              : '$borrowPendingCount Pending to Pay',
+                              ? context.l10n.debt_hero_no_pending_dues
+                              : context.l10n.debt_hero_pending_to_pay(borrowPendingCount),
                           const Color(0xFFFF8A80),
                           currentPage,
                           s,
@@ -1061,13 +1071,13 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                       Row(
                         children: [
                           Expanded(
-                            child: _buildTypeToggleTab(0, 'All', null, currentPage, s),
+                            child: _buildTypeToggleTab(0, context.l10n.debt_status_all, null, currentPage, s),
                           ),
                           Expanded(
-                            child: _buildTypeToggleTab(1, 'To Receive', Icons.north_east_rounded, currentPage, s),
+                            child: _buildTypeToggleTab(1, context.l10n.debt_tab_to_receive, Icons.north_east_rounded, currentPage, s),
                           ),
                           Expanded(
-                            child: _buildTypeToggleTab(2, 'To Pay', Icons.south_west_rounded, currentPage, s),
+                            child: _buildTypeToggleTab(2, context.l10n.debt_tab_to_pay, Icons.south_west_rounded, currentPage, s),
                           ),
                         ],
                       ),
@@ -1321,7 +1331,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
 
                       // Title & Subtitle
                       Text(
-                        'Keep Dues Separate?',
+                        context.l10n.debt_sync_dialog_title,
                         style: TextStyle(
                           fontSize: isShort ? 17.5 : 19,
                           fontWeight: FontWeight.w800,
@@ -1332,7 +1342,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                       ),
                       const SizedBox(height: 5),
                       Text(
-                        'Choose if personal borrow & lend money changes your main wallet balance.',
+                        context.l10n.debt_sync_dialog_subtitle,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: isShort ? 12 : 13,
@@ -1382,7 +1392,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    'Keep Separate',
+                                    context.l10n.debt_sync_keep_separate,
                                     style: TextStyle(
                                       fontSize: 13.5,
                                       fontWeight: FontWeight.w800,
@@ -1392,8 +1402,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                   const SizedBox(height: 2),
                                   Text(
                                     _isSeparate
-                                        ? 'ON: Dues stay only in this tab'
-                                        : 'OFF (Default): Dues are combined with your wallet balance',
+                                        ? context.l10n.debt_sync_on_desc
+                                        : context.l10n.debt_sync_off_desc,
                                     style: TextStyle(
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
@@ -1435,25 +1445,22 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                             _buildInfoBullet(
                               icon: Icons.check_circle_outline_rounded,
                               iconColor: const Color(0xFF10B981),
-                              title: 'When OFF (Default — Combined)',
-                              desc:
-                                  'Money friends owe you is added to your total balance. Money you owe others is taken out. Both reflect in Home and Statistics.',
+                              title: context.l10n.debt_sync_bullet1_title,
+                              desc: context.l10n.debt_sync_bullet1_desc,
                             ),
                             SizedBox(height: isShort ? 8 : 12),
                             _buildInfoBullet(
                               icon: Icons.visibility_off_outlined,
                               iconColor: AppColors.expense,
-                              title: 'When ON (Separate)',
-                              desc:
-                                  'Borrow & Lend stays only in this tab. Your main wallet balance and statistics will ignore your friend dues completely.',
+                              title: context.l10n.debt_sync_bullet2_title,
+                              desc: context.l10n.debt_sync_bullet2_desc,
                             ),
                             SizedBox(height: isShort ? 8 : 12),
                             _buildInfoBullet(
                               icon: Icons.cloud_done_rounded,
                               iconColor: AppColors.primary,
-                              title: 'Saved to Your Account',
-                              desc:
-                                  'Your choice is automatically remembered across app restarts and re-installs.',
+                              title: context.l10n.debt_sync_bullet3_title,
+                              desc: context.l10n.debt_sync_bullet3_desc,
                             ),
                           ],
                         ),
@@ -1473,9 +1480,9 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               borderRadius: BorderRadius.circular(14),
                             ),
                           ),
-                          child: const Text(
-                            'Got It',
-                            style: TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                          child: Text(
+                            context.l10n.debt_sync_got_it,
+                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
                           ),
                         ),
                       ),
@@ -1700,13 +1707,13 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                       Row(
                         children: [
                           Expanded(
-                            child: _buildStatusSliderTab(0, 'All', allCount, currentVal, s),
+                            child: _buildStatusSliderTab(0, context.l10n.debt_status_all, allCount, currentVal, s),
                           ),
                           Expanded(
-                            child: _buildStatusSliderTab(1, 'Pending', pendingCount, currentVal, s),
+                            child: _buildStatusSliderTab(1, context.l10n.debt_status_pending, pendingCount, currentVal, s),
                           ),
                           Expanded(
-                            child: _buildStatusSliderTab(2, 'Settled', settledCount, currentVal, s),
+                            child: _buildStatusSliderTab(2, context.l10n.debt_status_settled, settledCount, currentVal, s),
                           ),
                         ],
                       ),
@@ -1796,6 +1803,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
     final isDueToday = debt.isDueToday;
     final daysDiff = debt.daysDifference;
 
+    final l10n = context.l10n;
     Color statusColor;
     String statusText;
     IconData statusIcon;
@@ -1806,37 +1814,41 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
         final dateStr = debt.repaidDate != null
             ? DateFormat('dd MMM').format(debt.repaidDate!)
             : '';
-        statusText = dateStr.isNotEmpty ? 'Paid on time ($dateStr)' : 'Paid on time';
+        statusText = dateStr.isNotEmpty
+            ? l10n.debt_status_paid_on_time_with_date(dateStr)
+            : l10n.debt_status_paid_on_time;
         statusIcon = Icons.check_circle_rounded;
       } else if (debt.isRepaidLate) {
         statusColor = const Color(0xFFFF9800);
         final dateStr = debt.repaidDate != null
             ? DateFormat('dd MMM').format(debt.repaidDate!)
             : '';
-        statusText = 'Paid ${debt.daysLateRepaid}d late${dateStr.isNotEmpty ? " ($dateStr)" : ""}';
+        statusText = dateStr.isNotEmpty
+            ? l10n.debt_status_paid_late_with_date(debt.daysLateRepaid, dateStr)
+            : l10n.debt_status_paid_late(debt.daysLateRepaid);
         statusIcon = Icons.warning_amber_rounded;
       } else {
         statusColor = AppColors.income;
         statusText = debt.repaidDate != null
-            ? 'Settled on ${DateFormat('dd MMM').format(debt.repaidDate!)}'
-            : 'Settled';
+            ? l10n.debt_status_settled_on_date(DateFormat('dd MMM').format(debt.repaidDate!))
+            : l10n.debt_status_settled_alone;
         statusIcon = Icons.check_circle_rounded;
       }
     } else if (isDueToday) {
       statusColor = const Color(0xFFFF9800);
-      statusText = 'Due Today!';
+      statusText = l10n.debt_status_due_today;
       statusIcon = Icons.alarm_rounded;
     } else if (isOverdue) {
       statusColor = AppColors.expense;
       final daysLate = daysDiff.abs();
-      statusText = 'Overdue by $daysLate ${daysLate == 1 ? "day" : "days"}';
+      statusText = l10n.debt_status_overdue_days(daysLate);
       statusIcon = Icons.warning_rounded;
     } else {
       statusColor = const Color(0xFF00897B);
       if (daysDiff == 1) {
-        statusText = 'Due tomorrow';
+        statusText = l10n.debt_status_due_tomorrow;
       } else {
-        statusText = 'Due in $daysDiff days';
+        statusText = l10n.debt_status_due_in_days(daysDiff);
       }
       statusIcon = Icons.schedule_rounded;
     }
@@ -1954,7 +1966,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                       child: Text(
                                         debt.personName.trim().isNotEmpty
                                             ? debt.personName.trim()
-                                            : (isLend ? 'Friend (Lent)' : 'Friend (Borrowed)'),
+                                            : (isLend ? l10n.debt_fallback_friend_lent : l10n.debt_fallback_friend_borrowed),
                                         style: TextStyle(
                                           fontSize: 15.5,
                                           fontWeight: FontWeight.w800,
@@ -1970,8 +1982,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                 const SizedBox(height: 2),
                                 Text(
                                   isLend
-                                      ? 'Given on ${DateFormat('dd MMM yyyy').format(debt.date)}'
-                                      : 'Taken on ${DateFormat('dd MMM yyyy').format(debt.date)}',
+                                      ? l10n.debt_given_on_date(DateFormat('dd MMM yyyy').format(debt.date))
+                                      : l10n.debt_taken_on_date(DateFormat('dd MMM yyyy').format(debt.date)),
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: AppColors.textLightOf(context),
@@ -2066,7 +2078,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    'Repayment Progress',
+                                    l10n.debt_repayment_progress,
                                     style: TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w700,
@@ -2074,7 +2086,11 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                     ),
                                   ),
                                   Text(
-                                    '${(debt.progressPercent * 100).toInt()}% • Paid ${_formatAmount(debt.totalPaid)} of ${_formatAmount(debt.originalAmount)}',
+                                    l10n.debt_repayment_progress_desc(
+                                      (debt.progressPercent * 100).toInt(),
+                                      _formatAmount(debt.totalPaid),
+                                      _formatAmount(debt.originalAmount),
+                                    ),
                                     style: TextStyle(
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.w800,
@@ -2124,7 +2140,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'Repay: ${DateFormat('dd MMM yyyy').format(debt.dueDate)}',
+                                l10n.debt_repay_date(DateFormat('dd MMM yyyy').format(debt.dueDate)),
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
@@ -2141,7 +2157,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               if (isLend && !isRepaid) ...[
                                 _buildActionChip(
                                   icon: Icons.chat_bubble_outline_rounded,
-                                  label: 'Remind',
+                                  label: l10n.debt_action_remind,
                                   color: const Color(0xFF1EBE5D),
                                   bgColor: const Color(0xFF25D366).withValues(alpha: 0.12),
                                   borderColor: const Color(0xFF25D366).withValues(alpha: 0.3),
@@ -2154,7 +2170,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               if (!isRepaid)
                                 _buildActionChip(
                                   icon: Icons.payments_outlined,
-                                  label: isLend ? 'Settle' : 'Repay',
+                                  label: isLend ? l10n.debt_action_settle : l10n.debt_action_repay,
                                   color: AppColors.primary,
                                   bgColor: AppColors.primary.withValues(alpha: 0.12),
                                   borderColor: AppColors.primary.withValues(alpha: 0.3),
@@ -2163,7 +2179,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               else
                                 _buildActionChip(
                                   icon: Icons.undo_rounded,
-                                  label: 'Reopen',
+                                  label: l10n.debt_action_reopen,
                                   color: AppColors.textSecondaryOf(context),
                                   bgColor: AppColors.surfaceOf(context),
                                   borderColor: AppColors.borderOf(context),
@@ -2250,8 +2266,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
           const SizedBox(height: 16),
           Text(
             hasFilters
-                ? 'No matching records'
-                : 'No borrow or lend records yet',
+                ? context.l10n.debt_empty_filtered_title
+                : context.l10n.debt_empty_title,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
@@ -2261,8 +2277,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
           const SizedBox(height: 6),
           Text(
             hasFilters
-                ? 'Try selecting a different filter above'
-                : 'Lend money to friends or track what you owe.\nAutomatic expense & income tracking built-in!',
+                ? context.l10n.debt_empty_filtered_subtitle
+                : context.l10n.debt_empty_subtitle,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12,
@@ -2281,7 +2297,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                 });
               },
               icon: const Icon(Icons.clear_all_rounded, size: 18),
-              label: const Text('Show All Records'),
+              label: Text(context.l10n.debt_empty_show_all),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
@@ -2298,7 +2314,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             ElevatedButton.icon(
               onPressed: () => openAddSheet(),
               icon: const Icon(Icons.add_rounded, size: 18),
-              label: const Text('Add First Record'),
+              label: Text(context.l10n.debt_empty_add_first),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,

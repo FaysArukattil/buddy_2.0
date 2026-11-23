@@ -1662,4 +1662,245 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stats_no_txns_found => 'No transactions found.';
+
+  @override
+  String get debt_snack_separate_on =>
+      'Separate Mode ON: Dues won\'t affect your main wallet balance';
+
+  @override
+  String get debt_snack_separate_off =>
+      'Combined Mode: Dues are added to your main wallet balance';
+
+  @override
+  String get debt_title => 'Borrow & Lend';
+
+  @override
+  String get debt_subtitle => 'Track friend dues, debts & repayments';
+
+  @override
+  String get debt_separate_toggle => 'Separate';
+
+  @override
+  String get debt_hero_net_balance => 'Net Balance';
+
+  @override
+  String get debt_hero_to_receive_lent => 'To Receive (Lent)';
+
+  @override
+  String get debt_hero_to_pay_borrowed => 'To Pay (Borrowed)';
+
+  @override
+  String get debt_hero_all_settled => 'All Settled';
+
+  @override
+  String get debt_hero_you_are_owed_net => 'You are owed net';
+
+  @override
+  String get debt_hero_you_owe_net => 'You owe net';
+
+  @override
+  String get debt_hero_no_pending_dues => 'No Pending Dues';
+
+  @override
+  String debt_hero_pending_to_receive(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Pending to Receive',
+      one: '1 Pending to Receive',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String debt_hero_pending_to_pay(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString Pending to Pay',
+      one: '1 Pending to Pay',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_tab_to_receive => 'To Receive';
+
+  @override
+  String get debt_tab_to_pay => 'To Pay';
+
+  @override
+  String get debt_sync_dialog_title => 'Keep Dues Separate?';
+
+  @override
+  String get debt_sync_dialog_subtitle =>
+      'Choose if personal borrow & lend money changes your main wallet balance.';
+
+  @override
+  String get debt_sync_keep_separate => 'Keep Separate';
+
+  @override
+  String get debt_sync_on_desc => 'ON: Dues stay only in this tab';
+
+  @override
+  String get debt_sync_off_desc =>
+      'OFF (Default): Dues are combined with your wallet balance';
+
+  @override
+  String get debt_sync_bullet1_title => 'When OFF (Default — Combined)';
+
+  @override
+  String get debt_sync_bullet1_desc =>
+      'Money friends owe you is added to your total balance. Money you owe others is taken out. Both reflect in Home and Statistics.';
+
+  @override
+  String get debt_sync_bullet2_title => 'When ON (Separate)';
+
+  @override
+  String get debt_sync_bullet2_desc =>
+      'Borrow & Lend stays only in this tab. Your main wallet balance and statistics will ignore your friend dues completely.';
+
+  @override
+  String get debt_sync_bullet3_title => 'Saved to Your Account';
+
+  @override
+  String get debt_sync_bullet3_desc =>
+      'Your choice is automatically remembered across app restarts and re-installs.';
+
+  @override
+  String get debt_sync_got_it => 'Got It';
+
+  @override
+  String get debt_status_all => 'All';
+
+  @override
+  String get debt_status_pending => 'Pending';
+
+  @override
+  String get debt_status_settled => 'Settled';
+
+  @override
+  String debt_status_paid_on_time_with_date(String date) {
+    return 'Paid on time ($date)';
+  }
+
+  @override
+  String get debt_status_paid_on_time => 'Paid on time';
+
+  @override
+  String debt_status_paid_late_with_date(num days, String date) {
+    return 'Paid ${days}d late ($date)';
+  }
+
+  @override
+  String debt_status_paid_late(num days) {
+    return 'Paid ${days}d late';
+  }
+
+  @override
+  String debt_status_settled_on_date(String date) {
+    return 'Settled on $date';
+  }
+
+  @override
+  String get debt_status_settled_alone => 'Settled';
+
+  @override
+  String get debt_status_due_today => 'Due Today!';
+
+  @override
+  String debt_status_overdue_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Overdue by $count days',
+      one: 'Overdue by 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_status_due_tomorrow => 'Due tomorrow';
+
+  @override
+  String debt_status_due_in_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Due in $count days',
+      one: 'Due in 1 day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_fallback_friend_lent => 'Friend (Lent)';
+
+  @override
+  String get debt_fallback_friend_borrowed => 'Friend (Borrowed)';
+
+  @override
+  String debt_given_on_date(String date) {
+    return 'Given on $date';
+  }
+
+  @override
+  String debt_taken_on_date(String date) {
+    return 'Taken on $date';
+  }
+
+  @override
+  String get debt_repayment_progress => 'Repayment Progress';
+
+  @override
+  String debt_repayment_progress_desc(num percent, String paid, String total) {
+    return '$percent% • Paid $paid of $total';
+  }
+
+  @override
+  String debt_repay_date(String date) {
+    return 'Repay: $date';
+  }
+
+  @override
+  String get debt_action_remind => 'Remind';
+
+  @override
+  String get debt_action_settle => 'Settle';
+
+  @override
+  String get debt_action_repay => 'Repay';
+
+  @override
+  String get debt_action_reopen => 'Reopen';
+
+  @override
+  String get debt_empty_filtered_title => 'No matching records';
+
+  @override
+  String get debt_empty_title => 'No borrow or lend records yet';
+
+  @override
+  String get debt_empty_filtered_subtitle =>
+      'Try selecting a different filter above';
+
+  @override
+  String get debt_empty_subtitle =>
+      'Lend money to friends or track what you owe.\nAutomatic expense & income tracking built-in!';
+
+  @override
+  String get debt_empty_show_all => 'Show All Records';
+
+  @override
+  String get debt_empty_add_first => 'Add First Record';
 }

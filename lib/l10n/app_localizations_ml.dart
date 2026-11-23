@@ -1692,4 +1692,249 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get stats_no_txns_found => 'ഇടപാടുകളൊന്നും കണ്ടെത്തിയില്ല.';
+
+  @override
+  String get debt_snack_separate_on =>
+      'പ്രത്യേക മോഡ് ഓൺ: കുടിശ്ശികകൾ നിങ്ങളുടെ പ്രധാന വാലറ്റ് ബാലൻസിനെ ബാധിക്കില്ല';
+
+  @override
+  String get debt_snack_separate_off =>
+      'സംയോജിത മോഡ്: കുടിശ്ശികകൾ നിങ്ങളുടെ പ്രധാന വാലറ്റ് ബാലൻസിൽ ചേർക്കുന്നു';
+
+  @override
+  String get debt_title => 'കടം വാങ്ങലും നൽകലും';
+
+  @override
+  String get debt_subtitle =>
+      'സുഹൃത്തുക്കളുടെ കുടിശ്ശികകളും തിരിച്ചടവുകളും ട്രാക്ക് ചെയ്യുക';
+
+  @override
+  String get debt_separate_toggle => 'പ്രത്യേകം';
+
+  @override
+  String get debt_hero_net_balance => 'അറ്റ ബാലൻസ്';
+
+  @override
+  String get debt_hero_to_receive_lent => 'ലഭിക്കാനുള്ളത് (നൽകിയത്)';
+
+  @override
+  String get debt_hero_to_pay_borrowed => 'നൽകാനുള്ളത് (വാങ്ങിയത്)';
+
+  @override
+  String get debt_hero_all_settled => 'എല്ലാം തീർപ്പാക്കി';
+
+  @override
+  String get debt_hero_you_are_owed_net => 'നിങ്ങൾക്ക് ലഭിക്കാനുള്ള അറ്റത്തുക';
+
+  @override
+  String get debt_hero_you_owe_net => 'നിങ്ങൾ നൽകാനുള്ള അറ്റത്തുക';
+
+  @override
+  String get debt_hero_no_pending_dues =>
+      'തീർപ്പുകൽപ്പിക്കാത്ത കുടിശ്ശികകളില്ല';
+
+  @override
+  String debt_hero_pending_to_receive(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString ലഭിക്കാനായി ബാക്കിയുണ്ട്',
+      one: '1 ലഭിക്കാനായി ബാക്കിയുണ്ട്',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String debt_hero_pending_to_pay(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString നൽകാനായി ബാക്കിയുണ്ട്',
+      one: '1 നൽകാനായി ബാക്കിയുണ്ട്',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_tab_to_receive => 'ലഭിക്കാനുള്ളത്';
+
+  @override
+  String get debt_tab_to_pay => 'നൽകാനുള്ളത്';
+
+  @override
+  String get debt_sync_dialog_title => 'കുടിശ്ശികകൾ വേറിട്ട് സൂക്ഷിക്കണമോ?';
+
+  @override
+  String get debt_sync_dialog_subtitle =>
+      'കടം വാങ്ങലും നൽകലും പ്രധാന വാലറ്റ് ബാലൻസിനെ മാറ്റണമോ എന്ന് തിരഞ്ഞെടുക്കുക.';
+
+  @override
+  String get debt_sync_keep_separate => 'പ്രത്യേകമായി സൂക്ഷിക്കുക';
+
+  @override
+  String get debt_sync_on_desc => 'ഓൺ: കുടിശ്ശികകൾ ഈ ടാബിൽ മാത്രം നിൽക്കും';
+
+  @override
+  String get debt_sync_off_desc =>
+      'ഓഫ് (ഡിഫോൾട്ട്): കുടിശ്ശികകൾ വാലറ്റ് ബാലൻസുമായി ചേർക്കുന്നു';
+
+  @override
+  String get debt_sync_bullet1_title =>
+      'ഓഫ് ആയിരിക്കുമ്പോൾ (ഡിഫോൾട്ട് — സംയോജിതം)';
+
+  @override
+  String get debt_sync_bullet1_desc =>
+      'സുഹൃത്തുക്കൾ നൽകാനുള്ള പണം നിങ്ങളുടെ ആകെ ബാലൻസിൽ ചേരും. നിങ്ങൾ നൽകാനുള്ളത് കുറയ്ക്കും. രണ്ടും ഹോമിലും സ്ഥിതിവിവരക്കണക്കുകളിലും പ്രതിഫലിക്കും.';
+
+  @override
+  String get debt_sync_bullet2_title => 'ഓൺ ആയിരിക്കുമ്പോൾ (പ്രത്യേകം)';
+
+  @override
+  String get debt_sync_bullet2_desc =>
+      'കടം വാങ്ങലും നൽകലും ഈ ടാബിൽ മാത്രം നിൽക്കും. പ്രധാന വാലറ്റ് ബാലൻസും സ്റ്റാറ്റിസ്റ്റിക്സും ഇവ പൂർണ്ണമായി അവഗണിക്കും.';
+
+  @override
+  String get debt_sync_bullet3_title => 'നിങ്ങളുടെ അക്കൗണ്ടിൽ സംരക്ഷിച്ചു';
+
+  @override
+  String get debt_sync_bullet3_desc =>
+      'ആപ്പ് പുനരാരംഭിക്കുമ്പോഴും വീണ്ടും ഇൻസ്റ്റാൾ ചെയ്യുമ്പോഴും നിങ്ങളുടെ തിരഞ്ഞെടുപ്പ് ഓർമ്മിക്കപ്പെടും.';
+
+  @override
+  String get debt_sync_got_it => 'മനസ്സിലായി';
+
+  @override
+  String get debt_status_all => 'എല്ലാം';
+
+  @override
+  String get debt_status_pending => 'തീർപ്പുകൽപ്പിക്കാത്തവ';
+
+  @override
+  String get debt_status_settled => 'തീർപ്പാക്കിയവ';
+
+  @override
+  String debt_status_paid_on_time_with_date(String date) {
+    return 'കൃത്യസമയത്ത് അടച്ചു ($date)';
+  }
+
+  @override
+  String get debt_status_paid_on_time => 'കൃത്യസമയത്ത് അടച്ചു';
+
+  @override
+  String debt_status_paid_late_with_date(num days, String date) {
+    return '$days ദിവസം വൈകി അടച്ചു ($date)';
+  }
+
+  @override
+  String debt_status_paid_late(num days) {
+    return '$days ദിവസം വൈകി അടച്ചു';
+  }
+
+  @override
+  String debt_status_settled_on_date(String date) {
+    return '$date-ൽ തീർപ്പാക്കി';
+  }
+
+  @override
+  String get debt_status_settled_alone => 'തീർപ്പാക്കി';
+
+  @override
+  String get debt_status_due_today => 'ഇന്ന് നൽകണം!';
+
+  @override
+  String debt_status_overdue_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ദിവസങ്ങൾ വൈകി',
+      one: '1 ദിവസം വൈകി',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_status_due_tomorrow => 'നാളെ നൽകണം';
+
+  @override
+  String debt_status_due_in_days(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ദിവസങ്ങൾക്കുള്ളിൽ നൽകണം',
+      one: '1 ദിവസത്തിനുള്ളിൽ നൽകണം',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get debt_fallback_friend_lent => 'സുഹൃത്ത് (നൽകിയത്)';
+
+  @override
+  String get debt_fallback_friend_borrowed => 'സുഹൃത്ത് (വാങ്ങിയത്)';
+
+  @override
+  String debt_given_on_date(String date) {
+    return '$date-ൽ നൽകി';
+  }
+
+  @override
+  String debt_taken_on_date(String date) {
+    return '$date-ൽ വാങ്ങി';
+  }
+
+  @override
+  String get debt_repayment_progress => 'തിരിച്ചടവ് പുരോഗതി';
+
+  @override
+  String debt_repayment_progress_desc(num percent, String paid, String total) {
+    return '$percent% • $total-ൽ $paid അടച്ചു';
+  }
+
+  @override
+  String debt_repay_date(String date) {
+    return 'തിരിച്ചടവ്: $date';
+  }
+
+  @override
+  String get debt_action_remind => 'ഓർമ്മിപ്പിക്കുക';
+
+  @override
+  String get debt_action_settle => 'തീർപ്പാക്കുക';
+
+  @override
+  String get debt_action_repay => 'തിരിച്ചടയ്ക്കുക';
+
+  @override
+  String get debt_action_reopen => 'വീണ്ടും തുറക്കുക';
+
+  @override
+  String get debt_empty_filtered_title =>
+      'പൊരുത്തപ്പെടുന്ന റെക്കോർഡുകളൊന്നുമില്ല';
+
+  @override
+  String get debt_empty_title => 'കടം വാങ്ങിയതോ നൽകിയതോ ആയ രേഖകൾ ഇതുവരെയില്ല';
+
+  @override
+  String get debt_empty_filtered_subtitle =>
+      'മുകളിലെ മറ്റൊരു ഫിൽട്ടർ തിരഞ്ഞെടുക്കാൻ ശ്രമിക്കുക';
+
+  @override
+  String get debt_empty_subtitle =>
+      'സുഹൃത്തുക്കൾക്ക് പണം കടം കൊടുക്കുക അല്ലെങ്കിൽ നിങ്ങൾ നൽകാനുള്ളത് ട്രാക്ക് ചെയ്യുക.\nഓട്ടോമാറ്റിക് ചെലവ്, വരുമാന ട്രാക്കിംഗ് ഉൾപ്പെടുത്തിയിട്ടുണ്ട്!';
+
+  @override
+  String get debt_empty_show_all => 'എല്ലാ റെക്കോർഡുകളും കാണിക്കുക';
+
+  @override
+  String get debt_empty_add_first => 'ആദ്യ റെക്കോർഡ് ചേർക്കുക';
 }
