@@ -89,8 +89,8 @@ class LanguagePickerSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: 16),
 
-                  // Languages list
-                  ...supportedLanguages.map((lang) {
+                  // Languages list (only enabled languages are shown)
+                  ...enabledLanguages.map((lang) {
                     final isSelected = lang.code == currentLocale.languageCode;
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 8),

@@ -3095,12 +3095,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       child: ValueListenableBuilder<Locale>(
                         valueListenable: LocaleService.localeNotifier,
                         builder: (context, currentLocale, _) {
+                          final langs = enabledLanguages;
                           return ListView.separated(
                             physics: const BouncingScrollPhysics(),
-                            itemCount: supportedLanguages.length,
+                            itemCount: langs.length,
                             separatorBuilder: (_, __) => const SizedBox(height: 6),
                             itemBuilder: (context, index) {
-                              final lang = supportedLanguages[index];
+                              final lang = langs[index];
                               return _buildLanguageOptionCard(
                                 lang: lang,
                                 isSelected: lang.code == currentLocale.languageCode,
@@ -3151,12 +3152,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       child: ValueListenableBuilder<Locale>(
                         valueListenable: LocaleService.localeNotifier,
                         builder: (context, currentLocale, _) {
+                          final langs = enabledLanguages;
                           return ListView.separated(
                             physics: const BouncingScrollPhysics(),
-                            itemCount: supportedLanguages.length,
+                            itemCount: langs.length,
                             separatorBuilder: (_, __) => const SizedBox(height: 10),
                             itemBuilder: (context, index) {
-                              final lang = supportedLanguages[index];
+                              final lang = langs[index];
                               return _buildLanguageOptionCard(
                                 lang: lang,
                                 isSelected: lang.code == currentLocale.languageCode,

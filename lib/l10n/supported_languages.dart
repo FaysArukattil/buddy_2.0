@@ -30,12 +30,16 @@ class SupportedLanguage {
   /// Optional flag emoji (purely cosmetic).
   final String? flagEmoji;
 
+  /// Whether this language is enabled for user selection in this release.
+  final bool enabled;
+
   const SupportedLanguage({
     required this.code,
     required this.englishName,
     required this.nativeName,
     required this.isRtl,
     this.flagEmoji,
+    this.enabled = true,
   });
 
   Locale get locale => Locale(code);
@@ -44,6 +48,8 @@ class SupportedLanguage {
 /// The ordered list of languages shipped with this release.
 ///
 /// English must always be first (it is the default for new and existing users).
+/// For this release, English and Arabic are enabled; Hindi and Malayalam are
+/// kept in the registry and ARB files for translation parity but disabled in UI.
 const List<SupportedLanguage> supportedLanguages = [
   SupportedLanguage(
     code: 'en',
@@ -51,6 +57,7 @@ const List<SupportedLanguage> supportedLanguages = [
     nativeName: 'English',
     isRtl: false,
     flagEmoji: '🇬🇧',
+    enabled: true,
   ),
   SupportedLanguage(
     code: 'ar',
@@ -58,6 +65,7 @@ const List<SupportedLanguage> supportedLanguages = [
     nativeName: 'العربية',
     isRtl: true,
     flagEmoji: '🇸🇦',
+    enabled: true,
   ),
   SupportedLanguage(
     code: 'hi',
@@ -65,6 +73,7 @@ const List<SupportedLanguage> supportedLanguages = [
     nativeName: 'हिन्दी',
     isRtl: false,
     flagEmoji: '🇮🇳',
+    enabled: false,
   ),
   SupportedLanguage(
     code: 'ml',
@@ -72,8 +81,13 @@ const List<SupportedLanguage> supportedLanguages = [
     nativeName: 'മലയാളം',
     isRtl: false,
     flagEmoji: '🇮🇳',
+    enabled: false,
   ),
 ];
+
+/// List of currently enabled languages available for user selection.
+List<SupportedLanguage> get enabledLanguages =>
+    supportedLanguages.where((l) => l.enabled).toList();
 
 /// Convenience list of [Locale] objects, one per supported language.
 /// Used in [MaterialApp.supportedLocales].

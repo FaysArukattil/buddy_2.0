@@ -27,6 +27,14 @@ void main() {
       expect(supportedLanguages.first.code, 'en');
     });
 
+    test('enabled flag is true for en, ar and false for hi, ml', () {
+      expect(languageByCode('en').enabled, isTrue);
+      expect(languageByCode('ar').enabled, isTrue);
+      expect(languageByCode('hi').enabled, isFalse);
+      expect(languageByCode('ml').enabled, isFalse);
+      expect(enabledLanguages.map((l) => l.code).toList(), ['en', 'ar']);
+    });
+
     test('all required languages are present (en, ar, hi, ml)', () {
       final codes = supportedLanguages.map((l) => l.code).toSet();
       expect(codes, containsAll(['en', 'ar', 'hi', 'ml']));
@@ -83,11 +91,14 @@ void main() {
       expect(LocaleService.localeNotifier.value.languageCode, 'ar');
     });
 
-    test('falls back to English for unsupported saved code', () async {
-      SharedPreferences.setMockInitialValues({'language_code': 'zz'});
-      LocaleService.localeNotifier.value = const Locale('en');
-      await LocaleService.initialize();
-      expect(LocaleService.localeNotifier.value.languageCode, 'en');
+    test('falls back to English for unsupported or disabled saved code (hi, ml)', () async {
+      for (final disabledCode in ['hi', 'ml', 'zz']) {
+        SharedPreferences.setMockInitialValues({'language_code': disabledCode});
+        LocaleService.localeNotifier.value = const Locale('ar');
+        await LocaleService.initialize();
+        expect(LocaleService.localeNotifier.value.languageCode, 'en',
+            reason: '$disabledCode must fall back to en');
+      }
     });
   });
 
@@ -100,21 +111,24 @@ void main() {
     });
 
     test('persists to SharedPreferences and marks explicitly selected', () async {
-      await LocaleService.setLocale('hi');
+      await LocaleService.setLocale('ar');
       final prefs = await SharedPreferences.getInstance();
-      expect(prefs.getString('language_code'), 'hi');
+      expect(prefs.getString('language_code'), 'ar');
       expect(prefs.getBool('has_explicitly_selected_language'), isTrue);
       expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
     });
 
-    test('falls back to English for unknown code', () async {
+    test('falls back to English for unknown or disabled code', () async {
       await LocaleService.setLocale('zz');
+      expect(LocaleService.localeNotifier.value.languageCode, 'en');
+
+      await LocaleService.setLocale('hi');
       expect(LocaleService.localeNotifier.value.languageCode, 'en');
     });
 
-    test('setLocale to ml works', () async {
-      await LocaleService.setLocale('ml');
-      expect(LocaleService.localeNotifier.value.languageCode, 'ml');
+    test('setLocale to ar works', () async {
+      await LocaleService.setLocale('ar');
+      expect(LocaleService.localeNotifier.value.languageCode, 'ar');
     });
 
     test('setLocale to English keeps app in English', () async {
@@ -136,7 +150,7 @@ void main() {
   // ─── LanguagePickerSheet widget tests ─────────────────────────────────────
 
   group('LanguagePickerSheet', () {
-    testWidgets('renders all supported languages with native and English names',
+    testWidgets('renders only enabled languages (en, ar) and hides disabled (hi, ml)',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -149,17 +163,19 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Check all 4 languages are present
+      // Enabled languages must be present
       expect(find.text('English'), findsWidgets);
       expect(find.text('العربية'), findsOneWidget);
       expect(find.text('Arabic'), findsOneWidget);
-      expect(find.text('हिन्दी'), findsOneWidget);
-      expect(find.text('Hindi'), findsOneWidget);
-      expect(find.text('മലയാളം'), findsOneWidget);
-      expect(find.text('Malayalam'), findsOneWidget);
+
+      // Disabled languages (hi, ml) must be hidden
+      expect(find.text('हिन्दी'), findsNothing);
+      expect(find.text('Hindi'), findsNothing);
+      expect(find.text('മലയാളം'), findsNothing);
+      expect(find.text('Malayalam'), findsNothing);
     });
 
-    testWidgets('tapping language option updates LocaleService and fires callback',
+    testWidgets('tapping Arabic updates LocaleService and fires callback',
         (WidgetTester tester) async {
       SupportedLanguage? selected;
       await tester.pumpWidget(
@@ -175,13 +191,13 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      // Tap Malayalam
-      final mlTile = find.text('മലയാളം');
-      await tester.tap(mlTile);
+      // Tap Arabic
+      final arTile = find.text('العربية');
+      await tester.tap(arTile);
       await tester.pumpAndSettle();
 
-      expect(selected?.code, 'ml');
-      expect(LocaleService.currentCode, 'ml');
+      expect(selected?.code, 'ar');
+      expect(LocaleService.currentCode, 'ar');
       expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
     });
   });

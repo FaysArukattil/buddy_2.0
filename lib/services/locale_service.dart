@@ -189,10 +189,14 @@ class LocaleService {
 
   // ─── Helpers ──────────────────────────────────────────────────────────────
 
-  /// Returns [code] if it is in [supportedLanguages], otherwise 'en'.
+  /// Returns [code] if it is in [supportedLanguages] and enabled, otherwise 'en'.
+  /// Users with saved 'hi' or 'ml' fall back to 'en' in this release.
   static String _resolveCode(String code) {
-    final supported = supportedLanguages.map((l) => l.code).toSet();
-    return supported.contains(code) ? code : 'en';
+    final enabledCodes = supportedLanguages
+        .where((l) => l.enabled)
+        .map((l) => l.code)
+        .toSet();
+    return enabledCodes.contains(code) ? code : 'en';
   }
 
   /// Current language code (synchronous).
