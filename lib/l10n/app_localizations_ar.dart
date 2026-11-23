@@ -2444,4 +2444,235 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guest_modal_hint_password_enter => 'أدخل كلمة مرور حسابك';
+
+  @override
+  String get profile_action_loading => 'يرجى الانتظار...';
+
+  @override
+  String get profile_action_loading_moment => 'يرجى الانتظار لحظة...';
+
+  @override
+  String get profile_member_recent => 'حديثاً';
+
+  @override
+  String get profile_section_appearance => 'المظهر';
+
+  @override
+  String get profile_section_help => 'المساعدة والدعم';
+
+  @override
+  String get profile_rate_playstore => 'قيمنا على متجر Play';
+
+  @override
+  String get profile_rate_playstore_sub =>
+      'إذا كنت تحب Buddy، يرجى كتابة مراجعة';
+
+  @override
+  String get profile_report_bug => 'الإبلاغ عن خطأ';
+
+  @override
+  String get profile_request_feature => 'طلب ميزة جديدة';
+
+  @override
+  String get profile_buy_chai => 'اشترِ لي شاياً';
+
+  @override
+  String get profile_privacy_policy => 'سياسة الخصوصية';
+
+  @override
+  String get profile_terms => 'شروط الخدمة';
+
+  @override
+  String get profile_section_account => 'الحساب';
+
+  @override
+  String get profile_signin_save => 'تسجيل الدخول / حفظ الحساب';
+
+  @override
+  String get profile_signin_save_sub => 'احتفظ بجميع بيانات الضيف بشكل دائم';
+
+  @override
+  String get profile_logout => 'تسجيل الخروج';
+
+  @override
+  String get profile_delete_account => 'حذف الحساب';
+
+  @override
+  String get profile_delete_account_sub => 'يحذف جميع بياناتك بشكل دائم';
+
+  @override
+  String get profile_guest_banner_title => 'احفظ بيانات الضيف الخاصة بك';
+
+  @override
+  String get profile_guest_banner_sub =>
+      'سجل الدخول أو أنشئ حساباً للمزامنة بشكل دائم.';
+
+  @override
+  String get profile_guest_user => 'مستخدم ضيف';
+
+  @override
+  String get profile_add_name => 'أضف اسمك';
+
+  @override
+  String get profile_guest_signin_badge => 'تسجيل الدخول';
+
+  @override
+  String get profile_guest_tap_save => 'اضغط لتسجيل الدخول وحفظ معاملاتك';
+
+  @override
+  String profile_member_since(String date) {
+    return 'عضو منذ $date';
+  }
+
+  @override
+  String get profile_balance_this_month => 'رصيد هذا الشهر';
+
+  @override
+  String get profile_income_chip => 'الدخل';
+
+  @override
+  String get profile_expenses_chip => 'المصاريف';
+
+  @override
+  String get profile_stat_top_category => 'الفئة الأكثر إنفاقاً';
+
+  @override
+  String get profile_stat_saved => 'المدخرات';
+
+  @override
+  String get profile_stat_transactions => 'المعاملات';
+
+  @override
+  String get profile_theme_system => 'تلقائي';
+
+  @override
+  String get profile_theme_light => 'فاتح';
+
+  @override
+  String get profile_theme_dark => 'داكن';
+
+  @override
+  String get profile_name_updated => 'تم تحديث الاسم';
+
+  @override
+  String get profile_edit_name_title => 'تعديل الاسم';
+
+  @override
+  String get profile_edit_name_sub =>
+      'أدخل الاسم الذي ترغب في عرضه في ملفك الشخصي وتقاريرك.';
+
+  @override
+  String get profile_edit_name_hint => 'اسمك';
+
+  @override
+  String get profile_btn_cancel => 'إلغاء';
+
+  @override
+  String get profile_btn_save => 'حفظ';
+
+  @override
+  String get profile_logout_guest_title => 'تسجيل الخروج كضيف؟';
+
+  @override
+  String get profile_logout_guest_msg =>
+      'سيتم حذف جميع معاملاتك وفئاتك وديونك بشكل دائم.\n\nاحفظ حسابك أولاً للحفاظ على جميع بياناتك آمنة!';
+
+  @override
+  String get profile_logout_guest_btn_delete => 'تسجيل الخروج والحذف';
+
+  @override
+  String get profile_logout_guest_btn_save => 'احفظ الحساب أولاً';
+
+  @override
+  String get profile_logout_title => 'هل تريد تسجيل الخروج؟';
+
+  @override
+  String get profile_logout_msg =>
+      'ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى بياناتك.';
+
+  @override
+  String get profile_action_clearing_guest => 'جاري مسح بيانات الضيف...';
+
+  @override
+  String get profile_action_logging_out => 'جاري تسجيل الخروج...';
+
+  @override
+  String get profile_delete_title => 'حذف الحساب؟';
+
+  @override
+  String get profile_delete_msg =>
+      'سيؤدي هذا إلى حذف حسابك وجميع بياناتك بشكل دائم. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get profile_delete_btn_confirm => 'حذف';
+
+  @override
+  String get profile_delete_cannot_undo => 'لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get profile_action_deleting_account => 'جاري حذف الحساب...';
+
+  @override
+  String get profile_delete_success => 'تم حذف الحساب بنجاح';
+
+  @override
+  String get profile_verify_title => 'مطلوب التحقق';
+
+  @override
+  String get profile_verify_msg =>
+      'تتطلب Google التحقق من الهوية لحذف حسابك. هل ترغب في التحقق مع Google الآن؟';
+
+  @override
+  String get profile_verify_btn_confirm => 'تحقق واحذف';
+
+  @override
+  String get profile_verify_cancelled => 'تم إلغاء حذف الحساب.';
+
+  @override
+  String get profile_action_verifying_google => 'جاري التحقق من الهوية...';
+
+  @override
+  String get profile_verify_google_cancelled =>
+      'تم إلغاء التحقق مع Google. لم يتم حذف الحساب.';
+
+  @override
+  String get profile_action_verifying_pwd => 'جاري التحقق من كلمة المرور...';
+
+  @override
+  String get profile_verify_pwd_incorrect =>
+      'كلمة المرور غير صحيحة. لم يتم حذف الحساب.';
+
+  @override
+  String get profile_final_confirm_title => 'تأكيد نهائي';
+
+  @override
+  String get profile_final_confirm_prefix => 'يرجى كتابة ';
+
+  @override
+  String get profile_final_confirm_keyword => 'DELETE';
+
+  @override
+  String get profile_final_confirm_suffix =>
+      ' أدناه لمسح حسابك وجميع بياناتك بشكل دائم.';
+
+  @override
+  String get profile_final_confirm_btn => 'حذف كل شيء';
+
+  @override
+  String get profile_pwd_confirm_title => 'تأكيد كلمة المرور';
+
+  @override
+  String get profile_pwd_confirm_msg =>
+      'يرجى إدخال كلمة مرور حسابك لتفويض الحذف الدائم.';
+
+  @override
+  String get profile_pwd_confirm_hint => 'كلمة مرورك';
+
+  @override
+  String get profile_pwd_confirm_btn => 'حذف الحساب';
+
+  @override
+  String profile_snack_error(String error) {
+    return 'خطأ: $error';
+  }
 }

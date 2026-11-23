@@ -4036,6 +4036,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter your account password'**
   String get guest_modal_hint_password_enter;
+
+  /// Default loading message in profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait...'**
+  String get profile_action_loading;
+
+  /// Secondary loading message in profile screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a moment...'**
+  String get profile_action_loading_moment;
+
+  /// Fallback text for recent member since.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get profile_member_recent;
+
+  /// Appearance section header in profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get profile_section_appearance;
+
+  /// Help and support section header in profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get profile_section_help;
+
+  /// Tile title to rate on Play Store.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate us on Play Store'**
+  String get profile_rate_playstore;
+
+  /// Tile subtitle to rate on Play Store.
+  ///
+  /// In en, this message translates to:
+  /// **'If you love Buddy, please leave a review'**
+  String get profile_rate_playstore_sub;
+
+  /// Tile title to report a bug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug'**
+  String get profile_report_bug;
+
+  /// Tile title to request a feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a feature'**
+  String get profile_request_feature;
+
+  /// Tile title to donate chai.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy me a chai'**
+  String get profile_buy_chai;
+
+  /// Tile title for privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get profile_privacy_policy;
+
+  /// Tile title for terms of service.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get profile_terms;
+
+  /// Account section header in profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get profile_section_account;
+
+  /// Tile title to save guest account.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In / Save Account'**
+  String get profile_signin_save;
+
+  /// Tile subtitle to save guest account.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep all your guest data permanently'**
+  String get profile_signin_save_sub;
+
+  /// Tile title to log out.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get profile_logout;
+
+  /// Tile title to delete account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get profile_delete_account;
+
+  /// Tile subtitle to delete account.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently removes your data'**
+  String get profile_delete_account_sub;
+
+  /// Guest banner card title.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Your Guest Data'**
+  String get profile_guest_banner_title;
+
+  /// Guest banner card subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account to sync permanently.'**
+  String get profile_guest_banner_sub;
+
+  /// Fallback name for guest user.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest User'**
+  String get profile_guest_user;
+
+  /// Prompt when user has no name set.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your name'**
+  String get profile_add_name;
+
+  /// Guest sign in badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In'**
+  String get profile_guest_signin_badge;
+
+  /// Prompt to tap and save transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to sign in & save your transactions'**
+  String get profile_guest_tap_save;
+
+  /// Member since date chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Member since {date}'**
+  String profile_member_since(String date);
+
+  /// Monthly balance label.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance this month'**
+  String get profile_balance_this_month;
+
+  /// Income chip label.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get profile_income_chip;
+
+  /// Expenses chip label.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get profile_expenses_chip;
+
+  /// Top category stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Top category'**
+  String get profile_stat_top_category;
+
+  /// Saved net balance stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get profile_stat_saved;
+
+  /// Transactions count stat label.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get profile_stat_transactions;
+
+  /// System theme tab label.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get profile_theme_system;
+
+  /// Light theme tab label.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get profile_theme_light;
+
+  /// Dark theme tab label.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get profile_theme_dark;
+
+  /// Snackbar message when name is updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Name updated'**
+  String get profile_name_updated;
+
+  /// Title of edit name dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Name'**
+  String get profile_edit_name_title;
+
+  /// Subtitle of edit name dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the name you would like to display on your profile and reports.'**
+  String get profile_edit_name_sub;
+
+  /// Hint of edit name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get profile_edit_name_hint;
+
+  /// Cancel button in profile dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get profile_btn_cancel;
+
+  /// Save button in profile dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get profile_btn_save;
+
+  /// Title of guest logout warning dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out as guest?'**
+  String get profile_logout_guest_title;
+
+  /// Message of guest logout warning dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'All your transactions, categories, and debts will be permanently deleted.\n\nSave your account first to keep all your data safe!'**
+  String get profile_logout_guest_msg;
+
+  /// Button to log out and delete guest data.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out & delete'**
+  String get profile_logout_guest_btn_delete;
+
+  /// Button to save account first before logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Account First'**
+  String get profile_logout_guest_btn_save;
+
+  /// Title of logout confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get profile_logout_title;
+
+  /// Message of logout confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to access your data.'**
+  String get profile_logout_msg;
+
+  /// Progress message while clearing guest data.
+  ///
+  /// In en, this message translates to:
+  /// **'Clearing guest data...'**
+  String get profile_action_clearing_guest;
+
+  /// Progress message while logging out.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging out...'**
+  String get profile_action_logging_out;
+
+  /// Title of delete account confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account?'**
+  String get profile_delete_title;
+
+  /// Message of delete account confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently deletes your account and all your data. This cannot be undone.'**
+  String get profile_delete_msg;
+
+  /// Button to confirm deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get profile_delete_btn_confirm;
+
+  /// Warning that action cannot be undone.
+  ///
+  /// In en, this message translates to:
+  /// **'This action cannot be undone.'**
+  String get profile_delete_cannot_undo;
+
+  /// Progress message while deleting account.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting account...'**
+  String get profile_action_deleting_account;
+
+  /// Message when account is deleted successfully.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted successfully'**
+  String get profile_delete_success;
+
+  /// Title of verification required dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification Required'**
+  String get profile_verify_title;
+
+  /// Message of verification required dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Google requires identity verification to delete your account. Would you like to verify with Google now?'**
+  String get profile_verify_msg;
+
+  /// Button to verify and delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Delete'**
+  String get profile_verify_btn_confirm;
+
+  /// Message when verification is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion cancelled.'**
+  String get profile_verify_cancelled;
+
+  /// Progress message while verifying Google identity.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying identity...'**
+  String get profile_action_verifying_google;
+
+  /// Message when Google verification is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google verification cancelled. Account was not deleted.'**
+  String get profile_verify_google_cancelled;
+
+  /// Progress message while verifying password.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying password...'**
+  String get profile_action_verifying_pwd;
+
+  /// Message when password verification fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Account not deleted.'**
+  String get profile_verify_pwd_incorrect;
+
+  /// Title of final delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Confirmation'**
+  String get profile_final_confirm_title;
+
+  /// Prefix text for type to confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Please type '**
+  String get profile_final_confirm_prefix;
+
+  /// Keyword to type to confirm deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get profile_final_confirm_keyword;
+
+  /// Suffix text for type to confirm.
+  ///
+  /// In en, this message translates to:
+  /// **' below to permanently erase your account and all data.'**
+  String get profile_final_confirm_suffix;
+
+  /// Button to execute final account deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Everything'**
+  String get profile_final_confirm_btn;
+
+  /// Title of password confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get profile_pwd_confirm_title;
+
+  /// Message of password confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your account password to authorize permanent deletion.'**
+  String get profile_pwd_confirm_msg;
+
+  /// Hint for password input.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get profile_pwd_confirm_hint;
+
+  /// Button to confirm deletion with password.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account'**
+  String get profile_pwd_confirm_btn;
+
+  /// Error snackbar format in profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String profile_snack_error(String error);
 }
 
 class _AppLocalizationsDelegate

@@ -3231,5 +3231,305 @@
   "guest_modal_hint_password_enter": "Enter your account password",
   "@guest_modal_hint_password_enter": {
     "description": "Password field hint when signing in."
+  },
+  "profile_action_loading": "Please wait...",
+  "@profile_action_loading": {
+    "description": "Default loading message in profile screen."
+  },
+  "profile_action_loading_moment": "Please wait a moment...",
+  "@profile_action_loading_moment": {
+    "description": "Secondary loading message in profile screen."
+  },
+  "profile_member_recent": "Recent",
+  "@profile_member_recent": {
+    "description": "Fallback text for recent member since."
+  },
+  "profile_section_appearance": "Appearance",
+  "@profile_section_appearance": {
+    "description": "Appearance section header in profile."
+  },
+  "profile_section_help": "Help & support",
+  "@profile_section_help": {
+    "description": "Help and support section header in profile."
+  },
+  "profile_rate_playstore": "Rate us on Play Store",
+  "@profile_rate_playstore": {
+    "description": "Tile title to rate on Play Store."
+  },
+  "profile_rate_playstore_sub": "If you love Buddy, please leave a review",
+  "@profile_rate_playstore_sub": {
+    "description": "Tile subtitle to rate on Play Store."
+  },
+  "profile_report_bug": "Report a bug",
+  "@profile_report_bug": {
+    "description": "Tile title to report a bug."
+  },
+  "profile_request_feature": "Request a feature",
+  "@profile_request_feature": {
+    "description": "Tile title to request a feature."
+  },
+  "profile_buy_chai": "Buy me a chai",
+  "@profile_buy_chai": {
+    "description": "Tile title to donate chai."
+  },
+  "profile_privacy_policy": "Privacy policy",
+  "@profile_privacy_policy": {
+    "description": "Tile title for privacy policy."
+  },
+  "profile_terms": "Terms of service",
+  "@profile_terms": {
+    "description": "Tile title for terms of service."
+  },
+  "profile_section_account": "Account",
+  "@profile_section_account": {
+    "description": "Account section header in profile."
+  },
+  "profile_signin_save": "Sign In / Save Account",
+  "@profile_signin_save": {
+    "description": "Tile title to save guest account."
+  },
+  "profile_signin_save_sub": "Keep all your guest data permanently",
+  "@profile_signin_save_sub": {
+    "description": "Tile subtitle to save guest account."
+  },
+  "profile_logout": "Log out",
+  "@profile_logout": {
+    "description": "Tile title to log out."
+  },
+  "profile_delete_account": "Delete account",
+  "@profile_delete_account": {
+    "description": "Tile title to delete account."
+  },
+  "profile_delete_account_sub": "Permanently removes your data",
+  "@profile_delete_account_sub": {
+    "description": "Tile subtitle to delete account."
+  },
+  "profile_guest_banner_title": "Save Your Guest Data",
+  "@profile_guest_banner_title": {
+    "description": "Guest banner card title."
+  },
+  "profile_guest_banner_sub": "Sign in or create an account to sync permanently.",
+  "@profile_guest_banner_sub": {
+    "description": "Guest banner card subtitle."
+  },
+  "profile_guest_user": "Guest User",
+  "@profile_guest_user": {
+    "description": "Fallback name for guest user."
+  },
+  "profile_add_name": "Add your name",
+  "@profile_add_name": {
+    "description": "Prompt when user has no name set."
+  },
+  "profile_guest_signin_badge": "Sign In",
+  "@profile_guest_signin_badge": {
+    "description": "Guest sign in badge."
+  },
+  "profile_guest_tap_save": "Tap to sign in & save your transactions",
+  "@profile_guest_tap_save": {
+    "description": "Prompt to tap and save transactions."
+  },
+  "profile_member_since": "Member since {date}",
+  "@profile_member_since": {
+    "description": "Member since date chip.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "Jan 2026"
+      }
+    }
+  },
+  "profile_balance_this_month": "Balance this month",
+  "@profile_balance_this_month": {
+    "description": "Monthly balance label."
+  },
+  "profile_income_chip": "Income",
+  "@profile_income_chip": {
+    "description": "Income chip label."
+  },
+  "profile_expenses_chip": "Expenses",
+  "@profile_expenses_chip": {
+    "description": "Expenses chip label."
+  },
+  "profile_stat_top_category": "Top category",
+  "@profile_stat_top_category": {
+    "description": "Top category stat label."
+  },
+  "profile_stat_saved": "Saved",
+  "@profile_stat_saved": {
+    "description": "Saved net balance stat label."
+  },
+  "profile_stat_transactions": "Transactions",
+  "@profile_stat_transactions": {
+    "description": "Transactions count stat label."
+  },
+  "profile_theme_system": "System",
+  "@profile_theme_system": {
+    "description": "System theme tab label."
+  },
+  "profile_theme_light": "Light",
+  "@profile_theme_light": {
+    "description": "Light theme tab label."
+  },
+  "profile_theme_dark": "Dark",
+  "@profile_theme_dark": {
+    "description": "Dark theme tab label."
+  },
+  "profile_name_updated": "Name updated",
+  "@profile_name_updated": {
+    "description": "Snackbar message when name is updated."
+  },
+  "profile_edit_name_title": "Edit Name",
+  "@profile_edit_name_title": {
+    "description": "Title of edit name dialog."
+  },
+  "profile_edit_name_sub": "Enter the name you would like to display on your profile and reports.",
+  "@profile_edit_name_sub": {
+    "description": "Subtitle of edit name dialog."
+  },
+  "profile_edit_name_hint": "Your name",
+  "@profile_edit_name_hint": {
+    "description": "Hint of edit name field."
+  },
+  "profile_btn_cancel": "Cancel",
+  "@profile_btn_cancel": {
+    "description": "Cancel button in profile dialogs."
+  },
+  "profile_btn_save": "Save",
+  "@profile_btn_save": {
+    "description": "Save button in profile dialogs."
+  },
+  "profile_logout_guest_title": "Log out as guest?",
+  "@profile_logout_guest_title": {
+    "description": "Title of guest logout warning dialog."
+  },
+  "profile_logout_guest_msg": "All your transactions, categories, and debts will be permanently deleted.\n\nSave your account first to keep all your data safe!",
+  "@profile_logout_guest_msg": {
+    "description": "Message of guest logout warning dialog."
+  },
+  "profile_logout_guest_btn_delete": "Log out & delete",
+  "@profile_logout_guest_btn_delete": {
+    "description": "Button to log out and delete guest data."
+  },
+  "profile_logout_guest_btn_save": "Save Account First",
+  "@profile_logout_guest_btn_save": {
+    "description": "Button to save account first before logout."
+  },
+  "profile_logout_title": "Log out?",
+  "@profile_logout_title": {
+    "description": "Title of logout confirmation dialog."
+  },
+  "profile_logout_msg": "You will need to sign in again to access your data.",
+  "@profile_logout_msg": {
+    "description": "Message of logout confirmation dialog."
+  },
+  "profile_action_clearing_guest": "Clearing guest data...",
+  "@profile_action_clearing_guest": {
+    "description": "Progress message while clearing guest data."
+  },
+  "profile_action_logging_out": "Logging out...",
+  "@profile_action_logging_out": {
+    "description": "Progress message while logging out."
+  },
+  "profile_delete_title": "Delete account?",
+  "@profile_delete_title": {
+    "description": "Title of delete account confirmation dialog."
+  },
+  "profile_delete_msg": "This permanently deletes your account and all your data. This cannot be undone.",
+  "@profile_delete_msg": {
+    "description": "Message of delete account confirmation dialog."
+  },
+  "profile_delete_btn_confirm": "Delete",
+  "@profile_delete_btn_confirm": {
+    "description": "Button to confirm deletion."
+  },
+  "profile_delete_cannot_undo": "This action cannot be undone.",
+  "@profile_delete_cannot_undo": {
+    "description": "Warning that action cannot be undone."
+  },
+  "profile_action_deleting_account": "Deleting account...",
+  "@profile_action_deleting_account": {
+    "description": "Progress message while deleting account."
+  },
+  "profile_delete_success": "Account deleted successfully",
+  "@profile_delete_success": {
+    "description": "Message when account is deleted successfully."
+  },
+  "profile_verify_title": "Verification Required",
+  "@profile_verify_title": {
+    "description": "Title of verification required dialog."
+  },
+  "profile_verify_msg": "Google requires identity verification to delete your account. Would you like to verify with Google now?",
+  "@profile_verify_msg": {
+    "description": "Message of verification required dialog."
+  },
+  "profile_verify_btn_confirm": "Verify & Delete",
+  "@profile_verify_btn_confirm": {
+    "description": "Button to verify and delete."
+  },
+  "profile_verify_cancelled": "Account deletion cancelled.",
+  "@profile_verify_cancelled": {
+    "description": "Message when verification is cancelled."
+  },
+  "profile_action_verifying_google": "Verifying identity...",
+  "@profile_action_verifying_google": {
+    "description": "Progress message while verifying Google identity."
+  },
+  "profile_verify_google_cancelled": "Google verification cancelled. Account was not deleted.",
+  "@profile_verify_google_cancelled": {
+    "description": "Message when Google verification is cancelled."
+  },
+  "profile_action_verifying_pwd": "Verifying password...",
+  "@profile_action_verifying_pwd": {
+    "description": "Progress message while verifying password."
+  },
+  "profile_verify_pwd_incorrect": "Incorrect password. Account not deleted.",
+  "@profile_verify_pwd_incorrect": {
+    "description": "Message when password verification fails."
+  },
+  "profile_final_confirm_title": "Final Confirmation",
+  "@profile_final_confirm_title": {
+    "description": "Title of final delete confirmation dialog."
+  },
+  "profile_final_confirm_prefix": "Please type ",
+  "@profile_final_confirm_prefix": {
+    "description": "Prefix text for type to confirm."
+  },
+  "profile_final_confirm_keyword": "DELETE",
+  "@profile_final_confirm_keyword": {
+    "description": "Keyword to type to confirm deletion."
+  },
+  "profile_final_confirm_suffix": " below to permanently erase your account and all data.",
+  "@profile_final_confirm_suffix": {
+    "description": "Suffix text for type to confirm."
+  },
+  "profile_final_confirm_btn": "Delete Everything",
+  "@profile_final_confirm_btn": {
+    "description": "Button to execute final account deletion."
+  },
+  "profile_pwd_confirm_title": "Confirm Password",
+  "@profile_pwd_confirm_title": {
+    "description": "Title of password confirmation dialog."
+  },
+  "profile_pwd_confirm_msg": "Please enter your account password to authorize permanent deletion.",
+  "@profile_pwd_confirm_msg": {
+    "description": "Message of password confirmation dialog."
+  },
+  "profile_pwd_confirm_hint": "Your password",
+  "@profile_pwd_confirm_hint": {
+    "description": "Hint for password input."
+  },
+  "profile_pwd_confirm_btn": "Delete Account",
+  "@profile_pwd_confirm_btn": {
+    "description": "Button to confirm deletion with password."
+  },
+  "profile_snack_error": "Error: {error}",
+  "@profile_snack_error": {
+    "description": "Error snackbar format in profile.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network failed"
+      }
+    }
   }
 }

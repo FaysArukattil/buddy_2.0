@@ -2399,4 +2399,243 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get guest_modal_hint_password_enter => 'अपना खाता पासवर्ड दर्ज करें';
+
+  @override
+  String get profile_action_loading => 'कृपया प्रतीक्षा करें...';
+
+  @override
+  String get profile_action_loading_moment =>
+      'कृपया कुछ क्षण प्रतीक्षा करें...';
+
+  @override
+  String get profile_member_recent => 'हाल ही में';
+
+  @override
+  String get profile_section_appearance => 'दिखावट';
+
+  @override
+  String get profile_section_help => 'सहायता और समर्थन';
+
+  @override
+  String get profile_rate_playstore => 'Play Store पर हमें रेटिंग दें';
+
+  @override
+  String get profile_rate_playstore_sub =>
+      'यदि आपको Buddy पसंद है, तो कृपया समीक्षा लिखें';
+
+  @override
+  String get profile_report_bug => 'बग की रिपोर्ट करें';
+
+  @override
+  String get profile_request_feature => 'सुविधा का अनुरोध करें';
+
+  @override
+  String get profile_buy_chai => 'मुझे चाय पिलाएं';
+
+  @override
+  String get profile_privacy_policy => 'गोपनीयता नीति';
+
+  @override
+  String get profile_terms => 'सेवा की शर्तें';
+
+  @override
+  String get profile_section_account => 'खाता';
+
+  @override
+  String get profile_signin_save => 'साइन इन करें / खाता सहेजें';
+
+  @override
+  String get profile_signin_save_sub =>
+      'अपने सभी गेस्ट डेटा को हमेशा के लिए रखें';
+
+  @override
+  String get profile_logout => 'लॉग आउट करें';
+
+  @override
+  String get profile_delete_account => 'खाता हटाएं';
+
+  @override
+  String get profile_delete_account_sub =>
+      'स्थायी रूप से आपका डेटा हटा देता है';
+
+  @override
+  String get profile_guest_banner_title => 'अपना गेस्ट डेटा सहेजें';
+
+  @override
+  String get profile_guest_banner_sub =>
+      'स्थायी रूप से सिंक करने के लिए साइन इन करें या खाता बनाएं।';
+
+  @override
+  String get profile_guest_user => 'गेस्ट उपयोगकर्ता';
+
+  @override
+  String get profile_add_name => 'अपना नाम जोड़ें';
+
+  @override
+  String get profile_guest_signin_badge => 'साइन इन करें';
+
+  @override
+  String get profile_guest_tap_save =>
+      'साइन इन करने और अपने लेनदेन सहेजने के लिए टैप करें';
+
+  @override
+  String profile_member_since(String date) {
+    return '$date से सदस्य';
+  }
+
+  @override
+  String get profile_balance_this_month => 'इस महीने का बैलेंस';
+
+  @override
+  String get profile_income_chip => 'आय';
+
+  @override
+  String get profile_expenses_chip => 'खर्च';
+
+  @override
+  String get profile_stat_top_category => 'शीर्ष श्रेणी';
+
+  @override
+  String get profile_stat_saved => 'सहेजा गया';
+
+  @override
+  String get profile_stat_transactions => 'लेनदेन';
+
+  @override
+  String get profile_theme_system => 'सिस्टम';
+
+  @override
+  String get profile_theme_light => 'लाइट';
+
+  @override
+  String get profile_theme_dark => 'डार्क';
+
+  @override
+  String get profile_name_updated => 'नाम अपडेट किया गया';
+
+  @override
+  String get profile_edit_name_title => 'नाम संपादित करें';
+
+  @override
+  String get profile_edit_name_sub =>
+      'वह नाम दर्ज करें जिसे आप अपनी प्रोफ़ाइल और रिपोर्ट पर प्रदर्शित करना चाहते हैं।';
+
+  @override
+  String get profile_edit_name_hint => 'आपका नाम';
+
+  @override
+  String get profile_btn_cancel => 'रद्द करें';
+
+  @override
+  String get profile_btn_save => 'सहेजें';
+
+  @override
+  String get profile_logout_guest_title => 'गेस्ट के रूप में लॉग आउट करें?';
+
+  @override
+  String get profile_logout_guest_msg =>
+      'आपके सभी लेनदेन, श्रेणियां और बकाया स्थायी रूप से हटा दिए जाएंगे।\n\nअपने सभी डेटा को सुरक्षित रखने के लिए पहले अपना खाता सहेजें!';
+
+  @override
+  String get profile_logout_guest_btn_delete => 'लॉग आउट करें और हटाएं';
+
+  @override
+  String get profile_logout_guest_btn_save => 'पहले खाता सहेजें';
+
+  @override
+  String get profile_logout_title => 'लॉग आउट करें?';
+
+  @override
+  String get profile_logout_msg =>
+      'अपने डेटा तक पहुंचने के लिए आपको फिर से साइन इन करना होगा।';
+
+  @override
+  String get profile_action_clearing_guest =>
+      'गेस्ट डेटा साफ किया जा रहा है...';
+
+  @override
+  String get profile_action_logging_out => 'लॉग आउट हो रहा है...';
+
+  @override
+  String get profile_delete_title => 'खाता हटाएं?';
+
+  @override
+  String get profile_delete_msg =>
+      'यह आपके खाते और आपके सभी डेटा को स्थायी रूप से हटा देता है। इसे पूर्ववत नहीं किया जा सकता है।';
+
+  @override
+  String get profile_delete_btn_confirm => 'हटाएं';
+
+  @override
+  String get profile_delete_cannot_undo =>
+      'इस कार्रवाई को पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String get profile_action_deleting_account => 'खाता हटाया जा रहा है...';
+
+  @override
+  String get profile_delete_success => 'खाता सफलतापूर्वक हटा दिया गया';
+
+  @override
+  String get profile_verify_title => 'सत्यापन आवश्यक है';
+
+  @override
+  String get profile_verify_msg =>
+      'Google को आपका खाता हटाने के लिए पहचान सत्यापन की आवश्यकता है। क्या आप अभी Google से सत्यापित करना चाहते हैं?';
+
+  @override
+  String get profile_verify_btn_confirm => 'सत्यापित करें और हटाएं';
+
+  @override
+  String get profile_verify_cancelled => 'खाता हटाना रद्द कर दिया गया।';
+
+  @override
+  String get profile_action_verifying_google =>
+      'पहचान सत्यापित की जा रही है...';
+
+  @override
+  String get profile_verify_google_cancelled =>
+      'Google सत्यापन रद्द कर दिया गया। खाता हटाया नहीं गया।';
+
+  @override
+  String get profile_action_verifying_pwd =>
+      'पासवर्ड सत्यापित किया जा रहा है...';
+
+  @override
+  String get profile_verify_pwd_incorrect =>
+      'गलत पासवर्ड। खाता हटाया नहीं गया।';
+
+  @override
+  String get profile_final_confirm_title => 'अंतिम पुष्टि';
+
+  @override
+  String get profile_final_confirm_prefix => 'कृपया नीचे ';
+
+  @override
+  String get profile_final_confirm_keyword => 'DELETE';
+
+  @override
+  String get profile_final_confirm_suffix =>
+      ' टाइप करें ताकि आपका खाता और सारा डेटा स्थायी रूप से मिट जाए।';
+
+  @override
+  String get profile_final_confirm_btn => 'सब कुछ हटाएं';
+
+  @override
+  String get profile_pwd_confirm_title => 'पासवर्ड की पुष्टि करें';
+
+  @override
+  String get profile_pwd_confirm_msg =>
+      'स्थायी रूप से हटाने के लिए कृपया अपना खाता पासवर्ड दर्ज करें।';
+
+  @override
+  String get profile_pwd_confirm_hint => 'आपका पासवर्ड';
+
+  @override
+  String get profile_pwd_confirm_btn => 'खाता हटाएं';
+
+  @override
+  String profile_snack_error(String error) {
+    return 'त्रुटि: $error';
+  }
 }

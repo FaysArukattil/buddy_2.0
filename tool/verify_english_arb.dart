@@ -42,7 +42,10 @@ void main() async {
   final normalizedCorpus = legacyCorpus
       .replaceAll(r'\$', '\$')
       .replaceAll(r"\'", "'")
-      .replaceAll(r'\"', '"');
+      .replaceAll(r'\"', '"')
+      .replaceAll(RegExp(r"'\s*[\r\n]+\s*'"), '')
+      .replaceAll(RegExp(r'"\s*[\r\n]+\s*"'), '')
+      .replaceAll(r'\n', '\n');
 
   int matchedExact = 0;
   int newFeatureStrings = 0;

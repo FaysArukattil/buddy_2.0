@@ -2451,4 +2451,243 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get guest_modal_hint_password_enter =>
       'നിങ്ങളുടെ അക്കൗണ്ട് പാസ്‌വേഡ് നൽകുക';
+
+  @override
+  String get profile_action_loading => 'ദയവായി കാത്തിരിക്കൂ...';
+
+  @override
+  String get profile_action_loading_moment =>
+      'ദയവായി ഒരു നിമിഷം കാത്തിരിക്കൂ...';
+
+  @override
+  String get profile_member_recent => 'അടുത്തിടെ';
+
+  @override
+  String get profile_section_appearance => 'രൂപഭാവം';
+
+  @override
+  String get profile_section_help => 'സഹായവും പിന്തുണയും';
+
+  @override
+  String get profile_rate_playstore => 'Play Store-ൽ ഞങ്ങളെ റേറ്റുചെയ്യുക';
+
+  @override
+  String get profile_rate_playstore_sub =>
+      'നിങ്ങൾക്ക് Buddy ഇഷ്ടമാണെങ്കിൽ, ദയവായി ഒരു അവലോകനം നൽകുക';
+
+  @override
+  String get profile_report_bug => 'ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get profile_request_feature => 'ഒരു ഫീച്ചർ അഭ്യർത്ഥിക്കുക';
+
+  @override
+  String get profile_buy_chai => 'എനിക്ക് ചായ വാങ്ങി തരൂ';
+
+  @override
+  String get profile_privacy_policy => 'സ്വകാര്യതാ നയം';
+
+  @override
+  String get profile_terms => 'സേവന നിബന്ധനകൾ';
+
+  @override
+  String get profile_section_account => 'അക്കൗണ്ട്';
+
+  @override
+  String get profile_signin_save => 'സൈൻ ഇൻ ചെയ്യുക / അക്കൗണ്ട് സംരക്ഷിക്കുക';
+
+  @override
+  String get profile_signin_save_sub =>
+      'നിങ്ങളുടെ എല്ലാ ഗസ്റ്റ് ഡാറ്റയും ശാശ്വതമായി സൂക്ഷിക്കുക';
+
+  @override
+  String get profile_logout => 'ലോഗ് ഔട്ട്';
+
+  @override
+  String get profile_delete_account => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
+
+  @override
+  String get profile_delete_account_sub =>
+      'നിങ്ങളുടെ ഡാറ്റ ശാശ്വതമായി നീക്കംചെയ്യുന്നു';
+
+  @override
+  String get profile_guest_banner_title =>
+      'നിങ്ങളുടെ ഗസ്റ്റ് ഡാറ്റ സംരക്ഷിക്കുക';
+
+  @override
+  String get profile_guest_banner_sub =>
+      'ശാശ്വതമായി സമന്വയിപ്പിക്കാൻ സൈൻ ഇൻ ചെയ്യുക അല്ലെങ്കിൽ അക്കൗണ്ട് സൃഷ്‌ടിക്കുക.';
+
+  @override
+  String get profile_guest_user => 'ഗസ്റ്റ് ഉപയോക്താവ്';
+
+  @override
+  String get profile_add_name => 'നിങ്ങളുടെ പേര് ചേർക്കുക';
+
+  @override
+  String get profile_guest_signin_badge => 'സൈൻ ഇൻ';
+
+  @override
+  String get profile_guest_tap_save =>
+      'സൈൻ ഇൻ ചെയ്യാനും ഇടപാടുകൾ സംരക്ഷിക്കാനും ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String profile_member_since(String date) {
+    return '$date മുതൽ അംഗം';
+  }
+
+  @override
+  String get profile_balance_this_month => 'ഈ മാസത്തെ ബാലൻസ്';
+
+  @override
+  String get profile_income_chip => 'വരുമാനം';
+
+  @override
+  String get profile_expenses_chip => 'ചെലവുകൾ';
+
+  @override
+  String get profile_stat_top_category => 'പ്രധാന വിഭാഗം';
+
+  @override
+  String get profile_stat_saved => 'സംരക്ഷിച്ചത്';
+
+  @override
+  String get profile_stat_transactions => 'ഇടപാടുകൾ';
+
+  @override
+  String get profile_theme_system => 'സിസ്റ്റം';
+
+  @override
+  String get profile_theme_light => 'ലൈറ്റ്';
+
+  @override
+  String get profile_theme_dark => 'ഡാർക്ക്';
+
+  @override
+  String get profile_name_updated => 'പേര് അപ്‌ഡേറ്റ് ചെയ്‌തു';
+
+  @override
+  String get profile_edit_name_title => 'പേര് എഡിറ്റ് ചെയ്യുക';
+
+  @override
+  String get profile_edit_name_sub =>
+      'നിങ്ങളുടെ പ്രൊഫൈലിലും റിപ്പോർട്ടുകളിലും പ്രദർശിപ്പിക്കാൻ ആഗ്രഹിക്കുന്ന പേര് നൽകുക.';
+
+  @override
+  String get profile_edit_name_hint => 'നിങ്ങളുടെ പേര്';
+
+  @override
+  String get profile_btn_cancel => 'റദ്ദാക്കുക';
+
+  @override
+  String get profile_btn_save => 'സംരക്ഷിക്കുക';
+
+  @override
+  String get profile_logout_guest_title => 'ഗസ്റ്റായി ലോഗ് ഔട്ട് ചെയ്യണോ?';
+
+  @override
+  String get profile_logout_guest_msg =>
+      'നിങ്ങളുടെ എല്ലാ ഇടപാടുകളും വിഭാഗങ്ങളും കടങ്ങളും ശാശ്വതമായി ഇല്ലാതാക്കപ്പെടും.\n\nഎല്ലാ ഡാറ്റയും സുരക്ഷിതമായി സൂക്ഷിക്കാൻ ആദ്യം നിങ്ങളുടെ അക്കൗണ്ട് സംരക്ഷിക്കുക!';
+
+  @override
+  String get profile_logout_guest_btn_delete =>
+      'ലോഗ് ഔട്ട് ചെയ്ത് ഇല്ലാതാക്കുക';
+
+  @override
+  String get profile_logout_guest_btn_save => 'ആദ്യം അക്കൗണ്ട് സംരക്ഷിക്കുക';
+
+  @override
+  String get profile_logout_title => 'ലോഗ് ഔട്ട് ചെയ്യണോ?';
+
+  @override
+  String get profile_logout_msg =>
+      'നിങ്ങളുടെ ഡാറ്റ ആക്‌സസ് ചെയ്യുന്നതിന് നിങ്ങൾ വീണ്ടും സൈൻ ഇൻ ചെയ്യേണ്ടതുണ്ട്.';
+
+  @override
+  String get profile_action_clearing_guest => 'ഗസ്റ്റ് ഡാറ്റ മായ്ക്കുന്നു...';
+
+  @override
+  String get profile_action_logging_out => 'ലോഗ് ഔട്ട് ചെയ്യുന്നു...';
+
+  @override
+  String get profile_delete_title => 'അക്കൗണ്ട് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get profile_delete_msg =>
+      'ഇത് നിങ്ങളുടെ അക്കൗണ്ടും എല്ലാ ഡാറ്റയും ശാശ്വതമായി ഇല്ലാതാക്കുന്നു. ഇത് പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get profile_delete_btn_confirm => 'ഇല്ലാതാക്കുക';
+
+  @override
+  String get profile_delete_cannot_undo =>
+      'ഈ പ്രവർത്തനം പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get profile_action_deleting_account => 'അക്കൗണ്ട് ഇല്ലാതാക്കുന്നു...';
+
+  @override
+  String get profile_delete_success => 'അക്കൗണ്ട് വിജയകരമായി ഇല്ലാതാക്കി';
+
+  @override
+  String get profile_verify_title => 'സ്ഥിരീകരണം ആവശ്യമാണ്';
+
+  @override
+  String get profile_verify_msg =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ Google ഐഡന്റിറ്റി സ്ഥിരീകരണം ആവശ്യപ്പെടുന്നു. Google വഴി ഇപ്പോൾ സ്ഥിരീകരിക്കാൻ താൽപ്പര്യമുണ്ടോ?';
+
+  @override
+  String get profile_verify_btn_confirm => 'സ്ഥിരീകരിച്ച് ഇല്ലാതാക്കുക';
+
+  @override
+  String get profile_verify_cancelled => 'അക്കൗണ്ട് ഇല്ലാതാക്കൽ റദ്ദാക്കി.';
+
+  @override
+  String get profile_action_verifying_google =>
+      'ഐഡന്റിറ്റി സ്ഥിരീകരിക്കുന്നു...';
+
+  @override
+  String get profile_verify_google_cancelled =>
+      'Google സ്ഥിരീകരണം റദ്ദാക്കി. അക്കൗണ്ട് ഇല്ലാതാക്കിയില്ല.';
+
+  @override
+  String get profile_action_verifying_pwd => 'പാസ്‌വേഡ് സ്ഥിരീകരിക്കുന്നു...';
+
+  @override
+  String get profile_verify_pwd_incorrect =>
+      'തെറ്റായ പാസ്‌വേഡ്. അക്കൗണ്ട് ഇല്ലാതാക്കിയില്ല.';
+
+  @override
+  String get profile_final_confirm_title => 'അന്തിമ സ്ഥിരീകരണം';
+
+  @override
+  String get profile_final_confirm_prefix =>
+      'നിങ്ങളുടെ അക്കൗണ്ടും എല്ലാ ഡാറ്റയും ശാശ്വതമായി മായ്ക്കുന്നതിന് ദയവായി താഴെ ';
+
+  @override
+  String get profile_final_confirm_keyword => 'DELETE';
+
+  @override
+  String get profile_final_confirm_suffix => ' എന്ന് ടൈപ്പ് ചെയ്യുക.';
+
+  @override
+  String get profile_final_confirm_btn => 'എല്ലാം ഇല്ലാതാക്കുക';
+
+  @override
+  String get profile_pwd_confirm_title => 'പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get profile_pwd_confirm_msg =>
+      'സ്ഥിരമായി ഇല്ലാതാക്കുന്നതിന് ദയവായി നിങ്ങളുടെ അക്കൗണ്ട് പാസ്‌വേഡ് നൽകുക.';
+
+  @override
+  String get profile_pwd_confirm_hint => 'നിങ്ങളുടെ പാസ്‌വേഡ്';
+
+  @override
+  String get profile_pwd_confirm_btn => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
+
+  @override
+  String profile_snack_error(String error) {
+    return 'പിശക്: $error';
+  }
 }

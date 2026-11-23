@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
@@ -19,6 +20,8 @@ import 'package:buddy/views/screens/filtered_transactions_screen.dart';
 import 'package:buddy/views/widgets/save_guest_account_modal.dart';
 import 'package:buddy/services/legal_service.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -42,7 +45,7 @@ class ProfileScreenState extends State<ProfileScreen>
   final ScrollController _scrollController = ScrollController();
 
   bool _isAccountActionLoading = false;
-  String _accountActionMessage = 'Please wait...';
+  String? _accountActionMessage;
   bool _isGuest = false;
   String _name = '';
   String _email = '';
@@ -162,23 +165,8 @@ class ProfileScreenState extends State<ProfileScreen>
   String _money(double v) => FormatUtils.formatCurrency(v, compact: true);
 
   String _memberSinceLabel() {
-    if (_memberSince == null) return 'Recent';
-    const m = [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec',
-    ];
-    final monthIdx = (_memberSince!.month - 1).clamp(0, 11);
-    return '${m[monthIdx]} ${_memberSince!.year}';
+    if (_memberSince == null) return context.l10n.profile_member_recent;
+    return DateFormat('MMM yyyy', LocaleService.localeNotifier.value.languageCode).format(_memberSince!);
   }
 
   List<Color> _avatarGradient() {
@@ -264,63 +252,63 @@ class ProfileScreenState extends State<ProfileScreen>
                     ],
                     _buildStatsRow(),
                     const SizedBox(height: 28),
-                    _sectionLabel('Appearance'),
+                    _sectionLabel(context.l10n.profile_section_appearance),
                     _buildThemeSelector(isDark),
                     const SizedBox(height: 28),
-                    _sectionLabel('Help & support'),
+                    _sectionLabel(context.l10n.profile_section_help),
                     _group([
                       _tile(
                         icon: Icons.star_rate_rounded,
-                        title: 'Rate us on Play Store',
-                        subtitle: 'If you love Buddy, please leave a review',
+                        title: context.l10n.profile_rate_playstore,
+                        subtitle: context.l10n.profile_rate_playstore_sub,
                         onTap: () => FeedbackService.openPlayStore(context),
                       ),
                       _tile(
                         icon: Icons.bug_report_outlined,
-                        title: 'Report a bug',
+                        title: context.l10n.profile_report_bug,
                         onTap: () => FeedbackService.reportBug(context),
                       ),
                       _tile(
                         icon: Icons.lightbulb_outline_rounded,
-                        title: 'Request a feature',
+                        title: context.l10n.profile_request_feature,
                         onTap: () => FeedbackService.requestFeature(context),
                       ),
                       _tile(
                         icon: Icons.local_cafe_outlined,
-                        title: 'Buy me a chai',
+                        title: context.l10n.profile_buy_chai,
                         onTap: () => SupportService.openBuyMeChai(context),
                       ),
                       _tile(
                         icon: Icons.privacy_tip_outlined,
-                        title: 'Privacy policy',
+                        title: context.l10n.profile_privacy_policy,
                         onTap: () => LegalService.openPrivacyPolicy(context),
                       ),
                       _tile(
                         icon: Icons.description_outlined,
-                        title: 'Terms of service',
+                        title: context.l10n.profile_terms,
                         onTap: () => LegalService.openTerms(context),
                       ),
                     ]),
                     const SizedBox(height: 28),
-                    _sectionLabel('Account'),
+                    _sectionLabel(context.l10n.profile_section_account),
                     _group([
                       if (_isGuest)
                         _tile(
                           icon: Icons.cloud_done_rounded,
-                          title: 'Sign In / Save Account',
-                          subtitle: 'Keep all your guest data permanently',
+                          title: context.l10n.profile_signin_save,
+                          subtitle: context.l10n.profile_signin_save_sub,
                           color: _mint,
                           onTap: _openSaveAccountModal,
                         ),
                       _tile(
                         icon: Icons.logout_rounded,
-                        title: 'Log out',
+                        title: context.l10n.profile_logout,
                         onTap: _isAccountActionLoading ? null : _handleLogout,
                       ),
                       _tile(
                         icon: Icons.delete_outline_rounded,
-                        title: 'Delete account',
-                        subtitle: 'Permanently removes your data',
+                        title: context.l10n.profile_delete_account,
+                        subtitle: context.l10n.profile_delete_account_sub,
                         color: const Color(0xFFD32F2F),
                         onTap: _isAccountActionLoading
                             ? null
@@ -357,7 +345,7 @@ class ProfileScreenState extends State<ProfileScreen>
                         const BuddyLoadingIndicator(size: 88),
                         const SizedBox(height: 16),
                         Text(
-                          _accountActionMessage,
+                          _accountActionMessage ?? context.l10n.profile_action_loading,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 17,
@@ -368,7 +356,7 @@ class ProfileScreenState extends State<ProfileScreen>
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Please wait a moment...',
+                          context.l10n.profile_action_loading_moment,
                           textAlign: TextAlign.center,
                           style: TextStyle(
                             fontSize: 13,
@@ -434,7 +422,7 @@ class ProfileScreenState extends State<ProfileScreen>
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Save Your Guest Data',
+                      context.l10n.profile_guest_banner_title,
                       style: TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w800,
@@ -443,7 +431,7 @@ class ProfileScreenState extends State<ProfileScreen>
                     ),
                     const SizedBox(height: 2),
                     Text(
-                      'Sign in or create an account to sync permanently.',
+                      context.l10n.profile_guest_banner_sub,
                       style: TextStyle(
                         fontSize: 12,
                         color: AppColors.textSecondaryOf(context),
@@ -461,9 +449,9 @@ class ProfileScreenState extends State<ProfileScreen>
             child: ElevatedButton.icon(
               onPressed: _openSaveAccountModal,
               icon: const Icon(Icons.arrow_forward_rounded, size: 16),
-              label: const Text(
-                'Sign In / Save Account',
-                style: TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
+              label: Text(
+                context.l10n.profile_signin_save,
+                style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w700),
               ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF1E5D57),
@@ -543,8 +531,8 @@ class ProfileScreenState extends State<ProfileScreen>
                               Flexible(
                                 child: Text(
                                   _isGuest
-                                      ? 'Guest User'
-                                      : (_name.isEmpty ? 'Add your name' : _name),
+                                      ? context.l10n.profile_guest_user
+                                      : (_name.isEmpty ? context.l10n.profile_add_name : _name),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
                                   style: const TextStyle(
@@ -569,18 +557,18 @@ class ProfileScreenState extends State<ProfileScreen>
                                       color: _mint.withValues(alpha: 0.5),
                                     ),
                                   ),
-                                  child: const Row(
+                                  child: Row(
                                     mainAxisSize: MainAxisSize.min,
                                     children: [
-                                      Icon(
+                                      const Icon(
                                         Icons.login_rounded,
                                         size: 11,
                                         color: _mint,
                                       ),
-                                      SizedBox(width: 4),
+                                      const SizedBox(width: 4),
                                       Text(
-                                        'Sign In',
-                                        style: TextStyle(
+                                        context.l10n.profile_guest_signin_badge,
+                                        style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w800,
                                           color: _mint,
@@ -596,7 +584,7 @@ class ProfileScreenState extends State<ProfileScreen>
                         if (_isGuest) ...[
                           const SizedBox(height: 4),
                           Text(
-                            'Tap to sign in & save your transactions',
+                            context.l10n.profile_guest_tap_save,
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
@@ -654,7 +642,7 @@ class ProfileScreenState extends State<ProfileScreen>
                             const SizedBox(width: 5),
                             Flexible(
                               child: Text(
-                                'Member since ${_memberSinceLabel()}',
+                                context.l10n.profile_member_since(_memberSinceLabel()),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
@@ -684,7 +672,7 @@ class ProfileScreenState extends State<ProfileScreen>
           ),
           const SizedBox(height: 14),
           Text(
-            'Balance this month',
+            context.l10n.profile_balance_this_month,
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.72),
               fontSize: 12.5,
@@ -709,7 +697,7 @@ class ProfileScreenState extends State<ProfileScreen>
             children: [
               Expanded(
                 child: _flowChip(
-                  label: 'Income',
+                  label: context.l10n.profile_income_chip,
                   value: '+${_money(_totalIncome)}',
                   color: _mint,
                   icon: Icons.arrow_upward_rounded,
@@ -719,7 +707,7 @@ class ProfileScreenState extends State<ProfileScreen>
               const SizedBox(width: 10),
               Expanded(
                 child: _flowChip(
-                  label: 'Expenses',
+                  label: context.l10n.profile_expenses_chip,
                   value: '-${_money(_totalExpense)}',
                   color: _coral,
                   icon: Icons.arrow_downward_rounded,
@@ -880,12 +868,16 @@ class ProfileScreenState extends State<ProfileScreen>
       child: Row(
         children: [
           Expanded(
-            child: _stat('Top category', _topCategory, const Color(0xFFFF7043)),
+            child: _stat(
+              context.l10n.profile_stat_top_category,
+              localizedCategoryName(context, _topCategory),
+              const Color(0xFFFF7043),
+            ),
           ),
           divider,
           Expanded(
             child: _stat(
-              'Saved',
+              context.l10n.profile_stat_saved,
               balance >= 0 ? _money(balance) : '-${_money(balance.abs())}',
               balance >= 0 ? AppColors.income : AppColors.expense,
             ),
@@ -893,7 +885,7 @@ class ProfileScreenState extends State<ProfileScreen>
           divider,
           Expanded(
             child: _stat(
-              'Transactions',
+              context.l10n.profile_stat_transactions,
               '$_totalTxnsCount',
               const Color(0xFF42A5F5),
             ),
@@ -1098,7 +1090,7 @@ class ProfileScreenState extends State<ProfileScreen>
                   Row(
                     children: [
                       _themeTabItem(
-                        title: 'System',
+                        title: context.l10n.profile_theme_system,
                         icon: Icons.brightness_auto_rounded,
                         isSelected: selectedIndex == 0,
                         onTap: () {
@@ -1109,7 +1101,7 @@ class ProfileScreenState extends State<ProfileScreen>
                         isDark: isDark,
                       ),
                       _themeTabItem(
-                        title: 'Light',
+                        title: context.l10n.profile_theme_light,
                         icon: Icons.light_mode_rounded,
                         isSelected: selectedIndex == 1,
                         onTap: () {
@@ -1120,7 +1112,7 @@ class ProfileScreenState extends State<ProfileScreen>
                         isDark: isDark,
                       ),
                       _themeTabItem(
-                        title: 'Dark',
+                        title: context.l10n.profile_theme_dark,
                         icon: Icons.dark_mode_rounded,
                         isSelected: selectedIndex == 2,
                         onTap: () {
@@ -1213,7 +1205,7 @@ class ProfileScreenState extends State<ProfileScreen>
     }
     if (!mounted) return;
     setState(() => _name = newName);
-    AppSnackbar.showSuccess(context, 'Name updated');
+    AppSnackbar.showSuccess(context, context.l10n.profile_name_updated);
   }
 
   // ───────────────────────── Logout ─────────────────────────
@@ -1227,22 +1219,19 @@ class ProfileScreenState extends State<ProfileScreen>
         context: context,
         builder: (ctx) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Text('Log out as guest?'),
-          content: const Text(
-            'All your transactions, categories, and debts will be permanently deleted.\n\n'
-            'Save your account first to keep all your data safe!',
-          ),
+          title: Text(context.l10n.profile_logout_guest_title),
+          content: Text(context.l10n.profile_logout_guest_msg),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(ctx, 'cancel'),
-              child: const Text('Cancel'),
+              child: Text(context.l10n.profile_btn_cancel),
             ),
             TextButton(
               onPressed: () => Navigator.pop(ctx, 'delete'),
               style: TextButton.styleFrom(
                 foregroundColor: const Color(0xFFD32F2F),
               ),
-              child: const Text('Log out & delete'),
+              child: Text(context.l10n.profile_logout_guest_btn_delete),
             ),
             ElevatedButton(
               onPressed: () => Navigator.pop(ctx, 'save'),
@@ -1253,7 +1242,7 @@ class ProfileScreenState extends State<ProfileScreen>
                   borderRadius: BorderRadius.circular(12),
                 ),
               ),
-              child: const Text('Save Account First'),
+              child: Text(context.l10n.profile_logout_guest_btn_save),
             ),
           ],
         ),
@@ -1266,15 +1255,15 @@ class ProfileScreenState extends State<ProfileScreen>
       if (choice != 'delete' || !mounted) return;
     } else {
       final confirmed = await _showConfirmDialog(
-        title: 'Log out?',
-        message: 'You will need to sign in again to access your data.',
-        confirmLabel: 'Log out',
+        title: context.l10n.profile_logout_title,
+        message: context.l10n.profile_logout_msg,
+        confirmLabel: context.l10n.profile_logout,
       );
       if (!confirmed || !mounted) return;
     }
     setState(() {
       _isAccountActionLoading = true;
-      _accountActionMessage = isGuest ? 'Clearing guest data...' : 'Logging out...';
+      _accountActionMessage = isGuest ? context.l10n.profile_action_clearing_guest : context.l10n.profile_action_logging_out;
     });
 
     try {
@@ -1289,7 +1278,7 @@ class ProfileScreenState extends State<ProfileScreen>
     } catch (e) {
       if (!mounted) return;
       setState(() => _isAccountActionLoading = false);
-      AppSnackbar.showError(context, 'Error: $e');
+      AppSnackbar.showError(context, context.l10n.profile_snack_error(e.toString()));
     }
   }
 
@@ -1297,10 +1286,9 @@ class ProfileScreenState extends State<ProfileScreen>
 
   Future<void> _handleDeleteAccount() async {
     final first = await _showConfirmDialog(
-      title: 'Delete account?',
-      message:
-          'This permanently deletes your account and all your data. This cannot be undone.',
-      confirmLabel: 'Delete',
+      title: context.l10n.profile_delete_title,
+      message: context.l10n.profile_delete_msg,
+      confirmLabel: context.l10n.profile_delete_btn_confirm,
       isDangerous: true,
     );
     if (!first || !mounted) return;
@@ -1310,19 +1298,19 @@ class ProfileScreenState extends State<ProfileScreen>
 
     setState(() {
       _isAccountActionLoading = true;
-      _accountActionMessage = 'Deleting account...';
+      _accountActionMessage = context.l10n.profile_action_deleting_account;
     });
     try {
       await _authService.deleteAccount();
       if (!mounted) return;
-      _goToLogin(message: 'Account deleted successfully');
+      _goToLogin(message: context.l10n.profile_delete_success);
     } catch (e) {
       if (!mounted) return;
       setState(() => _isAccountActionLoading = false);
       if (e.toString() == 'requires-recent-login') {
         await _reauthAndDelete();
       } else {
-        AppSnackbar.showError(context, 'Error: $e');
+        AppSnackbar.showError(context, context.l10n.profile_snack_error(e.toString()));
       }
     }
   }
@@ -1336,15 +1324,14 @@ class ProfileScreenState extends State<ProfileScreen>
 
     if (providers.contains('google.com')) {
       final proceed = await _showConfirmDialog(
-        title: 'Verification Required',
-        message:
-            'Google requires identity verification to delete your account. Would you like to verify with Google now?',
-        confirmLabel: 'Verify & Delete',
+        title: context.l10n.profile_verify_title,
+        message: context.l10n.profile_verify_msg,
+        confirmLabel: context.l10n.profile_verify_btn_confirm,
         isDangerous: true,
       );
       if (!proceed) {
         if (mounted) {
-          AppSnackbar.showWarning(context, 'Account deletion cancelled.');
+          AppSnackbar.showWarning(context, context.l10n.profile_verify_cancelled);
         }
         return;
       }
@@ -1352,7 +1339,7 @@ class ProfileScreenState extends State<ProfileScreen>
 
       setState(() {
         _isAccountActionLoading = true;
-        _accountActionMessage = 'Verifying identity...';
+        _accountActionMessage = context.l10n.profile_action_verifying_google;
       });
 
       try {
@@ -1369,7 +1356,7 @@ class ProfileScreenState extends State<ProfileScreen>
         setState(() => _isAccountActionLoading = false);
         AppSnackbar.showWarning(
           context,
-          'Google verification cancelled. Account was not deleted.',
+          context.l10n.profile_verify_google_cancelled,
         );
         return;
       }
@@ -1377,7 +1364,7 @@ class ProfileScreenState extends State<ProfileScreen>
       final password = await _showPasswordDialog();
       if (password == null) {
         if (mounted) {
-          AppSnackbar.showWarning(context, 'Account deletion cancelled.');
+          AppSnackbar.showWarning(context, context.l10n.profile_verify_cancelled);
         }
         return;
       }
@@ -1385,7 +1372,7 @@ class ProfileScreenState extends State<ProfileScreen>
 
       setState(() {
         _isAccountActionLoading = true;
-        _accountActionMessage = 'Verifying password...';
+        _accountActionMessage = context.l10n.profile_action_verifying_pwd;
       });
 
       try {
@@ -1405,7 +1392,7 @@ class ProfileScreenState extends State<ProfileScreen>
         setState(() => _isAccountActionLoading = false);
         AppSnackbar.showError(
           context,
-          'Incorrect password. Account not deleted.',
+          context.l10n.profile_verify_pwd_incorrect,
         );
         return;
       }
@@ -1417,16 +1404,16 @@ class ProfileScreenState extends State<ProfileScreen>
 
     setState(() {
       _isAccountActionLoading = true;
-      _accountActionMessage = 'Deleting account...';
+      _accountActionMessage = context.l10n.profile_action_deleting_account;
     });
     try {
       await _authService.deleteAccount(skipReauth: true);
       if (!mounted) return;
-      _goToLogin(message: 'Account deleted successfully');
+      _goToLogin(message: context.l10n.profile_delete_success);
     } catch (e) {
       if (!mounted) return;
       setState(() => _isAccountActionLoading = false);
-      AppSnackbar.showError(context, 'Error: $e');
+      AppSnackbar.showError(context, context.l10n.profile_snack_error(e.toString()));
     }
   }
 
@@ -1576,7 +1563,7 @@ class _ModernConfirmDialog extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'This action cannot be undone.',
+                        context.l10n.profile_delete_cannot_undo,
                         style: TextStyle(
                           color: isDark
                               ? const Color(0xFFFF8A80)
@@ -1619,7 +1606,7 @@ class _ModernConfirmDialog extends StatelessWidget {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          'Cancel',
+                          context.l10n.profile_btn_cancel,
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           style: TextStyle(
@@ -1761,7 +1748,7 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
             ),
             const SizedBox(height: 18),
             Text(
-              'Edit Name',
+              context.l10n.profile_edit_name_title,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textPrimaryOf(context),
@@ -1772,7 +1759,7 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Enter the name you would like to display on your profile and reports.',
+              context.l10n.profile_edit_name_sub,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textSecondaryOf(context),
@@ -1793,7 +1780,7 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
                 fontWeight: FontWeight.w600,
               ),
               decoration: InputDecoration(
-                hintText: 'Your name',
+                hintText: context.l10n.profile_edit_name_hint,
                 hintStyle: TextStyle(
                   color: AppColors.textLightOf(context),
                   fontWeight: FontWeight.normal,
@@ -1857,7 +1844,7 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          'Cancel',
+                          context.l10n.profile_btn_cancel,
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           style: TextStyle(
@@ -1890,13 +1877,13 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
                           ),
                         ],
                       ),
-                      child: const FittedBox(
+                      child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          'Save',
+                          context.l10n.profile_btn_save,
                           textAlign: TextAlign.center,
                           maxLines: 1,
-                          style: TextStyle(
+                          style: const TextStyle(
                             color: Colors.white,
                             fontSize: 14,
                             fontWeight: FontWeight.w700,
@@ -1994,7 +1981,7 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
             ),
             const SizedBox(height: 18),
             Text(
-              'Final Confirmation',
+              context.l10n.profile_final_confirm_title,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textPrimaryOf(context),
@@ -2012,19 +1999,18 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
                   fontSize: 13.5,
                   height: 1.45,
                 ),
-                children: const [
-                  TextSpan(text: 'Please type '),
+                children: [
+                  TextSpan(text: context.l10n.profile_final_confirm_prefix),
                   TextSpan(
-                    text: 'DELETE',
-                    style: TextStyle(
+                    text: context.l10n.profile_final_confirm_keyword,
+                    style: const TextStyle(
                       color: dangerColor,
                       fontWeight: FontWeight.w800,
                       letterSpacing: 1.2,
                     ),
                   ),
                   TextSpan(
-                    text:
-                        ' below to permanently erase your account and all data.',
+                    text: context.l10n.profile_final_confirm_suffix,
                   ),
                 ],
               ),
@@ -2042,7 +2028,7 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
                 letterSpacing: 3,
               ),
               decoration: InputDecoration(
-                hintText: 'DELETE',
+                hintText: context.l10n.profile_final_confirm_keyword,
                 hintStyle: TextStyle(
                   color: AppColors.textLightOf(context),
                   letterSpacing: 3,
@@ -2102,7 +2088,7 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          'Cancel',
+                          context.l10n.profile_btn_cancel,
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           style: TextStyle(
@@ -2148,7 +2134,7 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          'Delete Everything',
+                          context.l10n.profile_final_confirm_btn,
                           textAlign: TextAlign.center,
                           maxLines: 1,
                           style: TextStyle(
@@ -2249,7 +2235,7 @@ class _ModernPasswordDialogState extends State<_ModernPasswordDialog> {
             ),
             const SizedBox(height: 18),
             Text(
-              'Confirm Password',
+              context.l10n.profile_pwd_confirm_title,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textPrimaryOf(context),
@@ -2260,7 +2246,7 @@ class _ModernPasswordDialogState extends State<_ModernPasswordDialog> {
             ),
             const SizedBox(height: 8),
             Text(
-              'Please enter your account password to authorize permanent deletion.',
+              context.l10n.profile_pwd_confirm_msg,
               textAlign: TextAlign.center,
               style: TextStyle(
                 color: AppColors.textSecondaryOf(context),
@@ -2281,7 +2267,7 @@ class _ModernPasswordDialogState extends State<_ModernPasswordDialog> {
                 fontWeight: FontWeight.w600,
               ),
               decoration: InputDecoration(
-                hintText: 'Your password',
+                hintText: context.l10n.profile_pwd_confirm_hint,
                 hintStyle: TextStyle(
                   color: AppColors.textLightOf(context),
                   fontWeight: FontWeight.normal,
@@ -2352,7 +2338,7 @@ class _ModernPasswordDialogState extends State<_ModernPasswordDialog> {
                         ),
                       ),
                       child: Text(
-                        'Cancel',
+                        context.l10n.profile_btn_cancel,
                         style: TextStyle(
                           color: AppColors.textPrimaryOf(context),
                           fontSize: 14,
@@ -2381,9 +2367,9 @@ class _ModernPasswordDialogState extends State<_ModernPasswordDialog> {
                           ),
                         ],
                       ),
-                      child: const Text(
-                        'Delete Account',
-                        style: TextStyle(
+                      child: Text(
+                        context.l10n.profile_pwd_confirm_btn,
+                        style: const TextStyle(
                           color: Colors.white,
                           fontSize: 14,
                           fontWeight: FontWeight.w700,

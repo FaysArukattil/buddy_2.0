@@ -2401,4 +2401,236 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guest_modal_hint_password_enter => 'Enter your account password';
+
+  @override
+  String get profile_action_loading => 'Please wait...';
+
+  @override
+  String get profile_action_loading_moment => 'Please wait a moment...';
+
+  @override
+  String get profile_member_recent => 'Recent';
+
+  @override
+  String get profile_section_appearance => 'Appearance';
+
+  @override
+  String get profile_section_help => 'Help & support';
+
+  @override
+  String get profile_rate_playstore => 'Rate us on Play Store';
+
+  @override
+  String get profile_rate_playstore_sub =>
+      'If you love Buddy, please leave a review';
+
+  @override
+  String get profile_report_bug => 'Report a bug';
+
+  @override
+  String get profile_request_feature => 'Request a feature';
+
+  @override
+  String get profile_buy_chai => 'Buy me a chai';
+
+  @override
+  String get profile_privacy_policy => 'Privacy policy';
+
+  @override
+  String get profile_terms => 'Terms of service';
+
+  @override
+  String get profile_section_account => 'Account';
+
+  @override
+  String get profile_signin_save => 'Sign In / Save Account';
+
+  @override
+  String get profile_signin_save_sub => 'Keep all your guest data permanently';
+
+  @override
+  String get profile_logout => 'Log out';
+
+  @override
+  String get profile_delete_account => 'Delete account';
+
+  @override
+  String get profile_delete_account_sub => 'Permanently removes your data';
+
+  @override
+  String get profile_guest_banner_title => 'Save Your Guest Data';
+
+  @override
+  String get profile_guest_banner_sub =>
+      'Sign in or create an account to sync permanently.';
+
+  @override
+  String get profile_guest_user => 'Guest User';
+
+  @override
+  String get profile_add_name => 'Add your name';
+
+  @override
+  String get profile_guest_signin_badge => 'Sign In';
+
+  @override
+  String get profile_guest_tap_save =>
+      'Tap to sign in & save your transactions';
+
+  @override
+  String profile_member_since(String date) {
+    return 'Member since $date';
+  }
+
+  @override
+  String get profile_balance_this_month => 'Balance this month';
+
+  @override
+  String get profile_income_chip => 'Income';
+
+  @override
+  String get profile_expenses_chip => 'Expenses';
+
+  @override
+  String get profile_stat_top_category => 'Top category';
+
+  @override
+  String get profile_stat_saved => 'Saved';
+
+  @override
+  String get profile_stat_transactions => 'Transactions';
+
+  @override
+  String get profile_theme_system => 'System';
+
+  @override
+  String get profile_theme_light => 'Light';
+
+  @override
+  String get profile_theme_dark => 'Dark';
+
+  @override
+  String get profile_name_updated => 'Name updated';
+
+  @override
+  String get profile_edit_name_title => 'Edit Name';
+
+  @override
+  String get profile_edit_name_sub =>
+      'Enter the name you would like to display on your profile and reports.';
+
+  @override
+  String get profile_edit_name_hint => 'Your name';
+
+  @override
+  String get profile_btn_cancel => 'Cancel';
+
+  @override
+  String get profile_btn_save => 'Save';
+
+  @override
+  String get profile_logout_guest_title => 'Log out as guest?';
+
+  @override
+  String get profile_logout_guest_msg =>
+      'All your transactions, categories, and debts will be permanently deleted.\n\nSave your account first to keep all your data safe!';
+
+  @override
+  String get profile_logout_guest_btn_delete => 'Log out & delete';
+
+  @override
+  String get profile_logout_guest_btn_save => 'Save Account First';
+
+  @override
+  String get profile_logout_title => 'Log out?';
+
+  @override
+  String get profile_logout_msg =>
+      'You will need to sign in again to access your data.';
+
+  @override
+  String get profile_action_clearing_guest => 'Clearing guest data...';
+
+  @override
+  String get profile_action_logging_out => 'Logging out...';
+
+  @override
+  String get profile_delete_title => 'Delete account?';
+
+  @override
+  String get profile_delete_msg =>
+      'This permanently deletes your account and all your data. This cannot be undone.';
+
+  @override
+  String get profile_delete_btn_confirm => 'Delete';
+
+  @override
+  String get profile_delete_cannot_undo => 'This action cannot be undone.';
+
+  @override
+  String get profile_action_deleting_account => 'Deleting account...';
+
+  @override
+  String get profile_delete_success => 'Account deleted successfully';
+
+  @override
+  String get profile_verify_title => 'Verification Required';
+
+  @override
+  String get profile_verify_msg =>
+      'Google requires identity verification to delete your account. Would you like to verify with Google now?';
+
+  @override
+  String get profile_verify_btn_confirm => 'Verify & Delete';
+
+  @override
+  String get profile_verify_cancelled => 'Account deletion cancelled.';
+
+  @override
+  String get profile_action_verifying_google => 'Verifying identity...';
+
+  @override
+  String get profile_verify_google_cancelled =>
+      'Google verification cancelled. Account was not deleted.';
+
+  @override
+  String get profile_action_verifying_pwd => 'Verifying password...';
+
+  @override
+  String get profile_verify_pwd_incorrect =>
+      'Incorrect password. Account not deleted.';
+
+  @override
+  String get profile_final_confirm_title => 'Final Confirmation';
+
+  @override
+  String get profile_final_confirm_prefix => 'Please type ';
+
+  @override
+  String get profile_final_confirm_keyword => 'DELETE';
+
+  @override
+  String get profile_final_confirm_suffix =>
+      ' below to permanently erase your account and all data.';
+
+  @override
+  String get profile_final_confirm_btn => 'Delete Everything';
+
+  @override
+  String get profile_pwd_confirm_title => 'Confirm Password';
+
+  @override
+  String get profile_pwd_confirm_msg =>
+      'Please enter your account password to authorize permanent deletion.';
+
+  @override
+  String get profile_pwd_confirm_hint => 'Your password';
+
+  @override
+  String get profile_pwd_confirm_btn => 'Delete Account';
+
+  @override
+  String profile_snack_error(String error) {
+    return 'Error: $error';
+  }
 }
