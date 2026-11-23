@@ -32,6 +32,9 @@ class LocaleService {
   static final ValueNotifier<Locale> localeNotifier =
       ValueNotifier<Locale>(const Locale('en'));
 
+  /// Current active locale.
+  static Locale get currentLocale => localeNotifier.value;
+
   static bool _hasExplicitlySelectedLanguage = false;
   static bool get hasExplicitlySelectedLanguage =>
       _hasExplicitlySelectedLanguage;
