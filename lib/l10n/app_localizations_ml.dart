@@ -574,6 +574,15 @@ class AppLocalizationsMl extends AppLocalizations {
       'ഡ്യൂപ്ലിക്കേറ്റുകൾ എന്തായാലും ഇമ്പോർട്ട് ചെയ്യുക';
 
   @override
+  String csv_import_transfers_title(int count) {
+    return 'ഒഴിവാക്കിയ കൈമാറ്റങ്ങൾ ($count)';
+  }
+
+  @override
+  String get csv_import_transfers_toggle =>
+      'എന്നിരുന്നാലും കൈമാറ്റങ്ങൾ ഇമ്പോർട്ടുചെയ്യുക';
+
+  @override
   String csv_import_errors_title(int count) {
     return 'പിശകുകളുള്ള വരികൾ ($count)';
   }

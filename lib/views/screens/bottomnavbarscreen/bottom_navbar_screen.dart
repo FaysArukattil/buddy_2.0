@@ -418,10 +418,10 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                                     ),
                                                     ClipRect(
                                                       child: Align(
-                                                        alignment: AlignmentDirectional.centerStart,
+                                                        alignment: Alignment.centerLeft,
                                                         widthFactor: growFactor,
                                                         child: Padding(
-                                                          padding: EdgeInsetsDirectional.only(start: 4.5 * s),
+                                                          padding: EdgeInsets.only(left: 4.5 * s),
                                                           child: Text(
                                                             _navLabel(context, i),
                                                             style: TextStyle(
@@ -465,9 +465,9 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
           // Animated themed Liquid Glass FAB above navbar (rendered last to be on top)
           Positioned.fill(
             child: Align(
-              alignment: AlignmentDirectional.bottomEnd,
+              alignment: Alignment.bottomRight,
               child: Padding(
-                padding: EdgeInsetsDirectional.only(bottom: fabBottom, end: fabRight),
+                padding: EdgeInsets.only(bottom: fabBottom, right: fabRight),
                 child: AnimatedBuilder(
                   animation: _fabBob,
                   builder: (context, child) => Transform.translate(

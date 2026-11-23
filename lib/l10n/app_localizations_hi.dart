@@ -564,6 +564,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get csv_import_duplicates_toggle => 'फिर भी डुप्लिकेट आयात करें';
 
   @override
+  String csv_import_transfers_title(int count) {
+    return 'छोड़े गए अंतरण ($count)';
+  }
+
+  @override
+  String get csv_import_transfers_toggle => 'फिर भी अंतरण आयात करें';
+
+  @override
   String csv_import_errors_title(int count) {
     return 'त्रुटि वाली पंक्तियां ($count)';
   }

@@ -595,4 +595,134 @@ Date,Category,Amount,Note,Wallet,Currency
       expect(decoded, sentence);
     });
   });
+
+  group('Part 5B Transfers and Banking Aliases Handling', () {
+    test('Transfer keywords are flagged as transfers and mapped to Transfer', () {
+      final transferKeywords = [
+        'transfer',
+        'internal transfer',
+        'wallet transfer',
+        'account transfer',
+        'تحويل',
+        'अंतरण',
+        'കൈമാറ്റം',
+      ];
+
+      for (final kw in transferKeywords) {
+        final result = CategoryMapper.map(kw, type: 'expense');
+        expect(result.isTransfer, isTrue, reason: '$kw must be flagged as transfer');
+        expect(result.mappedCategory, 'Transfer');
+      }
+    });
+
+    test('User custom category named "Transfer" is imported normally and NOT skipped', () {
+      // User has custom category named 'Transfer'
+      final resultExpense = CategoryMapper.map(
+        'Transfer',
+        type: 'expense',
+        userCategories: ['Transfer', 'Bills'],
+      );
+      expect(resultExpense.isExactMatch, isTrue);
+      expect(resultExpense.isTransfer, isFalse, reason: 'Custom category must NOT be skipped as transfer');
+      expect(resultExpense.mappedCategory, 'Transfer');
+
+      final resultIncome = CategoryMapper.map(
+        'transfer',
+        type: 'income',
+        userCategories: ['Transfer', 'Salary'],
+      );
+      expect(resultIncome.isExactMatch, isTrue);
+      expect(resultIncome.isTransfer, isFalse);
+      expect(resultIncome.mappedCategory, 'Transfer');
+    });
+
+    test('ATM withdrawals and card payments are NOT skipped as transfers', () {
+      final bankingTerms = [
+        'ATM withdrawal',
+        'atm withdrawal',
+        'card payment',
+        'credit card bill payment',
+        'cc payment',
+        'POS purchase',
+        'Online transaction',
+      ];
+
+      for (final term in bankingTerms) {
+        final resExpense = CategoryMapper.map(term, type: 'expense');
+        expect(resExpense.isTransfer, isFalse, reason: '$term must not be a transfer');
+        expect(resExpense.mappedCategory, term);
+
+        final resIncome = CategoryMapper.map(term, type: 'income');
+        expect(resIncome.isTransfer, isFalse, reason: '$term must not be a transfer');
+        expect(resIncome.mappedCategory, term);
+      }
+    });
+
+    test('ImportPreviewData transfer rows, skipped counts, and toggle support', () {
+      final rows = [
+        ImportRow(
+          rawRowIndex: 1,
+          date: DateTime(2026, 11, 22),
+          category: 'Food & Dining',
+          amount: 50.0,
+          type: 'expense',
+          isDuplicate: false,
+          isTransfer: false,
+        ),
+        ImportRow(
+          rawRowIndex: 2,
+          date: DateTime(2026, 11, 22),
+          category: 'Transfer',
+          amount: 200.0,
+          type: 'expense',
+          isDuplicate: false,
+          isTransfer: true,
+        ),
+        ImportRow(
+          rawRowIndex: 3,
+          date: DateTime(2026, 11, 22),
+          category: 'Transfer',
+          amount: 300.0,
+          type: 'income',
+          isDuplicate: false,
+          isTransfer: true,
+        ),
+        ImportRow(
+          rawRowIndex: 4,
+          date: DateTime(2026, 11, 22),
+          category: 'Salary',
+          amount: 1000.0,
+          type: 'income',
+          isDuplicate: true,
+          isTransfer: false,
+        ),
+      ];
+
+      final preview = ImportPreviewData(
+        format: ImportFormat.generic,
+        delimiter: ',',
+        dateFormatPreference: DateFormatPreference.dayFirst,
+        rows: rows,
+      );
+
+      expect(preview.transfersSkippedCount, 2);
+      expect(preview.transferRows.length, 2);
+      expect(preview.duplicateRowsCount, 1);
+
+      // Default: exclude duplicates and exclude transfers -> 1 valid row (Food & Dining)
+      expect(preview.readyCount(includeDuplicates: false, includeTransfers: false), 1);
+      expect(preview.readyRows(includeDuplicates: false, includeTransfers: false).length, 1);
+
+      // Toggle transfers on -> 1 + 2 = 3 ready rows
+      expect(preview.readyCount(includeDuplicates: false, includeTransfers: true), 3);
+      expect(preview.readyRows(includeDuplicates: false, includeTransfers: true).length, 3);
+
+      // Toggle duplicates on -> 1 + 1 = 2 ready rows
+      expect(preview.readyCount(includeDuplicates: true, includeTransfers: false), 2);
+
+      // Both toggles on -> 1 + 2 + 1 = 4 ready rows
+      expect(preview.readyCount(includeDuplicates: true, includeTransfers: true), 4);
+      expect(preview.readyRows(includeDuplicates: true, includeTransfers: true).length, 4);
+    });
+  });
 }

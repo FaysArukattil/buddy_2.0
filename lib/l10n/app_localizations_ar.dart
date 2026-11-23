@@ -574,6 +574,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csv_import_duplicates_toggle => 'استيراد المكررات على أي حال';
 
   @override
+  String csv_import_transfers_title(int count) {
+    return 'التحويلات التي تم تخطيها ($count)';
+  }
+
+  @override
+  String get csv_import_transfers_toggle => 'استيراد التحويلات على أي حال';
+
+  @override
   String csv_import_errors_title(int count) {
     return 'صفوف تحتوي على أخطاء ($count)';
   }

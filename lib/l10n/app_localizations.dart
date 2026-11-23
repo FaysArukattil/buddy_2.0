@@ -1026,6 +1026,18 @@ abstract class AppLocalizations {
   /// **'Import duplicates anyway'**
   String get csv_import_duplicates_toggle;
 
+  /// Title of expandable transfers list.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped transfers ({count})'**
+  String csv_import_transfers_title(int count);
+
+  /// Toggle switch to import transfers.
+  ///
+  /// In en, this message translates to:
+  /// **'Import transfers anyway'**
+  String get csv_import_transfers_toggle;
+
   /// Title of expandable errors list.
   ///
   /// In en, this message translates to:

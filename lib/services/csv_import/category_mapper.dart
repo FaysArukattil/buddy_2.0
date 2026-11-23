@@ -185,6 +185,7 @@ class CategoryMapper {
     'account transfer': 'Transfer',
     'تحويل': 'Transfer',
     'अंतरण': 'Transfer',
+    'കൈമാറ്റം': 'Transfer',
   };
 
   /// Maps a raw [category] to a Buddy category name, respecting transaction [type].
@@ -226,7 +227,8 @@ class CategoryMapper {
         lower == 'wallet transfer' ||
         lower == 'account transfer' ||
         lower == 'تحويل' ||
-        lower == 'अंतरण') {
+        lower == 'अंतरण' ||
+        lower == 'കൈമാറ്റം') {
       return CategoryMappingResult(
         mappedCategory: 'Transfer',
         rawSourceCategory: rawCategory,
@@ -253,14 +255,6 @@ class CategoryMapper {
     // 4. Check Alias Map for matching type
     if (_aliasMap.containsKey(lower)) {
       final aliasTarget = _aliasMap[lower]!;
-      if (aliasTarget == 'Transfer') {
-        return CategoryMappingResult(
-          mappedCategory: 'Transfer',
-          rawSourceCategory: rawCategory,
-          isTransfer: true,
-        );
-      }
-
       // Verify that aliasTarget belongs to this type (or user categories of this type)
       final isValidForType = canonicals.contains(aliasTarget) ||
           (userCategories?.contains(aliasTarget) ?? false);
@@ -274,7 +268,7 @@ class CategoryMapper {
       }
     }
 
-    // 5. No match -> Keep original category name as custom category candidate
+    // 6. No match -> Keep original category name as custom category candidate
     return CategoryMappingResult(
       mappedCategory: clean,
       rawSourceCategory: rawCategory,

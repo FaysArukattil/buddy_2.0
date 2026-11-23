@@ -2070,7 +2070,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               ),
                               const SizedBox(height: 4),
                               Container(
-                                constraints: const BoxConstraints(maxWidth: 100),
+                                constraints: const BoxConstraints(maxWidth: 135),
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 7,
                                   vertical: 2.5,

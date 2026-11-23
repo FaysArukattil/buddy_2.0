@@ -559,6 +559,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csv_import_duplicates_toggle => 'Import duplicates anyway';
 
   @override
+  String csv_import_transfers_title(int count) {
+    return 'Skipped transfers ($count)';
+  }
+
+  @override
+  String get csv_import_transfers_toggle => 'Import transfers anyway';
+
+  @override
   String csv_import_errors_title(int count) {
     return 'Rows with errors ($count)';
   }

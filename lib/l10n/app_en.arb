@@ -709,6 +709,20 @@
   "@csv_import_duplicates_toggle": {
     "description": "Toggle switch to import duplicates."
   },
+  "csv_import_transfers_title": "Skipped transfers ({count})",
+  "@csv_import_transfers_title": {
+    "description": "Title of expandable transfers list.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "csv_import_transfers_toggle": "Import transfers anyway",
+  "@csv_import_transfers_toggle": {
+    "description": "Toggle switch to import transfers."
+  },
   "csv_import_errors_title": "Rows with errors ({count})",
   "@csv_import_errors_title": {
     "description": "Title of expandable errors list.",

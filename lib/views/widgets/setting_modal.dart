@@ -33,7 +33,6 @@ import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/l10n/supported_languages.dart';
 import 'package:buddy/l10n/app_localizations.dart';
-import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/widgets/language_picker_sheet.dart';
 
 class SettingsModal extends StatefulWidget {
@@ -83,7 +82,8 @@ class _SettingsModalState extends State<SettingsModal> {
       final hasAccess = await NotificationService.isNotificationAccessGranted();
       final includeDebts = PreferenceService.includeDebtsInHome;
       final versionStr = await FeedbackService.getAppVersionDisplay();
-      final globalEnabled = await GlobalParsingService.isEnabledForCurrentUser();
+      final globalEnabled =
+          await GlobalParsingService.isEnabledForCurrentUser();
       if (mounted) {
         setState(() {
           _autoDetectionEnabled = enabled && hasAccess;
@@ -165,7 +165,10 @@ class _SettingsModalState extends State<SettingsModal> {
           _isLoading = false;
         });
 
-        AppSnackbar.showSuccess(context, context.l10n.settings_snack_auto_detect_enabled);
+        AppSnackbar.showSuccess(
+          context,
+          context.l10n.settings_snack_auto_detect_enabled,
+        );
       } else {
         await NotificationService.setAutoDetectionEnabled(false);
 
@@ -179,12 +182,18 @@ class _SettingsModalState extends State<SettingsModal> {
           _isLoading = false;
         });
 
-        AppSnackbar.showInfo(context, context.l10n.settings_snack_auto_detect_disabled);
+        AppSnackbar.showInfo(
+          context,
+          context.l10n.settings_snack_auto_detect_disabled,
+        );
       }
     } catch (e) {
       debugPrint('❌ Error toggling auto-detection: $e');
       if (mounted) {
-        AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+        AppSnackbar.showError(
+          context,
+          context.l10n.settings_snack_error_toggle(e.toString()),
+        );
         setState(() => _isLoading = false);
       }
     } finally {
@@ -238,7 +247,9 @@ class _SettingsModalState extends State<SettingsModal> {
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w700,
-                              color: isDark ? Colors.white : const Color(0xFF0F172A),
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF0F172A),
                             ),
                           ),
                           const SizedBox(height: 2),
@@ -246,7 +257,9 @@ class _SettingsModalState extends State<SettingsModal> {
                             l10n.csv_export_select_range,
                             style: TextStyle(
                               fontSize: 13,
-                              color: isDark ? Colors.white60 : const Color(0xFF64748B),
+                              color: isDark
+                                  ? Colors.white60
+                                  : const Color(0xFF64748B),
                             ),
                           ),
                         ],
@@ -275,7 +288,9 @@ class _SettingsModalState extends State<SettingsModal> {
                     final now = DateTime.now();
                     final startOfMonth = DateTime(now.year, now.month, 1);
                     final endOfMonth = DateTime(now.year, now.month + 1, 0);
-                    _executeExport(DateTimeRange(start: startOfMonth, end: endOfMonth));
+                    _executeExport(
+                      DateTimeRange(start: startOfMonth, end: endOfMonth),
+                    );
                   },
                   isDark: isDark,
                 ),
@@ -298,9 +313,9 @@ class _SettingsModalState extends State<SettingsModal> {
                       builder: (context, child) {
                         return Theme(
                           data: Theme.of(context).copyWith(
-                            colorScheme: Theme.of(context).colorScheme.copyWith(
-                                  primary: AppColors.primary,
-                                ),
+                            colorScheme: Theme.of(
+                              context,
+                            ).colorScheme.copyWith(primary: AppColors.primary),
                           ),
                           child: child!,
                         );
@@ -332,16 +347,14 @@ class _SettingsModalState extends State<SettingsModal> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
-          color: isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9),
+          color: isDark
+              ? Colors.white.withValues(alpha: 0.05)
+              : const Color(0xFFF1F5F9),
           borderRadius: BorderRadius.circular(14),
         ),
         child: Row(
           children: [
-            Icon(
-              icon,
-              size: 20,
-              color: isDark ? _mint : AppColors.primary,
-            ),
+            Icon(icon, size: 20, color: isDark ? _mint : AppColors.primary),
             const SizedBox(width: 14),
             Expanded(
               child: Text(
@@ -492,16 +505,18 @@ class _SettingsModalState extends State<SettingsModal> {
                 ),
                 itemBuilder: (ctx, i) {
                   final batch = batches[i];
-                  final locale = Localizations.localeOf(ctx).languageCode;
-                  final dateFormatted = AppDateFormat.toLatinDigits(
-                    DateFormat.yMMMd(locale).add_jm().format(batch.startedAt),
+                  final dateFormatted = DateFormat.yMMMd().add_jm().format(
+                    batch.startedAt,
                   );
-                  final rowCount =
-                      batch.committedCount > 0 ? batch.committedCount : batch.count;
+                  final rowCount = batch.committedCount > 0
+                      ? batch.committedCount
+                      : batch.count;
 
                   return ListTile(
-                    contentPadding:
-                        const EdgeInsets.symmetric(vertical: 4, horizontal: 4),
+                    contentPadding: const EdgeInsets.symmetric(
+                      vertical: 4,
+                      horizontal: 4,
+                    ),
                     leading: Container(
                       width: 40,
                       height: 40,
@@ -527,7 +542,9 @@ class _SettingsModalState extends State<SettingsModal> {
                       '$rowCount transactions${!batch.isCompleted ? ' • Partial' : ''}${batch.isOfflinePending ? ' • Saved locally' : ''}',
                       style: TextStyle(
                         fontSize: 12,
-                        color: isDark ? Colors.white60 : AppColors.textSecondary,
+                        color: isDark
+                            ? Colors.white60
+                            : AppColors.textSecondary,
                       ),
                     ),
                     trailing: const Icon(
@@ -552,12 +569,10 @@ class _SettingsModalState extends State<SettingsModal> {
   Future<void> _confirmAndUndoBatch(ImportBatchRecord batch) async {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final rowCount =
-        batch.committedCount > 0 ? batch.committedCount : batch.count;
-    final locale = Localizations.localeOf(context).languageCode;
-    final dateFormatted = AppDateFormat.toLatinDigits(
-      DateFormat.yMMMd(locale).format(batch.startedAt),
-    );
+    final rowCount = batch.committedCount > 0
+        ? batch.committedCount
+        : batch.count;
+    final dateFormatted = DateFormat.yMMMd().format(batch.startedAt);
 
     bool deleteCategories = batch.createdCategoryIds.isNotEmpty;
 
@@ -566,8 +581,9 @@ class _SettingsModalState extends State<SettingsModal> {
       builder: (dialogCtx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
           backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(18),
+          ),
           title: Text(
             l10n.csv_import_undo_confirm_title,
             style: TextStyle(
@@ -597,7 +613,8 @@ class _SettingsModalState extends State<SettingsModal> {
                   },
                   title: Text(
                     l10n.csv_import_undo_delete_categories(
-                        batch.createdCategoryIds.length),
+                      batch.createdCategoryIds.length,
+                    ),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -626,7 +643,8 @@ class _SettingsModalState extends State<SettingsModal> {
                 backgroundColor: Colors.redAccent,
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10)),
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               child: Text(
                 l10n.common_delete,
@@ -657,7 +675,10 @@ class _SettingsModalState extends State<SettingsModal> {
       widget.onDataCleared();
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, context.l10n.settings_undo_import_failed(e.toString()));
+      AppSnackbar.showError(
+        context,
+        context.l10n.settings_undo_import_failed(e.toString()),
+      );
     }
   }
 
@@ -696,7 +717,10 @@ class _SettingsModalState extends State<SettingsModal> {
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+      AppSnackbar.showError(
+        context,
+        context.l10n.settings_snack_error_toggle(e.toString()),
+      );
     }
   }
 
@@ -733,7 +757,10 @@ class _SettingsModalState extends State<SettingsModal> {
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+      AppSnackbar.showError(
+        context,
+        context.l10n.settings_snack_error_toggle(e.toString()),
+      );
     }
   }
 
@@ -755,10 +782,16 @@ class _SettingsModalState extends State<SettingsModal> {
       Navigator.pop(context);
       widget.onDataCleared();
 
-      AppSnackbar.showSuccess(context, context.l10n.settings_snack_all_data_cleared);
+      AppSnackbar.showSuccess(
+        context,
+        context.l10n.settings_snack_all_data_cleared,
+      );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+      AppSnackbar.showError(
+        context,
+        context.l10n.settings_snack_error_toggle(e.toString()),
+      );
     }
   }
 
@@ -793,7 +826,10 @@ class _SettingsModalState extends State<SettingsModal> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isAccountActionLoading = false);
-      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+      AppSnackbar.showError(
+        context,
+        context.l10n.settings_snack_error_toggle(e.toString()),
+      );
     }
   }
 
@@ -829,9 +865,8 @@ class _SettingsModalState extends State<SettingsModal> {
       // Navigate to login and clear all routes
       Navigator.of(context).pushAndRemoveUntil(
         MaterialPageRoute(
-          builder: (_) => LoginScreen(
-            infoMessage: l10n.settings_snack_account_deleted,
-          ),
+          builder: (_) =>
+              LoginScreen(infoMessage: l10n.settings_snack_account_deleted),
         ),
         (route) => false,
       );
@@ -843,7 +878,10 @@ class _SettingsModalState extends State<SettingsModal> {
         // Handle re-authentication requirement
         await _handleReauthAndDelete();
       } else {
-        AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+        AppSnackbar.showError(
+          context,
+          context.l10n.settings_snack_error_toggle(e.toString()),
+        );
       }
     }
   }
@@ -865,7 +903,10 @@ class _SettingsModalState extends State<SettingsModal> {
       );
       if (!proceed) {
         if (mounted) {
-          AppSnackbar.showWarning(context, l10n.settings_snack_deletion_cancelled);
+          AppSnackbar.showWarning(
+            context,
+            l10n.settings_snack_deletion_cancelled,
+          );
         }
         return;
       }
@@ -889,10 +930,7 @@ class _SettingsModalState extends State<SettingsModal> {
       if (!success) {
         if (!mounted) return;
         setState(() => _isAccountActionLoading = false);
-        AppSnackbar.showWarning(
-          context,
-          l10n.settings_snack_google_cancelled,
-        );
+        AppSnackbar.showWarning(context, l10n.settings_snack_google_cancelled);
         return;
       }
 
@@ -906,16 +944,18 @@ class _SettingsModalState extends State<SettingsModal> {
           if (!mounted) return;
           Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
-              builder: (_) => LoginScreen(
-                infoMessage: l10n.settings_snack_account_deleted,
-              ),
+              builder: (_) =>
+                  LoginScreen(infoMessage: l10n.settings_snack_account_deleted),
             ),
             (route) => false,
           );
         } catch (e) {
           if (mounted) {
             setState(() => _isAccountActionLoading = false);
-            AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+            AppSnackbar.showError(
+              context,
+              context.l10n.settings_snack_error_toggle(e.toString()),
+            );
           }
         }
       }
@@ -923,7 +963,10 @@ class _SettingsModalState extends State<SettingsModal> {
       final password = await _showPasswordDialog();
       if (password == null) {
         if (mounted) {
-          AppSnackbar.showWarning(context, l10n.settings_snack_deletion_cancelled);
+          AppSnackbar.showWarning(
+            context,
+            l10n.settings_snack_deletion_cancelled,
+          );
         }
         return;
       }
@@ -968,16 +1011,18 @@ class _SettingsModalState extends State<SettingsModal> {
           if (!mounted) return;
           Navigator.of(context).pushAndRemoveUntil(
             MaterialPageRoute(
-              builder: (_) => LoginScreen(
-                infoMessage: l10n.settings_snack_account_deleted,
-              ),
+              builder: (_) =>
+                  LoginScreen(infoMessage: l10n.settings_snack_account_deleted),
             ),
             (route) => false,
           );
         } catch (e) {
           if (mounted) {
             setState(() => _isAccountActionLoading = false);
-            AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+            AppSnackbar.showError(
+              context,
+              context.l10n.settings_snack_error_toggle(e.toString()),
+            );
           }
         }
       }
@@ -987,15 +1032,17 @@ class _SettingsModalState extends State<SettingsModal> {
         if (!mounted) return;
         Navigator.of(context).pushAndRemoveUntil(
           MaterialPageRoute(
-            builder: (_) => LoginScreen(
-              infoMessage: l10n.settings_snack_account_deleted,
-            ),
+            builder: (_) =>
+                LoginScreen(infoMessage: l10n.settings_snack_account_deleted),
           ),
           (route) => false,
         );
       } catch (e) {
         if (mounted) {
-          AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
+          AppSnackbar.showError(
+            context,
+            context.l10n.settings_snack_error_toggle(e.toString()),
+          );
         }
       }
     }
@@ -1090,41 +1137,55 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Currency & Region ──
-                      _sectionLabel(context.l10n.settings_section_currency_region),
+                      _sectionLabel(
+                        context.l10n.settings_section_currency_region,
+                      ),
                       ValueListenableBuilder<int>(
                         valueListenable: CurrencyService.currencyNotifier,
                         builder: (context, _, __) {
-                          final isNonIndia = CurrencyService.countryCode != 'IN';
+                          final isNonIndia =
+                              CurrencyService.countryCode != 'IN';
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               _card(
                                 children: [
                                   ValueListenableBuilder<Locale>(
-                                    valueListenable: LocaleService.localeNotifier,
+                                    valueListenable:
+                                        LocaleService.localeNotifier,
                                     builder: (context, currentLocale, _) {
-                                      final currentLang = supportedLanguages.firstWhere(
-                                        (l) => l.code == currentLocale.languageCode,
-                                        orElse: () => supportedLanguages.first,
-                                      );
+                                      final currentLang = supportedLanguages
+                                          .firstWhere(
+                                            (l) =>
+                                                l.code ==
+                                                currentLocale.languageCode,
+                                            orElse: () =>
+                                                supportedLanguages.first,
+                                          );
                                       return _tile(
                                         icon: Icons.translate_rounded,
                                         title: context.l10n.settings_language,
                                         subtitle: currentLang.nativeName,
-                                        trailingIcon: Icons.chevron_right_rounded,
-                                        onTap: () => LanguagePickerSheet.show(context),
+                                        trailingIcon:
+                                            Icons.chevron_right_rounded,
+                                        onTap: () =>
+                                            LanguagePickerSheet.show(context),
                                       );
                                     },
                                   ),
                                   _tile(
                                     icon: Icons.language_rounded,
-                                    title: context.l10n.settings_country_currency_title,
-                                    subtitle: context.l10n.settings_country_currency_subtitle(
-                                      CurrencyService.currencyCode,
-                                      CurrencyService.currencySymbol,
-                                    ),
+                                    title: context
+                                        .l10n
+                                        .settings_country_currency_title,
+                                    subtitle: context.l10n
+                                        .settings_country_currency_subtitle(
+                                          CurrencyService.currencyCode,
+                                          CurrencyService.currencySymbol,
+                                        ),
                                     trailingIcon: Icons.chevron_right_rounded,
-                                    onTap: () => CurrencyPickerSheet.show(context),
+                                    onTap: () =>
+                                        CurrencyPickerSheet.show(context),
                                   ),
                                 ],
                               ),
@@ -1145,10 +1206,15 @@ class _SettingsModalState extends State<SettingsModal> {
                         children: [
                           _buildSwitchRow(
                             icon: Icons.swap_horiz_rounded,
-                            title: context.l10n.settings_home_balance_debts_title,
+                            title:
+                                context.l10n.settings_home_balance_debts_title,
                             subtitle: _includeDebtsInBalance
-                                ? context.l10n.settings_home_balance_debts_sub_on
-                                : context.l10n.settings_home_balance_debts_sub_off,
+                                ? context
+                                      .l10n
+                                      .settings_home_balance_debts_sub_on
+                                : context
+                                      .l10n
+                                      .settings_home_balance_debts_sub_off,
                             value: _includeDebtsInBalance,
                             onChanged: _toggleIncludeDebts,
                           ),
@@ -1157,13 +1223,16 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Smart tracking ──
-                      _sectionLabel(context.l10n.settings_section_smart_tracking),
+                      _sectionLabel(
+                        context.l10n.settings_section_smart_tracking,
+                      ),
                       _card(
                         children: [
                           _buildSwitchRow(
                             icon: Icons.bolt_rounded,
                             title: context.l10n.settings_smart_tracking_title,
-                            subtitle: context.l10n.settings_smart_tracking_subtitle,
+                            subtitle:
+                                context.l10n.settings_smart_tracking_subtitle,
                             value: _autoDetectionEnabled,
                             isLoading: _isLoading,
                             onChanged: _toggleAutoDetection,
@@ -1179,8 +1248,12 @@ class _SettingsModalState extends State<SettingsModal> {
                                       _tile(
                                         icon:
                                             Icons.battery_charging_full_rounded,
-                                        title: context.l10n.settings_battery_optimization_title,
-                                        subtitle: context.l10n.settings_battery_optimization_subtitle,
+                                        title: context
+                                            .l10n
+                                            .settings_battery_optimization_title,
+                                        subtitle: context
+                                            .l10n
+                                            .settings_battery_optimization_subtitle,
                                         trailingIcon: Icons.open_in_new_rounded,
                                         onTap: () =>
                                             NotificationService.openBatteryOptimizationSettings(),
@@ -1188,8 +1261,12 @@ class _SettingsModalState extends State<SettingsModal> {
                                       _divider(),
                                       _tile(
                                         icon: Icons.rocket_launch_outlined,
-                                        title: context.l10n.settings_autostart_title,
-                                        subtitle: context.l10n.settings_autostart_subtitle,
+                                        title: context
+                                            .l10n
+                                            .settings_autostart_title,
+                                        subtitle: context
+                                            .l10n
+                                            .settings_autostart_subtitle,
                                         trailingIcon: Icons.open_in_new_rounded,
                                         onTap: () =>
                                             NotificationService.openAutoStartSettings(),
@@ -1223,21 +1300,24 @@ class _SettingsModalState extends State<SettingsModal> {
                           _tile(
                             icon: Icons.undo_rounded,
                             title: context.l10n.settings_undo_import,
-                            subtitle: context.l10n.settings_undo_import_subtitle,
+                            subtitle:
+                                context.l10n.settings_undo_import_subtitle,
                             onTap: _showUndoImportDialog,
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.today_rounded,
                             title: context.l10n.settings_clear_today_title,
-                            subtitle: context.l10n.settings_clear_today_subtitle,
+                            subtitle:
+                                context.l10n.settings_clear_today_subtitle,
                             onTap: _clearTodayData,
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.calendar_month_rounded,
                             title: context.l10n.settings_clear_month_title,
-                            subtitle: context.l10n.settings_clear_month_subtitle,
+                            subtitle:
+                                context.l10n.settings_clear_month_subtitle,
                             onTap: _clearThisMonthData,
                           ),
                           _divider(),
@@ -1259,8 +1339,7 @@ class _SettingsModalState extends State<SettingsModal> {
                           _tile(
                             icon: Icons.star_rate_rounded,
                             title: context.l10n.settings_rate_play_title,
-                            subtitle:
-                                context.l10n.settings_rate_play_subtitle,
+                            subtitle: context.l10n.settings_rate_play_subtitle,
                             color: const Color(0xFFFFB300),
                             tintOnly: true,
                             onTap: () => FeedbackService.openPlayStore(context),
@@ -1269,8 +1348,7 @@ class _SettingsModalState extends State<SettingsModal> {
                           _tile(
                             icon: Icons.bug_report_outlined,
                             title: context.l10n.settings_report_bug_title,
-                            subtitle:
-                                context.l10n.settings_report_bug_subtitle,
+                            subtitle: context.l10n.settings_report_bug_subtitle,
                             onTap: () => FeedbackService.reportBug(context),
                           ),
                           _divider(),
@@ -1286,8 +1364,7 @@ class _SettingsModalState extends State<SettingsModal> {
                           _tile(
                             icon: Icons.local_cafe_outlined,
                             title: context.l10n.settings_buy_chai_title,
-                            subtitle:
-                                context.l10n.settings_buy_chai_subtitle,
+                            subtitle: context.l10n.settings_buy_chai_subtitle,
                             color: const Color(0xFFFF9800),
                             tintOnly: true,
                             onTap: () => SupportService.openBuyMeChai(context),
@@ -1299,14 +1376,14 @@ class _SettingsModalState extends State<SettingsModal> {
                             subtitle:
                                 context.l10n.settings_privacy_policy_subtitle,
                             trailingIcon: Icons.open_in_new_rounded,
-                            onTap: () => LegalService.openPrivacyPolicy(context),
+                            onTap: () =>
+                                LegalService.openPrivacyPolicy(context),
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.description_outlined,
                             title: context.l10n.settings_terms_title,
-                            subtitle:
-                                context.l10n.settings_terms_subtitle,
+                            subtitle: context.l10n.settings_terms_subtitle,
                             trailingIcon: Icons.open_in_new_rounded,
                             onTap: () => LegalService.openTerms(context),
                           ),
@@ -1318,7 +1395,8 @@ class _SettingsModalState extends State<SettingsModal> {
                       _sectionLabel(context.l10n.settings_section_account),
                       _card(
                         children: [
-                          if (FirebaseAuth.instance.currentUser?.isAnonymous == true) ...[
+                          if (FirebaseAuth.instance.currentUser?.isAnonymous ==
+                              true) ...[
                             _tile(
                               icon: Icons.cloud_done_rounded,
                               title: context.l10n.settings_save_account_title,
@@ -1335,8 +1413,7 @@ class _SettingsModalState extends State<SettingsModal> {
                           _tile(
                             icon: Icons.logout_rounded,
                             title: context.l10n.settings_sign_out_title,
-                            subtitle:
-                                context.l10n.settings_sign_out_subtitle,
+                            subtitle: context.l10n.settings_sign_out_subtitle,
                             onTap: _isAccountActionLoading
                                 ? null
                                 : _handleLogout,
@@ -1658,8 +1735,8 @@ class _SettingsModalState extends State<SettingsModal> {
                     final label = mode == ThemeMode.system
                         ? context.l10n.profile_theme_system
                         : (mode == ThemeMode.light
-                            ? context.l10n.profile_theme_light
-                            : context.l10n.profile_theme_dark);
+                              ? context.l10n.profile_theme_light
+                              : context.l10n.profile_theme_dark);
                     return _statusChip(
                       icon: Icons.palette_outlined,
                       label: context.l10n.settings_chip_theme,
@@ -1741,9 +1818,7 @@ class _SettingsModalState extends State<SettingsModal> {
   ///   in their bank app.
   Widget _nonIndiaTipBanner() {
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final bgColor = isDark
-        ? const Color(0xFF1E2A38)
-        : const Color(0xFFEFF6FF);
+    final bgColor = isDark ? const Color(0xFF1E2A38) : const Color(0xFFEFF6FF);
     final borderColor = isDark
         ? const Color(0xFF2D4A6B)
         : const Color(0xFFBFDBFE);
@@ -1784,7 +1859,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
   Widget _sectionLabel(String text) {
     return Padding(
-      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
+      padding: const EdgeInsets.only(left: 4, bottom: 10),
       child: Text(
         text,
         style: TextStyle(
@@ -1999,7 +2074,9 @@ class _SettingsModalState extends State<SettingsModal> {
                     width: tabWidth,
                     child: Container(
                       decoration: BoxDecoration(
-                        color: isDark ? const Color(0xFF243040) : AppColors.cardOf(context),
+                        color: isDark
+                            ? const Color(0xFF243040)
+                            : AppColors.cardOf(context),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                           color: isDark
@@ -2396,9 +2473,7 @@ class _TypeToConfirmDialogState extends State<_TypeToConfirmDialog> {
                   letterSpacing: 1.2,
                 ),
               ),
-              TextSpan(
-                text: l10n.settings_type_delete_suffix,
-              ),
+              TextSpan(text: l10n.settings_type_delete_suffix),
             ],
           ),
         ),

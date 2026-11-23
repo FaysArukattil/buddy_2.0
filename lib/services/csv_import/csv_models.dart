@@ -82,8 +82,7 @@ class ImportRow {
       date != null &&
       amount != null &&
       type != null &&
-      category != null &&
-      !isTransfer;
+      category != null;
 
   ImportRow copyWith({
     int? rawRowIndex,
@@ -153,7 +152,7 @@ class ImportPreviewData {
 
   int get duplicateRowsCount => rows.where((r) => r.isDuplicate).length;
 
-  int get errorRowsCount => rows.where((r) => !r.isValid && !r.isTransfer).length;
+  int get errorRowsCount => rows.where((r) => !r.isValid).length;
 
   int get transfersSkippedCount => rows.where((r) => r.isTransfer).length;
 
@@ -164,20 +163,29 @@ class ImportPreviewData {
   List<ImportRow> get sampleRows => rows.take(20).toList();
 
   List<ImportRow> get errorRows =>
-      rows.where((r) => !r.isValid && !r.isTransfer).toList();
+      rows.where((r) => !r.isValid).toList();
 
   List<ImportRow> get duplicateRows =>
       rows.where((r) => r.isDuplicate && r.isValid && !r.isTransfer).toList();
 
-  int readyCount({bool includeDuplicates = false}) {
+  List<ImportRow> get transferRows =>
+      rows.where((r) => r.isTransfer && r.isValid).toList();
+
+  int readyCount({bool includeDuplicates = false, bool includeTransfers = false}) {
     return rows
-        .where((r) => r.isValid && (!r.isDuplicate || includeDuplicates) && !r.isTransfer)
+        .where((r) =>
+            r.isValid &&
+            (!r.isDuplicate || includeDuplicates) &&
+            (!r.isTransfer || includeTransfers))
         .length;
   }
 
-  List<ImportRow> readyRows({bool includeDuplicates = false}) {
+  List<ImportRow> readyRows({bool includeDuplicates = false, bool includeTransfers = false}) {
     return rows
-        .where((r) => r.isValid && (!r.isDuplicate || includeDuplicates) && !r.isTransfer)
+        .where((r) =>
+            r.isValid &&
+            (!r.isDuplicate || includeDuplicates) &&
+            (!r.isTransfer || includeTransfers))
         .toList();
   }
 

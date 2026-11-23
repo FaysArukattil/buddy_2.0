@@ -378,6 +378,20 @@
   "@csv_import_duplicates_toggle": {
     "description": "Toggle switch to import duplicates."
   },
+  "csv_import_transfers_title": "छोड़े गए अंतरण ({count})",
+  "@csv_import_transfers_title": {
+    "description": "Title of expandable transfers list.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "csv_import_transfers_toggle": "फिर भी अंतरण आयात करें",
+  "@csv_import_transfers_toggle": {
+    "description": "Toggle switch to import transfers."
+  },
   "csv_import_errors_title": "त्रुटि वाली पंक्तियां ({count})",
   "@csv_import_errors_title": {
     "description": "Title of expandable errors list.",

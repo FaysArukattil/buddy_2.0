@@ -894,13 +894,10 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                     ),
                   ),
                   const SizedBox(width: 4),
-                  Transform.flip(
-                    flipX: Directionality.of(context) == TextDirection.rtl,
-                    child: const Icon(
-                      Icons.arrow_forward_rounded,
-                      size: 15,
-                      color: AppColors.primary,
-                    ),
+                  const Icon(
+                    Icons.arrow_forward_rounded,
+                    size: 15,
+                    color: AppColors.primary,
                   ),
                 ],
               ),
@@ -1199,13 +1196,10 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                 color: AppColors.primary.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: Transform.flip(
-                flipX: Directionality.of(context) == TextDirection.rtl,
-                child: const Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 10,
-                  color: AppColors.primary,
-                ),
+              child: const Icon(
+                Icons.arrow_forward_ios_rounded,
+                size: 10,
+                color: AppColors.primary,
               ),
             ),
           ],

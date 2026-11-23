@@ -378,6 +378,20 @@
   "@csv_import_duplicates_toggle": {
     "description": "Toggle switch to import duplicates."
   },
+  "csv_import_transfers_title": "التحويلات التي تم تخطيها ({count})",
+  "@csv_import_transfers_title": {
+    "description": "Title of expandable transfers list.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "csv_import_transfers_toggle": "استيراد التحويلات على أي حال",
+  "@csv_import_transfers_toggle": {
+    "description": "Toggle switch to import transfers."
+  },
   "csv_import_errors_title": "صفوف تحتوي على أخطاء ({count})",
   "@csv_import_errors_title": {
     "description": "Title of expandable errors list.",

@@ -179,7 +179,9 @@ class NotificationHelper {
         final docId = await FirestoreService.instance.addTransaction(txn);
 
         if (docId.isNotEmpty) {
-          debugPrint('✅ Transaction successfully added to Firestore (id=$docId)');
+          debugPrint(
+            '✅ Transaction successfully added to Firestore (id=$docId)',
+          );
 
           await showTransactionAdded(
             amount: txn.amount,
@@ -336,7 +338,9 @@ class NotificationHelper {
       notificationDetails,
     );
 
-    debugPrint('🔔 Shown success notification for ${CurrencyService.formatFull(amount)}');
+    debugPrint(
+      '🔔 Shown success notification for ${CurrencyService.formatFull(amount)}',
+    );
   }
 
   /// Schedule repayment reminders: 2 days before due date AND on the due date
@@ -356,11 +360,16 @@ class NotificationHelper {
 
     const channelId = 'debt_reminders';
     const channelName = 'Repayment Reminders';
-    const channelDesc = 'Notifications for borrowing and lending repayment dates';
+    const channelDesc =
+        'Notifications for borrowing and lending repayment dates';
 
     // ── 1. Schedule advance reminder (2 days before) ──
     final advanceDate = DateTime(
-      dueDate.year, dueDate.month, dueDate.day - 2, 9, 0,
+      dueDate.year,
+      dueDate.month,
+      dueDate.day - 2,
+      9,
+      0,
     );
     final advanceId = id + 50000; // Offset to avoid collision with due-day ID
 
@@ -398,7 +407,9 @@ class NotificationHelper {
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           payload: 'debt_advance_$id',
         );
-        debugPrint('🔔 Scheduled advance reminder for $personName on $advanceDate (id=$advanceId)');
+        debugPrint(
+          '🔔 Scheduled advance reminder for $personName on $advanceDate (id=$advanceId)',
+        );
       } catch (e) {
         debugPrint('⚠️ Error scheduling advance reminder: $e');
       }
@@ -432,7 +443,11 @@ class NotificationHelper {
     final dueDateNotification = NotificationDetails(android: dueAndroid);
 
     final scheduledDate = DateTime(
-      dueDate.year, dueDate.month, dueDate.day, 9, 0,
+      dueDate.year,
+      dueDate.month,
+      dueDate.day,
+      9,
+      0,
     );
 
     try {
@@ -447,8 +462,12 @@ class NotificationHelper {
           androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
           payload: 'debt_$id',
         );
-        debugPrint('🔔 Scheduled due-date reminder for $personName on $scheduledDate (id=$id)');
-      } else if (dueDate.year == now.year && dueDate.month == now.month && dueDate.day == now.day) {
+        debugPrint(
+          '🔔 Scheduled due-date reminder for $personName on $scheduledDate (id=$id)',
+        );
+      } else if (dueDate.year == now.year &&
+          dueDate.month == now.month &&
+          dueDate.day == now.day) {
         await _notifications.show(
           id,
           dueDayTitle,
@@ -456,7 +475,9 @@ class NotificationHelper {
           dueDateNotification,
           payload: 'debt_$id',
         );
-        debugPrint('🔔 Triggered immediate due-date reminder for $personName (due today, id=$id)');
+        debugPrint(
+          '🔔 Triggered immediate due-date reminder for $personName (due today, id=$id)',
+        );
       }
     } catch (e) {
       debugPrint('⚠️ Error scheduling due-date reminder: $e');

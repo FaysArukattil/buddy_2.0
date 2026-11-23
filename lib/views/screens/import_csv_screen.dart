@@ -44,8 +44,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   late DateFormatPreference _selectedDateFormat;
 
   bool _importDuplicatesAnyway = false;
+  bool _importTransfersAnyway = false;
   Map<String, String> _customCategoryMappings = {};
   bool _isDuplicatesExpanded = false;
+  bool _isTransfersExpanded = false;
   bool _isErrorsExpanded = false;
 
   bool _isImporting = false;
@@ -57,7 +59,8 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   @override
   void initState() {
     super.initState();
-    _preview = widget.initialPreview ??
+    _preview =
+        widget.initialPreview ??
         CsvImportService.processBytes(
           widget.rawBytes,
           existingTransactions: widget.existingTransactions,
@@ -66,7 +69,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     _selectedEncoding = _preview.encoding;
     _selectedDelimiter = _preview.delimiter;
     _selectedDateFormat = _preview.dateFormatPreference;
-    _customCategoryMappings = Map<String, String>.from(_preview.categoryMappings);
+    _customCategoryMappings = Map<String, String>.from(
+      _preview.categoryMappings,
+    );
   }
 
   void _recompute({
@@ -105,10 +110,12 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     if (_isImporting) return; // Prevent double-tap and re-entrancy
 
     final rowsToCommit = _preview.rows
-        .where((r) =>
-            r.isValid &&
-            !r.isTransfer &&
-            (_importDuplicatesAnyway || !r.isDuplicate))
+        .where(
+          (r) =>
+              r.isValid &&
+              (_importTransfersAnyway || !r.isTransfer) &&
+              (_importDuplicatesAnyway || !r.isDuplicate),
+        )
         .toList();
 
     if (rowsToCommit.isEmpty) return;
@@ -119,12 +126,16 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     if (rowsToCommit.length > CsvReader.maxRowLimit) {
       AppSnackbar.showError(
         context,
-        l10n.csv_import_row_limit_exceeded(rowsToCommit.length, CsvReader.maxRowLimit),
+        l10n.csv_import_row_limit_exceeded(
+          rowsToCommit.length,
+          CsvReader.maxRowLimit,
+        ),
       );
       return;
     }
 
-    final totalChunks = (rowsToCommit.length / CommitService.maxChunkSize).ceil();
+    final totalChunks = (rowsToCommit.length / CommitService.maxChunkSize)
+        .ceil();
 
     setState(() {
       _isImporting = true;
@@ -199,7 +210,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       _dismissProgressDialog();
       setState(() => _isImporting = false);
 
-      AppSnackbar.showError(context, context.l10n.csv_import_err_prefix(e.toString()));
+      AppSnackbar.showError(
+        context,
+        context.l10n.csv_import_err_prefix(e.toString()),
+      );
     }
   }
 
@@ -230,7 +244,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
 
             return AlertDialog(
               backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
               title: Text(
                 l10n.csv_import_progress_title,
                 style: TextStyle(
@@ -246,7 +262,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
                   LinearProgressIndicator(
                     value: percent.clamp(0.0, 1.0),
                     backgroundColor: isDark ? Colors.white10 : Colors.black12,
-                    valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
+                    valueColor: const AlwaysStoppedAnimation<Color>(
+                      AppColors.primary,
+                    ),
                     borderRadius: BorderRadius.circular(6),
                     minHeight: 8,
                   ),
@@ -263,7 +281,11 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
                     const SizedBox(height: 8),
                     Row(
                       children: [
-                        const Icon(Icons.cloud_off_rounded, size: 16, color: Colors.amber),
+                        const Icon(
+                          Icons.cloud_off_rounded,
+                          size: 16,
+                          color: Colors.amber,
+                        ),
                         const SizedBox(width: 6),
                         Expanded(
                           child: Text(
@@ -341,7 +363,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.redAccent,
               foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
             ),
             child: Text(
               l10n.csv_import_cancel_confirm_yes,
@@ -365,7 +389,11 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Row(
           children: [
-            const Icon(Icons.error_outline_rounded, color: Colors.redAccent, size: 24),
+            const Icon(
+              Icons.error_outline_rounded,
+              color: Colors.redAccent,
+              size: 24,
+            ),
             const SizedBox(width: 8),
             Text(
               l10n.common_error,
@@ -419,7 +447,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
                 foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
               ),
               child: Text(l10n.csv_import_btn_undo_now),
             ),
@@ -471,8 +501,12 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     List<String> userIncomeList = [];
 
     try {
-      final userExpenses = await FirestoreService.instance.getCategories('expense');
-      final userIncomes = await FirestoreService.instance.getCategories('income');
+      final userExpenses = await FirestoreService.instance.getCategories(
+        'expense',
+      );
+      final userIncomes = await FirestoreService.instance.getCategories(
+        'income',
+      );
       userExpenseList = userExpenses.map((c) => c.name).toList();
       userIncomeList = userIncomes.map((c) => c.name).toList();
     } catch (_) {
@@ -504,7 +538,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final isDark = Theme.of(context).brightness == Brightness.dark;
-    final readyCount = _preview.readyCount(includeDuplicates: _importDuplicatesAnyway);
+    final readyCount = _preview.readyCount(
+      includeDuplicates: _importDuplicatesAnyway,
+      includeTransfers: _importTransfersAnyway,
+    );
     final totalWrites = readyCount;
 
     return PopScope(
@@ -547,63 +584,73 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           ),
         ),
         body: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // ── File Info Banner ──
-            _buildFileInfoCard(isDark),
-            const SizedBox(height: 14),
-
-            // ── Multi-wallet / Multi-currency Warnings ──
-            if (_preview.hasMultipleWallets) ...[
-              _buildWarningBanner(
-                icon: Icons.account_balance_wallet_outlined,
-                message: l10n.csv_import_multi_wallet_warning(_preview.detectedWallets.length),
-                isDark: isDark,
-              ),
-              const SizedBox(height: 10),
-            ],
-            if (_preview.hasMultipleCurrencies) ...[
-              _buildWarningBanner(
-                icon: Icons.currency_exchange_rounded,
-                message: l10n.csv_import_multi_currency_warning(_preview.detectedCurrencies.length),
-                isDark: isDark,
-              ),
-              const SizedBox(height: 10),
-            ],
-
-            // ── Parsing Selectors Card ──
-            _buildSelectorsCard(isDark),
-            const SizedBox(height: 16),
-
-            // ── Summary Chips / Metrics ──
-            _buildSummaryMetrics(readyCount, isDark),
-            const SizedBox(height: 16),
-
-            // ── Category Mapping Action ──
-            _buildCategoryMappingBanner(isDark),
-            const SizedBox(height: 14),
-
-            // ── Expandable Duplicates ──
-            if (_preview.duplicateRowsCount > 0) ...[
-              _buildDuplicatesCard(isDark),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // ── File Info Banner ──
+              _buildFileInfoCard(isDark),
               const SizedBox(height: 14),
-            ],
 
-            // ── Expandable Errors ──
-            if (_preview.errorRowsCount > 0) ...[
-              _buildErrorsCard(isDark),
+              // ── Multi-wallet / Multi-currency Warnings ──
+              if (_preview.hasMultipleWallets) ...[
+                _buildWarningBanner(
+                  icon: Icons.account_balance_wallet_outlined,
+                  message: l10n.csv_import_multi_wallet_warning(
+                    _preview.detectedWallets.length,
+                  ),
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 10),
+              ],
+              if (_preview.hasMultipleCurrencies) ...[
+                _buildWarningBanner(
+                  icon: Icons.currency_exchange_rounded,
+                  message: l10n.csv_import_multi_currency_warning(
+                    _preview.detectedCurrencies.length,
+                  ),
+                  isDark: isDark,
+                ),
+                const SizedBox(height: 10),
+              ],
+
+              // ── Parsing Selectors Card ──
+              _buildSelectorsCard(isDark),
+              const SizedBox(height: 16),
+
+              // ── Summary Chips / Metrics ──
+              _buildSummaryMetrics(readyCount, isDark),
+              const SizedBox(height: 16),
+
+              // ── Category Mapping Action ──
+              _buildCategoryMappingBanner(isDark),
               const SizedBox(height: 14),
-            ],
 
-            // ── Data Preview Table ──
-            _buildPreviewTable(isDark),
-            const SizedBox(height: 80),
-          ],
+              // ── Expandable Duplicates ──
+              if (_preview.duplicateRowsCount > 0) ...[
+                _buildDuplicatesCard(isDark),
+                const SizedBox(height: 14),
+              ],
+
+              // ── Expandable Transfers ──
+              if (_preview.transfersSkippedCount > 0) ...[
+                _buildTransfersCard(isDark),
+                const SizedBox(height: 14),
+              ],
+
+              // ── Expandable Errors ──
+              if (_preview.errorRowsCount > 0) ...[
+                _buildErrorsCard(isDark),
+                const SizedBox(height: 14),
+              ],
+
+              // ── Data Preview Table ──
+              _buildPreviewTable(isDark),
+              const SizedBox(height: 80),
+            ],
+          ),
         ),
-      ),
-      bottomSheet: _buildBottomCTA(totalWrites, isDark),
+        bottomSheet: _buildBottomCTA(totalWrites, isDark),
       ),
     );
   }
@@ -679,7 +726,11 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(Icons.warning_amber_rounded, size: 20, color: Colors.amber),
+          const Icon(
+            Icons.warning_amber_rounded,
+            size: 20,
+            color: Colors.amber,
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -905,7 +956,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
         const SizedBox(width: 8),
         Expanded(
           child: _metricCard(
-            label: l10n.csv_import_duplicates_count(_preview.duplicateRowsCount),
+            label: l10n.csv_import_duplicates_count(
+              _preview.duplicateRowsCount,
+            ),
             color: Colors.amber.shade700,
             icon: Icons.copy_rounded,
             isDark: isDark,
@@ -924,7 +977,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           const SizedBox(width: 8),
           Expanded(
             child: _metricCard(
-              label: l10n.csv_import_transfers_skipped(_preview.transfersSkippedCount),
+              label: l10n.csv_import_transfers_skipped(
+                _preview.transfersSkippedCount,
+              ),
               color: Colors.blueGrey,
               icon: Icons.swap_horiz_rounded,
               isDark: isDark,
@@ -946,10 +1001,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       decoration: BoxDecoration(
         color: color.withValues(alpha: isDark ? 0.15 : 0.08),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: color.withValues(alpha: 0.3),
-          width: 0.8,
-        ),
+        border: Border.all(color: color.withValues(alpha: 0.3), width: 0.8),
       ),
       child: Column(
         children: [
@@ -1023,14 +1075,17 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           ),
           if (l10n.csv_import_category_mapping_button.length > 15)
             ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 125),
+              constraints: const BoxConstraints(maxWidth: 115),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: TextButton(
                   onPressed: _openCategoryMappingSheet,
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.primary,
-                    textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    textStyle: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                    ),
                   ),
                   child: Text(l10n.csv_import_category_mapping_button),
                 ),
@@ -1041,7 +1096,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               onPressed: _openCategoryMappingSheet,
               style: TextButton.styleFrom(
                 foregroundColor: AppColors.primary,
-                textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                textStyle: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                ),
               ),
               child: Text(l10n.csv_import_category_mapping_button),
             ),
@@ -1128,6 +1186,84 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     );
   }
 
+  // ── Transfers List ──
+  Widget _buildTransfersCard(bool isDark) {
+    final l10n = context.l10n;
+    final transfers = _preview.transferRows;
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          color: Colors.blueGrey.withValues(alpha: 0.4),
+          width: 0.8,
+        ),
+      ),
+      child: Column(
+        children: [
+          ListTile(
+            title: Text(
+              l10n.csv_import_transfers_title(_preview.transfersSkippedCount),
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: Colors.blueGrey,
+              ),
+            ),
+            trailing: IconButton(
+              icon: Icon(
+                _isTransfersExpanded
+                    ? Icons.keyboard_arrow_up_rounded
+                    : Icons.keyboard_arrow_down_rounded,
+                color: Colors.blueGrey,
+              ),
+              onPressed: () {
+                setState(() => _isTransfersExpanded = !_isTransfersExpanded);
+              },
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text(
+                  l10n.csv_import_transfers_toggle,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? Colors.white70 : AppColors.textPrimary,
+                  ),
+                ),
+                Switch(
+                  value: _importTransfersAnyway,
+                  activeTrackColor: AppColors.primary,
+                  onChanged: (val) {
+                    setState(() => _importTransfersAnyway = val);
+                  },
+                ),
+              ],
+            ),
+          ),
+          if (_isTransfersExpanded) ...[
+            const Divider(height: 1),
+            ListView.separated(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: transfers.length,
+              separatorBuilder: (_, __) => const Divider(height: 1),
+              itemBuilder: (ctx, idx) {
+                final row = transfers[idx];
+                return _buildRowItem(row, isDark, isDuplicateItem: false);
+              },
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+
   // ── Errors List ──
   Widget _buildErrorsCard(bool isDark) {
     final l10n = context.l10n;
@@ -1175,7 +1311,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               itemBuilder: (ctx, idx) {
                 final row = errors[idx];
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1193,7 +1332,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
                           '• $err',
                           style: TextStyle(
                             fontSize: 12,
-                            color: isDark ? Colors.white70 : AppColors.textSecondary,
+                            color: isDark
+                                ? Colors.white70
+                                : AppColors.textSecondary,
                           ),
                         ),
                       ),
@@ -1228,7 +1369,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             child: Text(
-              l10n.csv_import_preview_header(sampleRows.length, _preview.totalRows),
+              l10n.csv_import_preview_header(
+                sampleRows.length,
+                _preview.totalRows,
+              ),
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: FontWeight.w700,
@@ -1249,13 +1393,17 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     );
   }
 
-  Widget _buildRowItem(ImportRow row, bool isDark, {bool isDuplicateItem = false}) {
+  Widget _buildRowItem(
+    ImportRow row,
+    bool isDark, {
+    bool isDuplicateItem = false,
+  }) {
     final currencySymbol = CurrencyService.currencySymbol;
     final dateStr = row.date != null
-        ? DateFormat('yyyy-MM-dd', 'en').format(row.date!)
+        ? DateFormat('yyyy-MM-dd').format(row.date!)
         : 'Invalid date';
     final timeStr = row.hasTime && row.date != null
-        ? ' ${DateFormat('HH:mm', 'en').format(row.date!)}'
+        ? ' ${DateFormat('HH:mm').format(row.date!)}'
         : '';
 
     Color badgeColor;
@@ -1383,7 +1531,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           children: [
             if (isOverLimit) ...[
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 margin: const EdgeInsets.only(bottom: 8),
                 decoration: BoxDecoration(
                   color: AppColors.expense.withValues(alpha: 0.1),
@@ -1420,32 +1571,23 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                if (l10n.csv_import_writes_count(totalWrites).length > 15)
-                  Expanded(
-                    child: Text(
-                      l10n.csv_import_writes_count(totalWrites),
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w600,
-                        color: isDark ? Colors.white70 : AppColors.textSecondary,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  )
-                else
-                  Text(
+                Expanded(
+                  child: Text(
                     l10n.csv_import_writes_count(totalWrites),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: isDark ? Colors.white70 : AppColors.textSecondary,
                     ),
                   ),
+                ),
                 TextButton(
                   onPressed: () async {
                     if (_isImporting) {
-                      final shouldCancel = await _showCancelConfirmationDialog();
+                      final shouldCancel =
+                          await _showCancelConfirmationDialog();
                       if (shouldCancel == true) {
                         _isCancelled = true;
                       }
@@ -1469,7 +1611,9 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               width: double.infinity,
               height: 48,
               child: ElevatedButton(
-                onPressed: (totalWrites > 0 && !_isImporting && !isOverLimit) ? _onImportPressed : null,
+                onPressed: (totalWrites > 0 && !_isImporting && !isOverLimit)
+                    ? _onImportPressed
+                    : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
@@ -1550,7 +1694,8 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
     }
 
     // Default to income tab if expense is empty
-    if (widget.sourceExpenseCategories.isEmpty && widget.sourceIncomeCategories.isNotEmpty) {
+    if (widget.sourceExpenseCategories.isEmpty &&
+        widget.sourceIncomeCategories.isNotEmpty) {
       _selectedTabIndex = 1;
     }
   }
@@ -1584,12 +1729,16 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                l10n.csv_import_category_mapping_title,
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: isDark ? Colors.white : const Color(0xFF0F172A),
+              Expanded(
+                child: Text(
+                  l10n.csv_import_category_mapping_title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                    color: isDark ? Colors.white : const Color(0xFF0F172A),
+                  ),
                 ),
               ),
               IconButton(
@@ -1613,7 +1762,8 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
             children: [
               Expanded(
                 child: _buildTabButton(
-                  title: '${l10n.csv_import_cat_mapping_expense_section} (${widget.sourceExpenseCategories.length})',
+                  title:
+                      '${l10n.csv_import_cat_mapping_expense_section} (${widget.sourceExpenseCategories.length})',
                   isSelected: isExpenseTab,
                   onTap: () => setState(() => _selectedTabIndex = 0),
                   isDark: isDark,
@@ -1622,7 +1772,8 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
               const SizedBox(width: 8),
               Expanded(
                 child: _buildTabButton(
-                  title: '${l10n.csv_import_cat_mapping_income_section} (${widget.sourceIncomeCategories.length})',
+                  title:
+                      '${l10n.csv_import_cat_mapping_income_section} (${widget.sourceIncomeCategories.length})',
                   isSelected: !isExpenseTab,
                   onTap: () => setState(() => _selectedTabIndex = 1),
                   isDark: isDark,
@@ -1640,7 +1791,9 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
                       l10n.csv_import_no_categories_type,
                       style: TextStyle(
                         fontSize: 13,
-                        color: isDark ? Colors.white54 : AppColors.textSecondary,
+                        color: isDark
+                            ? Colors.white54
+                            : AppColors.textSecondary,
                       ),
                     ),
                   )
@@ -1654,7 +1807,8 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
                         type: currentType,
                         userCategories: currentTargetList,
                       );
-                      final currentMapped = _mappings[sourceCat] ?? matchResult.mappedCategory;
+                      final currentMapped =
+                          _mappings[sourceCat] ?? matchResult.mappedCategory;
 
                       // Build dropdown options: user categories + "Create new" + "Other"
                       final availableOptions = <String>{
@@ -1693,14 +1847,21 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
                                     style: TextStyle(
                                       fontSize: 14,
                                       fontWeight: FontWeight.w600,
-                                      color: isDark ? Colors.white : AppColors.textPrimary,
+                                      color: isDark
+                                          ? Colors.white
+                                          : AppColors.textPrimary,
                                     ),
                                   ),
                                   const SizedBox(height: 2),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 6,
+                                      vertical: 1,
+                                    ),
                                     decoration: BoxDecoration(
-                                      color: statusColor.withValues(alpha: 0.15),
+                                      color: statusColor.withValues(
+                                        alpha: 0.15,
+                                      ),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
@@ -1715,37 +1876,58 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
                                 ],
                               ),
                             ),
-                            const Icon(Icons.arrow_forward_rounded, size: 16, color: Colors.grey),
+                            const Icon(
+                              Icons.arrow_forward_rounded,
+                              size: 16,
+                              color: Colors.grey,
+                            ),
                             const SizedBox(width: 8),
 
                             // Target category dropdown
                             Expanded(
                               flex: 6,
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9),
+                                  color: isDark
+                                      ? Colors.white.withValues(alpha: 0.05)
+                                      : const Color(0xFFF1F5F9),
                                   borderRadius: BorderRadius.circular(10),
                                   border: Border.all(
-                                    color: isDark ? AppColors.darkBorder : AppColors.border,
+                                    color: isDark
+                                        ? AppColors.darkBorder
+                                        : AppColors.border,
                                     width: 0.8,
                                   ),
                                 ),
                                 child: DropdownButtonHideUnderline(
                                   child: DropdownButton<String>(
-                                    value: availableOptions.contains(currentMapped) ? currentMapped : 'Other',
+                                    value:
+                                        availableOptions.contains(currentMapped)
+                                        ? currentMapped
+                                        : 'Other',
                                     isExpanded: true,
-                                    dropdownColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+                                    dropdownColor: isDark
+                                        ? const Color(0xFF1E2832)
+                                        : Colors.white,
                                     style: TextStyle(
                                       fontSize: 13,
                                       fontWeight: FontWeight.w600,
-                                      color: isDark ? Colors.white : AppColors.textPrimary,
+                                      color: isDark
+                                          ? Colors.white
+                                          : AppColors.textPrimary,
                                     ),
                                     items: [
                                       ...availableOptions.map((cat) {
                                         return DropdownMenuItem(
                                           value: cat,
-                                          child: Text(cat, maxLines: 1, overflow: TextOverflow.ellipsis),
+                                          child: Text(
+                                            cat,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
                                         );
                                       }),
                                     ],
@@ -1783,7 +1965,10 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
               ),
               child: Text(
                 l10n.common_save,
-                style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 15,
+                ),
               ),
             ),
           ),
@@ -1805,7 +1990,9 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
         decoration: BoxDecoration(
           color: isSelected
               ? AppColors.primary
-              : (isDark ? Colors.white.withValues(alpha: 0.05) : const Color(0xFFF1F5F9)),
+              : (isDark
+                    ? Colors.white.withValues(alpha: 0.05)
+                    : const Color(0xFFF1F5F9)),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
