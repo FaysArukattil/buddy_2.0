@@ -26,6 +26,15 @@ import 'package:buddy/utils/category_l10n.dart';
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
+  @visibleForTesting
+  static Future<bool?> showTypeToConfirmDialogForTesting(BuildContext context) {
+    return showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const _ModernTypeToConfirmDialog(),
+    );
+  }
+
   @override
   State<ProfileScreen> createState() => ProfileScreenState();
 }

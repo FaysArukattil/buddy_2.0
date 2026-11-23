@@ -27,6 +27,21 @@ import '../../widgets/buddy_refresh_control.dart';
 class BorrowLendScreen extends StatefulWidget {
   const BorrowLendScreen({super.key});
 
+  /// Returns localized display string for canonical settlement history notes ('Full settlement', 'Partial payment').
+  /// If [note] is a custom user note or unrecognized, returns it unchanged.
+  /// NEVER modifies what is stored in Firestore!
+  static String? localizedSettlementNote(BuildContext context, String? note) {
+    if (note == null) return null;
+    final trimmed = note.trim();
+    if (trimmed == 'Full settlement') {
+      return context.l10n.debt_settlement_note_full;
+    }
+    if (trimmed == 'Partial payment') {
+      return context.l10n.debt_settlement_note_partial;
+    }
+    return trimmed;
+  }
+
   @override
   State<BorrowLendScreen> createState() => BorrowLendScreenState();
 }
@@ -3556,7 +3571,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                               ),
                                               if (s.note != null && s.note!.trim().isNotEmpty)
                                                 Text(
-                                                  s.note!.trim(),
+                                                  BorrowLendScreen.localizedSettlementNote(context, s.note)!,
                                                   maxLines: 2,
                                                   overflow: TextOverflow.ellipsis,
                                                   style: TextStyle(

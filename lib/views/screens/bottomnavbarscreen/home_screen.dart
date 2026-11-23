@@ -30,6 +30,18 @@ import 'package:buddy/views/widgets/currency_picker_sheet.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  /// Groups transactions strictly by canonical calendar date (DateTime(year, month, day)).
+  /// This grouping is mathematical and does NOT accept or depend on any locale.
+  static Map<DateTime, List<TransactionModel>> groupTransactionsByDate(
+      List<TransactionModel> list) {
+    final map = <DateTime, List<TransactionModel>>{};
+    for (final txn in list) {
+      final dayKey = DateTime(txn.date.year, txn.date.month, txn.date.day);
+      map.putIfAbsent(dayKey, () => []).add(txn);
+    }
+    return map;
+  }
+
   @override
   State<HomeScreen> createState() => HomeScreenState();
 }
@@ -287,18 +299,9 @@ class HomeScreenState extends State<HomeScreen>
     final cappedIncome = incomeTxns.length > homeMaxCount ? incomeTxns.sublist(0, homeMaxCount) : incomeTxns;
     final cappedExpense = expenseTxns.length > homeMaxCount ? expenseTxns.sublist(0, homeMaxCount) : expenseTxns;
 
-    Map<DateTime, List<TransactionModel>> groupTxns(List<TransactionModel> list) {
-      final map = <DateTime, List<TransactionModel>>{};
-      for (final txn in list) {
-        final dayKey = DateTime(txn.date.year, txn.date.month, txn.date.day);
-        map.putIfAbsent(dayKey, () => []).add(txn);
-      }
-      return map;
-    }
-
-    final groupedAll = groupTxns(cappedAll);
-    final groupedIncome = groupTxns(cappedIncome);
-    final groupedExpense = groupTxns(cappedExpense);
+    final groupedAll = HomeScreen.groupTransactionsByDate(cappedAll);
+    final groupedIncome = HomeScreen.groupTransactionsByDate(cappedIncome);
+    final groupedExpense = HomeScreen.groupTransactionsByDate(cappedExpense);
 
     setState(() {
       _income = monthIncome;

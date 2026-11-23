@@ -1064,6 +1064,8 @@
   "debt_detail_note_label": "नोट",
   "debt_detail_history_title": "निपटान इतिहास ({count})",
   "debt_detail_history_total": "कुल: +{amount}",
+  "debt_settlement_note_full": "पूर्ण निपटान",
+  "debt_settlement_note_partial": "आंशिक भुगतान",
   "debt_btn_record_settlement": "निपटान दर्ज करें",
   "debt_btn_record_repayment": "चुकौती दर्ज करें",
   "debt_btn_send_whatsapp": "व्हाट्सएप अनुस्मारक भेजें",

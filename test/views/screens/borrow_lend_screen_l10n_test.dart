@@ -141,5 +141,43 @@ void main() {
       expect(find.text('കടം വാങ്ങിയതോ നൽകിയതോ ആയ രേഖകൾ ഇതുവരെയില്ല'), findsOneWidget);
       expect(find.text('ആദ്യ റെക്കോർഡ് ചേർക്കുക'), findsOneWidget);
     });
+
+    testWidgets(
+        'Settlement history note displays localized label for canonical notes and preserves custom notes in English & Arabic',
+        (WidgetTester tester) async {
+      await tester.pumpWidget(_buildBorrowLendApp(locale: const Locale('en')));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final BuildContext enContext =
+          tester.element(find.byType(BorrowLendScreen));
+      expect(
+          BorrowLendScreen.localizedSettlementNote(enContext, 'Full settlement'),
+          'Full settlement');
+      expect(
+          BorrowLendScreen.localizedSettlementNote(
+              enContext, 'Partial payment'),
+          'Partial payment');
+      expect(
+          BorrowLendScreen.localizedSettlementNote(enContext, 'Paid via cash'),
+          'Paid via cash');
+      expect(BorrowLendScreen.localizedSettlementNote(enContext, null), isNull);
+
+      await tester.pumpWidget(_buildBorrowLendApp(locale: const Locale('ar')));
+      await tester.pump(const Duration(milliseconds: 500));
+
+      final BuildContext arContext =
+          tester.element(find.byType(BorrowLendScreen));
+      expect(
+          BorrowLendScreen.localizedSettlementNote(arContext, 'Full settlement'),
+          'تسوية كاملة');
+      expect(
+          BorrowLendScreen.localizedSettlementNote(
+              arContext, 'Partial payment'),
+          'دفعة جزئية');
+      expect(
+          BorrowLendScreen.localizedSettlementNote(arContext, 'Paid via cash'),
+          'Paid via cash');
+      expect(BorrowLendScreen.localizedSettlementNote(arContext, null), isNull);
+    });
   });
 }

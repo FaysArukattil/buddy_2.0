@@ -3004,6 +3004,14 @@
       }
     }
   },
+  "debt_settlement_note_full": "Full settlement",
+  "@debt_settlement_note_full": {
+    "description": "Display label for canonical Full settlement history note."
+  },
+  "debt_settlement_note_partial": "Partial payment",
+  "@debt_settlement_note_partial": {
+    "description": "Display label for canonical Partial payment history note."
+  },
   "debt_btn_record_settlement": "Record Settlement",
   "@debt_btn_record_settlement": {
     "description": "Detail modal action button for lent debt."

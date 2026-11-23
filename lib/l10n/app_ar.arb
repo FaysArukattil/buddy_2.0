@@ -1064,6 +1064,8 @@
   "debt_detail_note_label": "ملاحظة",
   "debt_detail_history_title": "سجل التسويات ({count})",
   "debt_detail_history_total": "الإجمالي: +{amount}",
+  "debt_settlement_note_full": "تسوية كاملة",
+  "debt_settlement_note_partial": "دفعة جزئية",
   "debt_btn_record_settlement": "تسجيل تسوية",
   "debt_btn_record_repayment": "تسجيل سداد",
   "debt_btn_send_whatsapp": "إرسال تذكير عبر واتساب",

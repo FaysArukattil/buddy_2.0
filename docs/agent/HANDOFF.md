@@ -58,8 +58,39 @@
 
 ### 3. CP3 Specific Verification & Decisions:
 - **Debt Storage Canonical Integrity:** Every string written to Firestore (`DebtModel.type`, `urgency`, `isRepaid`, linked `TransactionModel.category`, `type`, `note`, `DebtSettlement.note`) or SharedPreferences (`'include_debts_in_home'`) is strictly canonical English or user text. Zero storage writes depend on UI language. Verified in `test/l10n/debt_storage_canonical_test.dart`.
-- **Open Product Decision — WhatsApp Reminder Language:** WhatsApp reminder messages (`debt_reminder_subject` & `debt_reminder_msg`) are sent to external contacts via `SharePlus.share`. The external recipient may speak a different language than the user's active UI language. Currently, the message is localized to the user's active app language. In future design iterations, Buddy could offer a quick language toggle or default to English for outbound shared text.
-- **Reminder & Scheduled Notifications (AlarmManager):** Static reminder text scheduled with Android OS `AlarmManager` via `NotificationHelper.scheduleRepaymentReminder` remains in English and survives app termination. In Phase 4.15/Phase 6, an automatic rescheduling helper will refresh active reminders upon locale change.
+- **WhatsApp Reminder Language:** WhatsApp reminder messages (`debt_reminder_subject` & `debt_reminder_msg`) use the user's active app language at composition time (sent via `SharePlus.share`). The user can freely review and edit the draft text before sending to their contact in WhatsApp.
+- **Reminder & Scheduled Notifications (AlarmManager):** Static reminder text scheduled with Android OS `AlarmManager` via `NotificationHelper.scheduleRepaymentReminder` retains the language active at scheduling time and survives app termination. We do NOT implement mass `rescheduleAllReminders` now to avoid battery drain, notification churn, and race conditions. The planned production fix is resolving notification title and body dynamically when the alarm fires using the user's saved language in Phase 6. (Removed Phase 4.15 reference).
+
+---
+
+## Phase 4 Checkpoint 3 (CP3) Migration Summary
+
+### 1. Commits by Section:
+- **Section A (Commit `72c39b2`):**
+  - Added 58 ARB keys across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb`.
+  - Migrated main headers, subtitle, hero balance cards (`Net Balance`, `All Settled`, `To Receive (Lent)`, `To Pay (Borrowed)`), type tabs (`All`, `To Receive`, `To Pay`), status slider (`All`, `Pending`, `Settled`), debt card badges and chips, and empty state illustrations.
+- **Section B (Commit `9bf4449`):**
+  - Added 47 ARB keys across all 4 ARB files (`debt_sheet_*`, `debt_contact_*`, `debt_date_*`, `debt_error_*`, `debt_snack_*`, `debt_timeline_*`, `debt_quick_*`, `debt_urgency_*`, `debt_note_hint`, `debt_remind_switch_label`, `debt_btn_*`).
+  - Migrated `_AddEditDebtSheetState` (title, subtitles, contact picker bottom sheet, date pickers, amount/name validators, recent/suggestion chips, timeline card, quick date chips, urgency options, note input, reminder switch, and save buttons).
+- **Section C (Commit `77d31b3`):**
+  - Added 57 ARB keys across all 4 ARB files:
+    - Reminders: `debt_reminder_subject`, `debt_reminder_msg`, `debt_snack_share_failed`.
+    - Partial/Full settlement sheet: `debt_settle_title_lent`, `debt_settle_title_borrow`, `debt_settle_sub`, `debt_settle_prompt_lent`, `debt_settle_prompt_borrow`, `debt_settle_full_chip`, `debt_settle_note_hint`, `debt_settle_label_settling`, `debt_settle_label_fully_settled`, `debt_settle_label_remaining`, `debt_settle_value_done`, `debt_settle_record_as_income`, `debt_settle_record_as_expense`, `debt_snack_fully_settled`, `debt_snack_partial_payment`, `debt_btn_confirm_full_settlement`, `debt_btn_confirm_full_repayment`, `debt_btn_record_partial_settlement`, `debt_btn_record_partial_repayment`.
+    - Reopening: `debt_snack_reopened`.
+    - Detail modal: `debt_detail_title`, `debt_detail_sub_lent`, `debt_detail_sub_borrowed`, `debt_detail_direction_lent`, `debt_detail_direction_borrowed`, `debt_detail_amount_fully_settled`, `debt_detail_amount_remaining`, `debt_detail_amount_to_receive`, `debt_detail_amount_to_repay`, `debt_detail_of_original`, `debt_detail_paid_progress`, `debt_detail_100_repaid`, `debt_detail_left_amount`, `debt_detail_meta_initiated`, `debt_detail_repaid_on`, `debt_detail_settled`, `debt_detail_due_today`, `debt_detail_days_overdue`, `debt_detail_in_days`, `debt_detail_notif_active`, `debt_detail_note_label`, `debt_detail_history_title`, `debt_detail_history_total`, `debt_btn_record_settlement`, `debt_btn_record_repayment`, `debt_btn_send_whatsapp`, `debt_btn_reopen`.
+    - Badges: `debt_status_due_today_caps`, `debt_status_overdue_days_abs`, `debt_status_pending_due_in`.
+    - Delete dialog: `debt_delete_dialog_title`, `debt_delete_dialog_message`, `debt_delete_linked_txn`, `debt_snack_deleted`.
+- **CP3 Tests & Detector (Commit `9c1f08c`):**
+  - Added `test/views/screens/borrow_lend_screen_l10n_test.dart` verifying English, Arabic (RTL text direction verified via `Directionality.of`), Hindi, and Malayalam rendering.
+  - Moved `borrow_lend_screen.dart` into `migratedScreenPaths` in `test/l10n/hardcoded_string_detector_test.dart`.
+
+### 2. Quality Gates & Test Status:
+- `flutter analyze`: **0 issues found** across the entire workspace.
+- `flutter test`: **435 / 435 tests passed** (100%).
+- ARB Key Parity: **100% identical keys and non-empty values** across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, `app_ml.arb` (620 keys total).
+- English Verbatim Verification: **620 / 620 keys verified against `f918024` on `main`** via `tool/verify_english_arb.dart`.
+- Hardcoded String Detector: **0 unallowlisted hardcoded text literals** across all 10 migrated screens.
+- Canonical debt values (`'lend'`, `'borrow'`, `'active'`, `'settled'`, `'low'`, `'medium'`, `'high'`, `personName`, `note`, `settlements`, `transactionId`) remain 100% untouched.
 
 ---
 
@@ -165,7 +196,7 @@
 #### 7. Reminder & Scheduled Notifications Analysis (Borrow/Lend):
 - **Scheduling text location:** `NotificationHelper.scheduleRepaymentReminder` (`lib/services/notification_helper.dart:308-437`) generates static English strings (`advanceTitle`, `advanceBody`, `dueDayTitle`, `dueDayBody`) at the moment a debt is created/edited, and passes them to `_notifications.zonedSchedule`.
 - **Impact of language change:** Because `flutter_local_notifications` registers scheduled alarms with the Android OS `AlarmManager` with static text, changing the language in the app does **not** update already-scheduled OS alarms. The alarm fires with the English text it was scheduled with.
-- **Proposed fix (for Phase 4.15 / Phase 6):** When `LocaleService.setLocale()` is called, invoke a background rescheduling helper `await DebtService.rescheduleAllReminders(context)` to cancel and re-register active alarms with the newly active locale's strings. (No scheduling logic modified in CP3).
+- **Planned fix (for Phase 6):** When alarm triggers fire in Phase 6, resolve notification title and body dynamically using the user's saved language preference in SharedPreferences. Do not run mass alarm rescheduling on locale change now. (No scheduling logic modified).
 
 ### 3. Test & Analyzer Status:
 - `flutter analyze`: **0 issues found** across the entire project.

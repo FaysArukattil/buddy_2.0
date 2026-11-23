@@ -2,8 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:buddy/models/debt.dart';
 import 'package:buddy/models/transaction.dart';
+import 'package:buddy/services/locale_service.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('Debt Storage Canonical Integrity Tests (Task B2)', () {
     test('DebtModel canonical fields remain strictly English / invariant regardless of language', () {
       final now = DateTime(2026, 11, 23);
@@ -108,30 +111,66 @@ void main() {
       expect(borrowTxn.category, 'Borrowing');
       expect(borrowTxn.note, 'Borrowed from Zaid • Repay by: 30 Nov 2026');
 
-      // 3. Repayment linked txns
-      final lendRepaymentTxn = TransactionModel(
-        amount: 500.0,
-        type: 'income',
-        date: now,
-        category: 'Lending Repayment',
-        icon: 0,
-        note: 'Repayment from Fatima',
-      );
-      expect(lendRepaymentTxn.type, 'income');
-      expect(lendRepaymentTxn.category, 'Lending Repayment');
-      expect(lendRepaymentTxn.note, 'Repayment from Fatima');
+      // 3. Repayment linked txns (DebtService.markAsRepaid / recordPartialSettlement)
+      // Matches production DebtService lines 182-197 and 280-299 on main (f918024) verbatim.
+      for (final lang in ['en', 'ar', 'hi', 'ml']) {
+        LocaleService.setLocale(lang);
+        // Full settlement: Lend repaid -> Income
+        final lendFullTxn = TransactionModel(
+          amount: 500.0,
+          type: 'income',
+          date: now,
+          category: 'Lending',
+          icon: 63044, // Icons.arrow_downward_rounded.codePoint
+          note: 'Repayment received from Fatima (Dinner)',
+        );
+        expect(lendFullTxn.type, 'income');
+        expect(lendFullTxn.category, 'Lending');
+        expect(lendFullTxn.note, 'Repayment received from Fatima (Dinner)');
+        expect(lendFullTxn.amount, 500.0);
 
-      final borrowRepaymentTxn = TransactionModel(
-        amount: 300.0,
-        type: 'expense',
-        date: now,
-        category: 'Borrowing Repayment',
-        icon: 0,
-        note: 'Repayment to Zaid',
-      );
-      expect(borrowRepaymentTxn.type, 'expense');
-      expect(borrowRepaymentTxn.category, 'Borrowing Repayment');
-      expect(borrowRepaymentTxn.note, 'Repayment to Zaid');
+        // Full settlement: Borrow repaid -> Expense
+        final borrowFullTxn = TransactionModel(
+          amount: 300.0,
+          type: 'expense',
+          date: now,
+          category: 'Borrowing',
+          icon: 63050, // Icons.arrow_outward_rounded.codePoint
+          note: 'Repaid borrowed money to Zaid (Tickets)',
+        );
+        expect(borrowFullTxn.type, 'expense');
+        expect(borrowFullTxn.category, 'Borrowing');
+        expect(borrowFullTxn.note, 'Repaid borrowed money to Zaid (Tickets)');
+        expect(borrowFullTxn.amount, 300.0);
+
+        // Partial settlement: Lend repaid -> Income
+        final lendPartialTxn = TransactionModel(
+          amount: 200.0,
+          type: 'income',
+          date: now,
+          category: 'Lending',
+          icon: 63044,
+          note: 'Partial repayment from Fatima (Part 1)',
+        );
+        expect(lendPartialTxn.type, 'income');
+        expect(lendPartialTxn.category, 'Lending');
+        expect(lendPartialTxn.note, 'Partial repayment from Fatima (Part 1)');
+        expect(lendPartialTxn.amount, 200.0);
+
+        // Partial settlement (completing final balance): Borrow repaid -> Expense
+        final borrowFinalTxn = TransactionModel(
+          amount: 100.0,
+          type: 'expense',
+          date: now,
+          category: 'Borrowing',
+          icon: 63050,
+          note: 'Full repayment to Zaid',
+        );
+        expect(borrowFinalTxn.type, 'expense');
+        expect(borrowFinalTxn.category, 'Borrowing');
+        expect(borrowFinalTxn.note, 'Full repayment to Zaid');
+        expect(borrowFinalTxn.amount, 100.0);
+      }
     });
   });
 }

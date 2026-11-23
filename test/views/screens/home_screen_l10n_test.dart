@@ -130,21 +130,12 @@ void main() {
         ),
       ];
 
-      // Replicate home screen grouping logic from HomeScreenState
-      Map<DateTime, List<TransactionModel>> groupTxns(List<TransactionModel> list) {
-        final map = <DateTime, List<TransactionModel>>{};
-        for (final txn in list) {
-          final dayKey = DateTime(txn.date.year, txn.date.month, txn.date.day);
-          map.putIfAbsent(dayKey, () => []).add(txn);
-        }
-        return map;
-      }
-
-      final canonicalGroups = groupTxns(sampleTxns);
+      // Directly invoke HomeScreen.groupTransactionsByDate (no duplicate logic)
+      final canonicalGroups = HomeScreen.groupTransactionsByDate(sampleTxns);
 
       // Verify that across all supported locales, group keys and items remain strictly identical
       for (final lang in ['en', 'ar', 'hi', 'ml']) {
-        final localeGroups = groupTxns(sampleTxns);
+        final localeGroups = HomeScreen.groupTransactionsByDate(sampleTxns);
 
         expect(localeGroups.keys.toList(), canonicalGroups.keys.toList(),
             reason: 'Group keys mismatch under locale $lang');

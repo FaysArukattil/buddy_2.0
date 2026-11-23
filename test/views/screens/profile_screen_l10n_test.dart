@@ -1,3 +1,4 @@
+// ignore_for_file: depend_on_referenced_packages
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -227,6 +228,74 @@ void main() {
       expect(find.text('പ്രധാന വിഭാഗം'), findsOneWidget);
       expect(find.text('സംരക്ഷിച്ചത്'), findsOneWidget);
       expect(find.text('ഇടപാടുകൾ'), findsOneWidget);
+    });
+
+    testWidgets(
+        'Type-to-confirm dialog in Arabic requires canonical DELETE token and enables button only on match',
+        (WidgetTester tester) async {
+      bool? dialogResult;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () async {
+                    dialogResult = await ProfileScreen.showTypeToConfirmDialogForTesting(context);
+                  },
+                  child: const Text('Open Dialog'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open dialog
+      await tester.tap(find.text('Open Dialog'));
+      await tester.pumpAndSettle();
+
+      // Verify instruction displays canonical 'DELETE' token
+      expect(find.text('DELETE'), findsOneWidget);
+
+      // Verify confirm button text in Arabic
+      final confirmBtnText = find.text('حذف كل شيء');
+      expect(confirmBtnText, findsOneWidget);
+
+      // 1. Enter wrong token in Arabic (e.g. "حذف")
+      final textField = find.byType(TextField);
+      await tester.enterText(textField, 'حذف');
+      await tester.pump();
+
+      // Tap confirm button -> should NOT dismiss because _isValid is false
+      await tester.tap(confirmBtnText);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(dialogResult, isNull);
+      expect(find.byType(TextField), findsOneWidget); // still open
+
+      // 2. Enter random wrong text (e.g. "CONFIRM")
+      await tester.enterText(textField, 'CONFIRM');
+      await tester.pump();
+      await tester.tap(confirmBtnText);
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(dialogResult, isNull);
+      expect(find.byType(TextField), findsOneWidget); // still open
+
+      // 3. Enter lowercase canonical token "delete"
+      await tester.enterText(textField, 'delete');
+      await tester.pump();
+
+      // Tap confirm button -> should now succeed and pop true
+      await tester.tap(confirmBtnText);
+      await tester.pumpAndSettle();
+
+      expect(dialogResult, isTrue);
+      expect(find.byType(TextField), findsNothing); // dialog closed
     });
   });
 }

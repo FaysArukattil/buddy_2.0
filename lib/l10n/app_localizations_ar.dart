@@ -2285,6 +2285,12 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get debt_settlement_note_full => 'تسوية كاملة';
+
+  @override
+  String get debt_settlement_note_partial => 'دفعة جزئية';
+
+  @override
   String get debt_btn_record_settlement => 'تسجيل تسوية';
 
   @override

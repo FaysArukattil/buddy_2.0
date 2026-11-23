@@ -2283,6 +2283,12 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get debt_settlement_note_full => 'പൂർണ്ണമായ തീർപ്പാക്കൽ';
+
+  @override
+  String get debt_settlement_note_partial => 'ഭാഗിക പേയ്‌മെന്റ്';
+
+  @override
   String get debt_btn_record_settlement => 'തീർപ്പാക്കൽ രേഖപ്പെടുത്തുക';
 
   @override

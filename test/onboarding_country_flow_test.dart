@@ -1,7 +1,13 @@
+// ignore_for_file: depend_on_referenced_packages
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core_platform_interface/test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/features/onboarding/onboarding_screen.dart';
+import 'package:buddy/views/screens/onboarding/splashscreen/splash_screen.dart';
+import 'package:buddy/views/screens/onboarding/login_screen.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/services/preference_service.dart';
@@ -27,10 +33,39 @@ Widget _buildTestApp({
   );
 }
 
+Widget _buildSplashApp() {
+  return ValueListenableBuilder<Locale>(
+    valueListenable: LocaleService.localeNotifier,
+    builder: (context, locale, _) {
+      return MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const SplashScreen(),
+      );
+    },
+  );
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setupFirebaseCoreMocks();
+
+  setUpAll(() async {
+    await Firebase.initializeApp();
+  });
 
   setUp(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler(
+      'dev.flutter.pigeon.firebase_auth_platform_interface.FirebaseAuthHostApi.registerIdTokenListener',
+      (ByteData? message) async => const StandardMessageCodec().encodeMessage(<Object?>['mock_token_channel']),
+    );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMessageHandler(
+      'dev.flutter.pigeon.firebase_auth_platform_interface.FirebaseAuthHostApi.registerAuthStateListener',
+      (ByteData? message) async => const StandardMessageCodec().encodeMessage(<Object?>['mock_auth_channel']),
+    );
     SharedPreferences.setMockInitialValues({});
     PreferenceService.setHasSeenOnboarding(false);
     LocaleService.resetForTesting();
@@ -176,6 +211,50 @@ void main() {
 
       // Language remains English default
       expect(LocaleService.currentCode, 'en');
+    });
+
+    testWidgets(
+        'SplashScreen full navigation: 17.5.1 user (has_seen_onboarding = true) does NOT show OnboardingScreen or Step 0, and lands on Login/Auth flow',
+        (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({
+        'has_seen_onboarding': true,
+        'is_logged_in': false,
+        'country_code': 'IN',
+        'currency_code': 'INR',
+        'locale_code': 'en_IN',
+      });
+      await PreferenceService.init();
+
+      await tester.pumpWidget(_buildSplashApp());
+      // Advance past splash animation (1100ms) and page transition (300ms)
+      await tester.pump(const Duration(milliseconds: 1200));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      // OnboardingScreen and Step 0 language title are strictly NOT shown
+      expect(find.byType(OnboardingScreen), findsNothing);
+      expect(find.text('Choose language'), findsNothing);
+
+      // App lands on Login flow
+      expect(find.byType(LoginScreen), findsOneWidget);
+    });
+
+    testWidgets(
+        'SplashScreen full navigation: fresh install (empty prefs) DOES show OnboardingScreen and Step 0 (Choose language)',
+        (WidgetTester tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await PreferenceService.init();
+
+      await tester.pumpWidget(_buildSplashApp());
+      // Advance past splash animation (1100ms) and page transition (300ms)
+      await tester.pump(const Duration(milliseconds: 1200));
+      await tester.pump(const Duration(milliseconds: 600));
+
+      // OnboardingScreen and Step 0 language title ARE shown
+      expect(find.byType(OnboardingScreen), findsOneWidget);
+      expect(find.text('Choose language'), findsOneWidget);
+
+      // Does not land on LoginScreen
+      expect(find.byType(LoginScreen), findsNothing);
     });
   });
 

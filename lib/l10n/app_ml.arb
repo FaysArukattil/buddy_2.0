@@ -1064,6 +1064,8 @@
   "debt_detail_note_label": "കുറിപ്പ്",
   "debt_detail_history_title": "തീർപ്പാക്കൽ ചരിത്രം ({count})",
   "debt_detail_history_total": "ആകെ: +{amount}",
+  "debt_settlement_note_full": "പൂർണ്ണമായ തീർപ്പാക്കൽ",
+  "debt_settlement_note_partial": "ഭാഗിക പേയ്‌മെന്റ്",
   "debt_btn_record_settlement": "തീർപ്പാക്കൽ രേഖപ്പെടുത്തുക",
   "debt_btn_record_repayment": "തിരിച്ചടവ് രേഖപ്പെടുത്തുക",
   "debt_btn_send_whatsapp": "വാട്ട്‌സ്ആപ്പ് ഓർമ്മപ്പെടുത്തൽ അയക്കുക",

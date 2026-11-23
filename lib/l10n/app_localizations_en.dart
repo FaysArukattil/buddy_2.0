@@ -2241,6 +2241,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get debt_settlement_note_full => 'Full settlement';
+
+  @override
+  String get debt_settlement_note_partial => 'Partial payment';
+
+  @override
   String get debt_btn_record_settlement => 'Record Settlement';
 
   @override

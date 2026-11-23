@@ -2238,6 +2238,12 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get debt_settlement_note_full => 'पूर्ण निपटान';
+
+  @override
+  String get debt_settlement_note_partial => 'आंशिक भुगतान';
+
+  @override
   String get debt_btn_record_settlement => 'निपटान दर्ज करें';
 
   @override

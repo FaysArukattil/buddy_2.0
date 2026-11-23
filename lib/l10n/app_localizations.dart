@@ -3761,6 +3761,18 @@ abstract class AppLocalizations {
   /// **'Total: +{amount}'**
   String debt_detail_history_total(String amount);
 
+  /// Display label for canonical Full settlement history note.
+  ///
+  /// In en, this message translates to:
+  /// **'Full settlement'**
+  String get debt_settlement_note_full;
+
+  /// Display label for canonical Partial payment history note.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial payment'**
+  String get debt_settlement_note_partial;
+
   /// Detail modal action button for lent debt.
   ///
   /// In en, this message translates to:
