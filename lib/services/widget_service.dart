@@ -253,6 +253,18 @@ class WidgetService {
     }
   }
 
+  /// Triggers a widget re-render without modifying stored data.
+  /// Used when language or visual preferences change.
+  static Future<void> refreshWidgets() async {
+    try {
+      await _channel.invokeMethod('updateWidget', <String, dynamic>{});
+      debugPrint(
+          '📱 WIDGET: Triggered widget re-render on language/preference change');
+    } catch (e) {
+      debugPrint('⚠️ WIDGET: Error refreshing widget: $e');
+    }
+  }
+
   static String _formatTime(DateTime date) {
     final hour = date.hour;
     final minute = date.minute.toString().padLeft(2, '0');

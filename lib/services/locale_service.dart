@@ -18,6 +18,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:buddy/l10n/app_localizations.dart';
+import 'package:buddy/services/widget_service.dart';
 import '../l10n/supported_languages.dart';
 
 class LocaleService {
@@ -116,6 +117,11 @@ class LocaleService {
     }
 
     _syncToFirestore(code);
+
+    // Refresh home screen widgets when language changes
+    try {
+      WidgetService.refreshWidgets();
+    } catch (_) {}
   }
 
   // ─── Firestore sync ───────────────────────────────────────────────────────
