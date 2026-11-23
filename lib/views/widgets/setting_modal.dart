@@ -142,7 +142,7 @@ class _SettingsModalState extends State<SettingsModal> {
           // Show a single informative snackbar
           AppSnackbar.showWarning(
             context,
-            'Enable "Buddy" in notification access settings, then come back',
+            context.l10n.settings_snack_enable_buddy,
             duration: const Duration(seconds: 4),
           );
 
@@ -380,7 +380,7 @@ class _SettingsModalState extends State<SettingsModal> {
       }
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Export error: $e');
+      AppSnackbar.showError(context, l10n.csv_export_err_prefix(e.toString()));
     }
   }
 
@@ -423,7 +423,7 @@ class _SettingsModalState extends State<SettingsModal> {
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Import error: $e');
+      AppSnackbar.showError(context, l10n.csv_import_err_prefix(e.toString()));
     }
   }
 
@@ -690,7 +690,7 @@ class _SettingsModalState extends State<SettingsModal> {
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Error: $e');
+      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
     }
   }
 
@@ -727,7 +727,7 @@ class _SettingsModalState extends State<SettingsModal> {
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Error: $e');
+      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
     }
   }
 
@@ -752,7 +752,7 @@ class _SettingsModalState extends State<SettingsModal> {
       AppSnackbar.showSuccess(context, context.l10n.settings_snack_all_data_cleared);
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Error: $e');
+      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
     }
   }
 
@@ -787,7 +787,7 @@ class _SettingsModalState extends State<SettingsModal> {
     } catch (e) {
       if (!mounted) return;
       setState(() => _isAccountActionLoading = false);
-      AppSnackbar.showError(context, 'Error: $e');
+      AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
     }
   }
 
@@ -837,7 +837,7 @@ class _SettingsModalState extends State<SettingsModal> {
         // Handle re-authentication requirement
         await _handleReauthAndDelete();
       } else {
-        AppSnackbar.showError(context, 'Error: $e');
+        AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
       }
     }
   }
@@ -909,7 +909,7 @@ class _SettingsModalState extends State<SettingsModal> {
         } catch (e) {
           if (mounted) {
             setState(() => _isAccountActionLoading = false);
-            AppSnackbar.showError(context, 'Error: $e');
+            AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
           }
         }
       }
@@ -971,7 +971,7 @@ class _SettingsModalState extends State<SettingsModal> {
         } catch (e) {
           if (mounted) {
             setState(() => _isAccountActionLoading = false);
-            AppSnackbar.showError(context, 'Error: $e');
+            AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
           }
         }
       }
@@ -989,7 +989,7 @@ class _SettingsModalState extends State<SettingsModal> {
         );
       } catch (e) {
         if (mounted) {
-          AppSnackbar.showError(context, 'Error: $e');
+          AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
         }
       }
     }
