@@ -2313,4 +2313,92 @@ class AppLocalizationsEn extends AppLocalizations {
   String currency_picker_save(String flag, String code) {
     return 'Save — $flag $code';
   }
+
+  @override
+  String get guest_modal_saved_google =>
+      'Account saved with Google! Data preserved.';
+
+  @override
+  String get guest_modal_merged_success =>
+      'Merged successfully! All guest data saved.';
+
+  @override
+  String get guest_modal_linked_google =>
+      'Account linked with Google! Data preserved.';
+
+  @override
+  String get guest_modal_merged_guest_added =>
+      'Merged successfully! Guest data added to account.';
+
+  @override
+  String get guest_modal_created_success =>
+      'Account created! All your data is saved.';
+
+  @override
+  String get guest_modal_signed_in_merged =>
+      'Signed in! Guest transactions merged into account.';
+
+  @override
+  String get guest_modal_existing_title => 'Existing Account Found';
+
+  @override
+  String guest_modal_existing_msg(String email) {
+    return 'An account with $email already exists. Would you like to merge all your guest transactions into this account?';
+  }
+
+  @override
+  String get guest_modal_btn_merge => 'Merge Data';
+
+  @override
+  String get guest_modal_account_exists_title => 'Account Already Exists';
+
+  @override
+  String guest_modal_account_exists_msg(String email) {
+    return 'An account for $email is already registered. Would you like to switch to Sign In and merge your guest data?';
+  }
+
+  @override
+  String get guest_modal_btn_signin_merge => 'Sign In & Merge';
+
+  @override
+  String get guest_modal_header_save => 'Save Your Account';
+
+  @override
+  String get guest_modal_sub_preserve =>
+      'Preserve all your transactions permanently';
+
+  @override
+  String get guest_modal_sub_merge =>
+      'Merge your guest data into existing account';
+
+  @override
+  String get guest_modal_google_save => 'Save with Google';
+
+  @override
+  String get guest_modal_google_signin => 'Sign In & Merge with Google';
+
+  @override
+  String get guest_modal_divider_save => 'or save with email';
+
+  @override
+  String get guest_modal_divider_signin => 'or sign in with email';
+
+  @override
+  String get guest_modal_btn_save_account => 'Save Account';
+
+  @override
+  String get guest_modal_btn_signin_merge_data => 'Sign In & Merge Data';
+
+  @override
+  String get guest_modal_loading_saving => 'Saving account...';
+
+  @override
+  String get guest_modal_loading_merging => 'Merging data...';
+
+  @override
+  String get guest_modal_hint_password_create =>
+      'Create a password (min 6 characters)';
+
+  @override
+  String get guest_modal_hint_password_enter => 'Enter your account password';
 }

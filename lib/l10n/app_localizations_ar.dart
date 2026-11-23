@@ -2357,4 +2357,91 @@ class AppLocalizationsAr extends AppLocalizations {
   String currency_picker_save(String flag, String code) {
     return 'حفظ — $flag $code';
   }
+
+  @override
+  String get guest_modal_saved_google =>
+      'تم حفظ الحساب باستخدام Google! تم الحفاظ على البيانات.';
+
+  @override
+  String get guest_modal_merged_success =>
+      'تم الدمج بنجاح! تم حفظ جميع بيانات الضيف.';
+
+  @override
+  String get guest_modal_linked_google =>
+      'تم ربط الحساب باستخدام Google! تم الحفاظ على البيانات.';
+
+  @override
+  String get guest_modal_merged_guest_added =>
+      'تم الدمج بنجاح! تمت إضافة بيانات الضيف إلى الحساب.';
+
+  @override
+  String get guest_modal_created_success =>
+      'تم إنشاء الحساب! تم حفظ جميع بياناتك.';
+
+  @override
+  String get guest_modal_signed_in_merged =>
+      'تم تسجيل الدخول! تم دمج معاملات الضيف في الحساب.';
+
+  @override
+  String get guest_modal_existing_title => 'تم العثور على حساب موجود';
+
+  @override
+  String guest_modal_existing_msg(String email) {
+    return 'يوجد حساب بالفعل لـ $email. هل ترغب في دمج جميع معاملات الضيف في هذا الحساب؟';
+  }
+
+  @override
+  String get guest_modal_btn_merge => 'دمج البيانات';
+
+  @override
+  String get guest_modal_account_exists_title => 'الحساب موجود بالفعل';
+
+  @override
+  String guest_modal_account_exists_msg(String email) {
+    return 'هناك حساب مسجل بالفعل لـ $email. هل ترغب في التبديل إلى تسجيل الدخول ودمج بيانات الضيف؟';
+  }
+
+  @override
+  String get guest_modal_btn_signin_merge => 'تسجيل الدخول والدمج';
+
+  @override
+  String get guest_modal_header_save => 'احفظ حسابك';
+
+  @override
+  String get guest_modal_sub_preserve => 'احتفظ بجميع معاملاتك بشكل دائم';
+
+  @override
+  String get guest_modal_sub_merge => 'ادمج بيانات الضيف في حسابك الحالي';
+
+  @override
+  String get guest_modal_google_save => 'الحفظ باستخدام Google';
+
+  @override
+  String get guest_modal_google_signin => 'تسجيل الدخول والدمج مع Google';
+
+  @override
+  String get guest_modal_divider_save => 'أو احفظ عبر البريد الإلكتروني';
+
+  @override
+  String get guest_modal_divider_signin =>
+      'أو سجل الدخول عبر البريد الإلكتروني';
+
+  @override
+  String get guest_modal_btn_save_account => 'حفظ الحساب';
+
+  @override
+  String get guest_modal_btn_signin_merge_data => 'تسجيل الدخول ودمج البيانات';
+
+  @override
+  String get guest_modal_loading_saving => 'جاري حفظ الحساب...';
+
+  @override
+  String get guest_modal_loading_merging => 'جاري دمج البيانات...';
+
+  @override
+  String get guest_modal_hint_password_create =>
+      'أنشئ كلمة مرور (6 أحرف على الأقل)';
+
+  @override
+  String get guest_modal_hint_password_enter => 'أدخل كلمة مرور حسابك';
 }

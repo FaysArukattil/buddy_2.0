@@ -3119,5 +3119,117 @@
         "example": "USD"
       }
     }
+  },
+  "guest_modal_saved_google": "Account saved with Google! Data preserved.",
+  "@guest_modal_saved_google": {
+    "description": "Success snackbar when guest account is saved with Google."
+  },
+  "guest_modal_merged_success": "Merged successfully! All guest data saved.",
+  "@guest_modal_merged_success": {
+    "description": "Success snackbar when guest data is merged."
+  },
+  "guest_modal_linked_google": "Account linked with Google! Data preserved.",
+  "@guest_modal_linked_google": {
+    "description": "Success snackbar when account is linked with Google."
+  },
+  "guest_modal_merged_guest_added": "Merged successfully! Guest data added to account.",
+  "@guest_modal_merged_guest_added": {
+    "description": "Success snackbar when guest data is added to existing account."
+  },
+  "guest_modal_created_success": "Account created! All your data is saved.",
+  "@guest_modal_created_success": {
+    "description": "Success snackbar when account is created with email/password."
+  },
+  "guest_modal_signed_in_merged": "Signed in! Guest transactions merged into account.",
+  "@guest_modal_signed_in_merged": {
+    "description": "Success snackbar when signed in and guest transactions merged."
+  },
+  "guest_modal_existing_title": "Existing Account Found",
+  "@guest_modal_existing_title": {
+    "description": "Title of merge confirmation dialog."
+  },
+  "guest_modal_existing_msg": "An account with {email} already exists. Would you like to merge all your guest transactions into this account?",
+  "@guest_modal_existing_msg": {
+    "description": "Message of merge confirmation dialog.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "user@example.com"
+      }
+    }
+  },
+  "guest_modal_btn_merge": "Merge Data",
+  "@guest_modal_btn_merge": {
+    "description": "Button to merge guest data into existing account."
+  },
+  "guest_modal_account_exists_title": "Account Already Exists",
+  "@guest_modal_account_exists_title": {
+    "description": "Title of account already exists dialog."
+  },
+  "guest_modal_account_exists_msg": "An account for {email} is already registered. Would you like to switch to Sign In and merge your guest data?",
+  "@guest_modal_account_exists_msg": {
+    "description": "Message of account already exists dialog.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "user@example.com"
+      }
+    }
+  },
+  "guest_modal_btn_signin_merge": "Sign In & Merge",
+  "@guest_modal_btn_signin_merge": {
+    "description": "Button to switch to sign in and merge."
+  },
+  "guest_modal_header_save": "Save Your Account",
+  "@guest_modal_header_save": {
+    "description": "Header title in save account mode."
+  },
+  "guest_modal_sub_preserve": "Preserve all your transactions permanently",
+  "@guest_modal_sub_preserve": {
+    "description": "Header subtitle in save account mode."
+  },
+  "guest_modal_sub_merge": "Merge your guest data into existing account",
+  "@guest_modal_sub_merge": {
+    "description": "Header subtitle in sign in & merge mode."
+  },
+  "guest_modal_google_save": "Save with Google",
+  "@guest_modal_google_save": {
+    "description": "Button label to save with Google."
+  },
+  "guest_modal_google_signin": "Sign In & Merge with Google",
+  "@guest_modal_google_signin": {
+    "description": "Button label to sign in & merge with Google."
+  },
+  "guest_modal_divider_save": "or save with email",
+  "@guest_modal_divider_save": {
+    "description": "Divider text in save account mode."
+  },
+  "guest_modal_divider_signin": "or sign in with email",
+  "@guest_modal_divider_signin": {
+    "description": "Divider text in sign in mode."
+  },
+  "guest_modal_btn_save_account": "Save Account",
+  "@guest_modal_btn_save_account": {
+    "description": "Primary button in save account mode."
+  },
+  "guest_modal_btn_signin_merge_data": "Sign In & Merge Data",
+  "@guest_modal_btn_signin_merge_data": {
+    "description": "Primary button in sign in & merge mode."
+  },
+  "guest_modal_loading_saving": "Saving account...",
+  "@guest_modal_loading_saving": {
+    "description": "Loading button label in save account mode."
+  },
+  "guest_modal_loading_merging": "Merging data...",
+  "@guest_modal_loading_merging": {
+    "description": "Loading button label in merge mode."
+  },
+  "guest_modal_hint_password_create": "Create a password (min 6 characters)",
+  "@guest_modal_hint_password_create": {
+    "description": "Password field hint when creating an account."
+  },
+  "guest_modal_hint_password_enter": "Enter your account password",
+  "@guest_modal_hint_password_enter": {
+    "description": "Password field hint when signing in."
   }
 }

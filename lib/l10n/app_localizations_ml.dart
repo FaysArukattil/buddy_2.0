@@ -2359,4 +2359,96 @@ class AppLocalizationsMl extends AppLocalizations {
   String currency_picker_save(String flag, String code) {
     return 'സംരക്ഷിക്കുക — $flag $code';
   }
+
+  @override
+  String get guest_modal_saved_google =>
+      'Google ഉപയോഗിച്ച് അക്കൗണ്ട് സംരക്ഷിച്ചു! ഡാറ്റ സൂക്ഷിച്ചിരിക്കുന്നു.';
+
+  @override
+  String get guest_modal_merged_success =>
+      'വിജയകരമായി ലയിപ്പിച്ചു! എല്ലാ ഗസ്റ്റ് ഡാറ്റയും സംരക്ഷിച്ചു.';
+
+  @override
+  String get guest_modal_linked_google =>
+      'Google ഉപയോഗിച്ച് അക്കൗണ്ട് ലിങ്ക് ചെയ്‌തു! ഡാറ്റ സൂക്ഷിച്ചിരിക്കുന്നു.';
+
+  @override
+  String get guest_modal_merged_guest_added =>
+      'വിജയകരമായി ലയിപ്പിച്ചു! ഗസ്റ്റ് ഡാറ്റ അക്കൗണ്ടിലേക്ക് ചേർത്തു.';
+
+  @override
+  String get guest_modal_created_success =>
+      'അക്കൗണ്ട് സൃഷ്‌ടിച്ചു! നിങ്ങളുടെ എല്ലാ ഡാറ്റയും സംരക്ഷിച്ചിരിക്കുന്നു.';
+
+  @override
+  String get guest_modal_signed_in_merged =>
+      'സൈൻ ഇൻ ചെയ്‌തു! ഗസ്റ്റ് ഇടപാടുകൾ അക്കൗണ്ടിലേക്ക് ലയിപ്പിച്ചു.';
+
+  @override
+  String get guest_modal_existing_title => 'നിലവിലുള്ള അക്കൗണ്ട് കണ്ടെത്തി';
+
+  @override
+  String guest_modal_existing_msg(String email) {
+    return '$email എന്നതിൽ ഇതിനകം ഒരു അക്കൗണ്ട് നിലവിലുണ്ട്. നിങ്ങളുടെ എല്ലാ ഗസ്റ്റ് ഇടപാടുകളും ഈ അക്കൗണ്ടിലേക്ക് ലയിപ്പിക്കാൻ താൽപ്പര്യമുണ്ടോ?';
+  }
+
+  @override
+  String get guest_modal_btn_merge => 'ഡാറ്റ ലയിപ്പിക്കുക';
+
+  @override
+  String get guest_modal_account_exists_title => 'അക്കൗണ്ട് ഇതിനകം നിലവിലുണ്ട്';
+
+  @override
+  String guest_modal_account_exists_msg(String email) {
+    return '$email-നായി ഇതിനകം ഒരു അക്കൗണ്ട് രജിസ്റ്റർ ചെയ്തിട്ടുണ്ട്. സൈൻ ഇന്നിലേക്ക് മാറി ഗസ്റ്റ് ഡാറ്റ ലയിപ്പിക്കാൻ താൽപ്പര്യമുണ്ടോ?';
+  }
+
+  @override
+  String get guest_modal_btn_signin_merge => 'സൈൻ ഇൻ ചെയ്ത് ലയിപ്പിക്കുക';
+
+  @override
+  String get guest_modal_header_save => 'നിങ്ങളുടെ അക്കൗണ്ട് സംരക്ഷിക്കുക';
+
+  @override
+  String get guest_modal_sub_preserve =>
+      'നിങ്ങളുടെ എല്ലാ ഇടപാടുകളും ശാശ്വതമായി സൂക്ഷിക്കുക';
+
+  @override
+  String get guest_modal_sub_merge =>
+      'നിങ്ങളുടെ ഗസ്റ്റ് ഡാറ്റ നിലവിലുള്ള അക്കൗണ്ടിലേക്ക് ലയിപ്പിക്കുക';
+
+  @override
+  String get guest_modal_google_save => 'Google ഉപയോഗിച്ച് സംരക്ഷിക്കുക';
+
+  @override
+  String get guest_modal_google_signin =>
+      'Google ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്ത് ലയിപ്പിക്കുക';
+
+  @override
+  String get guest_modal_divider_save => 'അല്ലെങ്കിൽ ഇമെയിൽ വഴി സംരക്ഷിക്കുക';
+
+  @override
+  String get guest_modal_divider_signin =>
+      'അല്ലെങ്കിൽ ഇമെയിൽ വഴി സൈൻ ഇൻ ചെയ്യുക';
+
+  @override
+  String get guest_modal_btn_save_account => 'അക്കൗണ്ട് സംരക്ഷിക്കുക';
+
+  @override
+  String get guest_modal_btn_signin_merge_data =>
+      'സൈൻ ഇൻ ചെയ്ത് ഡാറ്റ ലയിപ്പിക്കുക';
+
+  @override
+  String get guest_modal_loading_saving => 'അക്കൗണ്ട് സംരക്ഷിക്കുന്നു...';
+
+  @override
+  String get guest_modal_loading_merging => 'ഡാറ്റ ലയിപ്പിക്കുന്നു...';
+
+  @override
+  String get guest_modal_hint_password_create =>
+      'ഒരു പാസ്‌വേഡ് സൃഷ്‌ടിക്കുക (കുറഞ്ഞത് 6 അക്ഷരങ്ങൾ)';
+
+  @override
+  String get guest_modal_hint_password_enter =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് പാസ്‌വേഡ് നൽകുക';
 }

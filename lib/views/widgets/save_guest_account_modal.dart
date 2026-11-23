@@ -4,6 +4,7 @@ import 'package:buddy/services/auth_service.dart';
 import 'package:buddy/utils/app_snackbar.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/views/widgets/auth_shell.dart';
+import 'package:buddy/services/locale_service.dart';
 
 /// Modal sheet for guest users to save their data permanently
 /// by linking a new account or signing in & merging with an existing account.
@@ -61,7 +62,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
       if (mounted) {
         AppSnackbar.showWarning(
           context,
-          'No internet connection. Please check your network.',
+          context.l10n.auth_no_internet,
         );
       }
       return;
@@ -75,7 +76,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
         try {
           final res = await _authService.convertGuestToGoogle();
           if (res != null && mounted) {
-            _onCompleted('Account saved with Google! Data preserved.');
+            _onCompleted(context.l10n.guest_modal_saved_google);
           } else if (mounted) {
             setState(() => _isGoogleLoading = false);
           }
@@ -88,7 +89,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
             setState(() => _isGoogleLoading = true);
             await _authService.signInAndMergeGuestWithGoogle(e.credential!);
             if (mounted) {
-              _onCompleted('Merged successfully! All guest data saved.');
+              _onCompleted(context.l10n.guest_modal_merged_success);
             }
           }
         }
@@ -97,13 +98,13 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
         try {
           final res = await _authService.convertGuestToGoogle();
           if (res != null && mounted) {
-            _onCompleted('Account linked with Google! Data preserved.');
+            _onCompleted(context.l10n.guest_modal_linked_google);
           }
         } on AccountExistsException catch (e) {
           if (e.credential != null && mounted) {
             await _authService.signInAndMergeGuestWithGoogle(e.credential!);
             if (mounted) {
-              _onCompleted('Merged successfully! Guest data added to account.');
+              _onCompleted(context.l10n.guest_modal_merged_guest_added);
             }
           }
         }
@@ -124,7 +125,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
       if (mounted) {
         AppSnackbar.showWarning(
           context,
-          'No internet connection. Please check your network.',
+          context.l10n.auth_no_internet,
         );
       }
       return;
@@ -142,7 +143,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
             password: _passwordController.text,
           );
           if (res != null && mounted) {
-            _onCompleted('Account created! All your data is saved.');
+            _onCompleted(context.l10n.guest_modal_created_success);
           }
         } on AccountExistsException catch (e) {
           // Account already exists
@@ -162,7 +163,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
           password: _passwordController.text,
         );
         if (mounted) {
-          _onCompleted('Signed in! Guest transactions merged into account.');
+          _onCompleted(context.l10n.guest_modal_signed_in_merged);
         }
       }
     } catch (e) {
@@ -185,18 +186,18 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          'Existing Account Found',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        title: Text(
+          context.l10n.guest_modal_existing_title,
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         content: Text(
-          'An account with $email already exists. Would you like to merge all your guest transactions into this account?',
+          context.l10n.guest_modal_existing_msg(email),
           style: const TextStyle(fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.common_cancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -207,7 +208,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text('Merge Data'),
+            child: Text(context.l10n.guest_modal_btn_merge),
           ),
         ],
       ),
@@ -219,18 +220,18 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
       context: context,
       builder: (ctx) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: const Text(
-          'Account Already Exists',
-          style: TextStyle(fontWeight: FontWeight.w800),
+        title: Text(
+          context.l10n.guest_modal_account_exists_title,
+          style: const TextStyle(fontWeight: FontWeight.w800),
         ),
         content: Text(
-          'An account for $email is already registered. Would you like to switch to Sign In and merge your guest data?',
+          context.l10n.guest_modal_account_exists_msg(email),
           style: const TextStyle(fontSize: 14),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('Cancel'),
+            child: Text(context.l10n.common_cancel),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(ctx, true),
@@ -241,7 +242,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            child: const Text('Sign In & Merge'),
+            child: Text(context.l10n.guest_modal_btn_signin_merge),
           ),
         ],
       ),
@@ -326,8 +327,8 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                           children: [
                             Text(
                               _modeIndex == 0
-                                  ? 'Save Your Account'
-                                  : 'Sign In & Merge',
+                                  ? context.l10n.guest_modal_header_save
+                                  : context.l10n.guest_modal_btn_signin_merge,
                               style: TextStyle(
                                 fontSize: 18,
                                 fontWeight: FontWeight.w800,
@@ -338,8 +339,8 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                             const SizedBox(height: 2),
                             Text(
                               _modeIndex == 0
-                                  ? 'Preserve all your transactions permanently'
-                                  : 'Merge your guest data into existing account',
+                                  ? context.l10n.guest_modal_sub_preserve
+                                  : context.l10n.guest_modal_sub_merge,
                               style: TextStyle(
                                 fontSize: 12.5,
                                 color: AppColors.textSecondaryOf(context),
@@ -362,8 +363,8 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                   // Google button
                   AuthGoogleButton(
                     label: _modeIndex == 0
-                        ? 'Save with Google'
-                        : 'Sign In & Merge with Google',
+                        ? context.l10n.guest_modal_google_save
+                        : context.l10n.guest_modal_google_signin,
                     onPressed: anyLoading ? null : _handleGoogle,
                     loading: _isGoogleLoading,
                   ),
@@ -371,16 +372,16 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                   const SizedBox(height: 16),
                   AuthOrDivider(
                     text: _modeIndex == 0
-                        ? 'or save with email'
-                        : 'or sign in with email',
+                        ? context.l10n.guest_modal_divider_save
+                        : context.l10n.guest_modal_divider_signin,
                   ),
                   const SizedBox(height: 16),
 
                   // Full name (only in Create Account mode)
                   if (_modeIndex == 0) ...[
                     ModernAuthField(
-                      label: 'Full Name',
-                      hint: 'Your name',
+                      label: context.l10n.auth_label_full_name,
+                      hint: context.l10n.auth_hint_full_name,
                       controller: _nameController,
                       prefixIcon: Icons.person_rounded,
                       keyboardType: TextInputType.name,
@@ -388,7 +389,7 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                       validator: (val) {
                         if (_modeIndex == 0 &&
                             (val == null || val.trim().isEmpty)) {
-                          return 'Please enter your name';
+                          return context.l10n.auth_error_enter_name;
                         }
                         return null;
                       },
@@ -398,18 +399,18 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
 
                   // Email
                   ModernAuthField(
-                    label: 'Email',
-                    hint: 'name@example.com',
+                    label: context.l10n.auth_label_email_address,
+                    hint: context.l10n.auth_hint_email_example,
                     controller: _emailController,
                     prefixIcon: Icons.alternate_email_rounded,
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
                     validator: (val) {
                       if (val == null || val.trim().isEmpty) {
-                        return 'Please enter your email';
+                        return context.l10n.auth_error_enter_email;
                       }
                       if (!val.contains('@') || !val.contains('.')) {
-                        return 'Please enter a valid email address';
+                        return context.l10n.auth_error_valid_email;
                       }
                       return null;
                     },
@@ -418,10 +419,10 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
 
                   // Password
                   ModernAuthField(
-                    label: 'Password',
+                    label: context.l10n.auth_label_password,
                     hint: _modeIndex == 0
-                        ? 'Create a password (min 6 characters)'
-                        : 'Enter your account password',
+                        ? context.l10n.guest_modal_hint_password_create
+                        : context.l10n.guest_modal_hint_password_enter,
                     controller: _passwordController,
                     prefixIcon: Icons.lock_outline_rounded,
                     isPassword: true,
@@ -429,10 +430,10 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                     onFieldSubmitted: (_) => _handleEmailSubmit(),
                     validator: (val) {
                       if (val == null || val.isEmpty) {
-                        return 'Please enter your password';
+                        return context.l10n.auth_error_enter_password;
                       }
                       if (val.length < 6) {
-                        return 'Password must be at least 6 characters';
+                        return context.l10n.auth_error_password_min_length;
                       }
                       return null;
                     },
@@ -448,11 +449,11 @@ class _SaveGuestAccountModalState extends State<SaveGuestAccountModal> {
                   // Primary submit button
                   AuthPrimaryButton(
                     label: _modeIndex == 0
-                        ? 'Save Account'
-                        : 'Sign In & Merge Data',
+                        ? context.l10n.guest_modal_btn_save_account
+                        : context.l10n.guest_modal_btn_signin_merge_data,
                     loadingLabel: _modeIndex == 0
-                        ? 'Saving account...'
-                        : 'Merging data...',
+                        ? context.l10n.guest_modal_loading_saving
+                        : context.l10n.guest_modal_loading_merging,
                     loading: _isLoading,
                     onPressed: anyLoading ? null : _handleEmailSubmit,
                   ),

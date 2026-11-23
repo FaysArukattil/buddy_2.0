@@ -2310,4 +2310,93 @@ class AppLocalizationsHi extends AppLocalizations {
   String currency_picker_save(String flag, String code) {
     return 'सहेजें — $flag $code';
   }
+
+  @override
+  String get guest_modal_saved_google =>
+      'Google से खाता सहेजा गया! डेटा सुरक्षित है।';
+
+  @override
+  String get guest_modal_merged_success =>
+      'सफलतापूर्वक मर्ज किया गया! सभी गेस्ट डेटा सहेजा गया।';
+
+  @override
+  String get guest_modal_linked_google =>
+      'Google से खाता लिंक किया गया! डेटा सुरक्षित है।';
+
+  @override
+  String get guest_modal_merged_guest_added =>
+      'सफलतापूर्वक मर्ज किया गया! गेस्ट डेटा खाते में जोड़ा गया।';
+
+  @override
+  String get guest_modal_created_success =>
+      'खाता बनाया गया! आपका सारा डेटा सहेज लिया गया है।';
+
+  @override
+  String get guest_modal_signed_in_merged =>
+      'साइन इन हो गया! गेस्ट लेनदेन खाते में मर्ज हो गए।';
+
+  @override
+  String get guest_modal_existing_title => 'मौजूदा खाता मिला';
+
+  @override
+  String guest_modal_existing_msg(String email) {
+    return '$email के साथ एक खाता पहले से मौजूद है। क्या आप अपने सभी गेस्ट लेनदेन को इस खाते में मर्ज करना चाहते हैं?';
+  }
+
+  @override
+  String get guest_modal_btn_merge => 'डेटा मर्ज करें';
+
+  @override
+  String get guest_modal_account_exists_title => 'खाता पहले से मौजूद है';
+
+  @override
+  String guest_modal_account_exists_msg(String email) {
+    return '$email के लिए एक खाता पहले से पंजीकृत है। क्या आप साइन इन पर स्विच करके अपना गेस्ट डेटा मर्ज करना चाहते हैं?';
+  }
+
+  @override
+  String get guest_modal_btn_signin_merge => 'साइन इन करें और मर्ज करें';
+
+  @override
+  String get guest_modal_header_save => 'अपना खाता सहेजें';
+
+  @override
+  String get guest_modal_sub_preserve =>
+      'अपने सभी लेनदेन को हमेशा के लिए सुरक्षित रखें';
+
+  @override
+  String get guest_modal_sub_merge =>
+      'अपने गेस्ट डेटा को मौजूदा खाते में मर्ज करें';
+
+  @override
+  String get guest_modal_google_save => 'Google से सहेजें';
+
+  @override
+  String get guest_modal_google_signin => 'Google से साइन इन करें और मर्ज करें';
+
+  @override
+  String get guest_modal_divider_save => 'या ईमेल से सहेजें';
+
+  @override
+  String get guest_modal_divider_signin => 'या ईमेल से साइन इन करें';
+
+  @override
+  String get guest_modal_btn_save_account => 'खाता सहेजें';
+
+  @override
+  String get guest_modal_btn_signin_merge_data =>
+      'साइन इन करें और डेटा मर्ज करें';
+
+  @override
+  String get guest_modal_loading_saving => 'खाता सहेजा जा रहा है...';
+
+  @override
+  String get guest_modal_loading_merging => 'डेटा मर्ज किया जा रहा है...';
+
+  @override
+  String get guest_modal_hint_password_create =>
+      'एक पासवर्ड बनाएं (कम से कम 6 वर्ण)';
+
+  @override
+  String get guest_modal_hint_password_enter => 'अपना खाता पासवर्ड दर्ज करें';
 }

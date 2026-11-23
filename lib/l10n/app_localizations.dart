@@ -3886,6 +3886,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save — {flag} {code}'**
   String currency_picker_save(String flag, String code);
+
+  /// Success snackbar when guest account is saved with Google.
+  ///
+  /// In en, this message translates to:
+  /// **'Account saved with Google! Data preserved.'**
+  String get guest_modal_saved_google;
+
+  /// Success snackbar when guest data is merged.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged successfully! All guest data saved.'**
+  String get guest_modal_merged_success;
+
+  /// Success snackbar when account is linked with Google.
+  ///
+  /// In en, this message translates to:
+  /// **'Account linked with Google! Data preserved.'**
+  String get guest_modal_linked_google;
+
+  /// Success snackbar when guest data is added to existing account.
+  ///
+  /// In en, this message translates to:
+  /// **'Merged successfully! Guest data added to account.'**
+  String get guest_modal_merged_guest_added;
+
+  /// Success snackbar when account is created with email/password.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created! All your data is saved.'**
+  String get guest_modal_created_success;
+
+  /// Success snackbar when signed in and guest transactions merged.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in! Guest transactions merged into account.'**
+  String get guest_modal_signed_in_merged;
+
+  /// Title of merge confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Existing Account Found'**
+  String get guest_modal_existing_title;
+
+  /// Message of merge confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with {email} already exists. Would you like to merge all your guest transactions into this account?'**
+  String guest_modal_existing_msg(String email);
+
+  /// Button to merge guest data into existing account.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge Data'**
+  String get guest_modal_btn_merge;
+
+  /// Title of account already exists dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Account Already Exists'**
+  String get guest_modal_account_exists_title;
+
+  /// Message of account already exists dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'An account for {email} is already registered. Would you like to switch to Sign In and merge your guest data?'**
+  String guest_modal_account_exists_msg(String email);
+
+  /// Button to switch to sign in and merge.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In & Merge'**
+  String get guest_modal_btn_signin_merge;
+
+  /// Header title in save account mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Your Account'**
+  String get guest_modal_header_save;
+
+  /// Header subtitle in save account mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserve all your transactions permanently'**
+  String get guest_modal_sub_preserve;
+
+  /// Header subtitle in sign in & merge mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Merge your guest data into existing account'**
+  String get guest_modal_sub_merge;
+
+  /// Button label to save with Google.
+  ///
+  /// In en, this message translates to:
+  /// **'Save with Google'**
+  String get guest_modal_google_save;
+
+  /// Button label to sign in & merge with Google.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In & Merge with Google'**
+  String get guest_modal_google_signin;
+
+  /// Divider text in save account mode.
+  ///
+  /// In en, this message translates to:
+  /// **'or save with email'**
+  String get guest_modal_divider_save;
+
+  /// Divider text in sign in mode.
+  ///
+  /// In en, this message translates to:
+  /// **'or sign in with email'**
+  String get guest_modal_divider_signin;
+
+  /// Primary button in save account mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Account'**
+  String get guest_modal_btn_save_account;
+
+  /// Primary button in sign in & merge mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In & Merge Data'**
+  String get guest_modal_btn_signin_merge_data;
+
+  /// Loading button label in save account mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving account...'**
+  String get guest_modal_loading_saving;
+
+  /// Loading button label in merge mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Merging data...'**
+  String get guest_modal_loading_merging;
+
+  /// Password field hint when creating an account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password (min 6 characters)'**
+  String get guest_modal_hint_password_create;
+
+  /// Password field hint when signing in.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your account password'**
+  String get guest_modal_hint_password_enter;
 }
 
 class _AppLocalizationsDelegate
