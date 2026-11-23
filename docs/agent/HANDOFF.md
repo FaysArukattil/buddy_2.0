@@ -767,3 +767,67 @@ flutter build appbundle --release
    - `test/views/widgets/setting_modal_l10n_test.dart`: 7 tests passing covering English, Arabic RTL, Hindi, Malayalam, and dialogs.
    - `test/l10n/hardcoded_string_detector_test.dart`: 0 unallowlisted hardcoded text literals in `setting_modal.dart`.
    - Full test suite: 453/453 tests passing. `flutter analyze`: 0 issues.
+
+---
+
+### 3. CP4c Completion Summary (Notifications, Services, Bottom Bar, & CSV Remaining Strings)
+
+#### A. Confirmations for CP4b Approval:
+1. **Category list on `main` (`f918024`)**:
+   - `f918024:lib/services/firestore_service.dart:707-742` defines `_defaultExpenseCategories` (34 entries):
+     - `Food & Dining` (L708), `Groceries` (L709), `Swiggy` (L710), `Zomato` (L711), `Zepto` (L712), `Instamart` (L713), `Amazon` (L714), `Flipkart` (L715), `Myntra` (L716), `Transport` (L717), `Uber` (L718), `Ola` (L719), `Rapido` (L720), `Fuel` (L721), `Netflix` (L722), `YouTube` (L723), `Spotify` (L724), `Hotstar` (L725), `Gym & Fitness` (L726), `Medical` (L727), `Education` (L728), `Rent` (L729), `Bills & Utilities` (L730), `Recharge` (L731), `Coffee` (L732), `Travel` (L733), `Party` (L734), `Gifts & Charity` (L735), `Subscriptions` (L736), `Local Food` (L737), `Jio Internet` (L738), `WiFi` (L739), `Lending` (L740), `Other` (L741).
+   - `f918024:lib/services/firestore_service.dart:744-756` defines `_defaultIncomeCategories` (11 entries):
+     - `Salary` (L745), `Freelance` (L746), `Business` (L747), `Investment` (L748), `Interest` (L749), `Refund` (L750), `Gift` (L751), `Cashback` (L752), `Rental Income` (L753), `Borrowing` (L754), `Other` (L755).
+   - **Real Total**: 34 expense + 11 income = **45 entries** (44 unique names as 'Other' appears in both lists).
+   - Verified that `Local Food`, `Lending`, and `Borrowing` exist on `main` at the lines above.
+   - `test/l10n/category_l10n_test.dart` proves that every single one of these 45 entries resolves to a localized label in Arabic, Hindi, and Malayalam, and unknown/custom brand names return their exact string unchanged.
+2. **`tool/verify_english_arb.dart` Breakdown**:
+   - Exact verbatim matches in `f918024`: 662
+   - Parameterized / ICU plural matches in `f918024`: 80
+   - Deconstructed ternary / interpolated matches in `f918024`: 28
+   - New v17.6.0 feature strings (CSV / Language picker / Infra): 99
+   - Total: 869 / 869 (100% verified, 0 non-matching/unverified keys).
+3. **Arabic Password Dialog Tests**:
+   - `test/views/screens/profile_screen_l10n_test.dart` and `test/views/widgets/setting_modal_l10n_test.dart` assert Arabic rendering (`تأكيد كلمة المرور` / `أعد إدخال كلمة المرور`), empty input rejected, cancellation returns null, valid input returns entered password string.
+4. **11 Remaining Files Breakdown (`L10N_REMAINING.md`)**:
+   - `lib/services/feedback_service.dart` (4 strings) → CP4c (Done)
+   - `lib/services/support_service.dart` (6 strings) → CP4c (Done)
+   - `lib/services/legal_service.dart` (2 strings) → CP4c (Done)
+   - `lib/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart` (4 strings) → CP4c (Done)
+   - `lib/views/screens/import_csv_screen.dart` (6 strings) → CP4c (Done)
+   - `lib/views/widgets/setting_modal.dart` (11 strings) → CP4c (Done)
+   - `lib/features/onboarding/onboarding_screen.dart` (2 strings: `'RK'`, `'Rahul Kumar'`) → Phase 6 / Onboarding mock preview fixture
+   - `lib/main.dart` (1 string: `'Buddy Quick Add'`) → Phase 6 / OS Shortcut action label
+   - `lib/services/pdf_service.dart` (20 strings) → Phase 5.7 (PDF export engine, deferred per spec)
+   - `lib/views/widgets/auth_shell.dart` (1 string: `'BUDDY'`) → Brand trademark logo (non-translatable)
+   - `lib/utils/notification_test_helper.dart` (13 strings) → Phase 6 Debug Tooling (Developer notification test harness)
+5. **Open Product Decision**:
+   - Auto-generated repayment notes (`"Repayment received from X"`, `"Repaid borrowed money to X"`, etc.) are stored in canonical English and displayed as stored. Marked as an open product decision for later.
+
+#### B. CP4c Execution & Architecture:
+1. **Context-Free Notification Text**:
+   - `NotificationHelper._getL10n()` uses `lookupAppLocalizations(LocaleService.currentLocale)` when `LocaleService.isInitialized` is true.
+   - In background isolates, test harnesses, or before `runApp`, it falls back to `SharedPreferences.getString('language_code')`, defaulting to `'en'`.
+   - `showDuplicateConfirmation`, `showTransactionAdded`, and `scheduleRepaymentReminder` resolve all titles, bodies, and action labels via `_getL10n()`.
+2. **Notification Channels (Android OS vs Flutter)**:
+   - `duplicate_confirmations` and `transactions_added` are created BOTH natively in `android/.../NotificationListener.kt:1354-1380` and in Dart via `FlutterLocalNotificationsPlugin`.
+   - `debt_reminders` is created in Dart via `FlutterLocalNotificationsPlugin`.
+   - **Crucial Android Behavior (Phase 6 Note)**: Android OS creates and permanently registers notification channel names and descriptions when the channel is first registered. Modifying the channel name/description in code does NOT update existing system notification channels unless the channel ID is changed or the channel is explicitly deleted and recreated.
+3. **Developer Emails**:
+   - Support and feedback email subjects, bodies, and headers sent to the developer remain strictly in English (`feedback_service.dart` & `support_service.dart`); only the surrounding UI dialogs and snackbars are localized.
+4. **Bottom Navbar**:
+   - `bottom_navbar_screen.dart` dynamically resolves tab labels via `_navLabel(context, index)` using `context.l10n.nav_home`, `nav_stats`, `nav_debts`, `nav_profile`.
+5. **Commits (one per file/concern)**:
+   - `7b292c4`: `test(l10n): add Arabic password dialog validation tests for profile and settings`
+   - `bfe668e`: `feat(l10n): migrate legal_service.dart UI strings to ARB`
+   - `782badf`: `feat(l10n): migrate bottom_navbar_screen.dart tab labels to ARB`
+   - `f647bd0`: `feat(l10n): migrate import_csv_screen.dart error and retry strings to ARB`
+   - `1d4c67b`: `feat(l10n): add csv_export_err_prefix and settings_snack_enable_buddy ARB keys`
+   - `ff9a0cc`: `feat(l10n): migrate setting_modal.dart remaining error snackbars to ARB`
+   - `f99a001`: `feat(l10n): expose currentLocale getter on LocaleService`
+   - `d823313`: `feat(l10n): migrate notification_helper.dart notification text to context-free ARB`
+   - `8177286`: `feat(l10n): robust background isolate fallback for notification l10n`
+   - `a31db98`: `test(l10n): add context-free notification l10n tests and update detector`
+6. **Tests & Analysis**:
+   - `flutter analyze`: 0 issues across entire project.
+   - `flutter test`: 460 / 460 tests passing (including `notification_helper_l10n_test.dart` and `hardcoded_string_detector_test.dart`).
