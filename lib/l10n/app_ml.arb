@@ -849,5 +849,15 @@
   "detail_action_print_sub": "വയർലെസ് പ്രിന്ററിലേക്ക് അയയ്ക്കുക",
   "detail_delete_title": "ഇടപാട് ഇല്ലാതാക്കണോ?",
   "detail_delete_confirm": "ഈ ഇടപാട് ഇല്ലാതാക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുവെന്ന് ഉറപ്പാണോ? ഈ നടപടി തിരിച്ചെടുക്കാൻ കഴിയില്ല.",
-  "detail_pdf_error": "പിഡിഎഫ് തയ്യാറാക്കുന്നതിൽ പിശക്: {error}"
+  "detail_pdf_error": "പിഡിഎഫ് തയ്യാറാക്കുന്നതിൽ പിശക്: {error}",
+  "filtered_title_all": "എല്ലാ ഇടപാടുകളും",
+  "filtered_title_income": "വരുമാന ഇടപാടുകൾ",
+  "filtered_title_expense": "ചെലവ് ഇടപാടുകൾ",
+  "filtered_toggle_today": "ഇന്ന്",
+  "filtered_toggle_this_month": "ഈ മാസം",
+  "filtered_total_label": "ആകെ",
+  "filtered_empty_all": "ഇടപാടുകളൊന്നുമില്ല",
+  "filtered_empty_income": "വരുമാന ഇടപാടുകളൊന്നുമില്ല",
+  "filtered_empty_expense": "ചെലവ് ഇടപാടുകളൊന്നുമില്ല",
+  "filtered_empty_for_date": "{date}-ലേക്ക്"
 }

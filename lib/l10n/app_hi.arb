@@ -849,5 +849,15 @@
   "detail_action_print_sub": "कनेक्टेड वायरलेस प्रिंटर पर भेजें",
   "detail_delete_title": "लेनदेन हटाएं?",
   "detail_delete_confirm": "क्या आप वाकई इस लेनदेन को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।",
-  "detail_pdf_error": "पीडीएफ जनरेट करने में त्रुटि: {error}"
+  "detail_pdf_error": "पीडीएफ जनरेट करने में त्रुटि: {error}",
+  "filtered_title_all": "सभी लेनदेन",
+  "filtered_title_income": "आय लेनदेन",
+  "filtered_title_expense": "खर्च लेनदेन",
+  "filtered_toggle_today": "आज",
+  "filtered_toggle_this_month": "इस महीने",
+  "filtered_total_label": "कुल",
+  "filtered_empty_all": "कोई लेनदेन नहीं",
+  "filtered_empty_income": "कोई आय लेनदेन नहीं",
+  "filtered_empty_expense": "कोई खर्च लेनदेन नहीं",
+  "filtered_empty_for_date": "{date} के लिए"
 }

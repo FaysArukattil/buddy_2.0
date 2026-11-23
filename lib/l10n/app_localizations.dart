@@ -2471,6 +2471,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error generating PDF: {error}'**
   String detail_pdf_error(String error);
+
+  /// App bar title on filtered transactions screen when showing all.
+  ///
+  /// In en, this message translates to:
+  /// **'All Transactions'**
+  String get filtered_title_all;
+
+  /// App bar title on filtered transactions screen when showing income.
+  ///
+  /// In en, this message translates to:
+  /// **'Income Transactions'**
+  String get filtered_title_income;
+
+  /// App bar title on filtered transactions screen when showing expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense Transactions'**
+  String get filtered_title_expense;
+
+  /// Toggle pill label for today view on filtered transactions screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get filtered_toggle_today;
+
+  /// Toggle pill label for this month view on filtered transactions screen.
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get filtered_toggle_this_month;
+
+  /// Summary card label for total on filtered transactions screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get filtered_total_label;
+
+  /// Empty state title when there are no transactions of any type.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions'**
+  String get filtered_empty_all;
+
+  /// Empty state title when there are no income transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No income transactions'**
+  String get filtered_empty_income;
+
+  /// Empty state title when there are no expense transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No expense transactions'**
+  String get filtered_empty_expense;
+
+  /// Empty state subtitle showing the target date or month.
+  ///
+  /// In en, this message translates to:
+  /// **'for {date}'**
+  String filtered_empty_for_date(String date);
 }
 
 class _AppLocalizationsDelegate

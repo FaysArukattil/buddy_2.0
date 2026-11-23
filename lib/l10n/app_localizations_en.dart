@@ -1395,4 +1395,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String detail_pdf_error(String error) {
     return 'Error generating PDF: $error';
   }
+
+  @override
+  String get filtered_title_all => 'All Transactions';
+
+  @override
+  String get filtered_title_income => 'Income Transactions';
+
+  @override
+  String get filtered_title_expense => 'Expense Transactions';
+
+  @override
+  String get filtered_toggle_today => 'Today';
+
+  @override
+  String get filtered_toggle_this_month => 'This Month';
+
+  @override
+  String get filtered_total_label => 'Total';
+
+  @override
+  String get filtered_empty_all => 'No transactions';
+
+  @override
+  String get filtered_empty_income => 'No income transactions';
+
+  @override
+  String get filtered_empty_expense => 'No expense transactions';
+
+  @override
+  String filtered_empty_for_date(String date) {
+    return 'for $date';
+  }
 }

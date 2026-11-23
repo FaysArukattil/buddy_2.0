@@ -1389,4 +1389,36 @@ class AppLocalizationsHi extends AppLocalizations {
   String detail_pdf_error(String error) {
     return 'पीडीएफ जनरेट करने में त्रुटि: $error';
   }
+
+  @override
+  String get filtered_title_all => 'सभी लेनदेन';
+
+  @override
+  String get filtered_title_income => 'आय लेनदेन';
+
+  @override
+  String get filtered_title_expense => 'खर्च लेनदेन';
+
+  @override
+  String get filtered_toggle_today => 'आज';
+
+  @override
+  String get filtered_toggle_this_month => 'इस महीने';
+
+  @override
+  String get filtered_total_label => 'कुल';
+
+  @override
+  String get filtered_empty_all => 'कोई लेनदेन नहीं';
+
+  @override
+  String get filtered_empty_income => 'कोई आय लेनदेन नहीं';
+
+  @override
+  String get filtered_empty_expense => 'कोई खर्च लेनदेन नहीं';
+
+  @override
+  String filtered_empty_for_date(String date) {
+    return '$date के लिए';
+  }
 }

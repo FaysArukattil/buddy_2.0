@@ -849,5 +849,15 @@
   "detail_action_print_sub": "إرسال إلى طابعة لاسلكية متصلة",
   "detail_delete_title": "حذف المعاملة؟",
   "detail_delete_confirm": "هل أنت متأكد من رغبتك في حذف هذه المعاملة؟ لا يمكن التراجع عن هذا الإجراء.",
-  "detail_pdf_error": "حدث خطأ أثناء إنشاء ملف PDF: {error}"
+  "detail_pdf_error": "حدث خطأ أثناء إنشاء ملف PDF: {error}",
+  "filtered_title_all": "جميع المعاملات",
+  "filtered_title_income": "معاملات الدخل",
+  "filtered_title_expense": "معاملات المصروفات",
+  "filtered_toggle_today": "اليوم",
+  "filtered_toggle_this_month": "هذا الشهر",
+  "filtered_total_label": "الإجمالي",
+  "filtered_empty_all": "لا توجد معاملات",
+  "filtered_empty_income": "لا توجد معاملات دخل",
+  "filtered_empty_expense": "لا توجد معاملات مصروفات",
+  "filtered_empty_for_date": "لـ {date}"
 }

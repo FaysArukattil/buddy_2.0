@@ -12,11 +12,11 @@ void main() {
       'lib/views/screens/bottomnavbarscreen/home_screen.dart',
       'lib/views/screens/add_transaction_screen.dart',
       'lib/views/screens/transaction_detail_screen.dart',
+      'lib/views/screens/filtered_transactions_screen.dart',
     ];
 
     // Screens pending migration in upcoming checkpoints (CP2, CP3, CP4)
     final pendingMigrationScreenPaths = [
-      'lib/views/screens/filtered_transactions_screen.dart', // CP2
       'lib/views/screens/bottomnavbarscreen/statistics_screen.dart', // CP2
       'lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart', // CP3
       'lib/views/screens/bottomnavbarscreen/profile_screen.dart', // CP4
@@ -55,6 +55,7 @@ void main() {
       '--',
       'N/A',
       'PREVIEW', // Design badge in custom category modal
+      'AI', // Smart auto-detection badge
     };
 
     test('All migrated screens have 0 unallowlisted hardcoded Text literals', () {

@@ -1873,5 +1873,50 @@
         "type": "String"
       }
     }
+  },
+  "filtered_title_all": "All Transactions",
+  "@filtered_title_all": {
+    "description": "App bar title on filtered transactions screen when showing all."
+  },
+  "filtered_title_income": "Income Transactions",
+  "@filtered_title_income": {
+    "description": "App bar title on filtered transactions screen when showing income."
+  },
+  "filtered_title_expense": "Expense Transactions",
+  "@filtered_title_expense": {
+    "description": "App bar title on filtered transactions screen when showing expense."
+  },
+  "filtered_toggle_today": "Today",
+  "@filtered_toggle_today": {
+    "description": "Toggle pill label for today view on filtered transactions screen."
+  },
+  "filtered_toggle_this_month": "This Month",
+  "@filtered_toggle_this_month": {
+    "description": "Toggle pill label for this month view on filtered transactions screen."
+  },
+  "filtered_total_label": "Total",
+  "@filtered_total_label": {
+    "description": "Summary card label for total on filtered transactions screen."
+  },
+  "filtered_empty_all": "No transactions",
+  "@filtered_empty_all": {
+    "description": "Empty state title when there are no transactions of any type."
+  },
+  "filtered_empty_income": "No income transactions",
+  "@filtered_empty_income": {
+    "description": "Empty state title when there are no income transactions."
+  },
+  "filtered_empty_expense": "No expense transactions",
+  "@filtered_empty_expense": {
+    "description": "Empty state title when there are no expense transactions."
+  },
+  "filtered_empty_for_date": "for {date}",
+  "@filtered_empty_for_date": {
+    "description": "Empty state subtitle showing the target date or month.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

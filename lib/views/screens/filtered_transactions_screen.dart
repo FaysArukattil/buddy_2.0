@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
 import 'package:buddy/utils/icon_helper.dart';
@@ -9,6 +10,8 @@ import 'package:buddy/views/screens/transaction_detail_screen.dart';
 import 'package:buddy/models/transaction.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 
 class FilteredTransactionsScreen extends StatefulWidget {
   final String type; // 'Income', 'Expense', or 'All'
@@ -21,7 +24,7 @@ class FilteredTransactionsScreen extends StatefulWidget {
 }
 
 class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen> {
-  final FirestoreService _firestore = FirestoreService.instance;
+  FirestoreService get _firestore => FirestoreService.instance;
   List<Map<String, dynamic>> _allRows = [];
   bool _isLoading = true;
   bool _showingToday = true;
@@ -287,7 +290,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                         HapticFeedback.lightImpact();
                         Navigator.of(context).pop();
                       },
-                      child: const Text('Cancel'),
+                      child: Text(context.l10n.common_cancel),
                     ),
                     CupertinoButton(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -311,7 +314,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                           _updateTotal();
                         });
                       },
-                      child: const Text('Done'),
+                      child: Text(context.l10n.common_done),
                     ),
                   ],
                 ),
@@ -348,19 +351,11 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
       FormatUtils.formatCurrency(v, compact: true);
 
   String _formatMonthYear(DateTime dt) {
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    return '${months[dt.month - 1]} ${dt.year}';
+    return DateFormat.yMMM(Localizations.localeOf(context).toString()).format(dt);
   }
 
   String _formatFullDate(DateTime dt) {
-    const months = [
-      'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-      'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-    ];
-    return '${months[dt.month - 1]} ${dt.day}, ${dt.year}';
+    return DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(dt);
   }
 
   IconData _iconForNote(String? note) {
@@ -519,7 +514,9 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Text(
-                                        title,
+                                        title == category
+                                            ? localizedCategoryName(context, category)
+                                            : title,
                                         style: TextStyle(
                                           fontWeight: FontWeight.w700,
                                           fontSize: 14.5,
@@ -539,7 +536,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                               borderRadius: BorderRadius.circular(6),
                                             ),
                                             child: Text(
-                                              category,
+                                              localizedCategoryName(context, category),
                                               style: TextStyle(
                                                 color: catColor,
                                                 fontSize: 10.5,
@@ -577,7 +574,9 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                     ),
                                     const SizedBox(height: 2),
                                     Text(
-                                      isTxIncome ? 'Income' : 'Expense',
+                                      isTxIncome
+                                          ? context.l10n.type_income
+                                          : context.l10n.type_expense,
                                       style: TextStyle(
                                         color: isTxIncome
                                             ? AppColors.income.withValues(alpha: 0.85)
@@ -686,8 +685,10 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
               const SizedBox(height: 16),
               Text(
                 widget.type.toLowerCase() == 'all'
-                    ? 'No transactions'
-                    : 'No ${widget.type.toLowerCase()} transactions',
+                    ? context.l10n.filtered_empty_all
+                    : (widget.type.toLowerCase() == 'income'
+                        ? context.l10n.filtered_empty_income
+                        : context.l10n.filtered_empty_expense),
                 style: TextStyle(
                   fontSize: 17,
                   color: AppColors.textPrimaryOf(context),
@@ -696,9 +697,11 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                isToday
-                    ? 'for ${_formatFullDate(pageTarget)}'
-                    : 'for ${_formatMonthYear(pageTarget)}',
+                context.l10n.filtered_empty_for_date(
+                  isToday
+                      ? _formatFullDate(pageTarget)
+                      : _formatMonthYear(pageTarget),
+                ),
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 13,
@@ -754,7 +757,11 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
           ),
         ),
         title: Text(
-          widget.type == 'All' ? 'All Transactions' : '${widget.type} Transactions',
+          widget.type.toLowerCase() == 'all'
+              ? context.l10n.filtered_title_all
+              : (widget.type.toLowerCase() == 'income'
+                  ? context.l10n.filtered_title_income
+                  : context.l10n.filtered_title_expense),
           style: TextStyle(
             color: AppColors.textPrimaryOf(context),
             fontSize: 18,
@@ -858,7 +865,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                       child: GestureDetector(
                                         onTap: () => _toggleView(0),
                                         child: Text(
-                                          'Today',
+                                          context.l10n.filtered_toggle_today,
                                           style: TextStyle(
                                             color: _showingToday
                                                 ? accentColor
@@ -876,7 +883,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                       child: GestureDetector(
                                         onTap: () => _toggleView(1),
                                         child: Text(
-                                          'This Month',
+                                          context.l10n.filtered_toggle_this_month,
                                           style: TextStyle(
                                             color: !_showingToday
                                                 ? accentColor
@@ -977,7 +984,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Total',
+                        context.l10n.filtered_total_label,
                         style: TextStyle(
                           color: AppColors.textSecondaryOf(context),
                           fontSize: 15,

@@ -1423,4 +1423,36 @@ class AppLocalizationsMl extends AppLocalizations {
   String detail_pdf_error(String error) {
     return 'പിഡിഎഫ് തയ്യാറാക്കുന്നതിൽ പിശക്: $error';
   }
+
+  @override
+  String get filtered_title_all => 'എല്ലാ ഇടപാടുകളും';
+
+  @override
+  String get filtered_title_income => 'വരുമാന ഇടപാടുകൾ';
+
+  @override
+  String get filtered_title_expense => 'ചെലവ് ഇടപാടുകൾ';
+
+  @override
+  String get filtered_toggle_today => 'ഇന്ന്';
+
+  @override
+  String get filtered_toggle_this_month => 'ഈ മാസം';
+
+  @override
+  String get filtered_total_label => 'ആകെ';
+
+  @override
+  String get filtered_empty_all => 'ഇടപാടുകളൊന്നുമില്ല';
+
+  @override
+  String get filtered_empty_income => 'വരുമാന ഇടപാടുകളൊന്നുമില്ല';
+
+  @override
+  String get filtered_empty_expense => 'ചെലവ് ഇടപാടുകളൊന്നുമില്ല';
+
+  @override
+  String filtered_empty_for_date(String date) {
+    return '$date-ലേക്ക്';
+  }
 }

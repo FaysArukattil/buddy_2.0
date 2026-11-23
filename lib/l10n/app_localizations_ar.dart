@@ -1423,4 +1423,36 @@ class AppLocalizationsAr extends AppLocalizations {
   String detail_pdf_error(String error) {
     return 'حدث خطأ أثناء إنشاء ملف PDF: $error';
   }
+
+  @override
+  String get filtered_title_all => 'جميع المعاملات';
+
+  @override
+  String get filtered_title_income => 'معاملات الدخل';
+
+  @override
+  String get filtered_title_expense => 'معاملات المصروفات';
+
+  @override
+  String get filtered_toggle_today => 'اليوم';
+
+  @override
+  String get filtered_toggle_this_month => 'هذا الشهر';
+
+  @override
+  String get filtered_total_label => 'الإجمالي';
+
+  @override
+  String get filtered_empty_all => 'لا توجد معاملات';
+
+  @override
+  String get filtered_empty_income => 'لا توجد معاملات دخل';
+
+  @override
+  String get filtered_empty_expense => 'لا توجد معاملات مصروفات';
+
+  @override
+  String filtered_empty_for_date(String date) {
+    return 'لـ $date';
+  }
 }
