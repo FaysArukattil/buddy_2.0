@@ -399,11 +399,17 @@
 - [x] 5.7.5 English PDF invariance against `main` (`f918024`): 100% text, geometry, and page count parity.
 - [x] 5.7.6 Comprehensive unit test suite in `test/pdf/pdf_service_test.dart` (empty, 1 txn, 500 txns stress test, mixed scripts, context-free lookup) — all passing. Full test suite (592 tests) passing; `flutter analyze` 0 issues.
 
-### PHASE 6 — Native (Android) Text Only
-- [ ] 6.1 Move native user-visible strings to `res/values/strings.xml`; add `values-ar/`, `values-hi/`, `values-ml/` translations; Dart writes `languageCode` to SharedPrefs; native resolves via `createConfigurationContext`
-- [ ] 6.2 Widgets refresh when language changes (call existing widget update path)
-- [ ] 6.3 Do NOT touch parser logic; run `./gradlew :app:testDebugUnitTest` — all 53 must pass
-- [ ] 6.4 Commit
+### PHASE 6 — Native (Android) Text Only ✅ COMPLETED
+- [x] 6.1 Move native user-visible strings to `res/values/strings.xml`; add `values-ar/strings.xml` (hi/ml skipped per Fix 5); Flutter writes `language_code` to `FlutterSharedPreferences`; native resolves via `LocaleHelper.getLocalizedContext` / `createConfigurationContext`
+- [x] 6.2 Widgets refresh when language changes (wired via `WidgetService.refreshWidgets()`)
+- [x] 6.3 Parser logic, regex, merchant maps, category codes, and notification channel IDs untouched; `./gradlew :app:testDebugUnitTest` — 70 tests pass (exceeding 53 target)
+- [x] 6.4 Commits executed per file:
+  - `test(l10n)`: update tests and golden baselines for enabled languages (en, ar)
+  - `feat(android)`: add English and Arabic strings.xml for native widgets and notifications
+  - `feat(android)`: add LocaleHelper for native FlutterSharedPreferences locale resolution
+  - `feat(android)`: localize notification and duplicate dialog text
+  - `feat(android)`: localize app widgets and layouts with dynamic locale context
+  - `feat(l10n)`: refresh Android widgets when UI language changes
 
 ### PHASE 7 — Translation Quality, QA, Release
 - [ ] 7.1 Write natural/idiomatic translations (Arabic MSA, finance-appropriate); mark uncertain strings `NEEDS_NATIVE_REVIEW`; generate `docs/agent/TRANSLATION_REVIEW.md`

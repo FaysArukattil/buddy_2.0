@@ -1000,7 +1000,32 @@ flutter build appbundle --release
    - Full test suite: **592 / 592 tests passing**.
    - Static analysis: `flutter analyze` reports **0 issues**.
 
-### G. Current State & Next Steps
-- **Part 5C completed and verified**.
-- **STOPPED**: Awaiting user review and approval before proceeding to **Phase 6 (Native Android Text)**.
+### G. Phase 6: Native Android Text & Widgets Implementation Summary ✅ COMPLETED
+1. **String Resources**:
+   - `android/app/src/main/res/values/strings.xml`: User-visible strings for widgets, notifications, duplicate confirmation dialog, and chart labels extracted verbatim matching `main` English.
+   - `android/app/src/main/res/values-ar/strings.xml`: Full Arabic translations. Hindi and Malayalam skipped for native Android per Fix 5 scope.
+   - Layout XMLs (`widget_buddy*.xml`) updated to reference `@string/...`.
+2. **Native Locale Resolution (`LocaleHelper.kt`)**:
+   - Reads `flutter.language_code` from `FlutterSharedPreferences`.
+   - Resolves `"ar"` to Arabic; all other inputs (including disabled `"hi"`, `"ml"`, or missing) safely fall back to `"en"`.
+   - Uses `createConfigurationContext` with `config.setLocale(locale)` and `config.setLayoutDirection(locale)` to create localized contexts without depending on the device locale.
+   - Comprehensive unit tests added in `LocaleHelperTest.kt` (6 tests).
+3. **Widget & Notification Localization**:
+   - `NotificationActionReciever.kt`: Localized transaction added notifications. Channel ID `"transaction_added"` preserved.
+   - `DuplicateConfirmationActivity.kt`: Localized duplicate detection dialog, buttons, and summary lines.
+   - `NotificationListener.kt`: Localized duplicate detected notifications, action buttons ("Add", "Ignore"), and added transaction notifications. Parser regex, merchant maps, category codes, and channel IDs remain 100% untouched.
+   - `BuddyWidgetProvider.kt` & `BuddyChartRenderer.kt`: Localized widget headers, tab switcher ("Today", "Month", "Stats"), spent/earned/balance/deficit metrics, empty states, and weekday initials (`ن ث ر خ ج س ح` in Arabic, `M T W T F S S` in English).
+4. **Widget Refresh on Language Change**:
+   - Added `WidgetService.refreshWidgets()` invoking `updateWidget`.
+   - Hooked to `LocaleService.setLocale()` to trigger immediate widget re-render on language selection.
+5. **Quality Gates & Invariance**:
+   - `./gradlew :app:testDebugUnitTest`: **70 / 70 tests passing** (0 failures, 0 errors, 0 skipped).
+   - `flutter analyze`: **0 issues found**.
+   - `flutter test`: **596 / 596 tests passing** (100%).
+   - All golden tests passing (39 tests: 26 English LTR + 13 Arabic RTL).
+   - English invariance against `main` (`f918024`): 100% identical.
+
+### H. Current State & Next Steps
+- **Phase 6 completed and committed**.
+- **STOPPED**: Awaiting user review and approval before proceeding to **Phase 7 (Translation Quality, QA, Release)**.
 
