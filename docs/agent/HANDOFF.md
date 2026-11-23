@@ -56,6 +56,11 @@
 - Hardcoded String Detector: **0 unallowlisted hardcoded text literals** across all 10 migrated screens.
 - Canonical debt values (`'lend'`, `'borrow'`, `'active'`, `'settled'`, `'low'`, `'medium'`, `'high'`, `personName`, `note`, `settlements`, `transactionId`) remain 100% untouched.
 
+### 3. CP3 Specific Verification & Decisions:
+- **Debt Storage Canonical Integrity:** Every string written to Firestore (`DebtModel.type`, `urgency`, `isRepaid`, linked `TransactionModel.category`, `type`, `note`, `DebtSettlement.note`) or SharedPreferences (`'include_debts_in_home'`) is strictly canonical English or user text. Zero storage writes depend on UI language. Verified in `test/l10n/debt_storage_canonical_test.dart`.
+- **Open Product Decision — WhatsApp Reminder Language:** WhatsApp reminder messages (`debt_reminder_subject` & `debt_reminder_msg`) are sent to external contacts via `SharePlus.share`. The external recipient may speak a different language than the user's active UI language. Currently, the message is localized to the user's active app language. In future design iterations, Buddy could offer a quick language toggle or default to English for outbound shared text.
+- **Reminder & Scheduled Notifications (AlarmManager):** Static reminder text scheduled with Android OS `AlarmManager` via `NotificationHelper.scheduleRepaymentReminder` remains in English and survives app termination. In Phase 4.15/Phase 6, an automatic rescheduling helper will refresh active reminders upon locale change.
+
 ---
 
 ## Phase 4 Checkpoint 2 (CP2) Migration Summary

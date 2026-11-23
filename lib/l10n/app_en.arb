@@ -3069,5 +3069,55 @@
   "debt_snack_deleted": "Record deleted",
   "@debt_snack_deleted": {
     "description": "Snackbar message when debt is deleted."
+  },
+  "offline_banner_offline": "You're offline • Working locally",
+  "@offline_banner_offline": {
+    "description": "Pill text when network connection is offline."
+  },
+  "offline_banner_online": "Back online • Syncing changes",
+  "@offline_banner_online": {
+    "description": "Pill text when network connection returns online."
+  },
+  "offline_banner_check": "Check",
+  "@offline_banner_check": {
+    "description": "Button to test network connectivity."
+  },
+  "currency_picker_title_existing": "Select Your Country & Currency",
+  "@currency_picker_title_existing": {
+    "description": "Header title of currency picker sheet for existing users."
+  },
+  "currency_picker_title_normal": "Country & Currency",
+  "@currency_picker_title_normal": {
+    "description": "Header title of currency picker sheet."
+  },
+  "currency_picker_note_existing": "Buddy now supports all 195+ countries! Please select your country so money logos and auto-tracking match your local currency. Existing transaction amounts remain unchanged.",
+  "@currency_picker_note_existing": {
+    "description": "Note banner in currency picker sheet for existing users."
+  },
+  "currency_picker_note_normal": "Changing currency only updates the display symbol and auto-tracking rules. Your existing transaction amounts are not converted.",
+  "@currency_picker_note_normal": {
+    "description": "Note banner in currency picker sheet."
+  },
+  "currency_picker_search_hint": "Search country or currency...",
+  "@currency_picker_search_hint": {
+    "description": "Hint text for country or currency search field."
+  },
+  "currency_picker_select_country": "Select a country",
+  "@currency_picker_select_country": {
+    "description": "Disabled button text when no country is selected."
+  },
+  "currency_picker_save": "Save — {flag} {code}",
+  "@currency_picker_save": {
+    "description": "Save button label with flag and currency code.",
+    "placeholders": {
+      "flag": {
+        "type": "String",
+        "example": "🇺🇸"
+      },
+      "code": {
+        "type": "String",
+        "example": "USD"
+      }
+    }
   }
 }

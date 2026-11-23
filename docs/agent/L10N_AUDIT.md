@@ -188,12 +188,18 @@ Canonical English category names stored in Firestore, models, CSV, and color reg
 ### 6g. SMS & Bank Parser Keywords
 - `BankSmsParser`, `GlobalBankParser`, `generic_parser.dart` regex tokens, debit/credit markers, and ignored patterns.
 
+### 6h. Reminder & Scheduled Notification Text (OS AlarmManager & 3rd-Party Messaging)
+- **OS Scheduled Notification Alarms (`lib/services/notification_helper.dart`):** Static reminder notification titles and bodies passed to `_notifications.zonedSchedule` (`advanceTitle`: `'Repayment Reminder'`, `advanceBody`: `'$personName owes you $formattedAmount'`, `dueDayTitle`: `'Due Today!'`, `dueDayBody`: `'$personName is scheduled to repay $formattedAmount today'`). These are registered with Android `AlarmManager` at debt creation time and survive app death. They are not updated dynamically on locale change unless rescheduled.
+- **WhatsApp External Share Text (`debt_reminder_subject` & `debt_reminder_msg`):** Composed for outbound sharing to external contacts via WhatsApp/SMS (`SharePlus.share`). Currently formatted in the user's active UI locale, but external recipients may read a different language (tracked as an open product decision).
+
 | File | Canonical Logic Strings | Purpose |
 |------|-------------------------|---------|
 | `lib/features/onboarding/onboarding_screen.dart` | `'Food & Dining'`, `'Groceries'` | Demo card color + preview tiles |
 | `lib/models/transaction.dart` | `'Other'`, `'expense'`, `'income'` | Model defaults & type safety |
 | `lib/parsing/generic_parser.dart` | `'Transport'`, `'Other'`, `'Salary'` | Parser output — stored names |
 | `lib/services/firestore_service.dart` | Default category seeding, collections | Stored names |
+| `lib/services/debt_service.dart` | `'Lending'`, `'Borrowing'`, `'Full settlement'`, `'Partial payment'` | Stored debt & linked transaction notes |
+| `lib/services/notification_helper.dart` | Repayment reminder static alarm text | Android OS AlarmManager scheduled alarms |
 | `lib/views/screens/filtered_transactions_screen.dart` | `'Other'`, `'All'`, `'Income'`, `'Expense'` | Filter state & category matching |
 | `lib/views/screens/bottomnavbarscreen/statistics_screen.dart` | `'Other'`, category map keys | Aggregation keys |
 | `lib/views/screens/bottomnavbarscreen/home_screen.dart` | `DateTime(year, month, day)` | Date grouping map keys |

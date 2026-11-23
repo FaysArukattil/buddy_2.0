@@ -10,6 +10,7 @@ import 'package:flutter/material.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/data/countries_data.dart';
+import 'package:buddy/services/locale_service.dart';
 
 // ---------------------------------------------------------------------------
 // Widget
@@ -137,8 +138,8 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
                     Expanded(
                       child: Text(
                         widget.isExistingUserPrompt
-                            ? 'Select Your Country & Currency'
-                            : 'Country & Currency',
+                            ? context.l10n.currency_picker_title_existing
+                            : context.l10n.currency_picker_title_normal,
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
@@ -169,8 +170,8 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
                       Expanded(
                         child: Text(
                           widget.isExistingUserPrompt
-                              ? 'Buddy now supports all 195+ countries! Please select your country so money logos and auto-tracking match your local currency. Existing transaction amounts remain unchanged.'
-                              : 'Changing currency only updates the display symbol and auto-tracking rules. Your existing transaction amounts are not converted.',
+                              ? context.l10n.currency_picker_note_existing
+                              : context.l10n.currency_picker_note_normal,
                           style: TextStyle(
                             fontSize: 12,
                             color: textSecondary,
@@ -190,7 +191,7 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
                 child: TextField(
                   controller: _search,
                   decoration: InputDecoration(
-                    hintText: 'Search country or currency...',
+                    hintText: context.l10n.currency_picker_search_hint,
                     hintStyle: TextStyle(color: textSecondary, fontSize: 14),
                     prefixIcon: Icon(Icons.search_rounded, color: textSecondary, size: 20),
                     filled: true,
@@ -311,8 +312,11 @@ class _CurrencyPickerSheetState extends State<CurrencyPickerSheet> {
                           )
                         : Text(
                             _selected == null
-                                ? 'Select a country'
-                                : 'Save — ${_selected!.flag} ${_selected!.currencyCode}',
+                                ? context.l10n.currency_picker_select_country
+                                : context.l10n.currency_picker_save(
+                                    _selected!.flag,
+                                    _selected!.currencyCode,
+                                  ),
                             style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w700,

@@ -1074,5 +1074,15 @@
   "debt_delete_dialog_title": "هل تريد حذف السجل؟",
   "debt_delete_dialog_message": "هل أنت متأكد من رغبتك في حذف سجل المستحقات هذا لـ {name} ({amount})؟",
   "debt_delete_linked_txn": "احذف أيضاً معاملة المصروف/الدخل المرتبطة",
-  "debt_snack_deleted": "تم حذف السجل"
+  "debt_snack_deleted": "تم حذف السجل",
+  "offline_banner_offline": "أنت غير متصل • تعمل محلياً",
+  "offline_banner_online": "عدت متصلاً • جاري مزامنة التغييرات",
+  "offline_banner_check": "فحص",
+  "currency_picker_title_existing": "اختر دولتك وعملتك",
+  "currency_picker_title_normal": "الدولة والعملة",
+  "currency_picker_note_existing": "يدعم Buddy الآن أكثر من 195 دولة! يرجى تحديد دولتك حتى تتطابق رموز العملات والتتبع التلقائي مع عملتك المحلية. تظل مبالغ المعاملات الحالية كما هي دون تغيير.",
+  "currency_picker_note_normal": "تغيير العملة يؤدي فقط إلى تحديث رمز العرض وقواعد التتبع التلقائي. لا يتم تحويل مبالغ معاملاتك الحالية.",
+  "currency_picker_search_hint": "ابحث عن دولة أو عملة...",
+  "currency_picker_select_country": "اختر دولة",
+  "currency_picker_save": "حفظ — {flag} {code}"
 }

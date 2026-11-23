@@ -3826,6 +3826,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record deleted'**
   String get debt_snack_deleted;
+
+  /// Pill text when network connection is offline.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re offline • Working locally'**
+  String get offline_banner_offline;
+
+  /// Pill text when network connection returns online.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online • Syncing changes'**
+  String get offline_banner_online;
+
+  /// Button to test network connectivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get offline_banner_check;
+
+  /// Header title of currency picker sheet for existing users.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Your Country & Currency'**
+  String get currency_picker_title_existing;
+
+  /// Header title of currency picker sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Country & Currency'**
+  String get currency_picker_title_normal;
+
+  /// Note banner in currency picker sheet for existing users.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy now supports all 195+ countries! Please select your country so money logos and auto-tracking match your local currency. Existing transaction amounts remain unchanged.'**
+  String get currency_picker_note_existing;
+
+  /// Note banner in currency picker sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing currency only updates the display symbol and auto-tracking rules. Your existing transaction amounts are not converted.'**
+  String get currency_picker_note_normal;
+
+  /// Hint text for country or currency search field.
+  ///
+  /// In en, this message translates to:
+  /// **'Search country or currency...'**
+  String get currency_picker_search_hint;
+
+  /// Disabled button text when no country is selected.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a country'**
+  String get currency_picker_select_country;
+
+  /// Save button label with flag and currency code.
+  ///
+  /// In en, this message translates to:
+  /// **'Save — {flag} {code}'**
+  String currency_picker_save(String flag, String code);
 }
 
 class _AppLocalizationsDelegate

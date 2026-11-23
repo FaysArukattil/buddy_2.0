@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../services/Network_services.dart';
 import '../../utils/colors.dart';
+import '../../services/locale_service.dart';
 
 /// An elegant, theme-adaptive floating offline indicator.
 ///
@@ -201,8 +202,8 @@ class _OfflineBannerState extends State<OfflineBanner> {
                               const SizedBox(width: 8),
                               Text(
                                 !isOnline
-                                    ? "You're offline • Working locally"
-                                    : "Back online • Syncing changes",
+                                    ? context.l10n.offline_banner_offline
+                                    : context.l10n.offline_banner_online,
                                 style: TextStyle(
                                   color: textPrimary,
                                   fontSize: 12,
@@ -224,7 +225,7 @@ class _OfflineBannerState extends State<OfflineBanner> {
                                     borderRadius: BorderRadius.circular(8),
                                   ),
                                   child: Text(
-                                    'Check',
+                                    context.l10n.offline_banner_check,
                                     style: TextStyle(
                                       color: offlineAccent,
                                       fontSize: 10,

@@ -1074,5 +1074,15 @@
   "debt_delete_dialog_title": "रिकॉर्ड हटाएं?",
   "debt_delete_dialog_message": "क्या आप वाकई {name} ({amount}) के लिए इस बकाया रिकॉर्ड को हटाना चाहते हैं?",
   "debt_delete_linked_txn": "संबंधित व्यय/आय लेनदेन भी हटाएं",
-  "debt_snack_deleted": "रिकॉर्ड हटा दिया गया"
+  "debt_snack_deleted": "रिकॉर्ड हटा दिया गया",
+  "offline_banner_offline": "आप ऑफ़लाइन हैं • स्थानीय रूप से काम कर रहे हैं",
+  "offline_banner_online": "वापस ऑनलाइन • परिवर्तन सिंक हो रहे हैं",
+  "offline_banner_check": "जांचें",
+  "currency_picker_title_existing": "अपना देश और मुद्रा चुनें",
+  "currency_picker_title_normal": "देश और मुद्रा",
+  "currency_picker_note_existing": "Buddy अब 195+ देशों का समर्थन करता है! कृपया अपना देश चुनें ताकि मनी लोगो और ऑटो-ट्रैकिंग आपकी स्थानीय मुद्रा से मेल खाएं। मौजूदा लेनदेन की राशि अपरिवर्तित रहेगी।",
+  "currency_picker_note_normal": "मुद्रा बदलने से केवल प्रदर्शन प्रतीक और ऑटो-ट्रैकिंग नियम अपडेट होते हैं। आपके मौजूदा लेनदेन की राशि परिवर्तित नहीं होती है।",
+  "currency_picker_search_hint": "देश या मुद्रा खोजें...",
+  "currency_picker_select_country": "एक देश चुनें",
+  "currency_picker_save": "सहेजें — {flag} {code}"
 }

@@ -2279,4 +2279,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debt_snack_deleted => 'Record deleted';
+
+  @override
+  String get offline_banner_offline => 'You\'re offline • Working locally';
+
+  @override
+  String get offline_banner_online => 'Back online • Syncing changes';
+
+  @override
+  String get offline_banner_check => 'Check';
+
+  @override
+  String get currency_picker_title_existing => 'Select Your Country & Currency';
+
+  @override
+  String get currency_picker_title_normal => 'Country & Currency';
+
+  @override
+  String get currency_picker_note_existing =>
+      'Buddy now supports all 195+ countries! Please select your country so money logos and auto-tracking match your local currency. Existing transaction amounts remain unchanged.';
+
+  @override
+  String get currency_picker_note_normal =>
+      'Changing currency only updates the display symbol and auto-tracking rules. Your existing transaction amounts are not converted.';
+
+  @override
+  String get currency_picker_search_hint => 'Search country or currency...';
+
+  @override
+  String get currency_picker_select_country => 'Select a country';
+
+  @override
+  String currency_picker_save(String flag, String code) {
+    return 'Save — $flag $code';
+  }
 }

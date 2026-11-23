@@ -2322,4 +2322,41 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get debt_snack_deleted => 'റെക്കോർഡ് ഇല്ലാതാക്കി';
+
+  @override
+  String get offline_banner_offline =>
+      'നിങ്ങൾ ഓഫ്‌ലൈനിലാണ് • ലോക്കലായി പ്രവർത്തിക്കുന്നു';
+
+  @override
+  String get offline_banner_online =>
+      'വീണ്ടും ഓൺലൈനിൽ • മാറ്റങ്ങൾ സമന്വയിപ്പിക്കുന്നു';
+
+  @override
+  String get offline_banner_check => 'പരിശോധിക്കുക';
+
+  @override
+  String get currency_picker_title_existing =>
+      'നിങ്ങളുടെ രാജ്യവും കറൻസിയും തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String get currency_picker_title_normal => 'രാജ്യവും കറൻസിയും';
+
+  @override
+  String get currency_picker_note_existing =>
+      'Buddy ഇപ്പോൾ 195+ രാജ്യങ്ങളെ പിന്തുണയ്ക്കുന്നു! മണി ലോഗോകളും ഓട്ടോ-ട്രാക്കിംഗും നിങ്ങളുടെ പ്രാദേശിക കറൻസിയുമായി പൊരുത്തപ്പെടുന്നതിന് ദയവായി നിങ്ങളുടെ രാജ്യം തിരഞ്ഞെടുക്കുക. നിലവിലുള്ള ഇടപാട് തുകകൾ മാറ്റമില്ലാതെ തുടരും.';
+
+  @override
+  String get currency_picker_note_normal =>
+      'കറൻസി മാറ്റുന്നത് ഡിസ്പ്ലേ ചിഹ്നവും ഓട്ടോ-ട്രാക്കിംഗ് നിയമങ്ങളും മാത്രമേ അപ്‌ഡേറ്റ് ചെയ്യൂ. നിങ്ങളുടെ നിലവിലുള്ള ഇടപാട് തുകകൾ പരിവർത്തനം ചെയ്യപ്പെടില്ല.';
+
+  @override
+  String get currency_picker_search_hint => 'രാജ്യമോ കറൻസിയോ തിരയുക...';
+
+  @override
+  String get currency_picker_select_country => 'ഒരു രാജ്യം തിരഞ്ഞെടുക്കുക';
+
+  @override
+  String currency_picker_save(String flag, String code) {
+    return 'സംരക്ഷിക്കുക — $flag $code';
+  }
 }

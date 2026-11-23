@@ -2323,4 +2323,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get debt_snack_deleted => 'تم حذف السجل';
+
+  @override
+  String get offline_banner_offline => 'أنت غير متصل • تعمل محلياً';
+
+  @override
+  String get offline_banner_online => 'عدت متصلاً • جاري مزامنة التغييرات';
+
+  @override
+  String get offline_banner_check => 'فحص';
+
+  @override
+  String get currency_picker_title_existing => 'اختر دولتك وعملتك';
+
+  @override
+  String get currency_picker_title_normal => 'الدولة والعملة';
+
+  @override
+  String get currency_picker_note_existing =>
+      'يدعم Buddy الآن أكثر من 195 دولة! يرجى تحديد دولتك حتى تتطابق رموز العملات والتتبع التلقائي مع عملتك المحلية. تظل مبالغ المعاملات الحالية كما هي دون تغيير.';
+
+  @override
+  String get currency_picker_note_normal =>
+      'تغيير العملة يؤدي فقط إلى تحديث رمز العرض وقواعد التتبع التلقائي. لا يتم تحويل مبالغ معاملاتك الحالية.';
+
+  @override
+  String get currency_picker_search_hint => 'ابحث عن دولة أو عملة...';
+
+  @override
+  String get currency_picker_select_country => 'اختر دولة';
+
+  @override
+  String currency_picker_save(String flag, String code) {
+    return 'حفظ — $flag $code';
+  }
 }
