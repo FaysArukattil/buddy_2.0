@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/app_snackbar.dart';
 import 'package:buddy/services/feedback_service.dart';
+import 'package:buddy/services/locale_service.dart';
 
 class SupportService {
   static const String buyMeChaiUrl = 'https://buymeachai.in/faysarukattil';
@@ -97,7 +98,7 @@ class SupportService {
     Clipboard.setData(const ClipboardData(text: buyMeChaiUrl));
     AppSnackbar.showInfo(
       context,
-      'Support link copied to clipboard: $buyMeChaiUrl',
+      context.l10n.support_snack_copied(buyMeChaiUrl),
       duration: const Duration(seconds: 4),
     );
   }
@@ -173,7 +174,7 @@ class SupportService {
 
                 // Headline
                 Text(
-                  'Enjoying Buddy? ☕',
+                  ctx.l10n.support_prompt_title,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 20,
@@ -186,7 +187,7 @@ class SupportService {
 
                 // Friendly message
                 Text(
-                  "You've been tracking your expenses with Buddy for over a month! 💛\n\nBuddy is completely free and ad-free. If it has made your financial life easier, consider buying the developer a chai to help keep the app growing!",
+                  ctx.l10n.support_prompt_msg,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
@@ -214,14 +215,14 @@ class SupportService {
                       Navigator.of(ctx).pop();
                       openBuyMeChai(context);
                     },
-                    child: const Row(
+                    child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.local_cafe_rounded, size: 19),
-                        SizedBox(width: 8),
+                        const Icon(Icons.local_cafe_rounded, size: 19),
+                        const SizedBox(width: 8),
                         Text(
-                          'Buy Me a Chai ☕',
-                          style: TextStyle(
+                          ctx.l10n.support_prompt_btn_chai,
+                          style: const TextStyle(
                             fontSize: 14.5,
                             fontWeight: FontWeight.bold,
                           ),
@@ -260,7 +261,7 @@ class SupportService {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'Rate App / Send Feedback',
+                          ctx.l10n.support_prompt_btn_rate,
                           style: TextStyle(
                             fontSize: 13.5,
                             fontWeight: FontWeight.w600,
@@ -277,7 +278,7 @@ class SupportService {
                 TextButton(
                   onPressed: () => Navigator.of(ctx).pop(),
                   child: Text(
-                    'Maybe later',
+                    ctx.l10n.support_prompt_btn_later,
                     style: TextStyle(
                       fontSize: 12.5,
                       color: AppColors.textLightOf(ctx),
