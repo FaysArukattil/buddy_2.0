@@ -199,7 +199,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       _dismissProgressDialog();
       setState(() => _isImporting = false);
 
-      AppSnackbar.showError(context, 'Import error: $e');
+      AppSnackbar.showError(context, context.l10n.csv_import_err_prefix(e.toString()));
     }
   }
 
@@ -382,7 +382,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Import failed: ${e.message}',
+              l10n.csv_import_failed_msg(e.message),
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -407,7 +407,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               Navigator.pop(ctx);
               Navigator.pop(context);
             },
-            child: const Text('Keep saved'),
+            child: Text(l10n.csv_import_btn_keep_saved),
           ),
           if (e.savedCount > 0 && e.batchId.isNotEmpty)
             ElevatedButton(
@@ -421,7 +421,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
                 foregroundColor: Colors.white,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
               ),
-              child: const Text('Undo now'),
+              child: Text(l10n.csv_import_btn_undo_now),
             ),
         ],
       ),
@@ -446,7 +446,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       }
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Undo failed: $e');
+      AppSnackbar.showError(context, l10n.csv_import_undo_failed(e.toString()));
     }
   }
 
@@ -1607,7 +1607,7 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
             child: currentSourceList.isEmpty
                 ? Center(
                     child: Text(
-                      'No categories found for this type',
+                      l10n.csv_import_no_categories_type,
                       style: TextStyle(
                         fontSize: 13,
                         color: isDark ? Colors.white54 : AppColors.textSecondary,
