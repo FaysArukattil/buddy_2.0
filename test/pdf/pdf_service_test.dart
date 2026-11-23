@@ -156,5 +156,47 @@ void main() {
       expect(l10n.localeName, equals('ar'));
       expect(l10n.pdf_receipt_income, equals('إيصال دخل'));
     });
+
+    test('6. Indic notes and custom categories rasterization with cache and size cap', () async {
+      PdfService.clearIndicRasterCache();
+      expect(PdfService.indicRasterCacheSize, 0);
+
+      final indicTxn = {
+        'id': 'tx_indic_test',
+        'title': 'Indic Test',
+        'amount': 500.0,
+        'type': 'expense',
+        'category': 'किराना सामान', // Custom category in Devanagari
+        'date': DateTime(2026, 11, 23).toIso8601String(),
+        'note': 'വീട്ടു സാധനങ്ങൾ വാങ്ങിയത്', // User note in Malayalam
+      };
+
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      final receiptFile = await PdfService.generateSingleTransactionPdf(
+        indicTxn,
+        l10n: l10n,
+      );
+
+      expect(receiptFile.existsSync(), isTrue);
+      // Both category and note were Indic -> cached in raster cache
+      expect(PdfService.indicRasterCacheSize, greaterThanOrEqualTo(2));
+
+      // Statement with multiple Indic transactions
+      final statementFile = await PdfService.generateMultipleTransactionsPdf(
+        transactions: [indicTxn],
+        title: 'Indic Statement',
+        l10n: l10n,
+      );
+      expect(statementFile.existsSync(), isTrue);
+      expect(PdfService.indicRasterCacheSize, greaterThanOrEqualTo(2));
+
+      // Verify size cap: cache clears when exceeding max entries
+      for (int i = 0; i < 160; i++) {
+        await PdfService.rasterizeIndicTextForTesting('श्रेणी नंबर $i');
+      }
+
+      // Must be capped and not exceed 150
+      expect(PdfService.indicRasterCacheSize, lessThanOrEqualTo(150));
+    });
   });
 }

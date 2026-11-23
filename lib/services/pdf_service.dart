@@ -1,5 +1,14 @@
 import 'dart:io';
-import 'package:flutter/material.dart' show Locale, visibleForTesting;
+import 'dart:ui' as ui;
+import 'package:flutter/material.dart'
+    show
+        Color,
+        FontWeight,
+        Locale,
+        TextPainter,
+        TextSpan,
+        TextStyle,
+        visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -14,6 +23,13 @@ import 'package:buddy/services/currency_service.dart';
 // ignore: implementation_imports
 import 'package:pdf/src/pdf/font/bidi_utils.dart' as bidi;
 
+class _RasterizedText {
+  final Uint8List bytes;
+  final double width;
+  final double height;
+  const _RasterizedText(this.bytes, this.width, this.height);
+}
+
 class PdfService {
   static pw.MemoryImage? _cachedLogo;
   static pw.Font? _notoSansRegular;
@@ -24,6 +40,114 @@ class PdfService {
   static pw.Font? _notoSansDevanagariBold;
   static pw.Font? _notoSansMalayalamRegular;
   static pw.Font? _notoSansMalayalamBold;
+
+  static final Map<String, _RasterizedText> _indicRasterCache = {};
+  static const int _maxRasterCacheEntries = 150;
+
+  static final RegExp _indicScriptRegex =
+      RegExp(r'[\u0900-\u097F\u0D00-\u0D7F]');
+
+  /// Checks whether [text] contains Indic (Devanagari or Malayalam) script.
+  static bool _containsIndicScript(String text) =>
+      _indicScriptRegex.hasMatch(text);
+
+  static String _rasterCacheKey(String text, bool isBold) => '$text|$isBold';
+
+  @visibleForTesting
+  static int get indicRasterCacheSize => _indicRasterCache.length;
+
+  @visibleForTesting
+  static void clearIndicRasterCache() => _indicRasterCache.clear();
+
+  @visibleForTesting
+  static Future<dynamic> rasterizeIndicTextForTesting(String text) =>
+      _rasterizeIndicText(text);
+
+  /// Renders complex Indic scripts (Devanagari, Malayalam) using Flutter's native text engine
+  /// (TextPainter / HarfBuzz / Skia) into high-resolution PNG bytes for PDF embedding.
+  /// If rasterization fails for any reason, returns null to fall back to embedded font text.
+  static Future<_RasterizedText?> _rasterizeIndicText(
+    String text, {
+    double fontSize = 8.0,
+    Color color = const Color(0xFFF1F5F9),
+    bool isBold = false,
+    double maxWidth = 180.0,
+  }) async {
+    final clean = text.trim();
+    if (clean.isEmpty || clean == '-') return null;
+
+    final cacheKey = _rasterCacheKey(clean, isBold);
+    if (_indicRasterCache.containsKey(cacheKey)) {
+      return _indicRasterCache[cacheKey];
+    }
+
+    try {
+      const double pixelRatio = 2.0;
+      final textSpan = TextSpan(
+        text: clean,
+        style: TextStyle(
+          fontSize: fontSize * pixelRatio,
+          color: color,
+          fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
+        ),
+      );
+
+      final painter = TextPainter(
+        text: textSpan,
+        textDirection: ui.TextDirection.ltr,
+        maxLines: 4,
+      );
+
+      painter.layout(maxWidth: maxWidth * pixelRatio);
+
+      final recorder = ui.PictureRecorder();
+      final canvas = ui.Canvas(recorder);
+
+      painter.paint(canvas, ui.Offset.zero);
+
+      final picture = recorder.endRecording();
+      final imgWidth = painter.width.ceil().clamp(1, 1200);
+      final imgHeight = painter.height.ceil().clamp(1, 400);
+
+      final img = await picture.toImage(imgWidth, imgHeight);
+      final byteData = await img.toByteData(format: ui.ImageByteFormat.png);
+      if (byteData == null) return null;
+
+      final bytes = byteData.buffer.asUint8List();
+      final result = _RasterizedText(
+        bytes,
+        painter.width / pixelRatio,
+        painter.height / pixelRatio,
+      );
+
+      if (_indicRasterCache.length >= _maxRasterCacheEntries) {
+        _indicRasterCache.clear();
+      }
+      _indicRasterCache[cacheKey] = result;
+      return result;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static pw.Widget _buildTextOrRaster(
+    String text, {
+    required pw.TextStyle style,
+    bool isBold = false,
+    double? maxWidth,
+  }) {
+    if (_containsIndicScript(text)) {
+      final cached = _indicRasterCache[_rasterCacheKey(text.trim(), isBold)];
+      if (cached != null) {
+        return pw.Image(
+          pw.MemoryImage(cached.bytes),
+          width: cached.width,
+          height: cached.height,
+        );
+      }
+    }
+    return pw.Text(text, style: style);
+  }
 
   /// Signature Luxury Theme Colors
   static final bgCanvas = PdfColor.fromHex('#091E1C'); // Deep spruce / dark emerald canvas
@@ -237,6 +361,25 @@ class PdfService {
     final note = (noteRaw != null && noteRaw.trim().isNotEmpty)
         ? _formatUserText(noteRaw)
         : null;
+
+    if (_containsIndicScript(category)) {
+      await _rasterizeIndicText(
+        category,
+        fontSize: 11,
+        color: const Color(0xFFFFFFFF),
+        isBold: true,
+        maxWidth: 250,
+      );
+    }
+    if (note != null && _containsIndicScript(note)) {
+      await _rasterizeIndicText(
+        note,
+        fontSize: 11,
+        color: const Color(0xFFF1F5F9),
+        isBold: false,
+        maxWidth: 450,
+      );
+    }
 
     final isAuto = transaction['auto_detected'] == true ||
         transaction['autoDetected'] == true;
@@ -548,13 +691,15 @@ class PdfService {
                             ),
                           ),
                           pw.SizedBox(height: 5),
-                          pw.Text(
+                          _buildTextOrRaster(
                             note,
                             style: pw.TextStyle(
                               fontSize: 11,
                               color: textPrimary,
                               height: 1.3,
                             ),
+                            isBold: false,
+                            maxWidth: 450,
                           ),
                         ],
                       ),
@@ -690,6 +835,60 @@ class PdfService {
         DateTime db = _parseDate(b['date']);
         return db.compareTo(da);
       });
+
+    // Pre-rasterize Indic text for notes, categories, and summary breakdowns
+    for (final t in sortedTxns) {
+      final cat = _formatUserText(t['category'] ?? 'Other');
+      if (_containsIndicScript(cat)) {
+        await _rasterizeIndicText(
+          cat,
+          fontSize: 8,
+          color: const Color(0xFFFFFFFF),
+          isBold: true,
+          maxWidth: 100,
+        );
+      }
+      String? noteText = t['note'] as String?;
+      if (noteText == null || noteText.trim().isEmpty) {
+        noteText = t['title'] as String?;
+      }
+      if (noteText != null && noteText.trim().isNotEmpty) {
+        final clean = _formatUserText(noteText);
+        if (_containsIndicScript(clean)) {
+          await _rasterizeIndicText(
+            clean,
+            fontSize: 8,
+            color: const Color(0xFFCBD5E1),
+            isBold: false,
+            maxWidth: 160,
+          );
+        }
+      }
+    }
+
+    for (final entry in sortedExpenses) {
+      if (_containsIndicScript(entry.key)) {
+        await _rasterizeIndicText(
+          entry.key,
+          fontSize: 8,
+          color: const Color(0xFFFFFFFF),
+          isBold: false,
+          maxWidth: 120,
+        );
+      }
+    }
+
+    for (final entry in sortedIncomes) {
+      if (_containsIndicScript(entry.key)) {
+        await _rasterizeIndicText(
+          entry.key,
+          fontSize: 8,
+          color: const Color(0xFFFFFFFF),
+          isBold: false,
+          maxWidth: 120,
+        );
+      }
+    }
 
     final pageBudget = (transactions.length / 10).ceil() + 50;
     pdf.addPage(
@@ -1493,6 +1692,12 @@ class PdfService {
     PdfColor? valueColor,
     bool isBold = false,
   }) {
+    final valueStyle = pw.TextStyle(
+      fontSize: 11,
+      fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
+      color: valueColor ?? textWhite,
+    );
+
     return pw.Padding(
       padding: const pw.EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: pw.Row(
@@ -1505,14 +1710,7 @@ class PdfService {
               color: textSecondary,
             ),
           ),
-          pw.Text(
-            value,
-            style: pw.TextStyle(
-              fontSize: 11,
-              fontWeight: isBold ? pw.FontWeight.bold : pw.FontWeight.normal,
-              color: valueColor ?? textWhite,
-            ),
-          ),
+          _buildTextOrRaster(value, style: valueStyle, isBold: isBold),
         ],
       ),
     );
@@ -1613,16 +1811,17 @@ class PdfService {
     bool isBold = false,
     PdfColor? color,
   }) {
+    final style = pw.TextStyle(
+      fontSize: isHeader ? 8.5 : 8,
+      fontWeight: (isHeader || isBold) ? pw.FontWeight.bold : pw.FontWeight.normal,
+      color: color ?? (isHeader ? textTealAccent : textPrimary),
+    );
+
     return pw.Padding(
       padding: const pw.EdgeInsets.symmetric(horizontal: 6, vertical: 5),
-      child: pw.Text(
-        text,
-        style: pw.TextStyle(
-          fontSize: isHeader ? 8.5 : 8,
-          fontWeight: (isHeader || isBold) ? pw.FontWeight.bold : pw.FontWeight.normal,
-          color: color ?? (isHeader ? textTealAccent : textPrimary),
-        ),
-      ),
+      child: isHeader
+          ? pw.Text(text, style: style)
+          : _buildTextOrRaster(text, style: style, isBold: isBold),
     );
   }
 
