@@ -10,7 +10,6 @@ import 'package:flutter/cupertino.dart'
         CupertinoTextThemeData,
         CupertinoButton;
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../models/debt.dart';
 import '../../../services/debt_service.dart';
@@ -1828,7 +1827,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
       if (debt.isRepaidOnTime) {
         statusColor = const Color(0xFF1EBE5D);
         final dateStr = debt.repaidDate != null
-            ? DateFormat('dd MMM').format(debt.repaidDate!)
+            ? AppDateFormat.formatDate(debt.repaidDate!, pattern: 'dd MMM')
             : '';
         statusText = dateStr.isNotEmpty
             ? l10n.debt_status_paid_on_time_with_date(dateStr)
@@ -1837,7 +1836,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
       } else if (debt.isRepaidLate) {
         statusColor = const Color(0xFFFF9800);
         final dateStr = debt.repaidDate != null
-            ? DateFormat('dd MMM').format(debt.repaidDate!)
+            ? AppDateFormat.formatDate(debt.repaidDate!, pattern: 'dd MMM')
             : '';
         statusText = dateStr.isNotEmpty
             ? l10n.debt_status_paid_late_with_date(debt.daysLateRepaid, dateStr)
@@ -1846,7 +1845,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
       } else {
         statusColor = AppColors.income;
         statusText = debt.repaidDate != null
-            ? l10n.debt_status_settled_on_date(DateFormat('dd MMM').format(debt.repaidDate!))
+            ? l10n.debt_status_settled_on_date(AppDateFormat.formatDate(debt.repaidDate!, pattern: 'dd MMM'))
             : l10n.debt_status_settled_alone;
         statusIcon = Icons.check_circle_rounded;
       }
@@ -1998,8 +1997,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                 const SizedBox(height: 2),
                                 Text(
                                   isLend
-                                      ? l10n.debt_given_on_date(DateFormat('dd MMM yyyy').format(debt.date))
-                                      : l10n.debt_taken_on_date(DateFormat('dd MMM yyyy').format(debt.date)),
+                                      ? l10n.debt_given_on_date(AppDateFormat.formatDate(debt.date))
+                                      : l10n.debt_taken_on_date(AppDateFormat.formatDate(debt.date)),
                                   style: TextStyle(
                                     fontSize: 11,
                                     color: AppColors.textLightOf(context),
@@ -2156,7 +2155,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                l10n.debt_repay_date(DateFormat('dd MMM yyyy').format(debt.dueDate)),
+                                l10n.debt_repay_date(AppDateFormat.formatDate(debt.dueDate)),
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.w600,
@@ -2352,8 +2351,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
   Future<void> _sendReminder(DebtModel debt) async {
     HapticFeedback.lightImpact();
     final formattedAmount = _formatAmount(debt.amount);
-    final formattedDate = DateFormat('dd MMM yyyy').format(debt.date);
-    final formattedDueDate = DateFormat('dd MMM yyyy').format(debt.dueDate);
+    final formattedDate = AppDateFormat.formatDate(debt.date);
+    final formattedDueDate = AppDateFormat.formatDate(debt.dueDate);
 
     final message = context.l10n.debt_reminder_msg(
       debt.personName,
@@ -3335,8 +3334,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                           ? const Color(0xFF69F0AE)
                                           : const Color(0xFF80CBC4),
                                       label: context.l10n.debt_detail_meta_initiated,
-                                      value: DateFormat('dd MMM yyyy').format(debt.date),
-                                      subvalue: DateFormat('EEEE').format(debt.date),
+                                      value: AppDateFormat.formatDate(debt.date),
+                                      subvalue: AppDateFormat.formatDayOfWeek(debt.date),
                                       isHeaderStyle: true,
                                     ),
                                   ),
@@ -3358,10 +3357,10 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                                   ? const Color(0xFF69F0AE)
                                                   : const Color(0xFF80CBC4))),
                                       label: context.l10n.debt_date_repayment,
-                                      value: DateFormat('dd MMM yyyy').format(debt.dueDate),
+                                      value: AppDateFormat.formatDate(debt.dueDate),
                                       subvalue: debt.isRepaid
                                           ? (debt.repaidDate != null
-                                              ? context.l10n.debt_detail_repaid_on(DateFormat('dd MMM').format(debt.repaidDate!))
+                                              ? context.l10n.debt_detail_repaid_on(AppDateFormat.formatDate(debt.repaidDate!, pattern: 'dd MMM'))
                                               : context.l10n.debt_detail_settled)
                                           : (debt.isDueToday
                                               ? context.l10n.debt_detail_due_today
@@ -3561,7 +3560,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                             crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
                                               Text(
-                                                DateFormat('dd MMMM yyyy').format(s.date),
+                                                AppDateFormat.formatDate(s.date, pattern: 'dd MMMM yyyy'),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                                 style: TextStyle(

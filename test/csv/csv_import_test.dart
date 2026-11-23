@@ -553,6 +553,14 @@ Date,Category,Amount,Note,Wallet,Currency
       expect(result.isExactMatch, isFalse);
       expect(result.isAliasMatch, isFalse);
       expect(result.mappedCategory, 'Vintage Antiques & Curios');
+
+      // Unrelated categories (shopping, clothing, electronics) must stay unmatched
+      for (final term in ['Shopping', 'clothing', 'electronics', 'Books', 'تسوق']) {
+        final res = CategoryMapper.map(term, type: 'expense');
+        expect(res.isExactMatch, isFalse, reason: '$term must not be exact match');
+        expect(res.isAliasMatch, isFalse, reason: '$term must not be alias match');
+        expect(res.mappedCategory, term);
+      }
     });
   });
 

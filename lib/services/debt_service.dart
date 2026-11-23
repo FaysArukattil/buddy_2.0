@@ -46,7 +46,7 @@ class DebtService {
           ? Icons.arrow_outward_rounded.codePoint
           : Icons.arrow_downward_rounded.codePoint;
 
-      final formattedDueDate = DateFormat('dd MMM yyyy').format(debt.dueDate);
+      final formattedDueDate = DateFormat('dd MMM yyyy', 'en').format(debt.dueDate);
       final notePrefix = isLend
           ? 'Lent to ${debt.personName}'
           : 'Borrowed from ${debt.personName}';
@@ -112,7 +112,7 @@ class DebtService {
     if (debt.transactionId != null) {
       try {
         final isLend = debt.isLend;
-        final formattedDueDate = DateFormat('dd MMM yyyy').format(debt.dueDate);
+        final formattedDueDate = DateFormat('dd MMM yyyy', 'en').format(debt.dueDate);
         final notePrefix = isLend
             ? 'Lent to ${debt.personName}'
             : 'Borrowed from ${debt.personName}';

@@ -40,6 +40,46 @@ void main() {
       'Jio Internet',
     };
 
+    // Hardcoded ground-truth snapshot from f918024:lib/services/firestore_service.dart
+    const groundTruthExpenseCategories = <String>[
+      'Food & Dining', 'Groceries', 'Swiggy', 'Zomato', 'Zepto', 'Instamart',
+      'Amazon', 'Flipkart', 'Myntra', 'Transport', 'Uber', 'Ola', 'Rapido',
+      'Fuel', 'Netflix', 'YouTube', 'Spotify', 'Hotstar', 'Gym & Fitness',
+      'Medical', 'Education', 'Rent', 'Bills & Utilities', 'Recharge',
+      'Coffee', 'Travel', 'Party', 'Gifts & Charity', 'Subscriptions',
+      'Local Food', 'Jio Internet', 'WiFi', 'Lending', 'Other',
+    ];
+
+    const groundTruthIncomeCategories = <String>[
+      'Salary', 'Freelance', 'Business', 'Investment', 'Interest',
+      'Refund', 'Gift', 'Cashback', 'Rental Income', 'Borrowing', 'Other',
+    ];
+
+    const groundTruthDistinctNames = <String>{
+      'Food & Dining', 'Groceries', 'Swiggy', 'Zomato', 'Zepto', 'Instamart',
+      'Amazon', 'Flipkart', 'Myntra', 'Transport', 'Uber', 'Ola', 'Rapido',
+      'Fuel', 'Netflix', 'YouTube', 'Spotify', 'Hotstar', 'Gym & Fitness',
+      'Medical', 'Education', 'Rent', 'Bills & Utilities', 'Recharge',
+      'Coffee', 'Travel', 'Party', 'Gifts & Charity', 'Subscriptions',
+      'Local Food', 'Jio Internet', 'WiFi', 'Lending', 'Other',
+      'Salary', 'Freelance', 'Business', 'Investment', 'Interest',
+      'Refund', 'Gift', 'Cashback', 'Rental Income', 'Borrowing',
+    };
+
+    test('Hardcoded snapshot guard: 44 distinct names against FirestoreService constants', () {
+      expect(groundTruthExpenseCategories.length, 34);
+      expect(groundTruthIncomeCategories.length, 11);
+      expect(groundTruthDistinctNames.length, 44);
+
+      final actualExpenses = FirestoreService.defaultExpenseCategoryNames;
+      final actualIncomes = FirestoreService.defaultIncomeCategoryNames;
+      final actualDistinct = {...actualExpenses, ...actualIncomes};
+
+      expect(actualExpenses, groundTruthExpenseCategories);
+      expect(actualIncomes, groundTruthIncomeCategories);
+      expect(actualDistinct, groundTruthDistinctNames);
+    });
+
     test('Real source contains exactly 34 expense and 11 income categories (45 total)', () {
       final defaultExpenses = FirestoreService.defaultExpenseCategories;
       final defaultIncomes = FirestoreService.defaultIncomeCategories;
@@ -144,6 +184,16 @@ void main() {
           realDefaults.contains(aliasTarget),
           isTrue,
           reason: 'Alias "$aliasKey" maps to "$aliasTarget" which does NOT exist in FirestoreService default categories!',
+        );
+      }
+
+      // Unrelated terms must NOT be in aliasMap; they must remain unmatched
+      const unrelatedTerms = ['shopping', 'clothing', 'clothes', 'electronics', 'books', 'تسوق', 'खरीदारी'];
+      for (final term in unrelatedTerms) {
+        expect(
+          aliasMap.containsKey(term),
+          isFalse,
+          reason: 'Unrelated term "$term" must NOT be in aliasMap so it remains unmatched in CSV import!',
         );
       }
     });

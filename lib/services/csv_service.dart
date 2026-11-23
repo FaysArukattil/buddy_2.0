@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'package:csv/csv.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import '../models/transaction.dart';
@@ -36,8 +35,14 @@ class CsvService {
     rows.add(['Date', 'Time', 'Type', 'Category', 'Amount', 'Note', 'Source']);
 
     for (final tx in transactions) {
-      final dateStr = DateFormat('yyyy-MM-dd').format(tx.date);
-      final timeStr = DateFormat('HH:mm').format(tx.date);
+      final y = tx.date.year.toString().padLeft(4, '0');
+      final m = tx.date.month.toString().padLeft(2, '0');
+      final d = tx.date.day.toString().padLeft(2, '0');
+      final dateStr = '$y-$m-$d';
+
+      final hr = tx.date.hour.toString().padLeft(2, '0');
+      final min = tx.date.minute.toString().padLeft(2, '0');
+      final timeStr = '$hr:$min';
       final type = tx.type.toLowerCase() == 'income' ? 'income' : 'expense';
       final category = sanitizeTextCell(tx.category);
       final amountStr = formatAmount(tx.amount);
@@ -115,7 +120,9 @@ class CsvService {
 
     final csvContent = buildCsv(filtered);
     final directory = await getApplicationDocumentsDirectory();
-    final timestamp = DateFormat('yyyyMMdd_HHmmss').format(DateTime.now());
+    final now = DateTime.now();
+    final timestamp =
+        '${now.year.toString().padLeft(4, '0')}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}${now.second.toString().padLeft(2, '0')}';
     final fileName = 'buddy_export_$timestamp.csv';
     final file = File('${directory.path}/$fileName');
     await file.writeAsString(csvContent, flush: true);

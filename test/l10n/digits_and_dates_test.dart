@@ -176,4 +176,102 @@ void main() {
       expect(l10nEn.csv_import_button(25), 'Import 25 transactions');
     });
   });
+
+  group('English Identical Proof for Dates & Times (Comparing to main f918024 patterns)', () {
+    final sampleDates = [
+      DateTime(2026, 11, 23, 14, 30), // Mon, Nov 23, 2026 2:30 PM
+      DateTime(2026, 1, 1, 0, 0),     // New Year midnight
+      DateTime(2024, 2, 29, 23, 59),   // Leap day late night
+      DateTime(2026, 7, 4, 9, 5),      // Single-digit month/day/time
+      DateTime(2026, 12, 31, 12, 15),  // Year end noon
+    ];
+
+    for (final dt in sampleDates) {
+      test('Date $dt produces character-identical output to main in English', () {
+        // 1. Transaction Detail & Borrow/Lend: DateFormat('dd MMM yyyy') vs AppDateFormat.formatDate
+        final oldDetailDate = DateFormat('dd MMM yyyy', 'en').format(dt);
+        final newDetailDate = AppDateFormat.formatDate(dt, locale: 'en');
+        expect(newDetailDate, oldDetailDate);
+
+        // 2. Transaction Detail: DateFormat('hh:mm a') vs AppDateFormat.formatTime
+        final oldDetailTime = DateFormat('hh:mm a', 'en').format(dt);
+        final newDetailTime = AppDateFormat.formatTime(dt, locale: 'en');
+        expect(newDetailTime, oldDetailTime);
+
+        // 3. Transaction Detail & Borrow/Lend: DateFormat('EEEE') vs AppDateFormat.formatDayOfWeek
+        final oldDayOfWeek = DateFormat('EEEE', 'en').format(dt);
+        final newDayOfWeek = AppDateFormat.formatDayOfWeek(dt, locale: 'en');
+        expect(newDayOfWeek, oldDayOfWeek);
+
+        // 4. Profile: DateFormat('MMM yyyy') vs AppDateFormat.formatMonthYear
+        final oldProfileMonth = DateFormat('MMM yyyy', 'en').format(dt);
+        final newProfileMonth = AppDateFormat.formatMonthYear(dt, locale: 'en');
+        expect(newProfileMonth, oldProfileMonth);
+
+        // 5. Home: DateFormat.jm vs AppDateFormat.toLatinDigits(DateFormat.jm)
+        final oldHomeTime = DateFormat.jm('en').format(dt);
+        final newHomeTime = AppDateFormat.toLatinDigits(DateFormat.jm('en').format(dt));
+        expect(newHomeTime, oldHomeTime);
+
+        // 6. Home: DateFormat.MMMd vs AppDateFormat.toLatinDigits(DateFormat.MMMd)
+        final oldHomeHeader = DateFormat.MMMd('en').format(dt);
+        final newHomeHeader = AppDateFormat.toLatinDigits(DateFormat.MMMd('en').format(dt));
+        expect(newHomeHeader, oldHomeHeader);
+
+        // 7. Statistics buckets: DateFormat('MMM d') and DateFormat('h a')
+        final oldStatBucketD = DateFormat('MMM d', 'en').format(dt);
+        final newStatBucketD = AppDateFormat.toLatinDigits(DateFormat('MMM d', 'en').format(dt));
+        expect(newStatBucketD, oldStatBucketD);
+
+        final oldStatBucketT = DateFormat('h a', 'en').format(dt);
+        final newStatBucketT = AppDateFormat.toLatinDigits(DateFormat('h a', 'en').format(dt));
+        expect(newStatBucketT, oldStatBucketT);
+
+        // 8. Statistics month: DateFormat('MMMM yyyy')
+        final oldStatMonth = DateFormat('MMMM yyyy', 'en').format(dt);
+        final newStatMonth = AppDateFormat.toLatinDigits(DateFormat('MMMM yyyy', 'en').format(dt));
+        expect(newStatMonth, oldStatMonth);
+
+        // 9. Statistics day: DateFormat('EEE, MMM d')
+        final oldStatDay = DateFormat('EEE, MMM d', 'en').format(dt);
+        final newStatDay = AppDateFormat.toLatinDigits(DateFormat('EEE, MMM d', 'en').format(dt));
+        expect(newStatDay, oldStatDay);
+
+        // 10. Statistics range: DateFormat.yMMMEd
+        final oldStatRange = DateFormat.yMMMEd('en').format(dt);
+        final newStatRange = AppDateFormat.toLatinDigits(DateFormat.yMMMEd('en').format(dt));
+        expect(newStatRange, oldStatRange);
+
+        // 11. Statistics sheet item: DateFormat('MMM dd, hh:mm a')
+        final oldSheetItem = DateFormat('MMM dd, hh:mm a', 'en').format(dt);
+        final newSheetItem = AppDateFormat.toLatinDigits(DateFormat('MMM dd, hh:mm a', 'en').format(dt));
+        expect(newSheetItem, oldSheetItem);
+
+        // 12. Filtered transactions: DateFormat.yMMM
+        final oldFilteredMonth = DateFormat.yMMM('en').format(dt);
+        final newFilteredMonth = AppDateFormat.formatMonthYear(dt, locale: 'en', pattern: DateFormat.yMMM('en').pattern!);
+        expect(newFilteredMonth, oldFilteredMonth);
+
+        // 13. Filtered transactions: DateFormat.yMMMd
+        final oldFilteredFull = DateFormat.yMMMd('en').format(dt);
+        final newFilteredFull = AppDateFormat.formatDate(dt, locale: 'en', pattern: DateFormat.yMMMd('en').pattern!);
+        expect(newFilteredFull, oldFilteredFull);
+
+        // 14. Setting modal undo dates: DateFormat.yMMMd().add_jm()
+        final oldSettingBatchDate = DateFormat.yMMMd('en').add_jm().format(dt);
+        final newSettingBatchDate = AppDateFormat.toLatinDigits(DateFormat.yMMMd('en').add_jm().format(dt));
+        expect(newSettingBatchDate, oldSettingBatchDate);
+
+        // 15. Borrow/Lend settled/paid date: DateFormat('dd MMM')
+        final oldDebtPaidDate = DateFormat('dd MMM', 'en').format(dt);
+        final newDebtPaidDate = AppDateFormat.formatDate(dt, locale: 'en', pattern: 'dd MMM');
+        expect(newDebtPaidDate, oldDebtPaidDate);
+
+        // 16. Borrow/Lend history item: DateFormat('dd MMMM yyyy')
+        final oldDebtHistoryDate = DateFormat('dd MMMM yyyy', 'en').format(dt);
+        final newDebtHistoryDate = AppDateFormat.formatDate(dt, locale: 'en', pattern: 'dd MMMM yyyy');
+        expect(newDebtHistoryDate, oldDebtHistoryDate);
+      });
+    }
+  });
 }

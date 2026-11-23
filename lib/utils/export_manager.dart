@@ -4,7 +4,6 @@ import 'package:buddy/services/csv_service.dart';
 import 'package:buddy/services/firestore_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:intl/intl.dart';
 
 class ExportManager {
   static final _firestore = FirestoreService.instance;
@@ -43,7 +42,10 @@ class ExportManager {
       };
       
       final directory = await getApplicationDocumentsDirectory();
-      final fileName = 'buddy_export_${DateFormat('yyyyMMdd_HHmmss').format(DateTime.now())}.json';
+      final now = DateTime.now();
+      final timestamp =
+          '${now.year.toString().padLeft(4, '0')}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}${now.second.toString().padLeft(2, '0')}';
+      final fileName = 'buddy_export_$timestamp.json';
       final file = File('${directory.path}/$fileName');
       await file.writeAsString(jsonEncode(exportData));
       
@@ -85,8 +87,16 @@ class ExportManager {
         }
       }
       
+      const enMonths = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      final monthStr = '${enMonths[month.month - 1]} ${month.year}';
+      final yearMonthStr =
+          '${month.year.toString().padLeft(4, '0')}${month.month.toString().padLeft(2, '0')}';
+
       final summary = {
-        'month': DateFormat('MMMM yyyy').format(month),
+        'month': monthStr,
         'totalIncome': totalIncome,
         'totalExpense': totalExpense,
         'netSavings': totalIncome - totalExpense,
@@ -95,15 +105,15 @@ class ExportManager {
       };
       
       final directory = await getApplicationDocumentsDirectory();
-      final fileName = 'buddy_summary_${DateFormat('yyyyMM').format(month)}.json';
+      final fileName = 'buddy_summary_$yearMonthStr.json';
       final file = File('${directory.path}/$fileName');
       await file.writeAsString(jsonEncode(summary));
       
       await SharePlus.instance.share(
         ShareParams(
           files: [XFile(file.path)],
-          subject: 'Buddy Monthly Summary - ${DateFormat('MMMM yyyy').format(month)}',
-          text: 'Monthly financial summary for ${DateFormat('MMMM yyyy').format(month)}',
+          subject: 'Buddy Monthly Summary - $monthStr',
+          text: 'Monthly financial summary for $monthStr',
         ),
       );
     } catch (e) {

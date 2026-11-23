@@ -1236,10 +1236,10 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   Widget _buildRowItem(ImportRow row, bool isDark, {bool isDuplicateItem = false}) {
     final currencySymbol = CurrencyService.currencySymbol;
     final dateStr = row.date != null
-        ? DateFormat('yyyy-MM-dd').format(row.date!)
+        ? DateFormat('yyyy-MM-dd', 'en').format(row.date!)
         : 'Invalid date';
     final timeStr = row.hasTime && row.date != null
-        ? ' ${DateFormat('HH:mm').format(row.date!)}'
+        ? ' ${DateFormat('HH:mm', 'en').format(row.date!)}'
         : '';
 
     Color badgeColor;

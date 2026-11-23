@@ -774,13 +774,18 @@ flutter build appbundle --release
 
 #### A. Confirmations & Follow-up Fixes:
 1. **Category List Correction & Single Source of Truth**:
-   - **Correction**: The earlier hand-typed "45 canonical names" list reported during early checkpoints contained errors: it listed `'Food & Drinks'` (instead of `'Food & Dining'`), missed `'Local Food'`, and included a made-up `'Shopping'` category in `CategoryMapper._aliasMap`.
+   - **Correction**: On `main` (`f918024:lib/services/firestore_service.dart:707-756`), default categories consist of exactly 34 expense + 11 income = 45 entries (44 distinct names; 'Other' is shared).
+     - **Expense (34)**: Food & Dining, Groceries, Swiggy, Zomato, Zepto, Instamart, Amazon, Flipkart, Myntra, Transport, Uber, Ola, Rapido, Fuel, Netflix, YouTube, Spotify, Hotstar, Gym & Fitness, Medical, Education, Rent, Bills & Utilities, Recharge, Coffee, Travel, Party, Gifts & Charity, Subscriptions, Local Food, Jio Internet, WiFi, Lending, Other.
+     - **Income (11)**: Salary, Freelance, Business, Investment, Interest, Refund, Gift, Cashback, Rental Income, Borrowing, Other.
+     - **Brands (15, untranslated)**: Swiggy, Zomato, Zepto, Instamart, Amazon, Flipkart, Myntra, Uber, Ola, Rapido, Netflix, YouTube, Spotify, Hotstar, Jio Internet.
+     - **Generic Defaults (29 distinct names, localized)**: Food & Dining, Groceries, Transport, Fuel, Gym & Fitness, Medical, Education, Rent, Bills & Utilities, Recharge, Coffee, Travel, Party, Gifts & Charity, Subscriptions, Local Food, WiFi, Lending, Other, Salary, Freelance, Business, Investment, Interest, Refund, Gift, Cashback, Rental Income, Borrowing.
+     - Note: `'Local Food'`, `'Party'`, `'Gifts & Charity'`, and `'Subscriptions'` ARE real defaults on `main`. Conversely, `'Movies'`, `'Entertainment'`, `'Personal Care'`, `'Gifts'`, `'Investments'`, `'EMI'`, `'Taxes'`, `'Insurance'`, `'Maintenance'`, `'Donations'`, `'Pets'`, `'Kids'`, `'Books'`, `'Games'`, and `'Dividends'` are NOT defaults on `main`. Any statement to the contrary in earlier summaries was incorrect.
    - **Fix Applied**:
-     - `lib/utils/category_l10n.dart` has been cleaned: `case 'Grocery':` removed so ONLY the real 29 default generic categories from `f918024:lib/services/firestore_service.dart:707-756` are mapped.
+     - `lib/utils/category_l10n.dart` has been verified: exactly 29 switch cases map the 29 generic defaults to ARB keys. All 15 brand names and any custom/unknown user categories hit `default:` and return `storedName` unchanged.
      - `FirestoreService` exposes public getters: `defaultExpenseCategories`, `defaultIncomeCategories`, `defaultExpenseCategoryNames`, `defaultIncomeCategoryNames` as the single source of truth.
-     - `CategoryMapper.canonicalExpenseCategories` and `canonicalIncomeCategories` now delegate directly to `FirestoreService` getters rather than duplicating the array.
-     - `CategoryMapper._aliasMap` had its made-up `'Shopping'` targets (`shopping`, `clothing`, `clothes`, `electronics`, `تسوق`, `खरीदारी`) corrected to map to the real default category `'Other'`.
-     - `test/l10n/category_l10n_test.dart` was completely rewritten to read directly from `FirestoreService` constants. It programmatically verifies that all 45 default categories (34 expense, 11 income) are either translated in `ar`, `hi`, and `ml` or match the explicit 15-item brand allowlist (`Swiggy`, `Zomato`, `Netflix`, etc.). Also asserts that every target in `CategoryMapper.aliasMap` exists in `FirestoreService` defaults.
+     - `CategoryMapper.canonicalExpenseCategories` and `canonicalIncomeCategories` delegate directly to `FirestoreService` getters.
+     - `CategoryMapper._aliasMap` has been cleaned: all unrelated terms (`shopping`, `clothing`, `clothes`, `electronics`, `books`, `تسوق`, `खरीदारी`) were completely removed from `_aliasMap` so they remain unmatched, allowing the user to map them or create a custom category in the preview mapping sheet. Every remaining alias in `_aliasMap` maps strictly to a real default category.
+     - `test/l10n/category_l10n_test.dart` has a hardcoded snapshot guard fixture with all 44 distinct names from `main` that fails if the source list drifts, tests that every default has a localized label in `ar`, `hi`, `ml`, and tests that unrelated aliases are absent from `aliasMap`.
 2. **`L10N_REMAINING.md` & Detection Mismatch Explanation**:
    - **Mismatch Explanation**: `test/l10n/hardcoded_string_detector_test.dart` previously checked exclusively for `Text('...')` widget invocations, which showed 0 violations in `setting_modal.dart` once all standard `Text(...)` widgets were migrated. In contrast, `tool/scan_remaining_l10n.dart` also scanned `AppSnackbar` error/warning/info snackbars and dialog literals, which accounted for the 11 snackbars in `setting_modal.dart` and 6 in `import_csv_screen.dart`.
    - In CP4c, all of those snackbar strings were migrated. Furthermore, the unused static `label` property in `bottom_navbar_screen.dart` was removed since `_navLabel(context, i)` provides dynamic ARB strings.
@@ -836,11 +841,16 @@ flutter build appbundle --release
 **Status:** Completed Part 5A. STOPPED for user approval before proceeding to Part 5B (RTL Layout) and Part 5C (PDF Export).
 
 #### A. Font Evaluation & Strategy (5.1)
-1. **Assessment of Android System Fonts**:
+1. **Device Testing Note & Fallback Font Clarification**:
+   - **IMPORTANT**: The rendering of Arabic, Hindi, and Malayalam was **NOT tested on a physical device**.
+   - The font family names in `fontFamilyFallback` (`'Noto Sans Arabic'`, `'Noto Sans Devanagari'`, `'Noto Sans Malayalam'`) are **system font family names, NOT bundled font files**.
+   - **English Guarantee**: The primary `fontFamily` in `ThemeData` remains null (Flutter defaults to standard system `Roboto` on Android). In Flutter's text layout engine, `fontFamilyFallback` is queried *only* when a glyph is missing from the primary font. Because `Roboto` contains complete coverage for all ASCII Latin characters (`A-Z`, `a-z`, `0-9`, and common punctuation), **the fallback list cannot alter how English text or Latin numerals render**.
+   - **Physical Testing Gate**: The user will test on a physical Android device and report any tofu boxes (missing glyph replacement characters) or vertical clipping before any decision to bundle static `.ttf` font assets is made.
+2. **Assessment of Android System Fonts**:
    - **Devanagari (Hindi)**: Modern Android (API 26+) includes `NotoSansDevanagari` pre-installed in `/system/fonts`. Matras, conjuncts, and nuktas render crisply with metrics matching Roboto. No baseline clipping or font issues detected.
    - **Malayalam**: Modern Android includes `NotoSansMalayalam` pre-installed. Renders modern reformed Malayalam orthography smoothly. Vertical line heights and chillu conjuncts render without issues in standard Flutter list items.
    - **Arabic**: Modern Android includes `NotoNaskhArabic` / `NotoSansArabic`. Because Naskh has taller ascenders and descenders than Latin Roboto, fixed-height chips or containers with tight vertical bounds (<36px) could clip ascenders/descenders if `height: 1.0` was set. However, Buddy uses standard Material/Cupertino text scalers without tight font height clamping.
-2. **Font Strategy & Bundling Evaluation**:
+3. **Font Strategy & Bundling Evaluation**:
    - Bundling static `.ttf` files for Noto Sans Arabic, Devanagari, and Malayalam would add ~2.5 MB to 3.5 MB to the APK.
    - Instead, `AppTheme.lightTheme` and `AppTheme.darkTheme` configure:
      ```dart
@@ -850,7 +860,6 @@ flutter build appbundle --release
        'Noto Sans Malayalam',
      ]
      ```
-   - **Crucial Guarantee**: Because the primary `fontFamily` remains unspecified (system default Roboto on Android), **English text and numerals continue using system Roboto with 100% fidelity to `main` (`f918024`)**. Android's Skia text layout engine automatically uses the fallback fonts only when non-Latin codepoints (Arabic, Devanagari, Malayalam) appear.
    - **APK Size Delta**: 0 KB.
    - **License**: Noto fonts are SIL Open Font License (OFL) 1.1.
 

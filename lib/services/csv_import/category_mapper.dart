@@ -129,18 +129,26 @@ class CategoryMapper {
     // Education
     'education': 'Education',
     'school': 'Education',
-    'books': 'Education',
     'tuition': 'Education',
     'تعليم': 'Education',
     'शिक्षा': 'Education',
 
-    // Shopping / Retail (Mapped to real default 'Other')
-    'shopping': 'Other',
-    'clothing': 'Other',
-    'clothes': 'Other',
-    'electronics': 'Other',
-    'تسوق': 'Other',
-    'खरीदारी': 'Other',
+    // Party
+    'party': 'Party',
+    'celebration': 'Party',
+
+    // Gifts & Charity
+    'charity': 'Gifts & Charity',
+    'donation': 'Gifts & Charity',
+    'donations': 'Gifts & Charity',
+
+    // Subscriptions
+    'subscriptions': 'Subscriptions',
+    'subscription': 'Subscriptions',
+
+    // Local Food
+    'local food': 'Local Food',
+    'street food': 'Local Food',
 
     // Income
     'salary': 'Salary',
