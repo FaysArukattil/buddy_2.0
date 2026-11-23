@@ -66,6 +66,97 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settings_language_subtitle => 'ऐप की भाषा चुनें';
 
   @override
+  String get settings_title => 'सेटिंग्स';
+
+  @override
+  String get settings_subtitle => 'बडी को अपने अनुसार अनुकूलित करें';
+
+  @override
+  String get settings_chip_autodetect => 'ऑटो-डिटेक्ट';
+
+  @override
+  String get settings_chip_on => 'चालू';
+
+  @override
+  String get settings_chip_off => 'बंद';
+
+  @override
+  String get settings_chip_theme => 'थीम';
+
+  @override
+  String get settings_section_appearance => 'दिखावट';
+
+  @override
+  String get settings_section_currency_region => 'मुद्रा और क्षेत्र';
+
+  @override
+  String get settings_country_currency_title => 'देश और मुद्रा';
+
+  @override
+  String settings_country_currency_subtitle(String code, String symbol) {
+    return '$code · $symbol  (केवल प्रदर्शन — राशियां परिवर्तित नहीं की जाती हैं)';
+  }
+
+  @override
+  String get settings_non_india_tip_active =>
+      'स्वचालित ट्रैकिंग के लिए, अपने बैंक ऐप में लेनदेन अलर्ट चालू करें। बडी उन्हें स्वचालित रूप से पहचान लेगा।';
+
+  @override
+  String get settings_non_india_tip_pending =>
+      'आपके देश के लिए स्वचालित पहचान धीरे-धीरे शुरू की जा रही है। अभी के लिए लेनदेन मैन्युअल रूप से जोड़ें — तैयार होने पर यह सक्रिय हो जाएगा।';
+
+  @override
+  String get settings_section_home_balance => 'होम बैलेंस';
+
+  @override
+  String get settings_home_balance_debts_title => 'उधार और ऋण शामिल करें';
+
+  @override
+  String get settings_home_balance_debts_sub_on =>
+      'ऋण आपके बैलेंस में गिने जाते हैं';
+
+  @override
+  String get settings_home_balance_debts_sub_off =>
+      'ऋण अलग से ट्रैक किए जाते हैं';
+
+  @override
+  String get settings_section_smart_tracking => 'स्मार्ट ट्रैकिंग';
+
+  @override
+  String get settings_smart_tracking_title => 'बैंक सूचनाएं ट्रैक करें';
+
+  @override
+  String get settings_smart_tracking_subtitle =>
+      'आने वाले लेनदेन को स्वचालित रूप से रिकॉर्ड करें';
+
+  @override
+  String get settings_battery_optimization_title => 'बैटरी अनुकूलन अक्षम करें';
+
+  @override
+  String get settings_battery_optimization_subtitle =>
+      'पृष्ठभूमि में पहचान को विश्वसनीय रखता है';
+
+  @override
+  String get settings_autostart_title => 'ऑटोस्टार्ट एक्सेस सक्षम करें';
+
+  @override
+  String get settings_autostart_subtitle =>
+      'Vivo, Xiaomi, Oppo और Samsung पर आवश्यक है';
+
+  @override
+  String get settings_snack_auto_detect_enabled =>
+      'ऑटो-डिटेक्शन सक्षम किया गया!';
+
+  @override
+  String get settings_snack_auto_detect_disabled =>
+      'ऑटो-डिटेक्शन अक्षम किया गया';
+
+  @override
+  String settings_snack_error_toggle(String error) {
+    return 'त्रुटि: $error';
+  }
+
+  @override
   String get settings_export_csv => 'CSV निर्यात करें';
 
   @override

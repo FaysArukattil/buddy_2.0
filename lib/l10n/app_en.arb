@@ -77,6 +77,126 @@
   "@settings_language_subtitle": {
     "description": "Settings tile subtitle describing display language."
   },
+  "settings_title": "Settings",
+  "@settings_title": {
+    "description": "Title of settings modal sheet."
+  },
+  "settings_subtitle": "Make Buddy work your way",
+  "@settings_subtitle": {
+    "description": "Subtitle of settings modal sheet header."
+  },
+  "settings_chip_autodetect": "Auto-detect",
+  "@settings_chip_autodetect": {
+    "description": "Label for auto-detect status chip in settings header."
+  },
+  "settings_chip_on": "On",
+  "@settings_chip_on": {
+    "description": "Value for active status chip."
+  },
+  "settings_chip_off": "Off",
+  "@settings_chip_off": {
+    "description": "Value for inactive status chip."
+  },
+  "settings_chip_theme": "Theme",
+  "@settings_chip_theme": {
+    "description": "Label for theme status chip in settings header."
+  },
+  "settings_section_appearance": "Appearance",
+  "@settings_section_appearance": {
+    "description": "Settings section header for appearance and themes."
+  },
+  "settings_section_currency_region": "Currency & region",
+  "@settings_section_currency_region": {
+    "description": "Settings section header for currency and country."
+  },
+  "settings_country_currency_title": "Country & currency",
+  "@settings_country_currency_title": {
+    "description": "Title for country & currency settings tile."
+  },
+  "settings_country_currency_subtitle": "{code} · {symbol}  (display only — amounts not converted)",
+  "@settings_country_currency_subtitle": {
+    "description": "Subtitle for country & currency settings tile.",
+    "placeholders": {
+      "code": {
+        "type": "String",
+        "example": "USD"
+      },
+      "symbol": {
+        "type": "String",
+        "example": "$"
+      }
+    }
+  },
+  "settings_non_india_tip_active": "For automatic tracking, turn on transaction alerts in your bank app. Buddy will detect them automatically.",
+  "@settings_non_india_tip_active": {
+    "description": "Tip banner for non-India users when global parsing is active."
+  },
+  "settings_non_india_tip_pending": "Automatic detection is rolling out gradually for your country. Add transactions manually for now — it will activate when ready.",
+  "@settings_non_india_tip_pending": {
+    "description": "Tip banner for non-India users when global parsing is pending."
+  },
+  "settings_section_home_balance": "Home balance",
+  "@settings_section_home_balance": {
+    "description": "Settings section header for home balance configuration."
+  },
+  "settings_home_balance_debts_title": "Include lending & borrowing",
+  "@settings_home_balance_debts_title": {
+    "description": "Title for toggle to include debts in home balance."
+  },
+  "settings_home_balance_debts_sub_on": "Debts count toward your balance",
+  "@settings_home_balance_debts_sub_on": {
+    "description": "Subtitle when debts are included in home balance."
+  },
+  "settings_home_balance_debts_sub_off": "Debts are tracked separately",
+  "@settings_home_balance_debts_sub_off": {
+    "description": "Subtitle when debts are tracked separately from home balance."
+  },
+  "settings_section_smart_tracking": "Smart tracking",
+  "@settings_section_smart_tracking": {
+    "description": "Settings section header for smart tracking features."
+  },
+  "settings_smart_tracking_title": "Track bank notifications",
+  "@settings_smart_tracking_title": {
+    "description": "Title for smart auto-detection toggle in settings."
+  },
+  "settings_smart_tracking_subtitle": "Auto-record incoming transactions",
+  "@settings_smart_tracking_subtitle": {
+    "description": "Subtitle for smart auto-detection toggle in settings."
+  },
+  "settings_battery_optimization_title": "Disable battery optimization",
+  "@settings_battery_optimization_title": {
+    "description": "Title for battery optimization setting tile."
+  },
+  "settings_battery_optimization_subtitle": "Keeps detection reliable in background",
+  "@settings_battery_optimization_subtitle": {
+    "description": "Subtitle for battery optimization setting tile."
+  },
+  "settings_autostart_title": "Enable autostart access",
+  "@settings_autostart_title": {
+    "description": "Title for autostart permission setting tile."
+  },
+  "settings_autostart_subtitle": "Required on Vivo, Xiaomi, Oppo & Samsung",
+  "@settings_autostart_subtitle": {
+    "description": "Subtitle for autostart permission setting tile."
+  },
+  "settings_snack_auto_detect_enabled": "Auto-detection enabled!",
+  "@settings_snack_auto_detect_enabled": {
+    "description": "Snackbar message when auto-detection is enabled."
+  },
+  "settings_snack_auto_detect_disabled": "Auto-detection disabled",
+  "@settings_snack_auto_detect_disabled": {
+    "description": "Snackbar message when auto-detection is disabled."
+  },
+  "settings_snack_error_toggle": "Error: {error}",
+  "@settings_snack_error_toggle": {
+    "description": "Snackbar message on error toggling auto-detection.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
   "settings_export_csv": "Export CSV",
   "@settings_export_csv": {
     "description": "Settings tile title to export transactions to CSV."

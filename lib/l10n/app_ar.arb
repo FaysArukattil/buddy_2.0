@@ -70,13 +70,33 @@
     "description": "CTA button on language picker step."
   },
   "settings_language": "اللغة",
-  "@settings_language": {
-    "description": "Settings tile title for display language."
-  },
   "settings_language_subtitle": "حدد لغة عرض التطبيق",
-  "@settings_language_subtitle": {
-    "description": "Settings tile subtitle describing display language."
-  },
+  "settings_title": "الإعدادات",
+  "settings_subtitle": "خصص بادي ليعمل بطريقتك",
+  "settings_chip_autodetect": "كشف تلقائي",
+  "settings_chip_on": "مفعل",
+  "settings_chip_off": "معطل",
+  "settings_chip_theme": "المظهر",
+  "settings_section_appearance": "المظهر",
+  "settings_section_currency_region": "العملة والمنطقة",
+  "settings_country_currency_title": "البلد والعملة",
+  "settings_country_currency_subtitle": "{code} · {symbol}  (للعرض فقط — لا يتم تحويل المبالغ)",
+  "settings_non_india_tip_active": "للتتبع التلقائي، قم بتشغيل تنبيهات المعاملات في تطبيق البنك الخاص بك. سيكتشفها بادي تلقائيًا.",
+  "settings_non_india_tip_pending": "يتم طرح الكشف التلقائي تدريجيًا لبلدك. أضف المعاملات يدويًا الآن — سيتم تفعيله عندما يكون جاهزًا.",
+  "settings_section_home_balance": "رصيد الصفحة الرئيسية",
+  "settings_home_balance_debts_title": "تضمين الإقراض والاستدانة",
+  "settings_home_balance_debts_sub_on": "تُحسب الديون ضمن رصيدك",
+  "settings_home_balance_debts_sub_off": "يتم تتبع الديون بشكل منفصل",
+  "settings_section_smart_tracking": "التتبع الذكي",
+  "settings_smart_tracking_title": "تتبع إشعارات البنك",
+  "settings_smart_tracking_subtitle": "تسجيل المعاملات الواردة تلقائيًا",
+  "settings_battery_optimization_title": "تعطيل تحسين البطارية",
+  "settings_battery_optimization_subtitle": "يحافظ على موثوقية الكشف في الخلفية",
+  "settings_autostart_title": "تفعيل إذن التشغيل التلقائي",
+  "settings_autostart_subtitle": "مطلوب على أجهزة فيفو، شاومي، أوبو وسامسونج",
+  "settings_snack_auto_detect_enabled": "تم تفعيل الكشف التلقائي!",
+  "settings_snack_auto_detect_disabled": "تم تعطيل الكشف التلقائي",
+  "settings_snack_error_toggle": "خطأ: {error}",
   "settings_export_csv": "تصدير CSV",
   "@settings_export_csv": {
     "description": "Settings tile title to export transactions to CSV."

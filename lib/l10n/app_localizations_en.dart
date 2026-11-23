@@ -66,6 +66,96 @@ class AppLocalizationsEn extends AppLocalizations {
   String get settings_language_subtitle => 'Select app display language';
 
   @override
+  String get settings_title => 'Settings';
+
+  @override
+  String get settings_subtitle => 'Make Buddy work your way';
+
+  @override
+  String get settings_chip_autodetect => 'Auto-detect';
+
+  @override
+  String get settings_chip_on => 'On';
+
+  @override
+  String get settings_chip_off => 'Off';
+
+  @override
+  String get settings_chip_theme => 'Theme';
+
+  @override
+  String get settings_section_appearance => 'Appearance';
+
+  @override
+  String get settings_section_currency_region => 'Currency & region';
+
+  @override
+  String get settings_country_currency_title => 'Country & currency';
+
+  @override
+  String settings_country_currency_subtitle(String code, String symbol) {
+    return '$code · $symbol  (display only — amounts not converted)';
+  }
+
+  @override
+  String get settings_non_india_tip_active =>
+      'For automatic tracking, turn on transaction alerts in your bank app. Buddy will detect them automatically.';
+
+  @override
+  String get settings_non_india_tip_pending =>
+      'Automatic detection is rolling out gradually for your country. Add transactions manually for now — it will activate when ready.';
+
+  @override
+  String get settings_section_home_balance => 'Home balance';
+
+  @override
+  String get settings_home_balance_debts_title => 'Include lending & borrowing';
+
+  @override
+  String get settings_home_balance_debts_sub_on =>
+      'Debts count toward your balance';
+
+  @override
+  String get settings_home_balance_debts_sub_off =>
+      'Debts are tracked separately';
+
+  @override
+  String get settings_section_smart_tracking => 'Smart tracking';
+
+  @override
+  String get settings_smart_tracking_title => 'Track bank notifications';
+
+  @override
+  String get settings_smart_tracking_subtitle =>
+      'Auto-record incoming transactions';
+
+  @override
+  String get settings_battery_optimization_title =>
+      'Disable battery optimization';
+
+  @override
+  String get settings_battery_optimization_subtitle =>
+      'Keeps detection reliable in background';
+
+  @override
+  String get settings_autostart_title => 'Enable autostart access';
+
+  @override
+  String get settings_autostart_subtitle =>
+      'Required on Vivo, Xiaomi, Oppo & Samsung';
+
+  @override
+  String get settings_snack_auto_detect_enabled => 'Auto-detection enabled!';
+
+  @override
+  String get settings_snack_auto_detect_disabled => 'Auto-detection disabled';
+
+  @override
+  String settings_snack_error_toggle(String error) {
+    return 'Error: $error';
+  }
+
+  @override
   String get settings_export_csv => 'Export CSV';
 
   @override

@@ -70,13 +70,33 @@
     "description": "CTA button on language picker step."
   },
   "settings_language": "भाषा",
-  "@settings_language": {
-    "description": "Settings tile title for display language."
-  },
   "settings_language_subtitle": "ऐप की भाषा चुनें",
-  "@settings_language_subtitle": {
-    "description": "Settings tile subtitle describing display language."
-  },
+  "settings_title": "सेटिंग्स",
+  "settings_subtitle": "बडी को अपने अनुसार अनुकूलित करें",
+  "settings_chip_autodetect": "ऑटो-डिटेक्ट",
+  "settings_chip_on": "चालू",
+  "settings_chip_off": "बंद",
+  "settings_chip_theme": "थीम",
+  "settings_section_appearance": "दिखावट",
+  "settings_section_currency_region": "मुद्रा और क्षेत्र",
+  "settings_country_currency_title": "देश और मुद्रा",
+  "settings_country_currency_subtitle": "{code} · {symbol}  (केवल प्रदर्शन — राशियां परिवर्तित नहीं की जाती हैं)",
+  "settings_non_india_tip_active": "स्वचालित ट्रैकिंग के लिए, अपने बैंक ऐप में लेनदेन अलर्ट चालू करें। बडी उन्हें स्वचालित रूप से पहचान लेगा।",
+  "settings_non_india_tip_pending": "आपके देश के लिए स्वचालित पहचान धीरे-धीरे शुरू की जा रही है। अभी के लिए लेनदेन मैन्युअल रूप से जोड़ें — तैयार होने पर यह सक्रिय हो जाएगा।",
+  "settings_section_home_balance": "होम बैलेंस",
+  "settings_home_balance_debts_title": "उधार और ऋण शामिल करें",
+  "settings_home_balance_debts_sub_on": "ऋण आपके बैलेंस में गिने जाते हैं",
+  "settings_home_balance_debts_sub_off": "ऋण अलग से ट्रैक किए जाते हैं",
+  "settings_section_smart_tracking": "स्मार्ट ट्रैकिंग",
+  "settings_smart_tracking_title": "बैंक सूचनाएं ट्रैक करें",
+  "settings_smart_tracking_subtitle": "आने वाले लेनदेन को स्वचालित रूप से रिकॉर्ड करें",
+  "settings_battery_optimization_title": "बैटरी अनुकूलन अक्षम करें",
+  "settings_battery_optimization_subtitle": "पृष्ठभूमि में पहचान को विश्वसनीय रखता है",
+  "settings_autostart_title": "ऑटोस्टार्ट एक्सेस सक्षम करें",
+  "settings_autostart_subtitle": "Vivo, Xiaomi, Oppo और Samsung पर आवश्यक है",
+  "settings_snack_auto_detect_enabled": "ऑटो-डिटेक्शन सक्षम किया गया!",
+  "settings_snack_auto_detect_disabled": "ऑटो-डिटेक्शन अक्षम किया गया",
+  "settings_snack_error_toggle": "त्रुटि: {error}",
   "settings_export_csv": "CSV निर्यात करें",
   "@settings_export_csv": {
     "description": "Settings tile title to export transactions to CSV."

@@ -66,6 +66,94 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settings_language_subtitle => 'حدد لغة عرض التطبيق';
 
   @override
+  String get settings_title => 'الإعدادات';
+
+  @override
+  String get settings_subtitle => 'خصص بادي ليعمل بطريقتك';
+
+  @override
+  String get settings_chip_autodetect => 'كشف تلقائي';
+
+  @override
+  String get settings_chip_on => 'مفعل';
+
+  @override
+  String get settings_chip_off => 'معطل';
+
+  @override
+  String get settings_chip_theme => 'المظهر';
+
+  @override
+  String get settings_section_appearance => 'المظهر';
+
+  @override
+  String get settings_section_currency_region => 'العملة والمنطقة';
+
+  @override
+  String get settings_country_currency_title => 'البلد والعملة';
+
+  @override
+  String settings_country_currency_subtitle(String code, String symbol) {
+    return '$code · $symbol  (للعرض فقط — لا يتم تحويل المبالغ)';
+  }
+
+  @override
+  String get settings_non_india_tip_active =>
+      'للتتبع التلقائي، قم بتشغيل تنبيهات المعاملات في تطبيق البنك الخاص بك. سيكتشفها بادي تلقائيًا.';
+
+  @override
+  String get settings_non_india_tip_pending =>
+      'يتم طرح الكشف التلقائي تدريجيًا لبلدك. أضف المعاملات يدويًا الآن — سيتم تفعيله عندما يكون جاهزًا.';
+
+  @override
+  String get settings_section_home_balance => 'رصيد الصفحة الرئيسية';
+
+  @override
+  String get settings_home_balance_debts_title => 'تضمين الإقراض والاستدانة';
+
+  @override
+  String get settings_home_balance_debts_sub_on => 'تُحسب الديون ضمن رصيدك';
+
+  @override
+  String get settings_home_balance_debts_sub_off =>
+      'يتم تتبع الديون بشكل منفصل';
+
+  @override
+  String get settings_section_smart_tracking => 'التتبع الذكي';
+
+  @override
+  String get settings_smart_tracking_title => 'تتبع إشعارات البنك';
+
+  @override
+  String get settings_smart_tracking_subtitle =>
+      'تسجيل المعاملات الواردة تلقائيًا';
+
+  @override
+  String get settings_battery_optimization_title => 'تعطيل تحسين البطارية';
+
+  @override
+  String get settings_battery_optimization_subtitle =>
+      'يحافظ على موثوقية الكشف في الخلفية';
+
+  @override
+  String get settings_autostart_title => 'تفعيل إذن التشغيل التلقائي';
+
+  @override
+  String get settings_autostart_subtitle =>
+      'مطلوب على أجهزة فيفو، شاومي، أوبو وسامسونج';
+
+  @override
+  String get settings_snack_auto_detect_enabled => 'تم تفعيل الكشف التلقائي!';
+
+  @override
+  String get settings_snack_auto_detect_disabled => 'تم تعطيل الكشف التلقائي';
+
+  @override
+  String settings_snack_error_toggle(String error) {
+    return 'خطأ: $error';
+  }
+
+  @override
   String get settings_export_csv => 'تصدير CSV';
 
   @override

@@ -216,6 +216,162 @@ abstract class AppLocalizations {
   /// **'Select app display language'**
   String get settings_language_subtitle;
 
+  /// Title of settings modal sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings_title;
+
+  /// Subtitle of settings modal sheet header.
+  ///
+  /// In en, this message translates to:
+  /// **'Make Buddy work your way'**
+  String get settings_subtitle;
+
+  /// Label for auto-detect status chip in settings header.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect'**
+  String get settings_chip_autodetect;
+
+  /// Value for active status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get settings_chip_on;
+
+  /// Value for inactive status chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get settings_chip_off;
+
+  /// Label for theme status chip in settings header.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get settings_chip_theme;
+
+  /// Settings section header for appearance and themes.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settings_section_appearance;
+
+  /// Settings section header for currency and country.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency & region'**
+  String get settings_section_currency_region;
+
+  /// Title for country & currency settings tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Country & currency'**
+  String get settings_country_currency_title;
+
+  /// Subtitle for country & currency settings tile.
+  ///
+  /// In en, this message translates to:
+  /// **'{code} · {symbol}  (display only — amounts not converted)'**
+  String settings_country_currency_subtitle(String code, String symbol);
+
+  /// Tip banner for non-India users when global parsing is active.
+  ///
+  /// In en, this message translates to:
+  /// **'For automatic tracking, turn on transaction alerts in your bank app. Buddy will detect them automatically.'**
+  String get settings_non_india_tip_active;
+
+  /// Tip banner for non-India users when global parsing is pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic detection is rolling out gradually for your country. Add transactions manually for now — it will activate when ready.'**
+  String get settings_non_india_tip_pending;
+
+  /// Settings section header for home balance configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Home balance'**
+  String get settings_section_home_balance;
+
+  /// Title for toggle to include debts in home balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Include lending & borrowing'**
+  String get settings_home_balance_debts_title;
+
+  /// Subtitle when debts are included in home balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts count toward your balance'**
+  String get settings_home_balance_debts_sub_on;
+
+  /// Subtitle when debts are tracked separately from home balance.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts are tracked separately'**
+  String get settings_home_balance_debts_sub_off;
+
+  /// Settings section header for smart tracking features.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart tracking'**
+  String get settings_section_smart_tracking;
+
+  /// Title for smart auto-detection toggle in settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Track bank notifications'**
+  String get settings_smart_tracking_title;
+
+  /// Subtitle for smart auto-detection toggle in settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-record incoming transactions'**
+  String get settings_smart_tracking_subtitle;
+
+  /// Title for battery optimization setting tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Disable battery optimization'**
+  String get settings_battery_optimization_title;
+
+  /// Subtitle for battery optimization setting tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Keeps detection reliable in background'**
+  String get settings_battery_optimization_subtitle;
+
+  /// Title for autostart permission setting tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable autostart access'**
+  String get settings_autostart_title;
+
+  /// Subtitle for autostart permission setting tile.
+  ///
+  /// In en, this message translates to:
+  /// **'Required on Vivo, Xiaomi, Oppo & Samsung'**
+  String get settings_autostart_subtitle;
+
+  /// Snackbar message when auto-detection is enabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detection enabled!'**
+  String get settings_snack_auto_detect_enabled;
+
+  /// Snackbar message when auto-detection is disabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detection disabled'**
+  String get settings_snack_auto_detect_disabled;
+
+  /// Snackbar message on error toggling auto-detection.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String settings_snack_error_toggle(String error);
+
   /// Settings tile title to export transactions to CSV.
   ///
   /// In en, this message translates to:

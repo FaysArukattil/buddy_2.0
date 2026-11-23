@@ -68,6 +68,102 @@ class AppLocalizationsMl extends AppLocalizations {
   String get settings_language_subtitle => 'ആപ്പ് പ്രദർശന ഭാഷ തിരഞ്ഞെടുക്കുക';
 
   @override
+  String get settings_title => 'ക്രമീകരണങ്ങൾ';
+
+  @override
+  String get settings_subtitle =>
+      'ബഡ്ഡിയെ നിങ്ങളുടെ ഇഷ്ടത്തിനനുസരിച്ച് മാറ്റുക';
+
+  @override
+  String get settings_chip_autodetect => 'സ്വയമേവ കണ്ടെത്തൽ';
+
+  @override
+  String get settings_chip_on => 'ഓൺ';
+
+  @override
+  String get settings_chip_off => 'ഓഫ്';
+
+  @override
+  String get settings_chip_theme => 'തീം';
+
+  @override
+  String get settings_section_appearance => 'രൂപഭാവം';
+
+  @override
+  String get settings_section_currency_region => 'കറൻസിയും പ്രദേശവും';
+
+  @override
+  String get settings_country_currency_title => 'രാജ്യവും കറൻസിയും';
+
+  @override
+  String settings_country_currency_subtitle(String code, String symbol) {
+    return '$code · $symbol  (പ്രദർശനത്തിന് മാത്രം — തുകകൾ മാറ്റുന്നില്ല)';
+  }
+
+  @override
+  String get settings_non_india_tip_active =>
+      'യാന്ത്രിക ട്രാക്കിംഗിനായി, നിങ്ങളുടെ ബാങ്ക് ആപ്പിൽ ഇടപാട് അലേർട്ടുകൾ ഓണാക്കുക. ബഡ്ഡി അവ സ്വയമേവ കണ്ടെത്തും.';
+
+  @override
+  String get settings_non_india_tip_pending =>
+      'നിങ്ങളുടെ രാജ്യത്തിനായി സ്വയമേവ കണ്ടെത്തൽ ക്രമേണ ലഭ്യമാക്കുന്നു. ഇപ്പോൾ ഇടപാടുകൾ നേരിട്ട് ചേർക്കുക — തയ്യാറാകുമ്പോൾ ഇത് സജീവമാകും.';
+
+  @override
+  String get settings_section_home_balance => 'ഹോം ബാലൻസ്';
+
+  @override
+  String get settings_home_balance_debts_title =>
+      'കടം വാങ്ങലും നൽകലും ഉൾപ്പെടുത്തുക';
+
+  @override
+  String get settings_home_balance_debts_sub_on =>
+      'കടങ്ങൾ നിങ്ങളുടെ ബാലൻസിൽ ഉൾപ്പെടുത്തുന്നു';
+
+  @override
+  String get settings_home_balance_debts_sub_off =>
+      'കടങ്ങൾ പ്രത്യേകം ട്രാക്ക് ചെയ്യുന്നു';
+
+  @override
+  String get settings_section_smart_tracking => 'സ്മാർട്ട് ട്രാക്കിംഗ്';
+
+  @override
+  String get settings_smart_tracking_title =>
+      'ബാങ്ക് അറിയിപ്പുകൾ ട്രാക്ക് ചെയ്യുക';
+
+  @override
+  String get settings_smart_tracking_subtitle =>
+      'വരുന്ന ഇടപാടുകൾ സ്വയമേവ രേഖപ്പെടുത്തുക';
+
+  @override
+  String get settings_battery_optimization_title =>
+      'ബാറ്ററി ഒപ്റ്റിമൈസേഷൻ പ്രവർത്തനരഹിതമാക്കുക';
+
+  @override
+  String get settings_battery_optimization_subtitle =>
+      'പശ്ചാത്തലത്തിൽ കണ്ടെത്തൽ കൃത്യമായി നിലനിർത്തുന്നു';
+
+  @override
+  String get settings_autostart_title =>
+      'ഓട്ടോസ്റ്റാർട്ട് ആക്സസ് പ്രവർത്തനക്ഷമമാക്കുക';
+
+  @override
+  String get settings_autostart_subtitle =>
+      'Vivo, Xiaomi, Oppo, Samsung എന്നിവയിൽ ആവശ്യമാണ്';
+
+  @override
+  String get settings_snack_auto_detect_enabled =>
+      'യാന്ത്രിക കണ്ടെത്തൽ പ്രവർത്തനക്ഷമമാക്കി!';
+
+  @override
+  String get settings_snack_auto_detect_disabled =>
+      'യാന്ത്രിക കണ്ടെത്തൽ പ്രവർത്തനരഹിതമാക്കി';
+
+  @override
+  String settings_snack_error_toggle(String error) {
+    return 'പിശക്: $error';
+  }
+
+  @override
   String get settings_export_csv => 'CSV എക്സ്പോർട്ട് ചെയ്യുക';
 
   @override

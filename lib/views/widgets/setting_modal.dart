@@ -154,7 +154,7 @@ class _SettingsModalState extends State<SettingsModal> {
           _isLoading = false;
         });
 
-        AppSnackbar.showSuccess(context, 'Auto-detection enabled!');
+        AppSnackbar.showSuccess(context, context.l10n.settings_snack_auto_detect_enabled);
       } else {
         await NotificationService.setAutoDetectionEnabled(false);
 
@@ -168,12 +168,12 @@ class _SettingsModalState extends State<SettingsModal> {
           _isLoading = false;
         });
 
-        AppSnackbar.showInfo(context, 'Auto-detection disabled');
+        AppSnackbar.showInfo(context, context.l10n.settings_snack_auto_detect_disabled);
       }
     } catch (e) {
       debugPrint('❌ Error toggling auto-detection: $e');
       if (mounted) {
-        AppSnackbar.showError(context, 'Error: $e');
+        AppSnackbar.showError(context, context.l10n.settings_snack_error_toggle(e.toString()));
         setState(() => _isLoading = false);
       }
     } finally {
@@ -1060,7 +1060,7 @@ class _SettingsModalState extends State<SettingsModal> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // ── Appearance & home ──
-                      _sectionLabel('Appearance'),
+                      _sectionLabel(context.l10n.settings_section_appearance),
                       _card(
                         children: [
                           Padding(
@@ -1072,7 +1072,7 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Currency & Region ──
-                      _sectionLabel('Currency & region'),
+                      _sectionLabel(context.l10n.settings_section_currency_region),
                       ValueListenableBuilder<int>(
                         valueListenable: CurrencyService.currencyNotifier,
                         builder: (context, _, __) {
@@ -1100,9 +1100,11 @@ class _SettingsModalState extends State<SettingsModal> {
                                   ),
                                   _tile(
                                     icon: Icons.language_rounded,
-                                    title: 'Country & currency',
-                                    subtitle:
-                                        '${CurrencyService.currencyCode} · ${CurrencyService.currencySymbol}  (display only — amounts not converted)',
+                                    title: context.l10n.settings_country_currency_title,
+                                    subtitle: context.l10n.settings_country_currency_subtitle(
+                                      CurrencyService.currencyCode,
+                                      CurrencyService.currencySymbol,
+                                    ),
                                     trailingIcon: Icons.chevron_right_rounded,
                                     onTap: () => CurrencyPickerSheet.show(context),
                                   ),
@@ -1120,15 +1122,15 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Home balance ──
-                      _sectionLabel('Home balance'),
+                      _sectionLabel(context.l10n.settings_section_home_balance),
                       _card(
                         children: [
                           _buildSwitchRow(
                             icon: Icons.swap_horiz_rounded,
-                            title: 'Include lending & borrowing',
+                            title: context.l10n.settings_home_balance_debts_title,
                             subtitle: _includeDebtsInBalance
-                                ? 'Debts count toward your balance'
-                                : 'Debts are tracked separately',
+                                ? context.l10n.settings_home_balance_debts_sub_on
+                                : context.l10n.settings_home_balance_debts_sub_off,
                             value: _includeDebtsInBalance,
                             onChanged: _toggleIncludeDebts,
                           ),
@@ -1137,13 +1139,13 @@ class _SettingsModalState extends State<SettingsModal> {
                       const SizedBox(height: 26),
 
                       // ── Smart tracking ──
-                      _sectionLabel('Smart tracking'),
+                      _sectionLabel(context.l10n.settings_section_smart_tracking),
                       _card(
                         children: [
                           _buildSwitchRow(
                             icon: Icons.bolt_rounded,
-                            title: 'Track bank notifications',
-                            subtitle: 'Auto-record incoming transactions',
+                            title: context.l10n.settings_smart_tracking_title,
+                            subtitle: context.l10n.settings_smart_tracking_subtitle,
                             value: _autoDetectionEnabled,
                             isLoading: _isLoading,
                             onChanged: _toggleAutoDetection,
@@ -1159,9 +1161,8 @@ class _SettingsModalState extends State<SettingsModal> {
                                       _tile(
                                         icon:
                                             Icons.battery_charging_full_rounded,
-                                        title: 'Disable battery optimization',
-                                        subtitle:
-                                            'Keeps detection reliable in background',
+                                        title: context.l10n.settings_battery_optimization_title,
+                                        subtitle: context.l10n.settings_battery_optimization_subtitle,
                                         trailingIcon: Icons.open_in_new_rounded,
                                         onTap: () =>
                                             NotificationService.openBatteryOptimizationSettings(),
@@ -1169,9 +1170,8 @@ class _SettingsModalState extends State<SettingsModal> {
                                       _divider(),
                                       _tile(
                                         icon: Icons.rocket_launch_outlined,
-                                        title: 'Enable autostart access',
-                                        subtitle:
-                                            'Required on Vivo, Xiaomi, Oppo & Samsung',
+                                        title: context.l10n.settings_autostart_title,
+                                        subtitle: context.l10n.settings_autostart_subtitle,
                                         trailingIcon: Icons.open_in_new_rounded,
                                         onTap: () =>
                                             NotificationService.openAutoStartSettings(),
@@ -1480,9 +1480,9 @@ class _SettingsModalState extends State<SettingsModal> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Settings',
-                      style: TextStyle(
+                    Text(
+                      context.l10n.settings_title,
+                      style: const TextStyle(
                         color: Colors.white,
                         fontSize: 26,
                         fontWeight: FontWeight.w800,
@@ -1492,7 +1492,7 @@ class _SettingsModalState extends State<SettingsModal> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Make Buddy work your way',
+                      context.l10n.settings_subtitle,
                       style: TextStyle(
                         color: Colors.white.withValues(alpha: 0.72),
                         fontSize: 13,
@@ -1615,8 +1615,10 @@ class _SettingsModalState extends State<SettingsModal> {
               Expanded(
                 child: _statusChip(
                   icon: Icons.bolt_rounded,
-                  label: 'Auto-detect',
-                  value: _autoDetectionEnabled ? 'On' : 'Off',
+                  label: context.l10n.settings_chip_autodetect,
+                  value: _autoDetectionEnabled
+                      ? context.l10n.settings_chip_on
+                      : context.l10n.settings_chip_off,
                   color: _autoDetectionEnabled ? _mint : Colors.white70,
                 ),
               ),
@@ -1626,11 +1628,13 @@ class _SettingsModalState extends State<SettingsModal> {
                   valueListenable: ThemeService.themeModeNotifier,
                   builder: (context, mode, _) {
                     final label = mode == ThemeMode.system
-                        ? 'System'
-                        : (mode == ThemeMode.light ? 'Light' : 'Dark');
+                        ? context.l10n.profile_theme_system
+                        : (mode == ThemeMode.light
+                            ? context.l10n.profile_theme_light
+                            : context.l10n.profile_theme_dark);
                     return _statusChip(
                       icon: Icons.palette_outlined,
-                      label: 'Theme',
+                      label: context.l10n.settings_chip_theme,
                       value: label,
                       color: Colors.white,
                     );
@@ -1720,10 +1724,8 @@ class _SettingsModalState extends State<SettingsModal> {
         : const Color(0xFF1D4ED8);
 
     final String message = _globalParsingEnabled
-        ? 'For automatic tracking, turn on transaction alerts in your bank app. '
-            'Buddy will detect them automatically.'
-        : 'Automatic detection is rolling out gradually for your country. '
-            'Add transactions manually for now — it will activate when ready.';
+        ? context.l10n.settings_non_india_tip_active
+        : context.l10n.settings_non_india_tip_pending;
 
     final IconData icon = _globalParsingEnabled
         ? Icons.check_circle_outline_rounded
@@ -1991,7 +1993,7 @@ class _SettingsModalState extends State<SettingsModal> {
                   Row(
                     children: [
                       _themeTab(
-                        title: 'System',
+                        title: context.l10n.profile_theme_system,
                         icon: Icons.brightness_auto_rounded,
                         isSelected: selectedIndex == 0,
                         isDark: isDark,
@@ -1999,14 +2001,14 @@ class _SettingsModalState extends State<SettingsModal> {
                             ThemeService.setThemeMode(ThemeMode.system),
                       ),
                       _themeTab(
-                        title: 'Light',
+                        title: context.l10n.profile_theme_light,
                         icon: Icons.light_mode_rounded,
                         isSelected: selectedIndex == 1,
                         isDark: isDark,
                         onTap: () => ThemeService.setThemeMode(ThemeMode.light),
                       ),
                       _themeTab(
-                        title: 'Dark',
+                        title: context.l10n.profile_theme_dark,
                         icon: Icons.dark_mode_rounded,
                         isSelected: selectedIndex == 2,
                         isDark: isDark,
