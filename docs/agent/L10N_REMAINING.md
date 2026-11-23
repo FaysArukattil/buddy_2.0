@@ -1,9 +1,9 @@
 # Buddy — Remaining Hardcoded Strings Audit
 
-**Generated:** 2026-11-23T09:52:02.506485ZZ
+**Generated:** 2026-11-23T10:25:37.725791ZZ
 **Scope:** Entire `lib/` codebase (87 Dart files)
 
-Found **70** hardcoded user-visible text occurrences across **11** files.
+Found **41** hardcoded user-visible text occurrences across **6** files.
 
 ## Summary by Migration Target
 
@@ -11,15 +11,10 @@ Found **70** hardcoded user-visible text occurrences across **11** files.
 |---|---|---|---|---|
 | Phase 4 Checkpoint 4c | `lib/features/onboarding/onboarding_screen.dart` | 2 | Widget / helper component | Pending |
 | Phase 4 Checkpoint 4c | `lib/main.dart` | 1 | Widget / helper component | Pending |
-| Phase 4 Checkpoint 4c | `lib/services/feedback_service.dart` | 4 | Support, feedback, and legal user-facing dialogs | Pending |
-| Phase 4 Checkpoint 4c | `lib/services/legal_service.dart` | 2 | Support, feedback, and legal user-facing dialogs | Pending |
 | Phase 4 Checkpoint 4c | `lib/services/pdf_service.dart` | 20 | Monthly / transaction PDF export headers and labels | Pending |
-| Phase 4 Checkpoint 4c | `lib/services/support_service.dart` | 6 | Support, feedback, and legal user-facing dialogs | Pending |
 | Phase 6 (Debug Tooling) | `lib/utils/notification_test_helper.dart` | 13 | Developer-only notification simulation test harness | Pending |
 | Phase 4 Checkpoint 4c | `lib/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart` | 4 | Bottom navigation tab labels (Home, Stats, Borrow & Lend, Profile) | Pending |
-| Phase 4 Checkpoint 4c | `lib/views/screens/import_csv_screen.dart` | 6 | CSV Import action feedback dialogs ("Keep saved", "Undo now") | Pending |
 | Phase 4 Checkpoint 4c | `lib/views/widgets/auth_shell.dart` | 1 | Widget / helper component | Pending |
-| Phase 4 Checkpoint 4b | `lib/views/widgets/setting_modal.dart` | 11 | Settings modal sheet (Appearance, Currency, Data, Account) | Pending |
 
 ---
 
@@ -37,22 +32,6 @@ Found **70** hardcoded user-visible text occurrences across **11** files.
 | Line | Literal | Code Snippet |
 |---|---|---|
 | 94 | `Buddy Quick Add` | `title: 'Buddy Quick Add',` |
-
-### `lib/services/feedback_service.dart` (4 occurrences)
-
-| Line | Literal | Code Snippet |
-|---|---|---|
-| 80 | `Could not open Google Play Store` | `AppSnackbar.showError(context, 'Could not open Google Play Store');` |
-| 90 | `Could not open Google Play Store` | `AppSnackbar.showError(context, 'Could not open Google Play Store');` |
-| 94 | `Could not open Google Play Store` | `AppSnackbar.showError(context, 'Could not open Google Play Store');` |
-| 214 | `No mail app found. Dev email ($developerEmail) copied to clipboard!` | `AppSnackbar.showInfo(` |
-
-### `lib/services/legal_service.dart` (2 occurrences)
-
-| Line | Literal | Code Snippet |
-|---|---|---|
-| 39 | `Could not open $label` | `AppSnackbar.showError(context, 'Could not open $label');` |
-| 43 | `Error opening $label: $e` | `AppSnackbar.showError(context, 'Error opening $label: $e');` |
 
 ### `lib/services/pdf_service.dart` (20 occurrences)
 
@@ -79,17 +58,6 @@ Found **70** hardcoded user-visible text occurrences across **11** files.
 | 1334 | `OFFICIAL APP | VERIFIED STORE LISTING` | `pw.Text(` |
 | 1381 | `SCAN TO OPEN` | `child: pw.Text(` |
 
-### `lib/services/support_service.dart` (6 occurrences)
-
-| Line | Literal | Code Snippet |
-|---|---|---|
-| 98 | `Support link copied to clipboard: $buyMeChaiUrl` | `AppSnackbar.showInfo(` |
-| 175 | `Enjoying Buddy? ☕` | `Text(` |
-| 188 | `You` | `Text(` |
-| 222 | `Buy Me a Chai ☕` | `Text(` |
-| 262 | `Rate App / Send Feedback` | `Text(` |
-| 279 | `Maybe later` | `child: Text(` |
-
 ### `lib/utils/notification_test_helper.dart` (13 occurrences)
 
 | Line | Literal | Code Snippet |
@@ -112,41 +80,14 @@ Found **70** hardcoded user-visible text occurrences across **11** files.
 
 | Line | Literal | Code Snippet |
 |---|---|---|
-| 68 | `Home` | `label: 'Home',` |
-| 73 | `Stats` | `label: 'Stats',` |
-| 78 | `Debts` | `label: 'Debts',` |
-| 83 | `Profile` | `label: 'Profile',` |
-
-### `lib/views/screens/import_csv_screen.dart` (6 occurrences)
-
-| Line | Literal | Code Snippet |
-|---|---|---|
-| 202 | `Import error: $e` | `AppSnackbar.showError(context, 'Import error: $e');` |
-| 384 | `Import failed: ${e.message}` | `Text(` |
-| 410 | `Keep saved` | `child: const Text('Keep saved'),` |
-| 424 | `Undo now` | `child: const Text('Undo now'),` |
-| 449 | `Undo failed: $e` | `AppSnackbar.showError(context, 'Undo failed: $e');` |
-| 1609 | `No categories found for this type` | `child: Text(` |
+| 69 | `Home` | `label: 'Home',` |
+| 74 | `Stats` | `label: 'Stats',` |
+| 79 | `Debts` | `label: 'Debts',` |
+| 84 | `Profile` | `label: 'Profile',` |
 
 ### `lib/views/widgets/auth_shell.dart` (1 occurrences)
 
 | Line | Literal | Code Snippet |
 |---|---|---|
 | 334 | `BUDDY` | `const Text(` |
-
-### `lib/views/widgets/setting_modal.dart` (11 occurrences)
-
-| Line | Literal | Code Snippet |
-|---|---|---|
-| 134 | `Enable` | `AppSnackbar.showWarning(` |
-| 374 | `Export error: $e` | `AppSnackbar.showError(context, 'Export error: $e');` |
-| 417 | `Import error: $e` | `AppSnackbar.showError(context, 'Import error: $e');` |
-| 684 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 721 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 746 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 781 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 831 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 903 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 965 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
-| 983 | `Error: $e` | `AppSnackbar.showError(context, 'Error: $e');` |
 

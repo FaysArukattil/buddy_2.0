@@ -18,6 +18,12 @@ void main() {
       'lib/views/screens/bottomnavbarscreen/profile_screen.dart',
       'lib/views/widgets/save_guest_account_modal.dart',
       'lib/views/widgets/setting_modal.dart',
+      'lib/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart',
+      'lib/views/screens/import_csv_screen.dart',
+      'lib/services/support_service.dart',
+      'lib/services/feedback_service.dart',
+      'lib/services/legal_service.dart',
+      'lib/services/notification_helper.dart',
     ];
 
     // Screens pending migration in upcoming checkpoints (CP4)
@@ -62,6 +68,9 @@ void main() {
       'N/A',
       'PREVIEW', // Design badge in custom category modal
       'AI', // Smart auto-detection badge
+      'RK', // Onboarding mock avatar
+      'Rahul Kumar', // Onboarding mock profile name
+      'BUDDY', // Trademark / Brand logo in AuthShell
     };
 
     test('All migrated screens have 0 unallowlisted hardcoded Text literals', () {
