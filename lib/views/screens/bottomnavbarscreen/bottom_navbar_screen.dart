@@ -66,22 +66,18 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
     _NavItemData(
       icon: Icons.home_rounded,
       outline: Icons.home_outlined,
-      label: 'Home',
     ),
     _NavItemData(
       icon: Icons.bar_chart_rounded,
       outline: Icons.bar_chart_outlined,
-      label: 'Stats',
     ),
     _NavItemData(
       icon: Icons.receipt_long_rounded,
       outline: Icons.receipt_long_outlined,
-      label: 'Debts',
     ),
     _NavItemData(
       icon: Icons.person_rounded,
       outline: Icons.person_outline_rounded,
-      label: 'Profile',
     ),
   ];
 
@@ -96,7 +92,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
       case 3:
         return context.l10n.nav_profile;
       default:
-        return _navItems[index].label;
+        return '';
     }
   }
 
@@ -763,8 +759,7 @@ class _LiquidGlassFabState extends State<_LiquidGlassFab> {
 class _NavItemData {
   final IconData icon;
   final IconData outline;
-  final String label;
-  const _NavItemData({required this.icon, required this.outline, required this.label});
+  const _NavItemData({required this.icon, required this.outline});
 }
 
 class _BarChartNavIcon extends StatelessWidget {

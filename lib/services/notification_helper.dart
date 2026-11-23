@@ -27,6 +27,7 @@ class NotificationHelper {
     } catch (_) {}
     try {
       final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
       final code = prefs.getString('language_code');
       if (code != null && code.isNotEmpty) {
         return lookupAppLocalizations(Locale(code));

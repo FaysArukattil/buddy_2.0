@@ -1,20 +1,19 @@
 # Buddy — Remaining Hardcoded Strings Audit
 
-**Generated:** 2026-11-23T10:25:37.725791ZZ
+**Generated:** 2026-11-23T10:49:13.312138ZZ
 **Scope:** Entire `lib/` codebase (87 Dart files)
 
-Found **41** hardcoded user-visible text occurrences across **6** files.
+Found **37** hardcoded user-visible text occurrences across **5** files.
 
 ## Summary by Migration Target
 
 | Target Phase / Checkpoint | File | Hardcoded Literals Count | Description / Role | Status |
 |---|---|---|---|---|
-| Phase 4 Checkpoint 4c | `lib/features/onboarding/onboarding_screen.dart` | 2 | Widget / helper component | Pending |
-| Phase 4 Checkpoint 4c | `lib/main.dart` | 1 | Widget / helper component | Pending |
-| Phase 4 Checkpoint 4c | `lib/services/pdf_service.dart` | 20 | Monthly / transaction PDF export headers and labels | Pending |
+| Phase 6 (Onboarding Fixture) | `lib/features/onboarding/onboarding_screen.dart` | 2 | Mock sample profile card preview fixture (RK / Rahul Kumar) | Pending |
+| Phase 6 (Native Shortcut) | `lib/main.dart` | 1 | Android launcher quick-add shortcut title (Buddy Quick Add) | Pending |
+| Phase 5.7 / Part 5C (PDF Export) | `lib/services/pdf_service.dart` | 20 | Monthly / transaction PDF export headers and labels (deferred until font shaping) | Pending |
 | Phase 6 (Debug Tooling) | `lib/utils/notification_test_helper.dart` | 13 | Developer-only notification simulation test harness | Pending |
-| Phase 4 Checkpoint 4c | `lib/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart` | 4 | Bottom navigation tab labels (Home, Stats, Borrow & Lend, Profile) | Pending |
-| Phase 4 Checkpoint 4c | `lib/views/widgets/auth_shell.dart` | 1 | Widget / helper component | Pending |
+| Brand Trademark Marker | `lib/views/widgets/auth_shell.dart` | 1 | Trademark application brand logo header (BUDDY) | Pending |
 
 ---
 
@@ -75,15 +74,6 @@ Found **41** hardcoded user-visible text occurrences across **6** files.
 | 91 | `SBI UPI ₹6500` | `label: 'SBI UPI ₹6500',` |
 | 96 | `ATM Card ₹3000` | `label: 'ATM Card ₹3000',` |
 | 101 | `Canara Credit ₹300` | `label: 'Canara Credit ₹300',` |
-
-### `lib/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart` (4 occurrences)
-
-| Line | Literal | Code Snippet |
-|---|---|---|
-| 69 | `Home` | `label: 'Home',` |
-| 74 | `Stats` | `label: 'Stats',` |
-| 79 | `Debts` | `label: 'Debts',` |
-| 84 | `Profile` | `label: 'Profile',` |
 
 ### `lib/views/widgets/auth_shell.dart` (1 occurrences)
 

@@ -53,29 +53,27 @@ void main() async {
   int deconstructedTernaryMatches = 0;
   final List<String> mismatches = [];
 
-  // Known new feature string prefixes introduced in v17.6.0 (Phase 1 infra, Phase 2 CSV, Phase 3 Language picker)
-  final newFeaturePrefixes = [
-    'csv_',
-    'export_csv_',
-    'import_csv_',
-    'settings_export_',
-    'settings_import_',
-    'settings_undo_import',
-    'language_',
-    'settings_language',
-    'lang_',
-    'quota_',
-    'batch_',
-    'onboarding_step0_',
-    'common_loading',
-    'common_error',
-    'common_retry',
-  ];
+  // Read explicit new v17.6.0 keys from docs/agent/NEW_KEYS_V17_6.md
+  final newKeysFile = File('docs/agent/NEW_KEYS_V17_6.md');
+  if (!newKeysFile.existsSync()) {
+    stderr.writeln('docs/agent/NEW_KEYS_V17_6.md not found');
+    exit(1);
+  }
+
+  final newKeyRegex = RegExp(r'^- `([a-zA-Z0-9_]+)`:');
+  final explicitNewKeys = newKeysFile
+      .readAsLinesSync()
+      .map((line) => newKeyRegex.firstMatch(line.trim())?.group(1))
+      .where((k) => k != null)
+      .cast<String>()
+      .toSet();
+
+  print('Loaded ${explicitNewKeys.length} explicit new feature keys from docs/agent/NEW_KEYS_V17_6.md.');
 
   for (final key in keys) {
     final rawValue = arbJson[key] as String;
 
-    if (newFeaturePrefixes.any((prefix) => key.startsWith(prefix) || key == prefix)) {
+    if (explicitNewKeys.contains(key)) {
       newFeatureStrings++;
       continue;
     }

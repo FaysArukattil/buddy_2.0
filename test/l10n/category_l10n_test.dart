@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:buddy/services/firestore_service.dart';
+import 'package:buddy/services/csv_import/category_mapper.dart';
 import 'package:buddy/utils/category_l10n.dart';
 import 'package:buddy/l10n/app_localizations.dart';
 
@@ -19,43 +20,86 @@ Widget _buildCategoryTestApp(void Function(BuildContext) callback, {Locale local
 }
 
 void main() {
-  group('Category L10n Mapping Tests', () {
-    testWidgets('Every default category from FirestoreService is resolved or safely falls back',
-        (WidgetTester tester) async {
-      late BuildContext testContext;
-      await tester.pumpWidget(_buildCategoryTestApp((ctx) => testContext = ctx));
+  group('Category L10n Mapping Tests (Real Source from FirestoreService)', () {
+    // 15 Brand/merchant categories defined on main that stay untranslated by design
+    const brandMerchantCategories = <String>{
+      'Swiggy',
+      'Zomato',
+      'Zepto',
+      'Instamart',
+      'Amazon',
+      'Flipkart',
+      'Myntra',
+      'Uber',
+      'Ola',
+      'Rapido',
+      'Netflix',
+      'YouTube',
+      'Spotify',
+      'Hotstar',
+      'Jio Internet',
+    };
 
-      final defaultExpense = FirestoreService.getDefaultCategories('expense');
-      final defaultIncome = FirestoreService.getDefaultCategories('income');
+    test('Real source contains exactly 34 expense and 11 income categories (45 total)', () {
+      final defaultExpenses = FirestoreService.defaultExpenseCategories;
+      final defaultIncomes = FirestoreService.defaultIncomeCategories;
 
-      expect(defaultExpense, isNotEmpty);
-      expect(defaultIncome, isNotEmpty);
+      expect(defaultExpenses.length, 34);
+      expect(defaultIncomes.length, 11);
+      expect(defaultExpenses.length + defaultIncomes.length, 45);
 
-      // Verify canonical 'Food & Dining' is present in default categories
-      expect(defaultExpense.any((c) => c.name == 'Food & Dining'), isTrue);
-      // Verify 'Food & Drinks' is NOT a canonical category
-      expect(defaultExpense.any((c) => c.name == 'Food & Drinks'), isFalse);
+      final expenseNames = FirestoreService.defaultExpenseCategoryNames;
+      final incomeNames = FirestoreService.defaultIncomeCategoryNames;
 
-      for (final cat in [...defaultExpense, ...defaultIncome]) {
-        final localized = localizedCategoryName(testContext, cat.name);
-        expect(localized, isNotEmpty);
-      }
+      // Parity checks for verified names on main
+      expect(expenseNames.contains('Food & Dining'), isTrue);
+      expect(expenseNames.contains('Food & Drinks'), isFalse); // Old erroneous name must not exist
+      expect(expenseNames.contains('Groceries'), isTrue);
+      expect(expenseNames.contains('Grocery'), isFalse); // Single singular form must not be in defaults
+      expect(expenseNames.contains('Shopping'), isFalse); // Erroneous name must not exist
+      expect(expenseNames.contains('Transport'), isTrue);
+      expect(expenseNames.contains('Transportation'), isFalse);
+      expect(expenseNames.contains('Local Food'), isTrue);
+      expect(expenseNames.contains('Lending'), isTrue);
+      expect(incomeNames.contains('Borrowing'), isTrue);
+      expect(incomeNames.contains('Salary'), isTrue);
     });
 
-    testWidgets('Generic categories are translated in Arabic, Hindi, and Malayalam',
+    testWidgets(
+        'Every default category from real source has a localized label in ar, hi, and ml (or is an explicit brand)',
         (WidgetTester tester) async {
+      final defaultExpenses = FirestoreService.defaultExpenseCategoryNames;
+      final defaultIncomes = FirestoreService.defaultIncomeCategoryNames;
+      final allDefaults = {...defaultExpenses, ...defaultIncomes};
+
       for (final locale in [const Locale('ar'), const Locale('hi'), const Locale('ml')]) {
         late BuildContext testContext;
         await tester.pumpWidget(_buildCategoryTestApp((ctx) => testContext = ctx, locale: locale));
 
-        final foodDining = localizedCategoryName(testContext, 'Food & Dining');
-        final salary = localizedCategoryName(testContext, 'Salary');
-        final other = localizedCategoryName(testContext, 'Other');
+        for (final catName in allDefaults) {
+          final localized = localizedCategoryName(testContext, catName);
 
-        // Should NOT equal English canonical name
-        expect(foodDining, isNot('Food & Dining'));
-        expect(salary, isNot('Salary'));
-        expect(other, isNot('Other'));
+          if (brandMerchantCategories.contains(catName)) {
+            // Brand/merchant names stay untranslated by design
+            expect(
+              localized,
+              catName,
+              reason: 'Brand category "$catName" should remain untranslated in $locale',
+            );
+          } else {
+            // Generic categories MUST be translated and differ from the English canonical name
+            expect(
+              localized,
+              isNot(catName),
+              reason: 'Default generic category "$catName" must have a localized label in $locale',
+            );
+            expect(
+              localized.trim(),
+              isNotEmpty,
+              reason: 'Localized category label for "$catName" cannot be empty in $locale',
+            );
+          }
+        }
       }
     });
 
@@ -66,16 +110,42 @@ void main() {
         _buildCategoryTestApp((ctx) => testContext = ctx, locale: const Locale('ar')),
       );
 
-      // Brands
-      expect(localizedCategoryName(testContext, 'Swiggy'), 'Swiggy');
-      expect(localizedCategoryName(testContext, 'Zomato'), 'Zomato');
-      expect(localizedCategoryName(testContext, 'Netflix'), 'Netflix');
-      expect(localizedCategoryName(testContext, 'Uber'), 'Uber');
+      // Explicit brands
+      for (final brand in brandMerchantCategories) {
+        expect(localizedCategoryName(testContext, brand), brand);
+      }
 
       // User custom categories
       expect(localizedCategoryName(testContext, 'Starbucks Coffee'), 'Starbucks Coffee');
       expect(localizedCategoryName(testContext, 'Personal Gym Bag'), 'Personal Gym Bag');
       expect(localizedCategoryName(testContext, 'Custom Hobby 123'), 'Custom Hobby 123');
+      expect(localizedCategoryName(testContext, 'Crypto Trading'), 'Crypto Trading');
+    });
+
+    test('CSV CategoryMapper alias targets all exist in real FirestoreService defaults', () {
+      final realDefaults = {
+        ...FirestoreService.defaultExpenseCategoryNames,
+        ...FirestoreService.defaultIncomeCategoryNames,
+      };
+
+      final aliasMap = CategoryMapper.aliasMap;
+      expect(aliasMap, isNotEmpty);
+
+      for (final entry in aliasMap.entries) {
+        final aliasKey = entry.key;
+        final aliasTarget = entry.value;
+
+        // 'Transfer' is special because transfers are not categories stored in Firestore (they are skipped during import)
+        if (aliasTarget == 'Transfer') {
+          continue;
+        }
+
+        expect(
+          realDefaults.contains(aliasTarget),
+          isTrue,
+          reason: 'Alias "$aliasKey" maps to "$aliasTarget" which does NOT exist in FirestoreService default categories!',
+        );
+      }
     });
 
     testWidgets('Transaction types are localized and fallback safely',

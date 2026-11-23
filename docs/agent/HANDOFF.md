@@ -772,35 +772,32 @@ flutter build appbundle --release
 
 ### 3. CP4c Completion Summary (Notifications, Services, Bottom Bar, & CSV Remaining Strings)
 
-#### A. Confirmations for CP4b Approval:
-1. **Category list on `main` (`f918024`)**:
-   - `f918024:lib/services/firestore_service.dart:707-742` defines `_defaultExpenseCategories` (34 entries):
-     - `Food & Dining` (L708), `Groceries` (L709), `Swiggy` (L710), `Zomato` (L711), `Zepto` (L712), `Instamart` (L713), `Amazon` (L714), `Flipkart` (L715), `Myntra` (L716), `Transport` (L717), `Uber` (L718), `Ola` (L719), `Rapido` (L720), `Fuel` (L721), `Netflix` (L722), `YouTube` (L723), `Spotify` (L724), `Hotstar` (L725), `Gym & Fitness` (L726), `Medical` (L727), `Education` (L728), `Rent` (L729), `Bills & Utilities` (L730), `Recharge` (L731), `Coffee` (L732), `Travel` (L733), `Party` (L734), `Gifts & Charity` (L735), `Subscriptions` (L736), `Local Food` (L737), `Jio Internet` (L738), `WiFi` (L739), `Lending` (L740), `Other` (L741).
-   - `f918024:lib/services/firestore_service.dart:744-756` defines `_defaultIncomeCategories` (11 entries):
-     - `Salary` (L745), `Freelance` (L746), `Business` (L747), `Investment` (L748), `Interest` (L749), `Refund` (L750), `Gift` (L751), `Cashback` (L752), `Rental Income` (L753), `Borrowing` (L754), `Other` (L755).
-   - **Real Total**: 34 expense + 11 income = **45 entries** (44 unique names as 'Other' appears in both lists).
-   - Verified that `Local Food`, `Lending`, and `Borrowing` exist on `main` at the lines above.
-   - `test/l10n/category_l10n_test.dart` proves that every single one of these 45 entries resolves to a localized label in Arabic, Hindi, and Malayalam, and unknown/custom brand names return their exact string unchanged.
-2. **`tool/verify_english_arb.dart` Breakdown**:
-   - Exact verbatim matches in `f918024`: 662
-   - Parameterized / ICU plural matches in `f918024`: 80
-   - Deconstructed ternary / interpolated matches in `f918024`: 28
-   - New v17.6.0 feature strings (CSV / Language picker / Infra): 99
-   - Total: 869 / 869 (100% verified, 0 non-matching/unverified keys).
-3. **Arabic Password Dialog Tests**:
-   - `test/views/screens/profile_screen_l10n_test.dart` and `test/views/widgets/setting_modal_l10n_test.dart` assert Arabic rendering (`تأكيد كلمة المرور` / `أعد إدخال كلمة المرور`), empty input rejected, cancellation returns null, valid input returns entered password string.
-4. **11 Remaining Files Breakdown (`L10N_REMAINING.md`)**:
-   - `lib/services/feedback_service.dart` (4 strings) → CP4c (Done)
-   - `lib/services/support_service.dart` (6 strings) → CP4c (Done)
-   - `lib/services/legal_service.dart` (2 strings) → CP4c (Done)
-   - `lib/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart` (4 strings) → CP4c (Done)
-   - `lib/views/screens/import_csv_screen.dart` (6 strings) → CP4c (Done)
-   - `lib/views/widgets/setting_modal.dart` (11 strings) → CP4c (Done)
-   - `lib/features/onboarding/onboarding_screen.dart` (2 strings: `'RK'`, `'Rahul Kumar'`) → Phase 6 / Onboarding mock preview fixture
-   - `lib/main.dart` (1 string: `'Buddy Quick Add'`) → Phase 6 / OS Shortcut action label
-   - `lib/services/pdf_service.dart` (20 strings) → Phase 5.7 (PDF export engine, deferred per spec)
-   - `lib/views/widgets/auth_shell.dart` (1 string: `'BUDDY'`) → Brand trademark logo (non-translatable)
-   - `lib/utils/notification_test_helper.dart` (13 strings) → Phase 6 Debug Tooling (Developer notification test harness)
+#### A. Confirmations & Follow-up Fixes:
+1. **Category List Correction & Single Source of Truth**:
+   - **Correction**: The earlier hand-typed "45 canonical names" list reported during early checkpoints contained errors: it listed `'Food & Drinks'` (instead of `'Food & Dining'`), missed `'Local Food'`, and included a made-up `'Shopping'` category in `CategoryMapper._aliasMap`.
+   - **Fix Applied**:
+     - `lib/utils/category_l10n.dart` has been cleaned: `case 'Grocery':` removed so ONLY the real 29 default generic categories from `f918024:lib/services/firestore_service.dart:707-756` are mapped.
+     - `FirestoreService` exposes public getters: `defaultExpenseCategories`, `defaultIncomeCategories`, `defaultExpenseCategoryNames`, `defaultIncomeCategoryNames` as the single source of truth.
+     - `CategoryMapper.canonicalExpenseCategories` and `canonicalIncomeCategories` now delegate directly to `FirestoreService` getters rather than duplicating the array.
+     - `CategoryMapper._aliasMap` had its made-up `'Shopping'` targets (`shopping`, `clothing`, `clothes`, `electronics`, `تسوق`, `खरीदारी`) corrected to map to the real default category `'Other'`.
+     - `test/l10n/category_l10n_test.dart` was completely rewritten to read directly from `FirestoreService` constants. It programmatically verifies that all 45 default categories (34 expense, 11 income) are either translated in `ar`, `hi`, and `ml` or match the explicit 15-item brand allowlist (`Swiggy`, `Zomato`, `Netflix`, etc.). Also asserts that every target in `CategoryMapper.aliasMap` exists in `FirestoreService` defaults.
+2. **`L10N_REMAINING.md` & Detection Mismatch Explanation**:
+   - **Mismatch Explanation**: `test/l10n/hardcoded_string_detector_test.dart` previously checked exclusively for `Text('...')` widget invocations, which showed 0 violations in `setting_modal.dart` once all standard `Text(...)` widgets were migrated. In contrast, `tool/scan_remaining_l10n.dart` also scanned `AppSnackbar` error/warning/info snackbars and dialog literals, which accounted for the 11 snackbars in `setting_modal.dart` and 6 in `import_csv_screen.dart`.
+   - In CP4c, all of those snackbar strings were migrated. Furthermore, the unused static `label` property in `bottom_navbar_screen.dart` was removed since `_navLabel(context, i)` provides dynamic ARB strings.
+   - **Final Scan Results**: Down to **37 strings across 5 files**, with 100% of files assigned to phases:
+     - `lib/features/onboarding/onboarding_screen.dart` (2 strings: `'RK'`, `'Rahul Kumar'`) → Phase 6 (Onboarding preview card mock fixture)
+     - `lib/main.dart` (1 string: `'Buddy Quick Add'`) → Phase 6 (Android launcher quick-action static label)
+     - `lib/services/pdf_service.dart` (20 strings) → Phase 5.7 / Part 5C (PDF export statement generation)
+     - `lib/utils/notification_test_helper.dart` (13 strings) → Phase 6 Debug Tooling (Developer test harness)
+     - `lib/views/widgets/auth_shell.dart` (1 string: `'BUDDY'`) → Brand Trademark Marker
+3. **Explicit Publication of 99 New v17.6.0 ARB Keys**:
+   - Published all 99 new feature keys to `docs/agent/NEW_KEYS_V17_6.md`.
+   - Updated `tool/verify_english_arb.dart` to read `docs/agent/NEW_KEYS_V17_6.md` directly. No regex prefix buckets are used, guaranteeing that any key not in `NEW_KEYS_V17_6.md` must match `f918024` on `main`. Result: 869 / 869 verified (100%).
+4. **Background Isolate Notification Language & SharedPreferences `reload()`**:
+   - Verified that `LocaleService` writes to `_keyLanguageCode = 'language_code'`.
+   - Updated `NotificationHelper._getL10n()` to call `await prefs.reload();` before reading `language_code` to ensure cross-isolate memory cache synchronization.
+   - Added test in `notification_helper_l10n_test.dart` that changes language in main isolate, resets isolate state, reloads prefs, and asserts background resolution.
+   - Confirmed Kotlin side (`android/`) does not read this key yet (all Kotlin notifications are hardcoded English/India; slated for Phase 6).
 5. **Open Product Decision**:
    - Auto-generated repayment notes (`"Repayment received from X"`, `"Repaid borrowed money to X"`, etc.) are stored in canonical English and displayed as stored. Marked as an open product decision for later.
 

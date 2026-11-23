@@ -717,6 +717,22 @@ class FirestoreService {
 
   // ── Default Category Definitions ──
 
+  /// Real default expense categories as defined on main
+  static List<Map<String, dynamic>> get defaultExpenseCategories =>
+      List.unmodifiable(_defaultExpenseCategories);
+
+  /// Real default income categories as defined on main
+  static List<Map<String, dynamic>> get defaultIncomeCategories =>
+      List.unmodifiable(_defaultIncomeCategories);
+
+  /// Real default expense category names on main
+  static List<String> get defaultExpenseCategoryNames =>
+      _defaultExpenseCategories.map((c) => c['name'] as String).toList();
+
+  /// Real default income category names on main
+  static List<String> get defaultIncomeCategoryNames =>
+      _defaultIncomeCategories.map((c) => c['name'] as String).toList();
+
   static final List<Map<String, dynamic>> _defaultExpenseCategories = [
     {'name': 'Food & Dining', 'icon': Icons.restaurant_rounded.codePoint},
     {'name': 'Groceries', 'icon': Icons.shopping_cart_rounded.codePoint},

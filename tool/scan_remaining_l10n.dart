@@ -146,24 +146,21 @@ void main() {
   for (final entry in fileViolations.entries) {
     final path = entry.key;
     final count = entry.value.length;
-    String target = 'Phase 4 Checkpoint 4c';
+    String target = 'Phase 6';
     String desc = 'Widget / helper component';
 
-    if (path.contains('setting_modal.dart')) {
-      target = 'Phase 4 Checkpoint 4b';
-      desc = 'Settings modal sheet (Appearance, Currency, Data, Account)';
-    } else if (path.contains('bottom_navbar_screen.dart')) {
-      target = 'Phase 4 Checkpoint 4c';
-      desc = 'Bottom navigation tab labels (Home, Stats, Borrow & Lend, Profile)';
-    } else if (path.contains('pdf_service.dart')) {
-      target = 'Phase 4 Checkpoint 4c';
-      desc = 'Monthly / transaction PDF export headers and labels';
-    } else if (path.contains('feedback_service.dart') || path.contains('support_service.dart') || path.contains('legal_service.dart')) {
-      target = 'Phase 4 Checkpoint 4c';
-      desc = 'Support, feedback, and legal user-facing dialogs';
-    } else if (path.contains('import_csv_screen.dart')) {
-      target = 'Phase 4 Checkpoint 4c';
-      desc = 'CSV Import action feedback dialogs ("Keep saved", "Undo now")';
+    if (path.contains('pdf_service.dart')) {
+      target = 'Phase 5.7 / Part 5C (PDF Export)';
+      desc = 'Monthly / transaction PDF export headers and labels (deferred until font shaping)';
+    } else if (path.contains('onboarding_screen.dart')) {
+      target = 'Phase 6 (Onboarding Fixture)';
+      desc = 'Mock sample profile card preview fixture (RK / Rahul Kumar)';
+    } else if (path.contains('main.dart')) {
+      target = 'Phase 6 (Native Shortcut)';
+      desc = 'Android launcher quick-add shortcut title (Buddy Quick Add)';
+    } else if (path.contains('auth_shell.dart')) {
+      target = 'Brand Trademark Marker';
+      desc = 'Trademark application brand logo header (BUDDY)';
     } else if (path.contains('notification_test_helper.dart')) {
       target = 'Phase 6 (Debug Tooling)';
       desc = 'Developer-only notification simulation test harness';

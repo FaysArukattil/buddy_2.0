@@ -1,4 +1,6 @@
 // lib/services/csv_import/category_mapper.dart
+import 'package:flutter/foundation.dart';
+import '../firestore_service.dart';
 
 class CategoryMappingResult {
   final String mappedCategory;
@@ -23,61 +25,19 @@ class CategoryMappingResult {
 class CategoryMapper {
   CategoryMapper._();
 
-  static const List<String> canonicalExpenseCategories = [
-    'Food & Dining',
-    'Groceries',
-    'Swiggy',
-    'Zomato',
-    'Zepto',
-    'Instamart',
-    'Amazon',
-    'Flipkart',
-    'Myntra',
-    'Transport',
-    'Uber',
-    'Ola',
-    'Rapido',
-    'Fuel',
-    'Netflix',
-    'YouTube',
-    'Spotify',
-    'Hotstar',
-    'Gym & Fitness',
-    'Medical',
-    'Education',
-    'Rent',
-    'Bills & Utilities',
-    'Recharge',
-    'Coffee',
-    'Travel',
-    'Party',
-    'Gifts & Charity',
-    'Subscriptions',
-    'Local Food',
-    'Jio Internet',
-    'WiFi',
-    'Lending',
-    'Other',
-  ];
+  static List<String> get canonicalExpenseCategories =>
+      FirestoreService.defaultExpenseCategoryNames;
 
-  static const List<String> canonicalIncomeCategories = [
-    'Salary',
-    'Freelance',
-    'Business',
-    'Investment',
-    'Interest',
-    'Refund',
-    'Gift',
-    'Cashback',
-    'Rental Income',
-    'Borrowing',
-    'Other',
-  ];
+  static List<String> get canonicalIncomeCategories =>
+      FirestoreService.defaultIncomeCategoryNames;
 
   static Set<String> get allCanonicalCategories => {
         ...canonicalExpenseCategories,
         ...canonicalIncomeCategories,
       };
+
+  @visibleForTesting
+  static Map<String, String> get aliasMap => _aliasMap;
 
   // Common aliases from other apps
   static const Map<String, String> _aliasMap = {
@@ -174,13 +134,13 @@ class CategoryMapper {
     'تعليم': 'Education',
     'शिक्षा': 'Education',
 
-    // Shopping
-    'shopping': 'Shopping',
-    'clothing': 'Shopping',
-    'clothes': 'Shopping',
-    'electronics': 'Shopping',
-    'تسوق': 'Shopping',
-    'खरीदारी': 'Shopping',
+    // Shopping / Retail (Mapped to real default 'Other')
+    'shopping': 'Other',
+    'clothing': 'Other',
+    'clothes': 'Other',
+    'electronics': 'Other',
+    'تسوق': 'Other',
+    'खरीदारी': 'Other',
 
     // Income
     'salary': 'Salary',
