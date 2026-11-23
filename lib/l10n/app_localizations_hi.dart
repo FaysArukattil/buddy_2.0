@@ -219,6 +219,183 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get settings_section_help_support => 'सहायता और समर्थन';
+
+  @override
+  String get settings_rate_play_title => 'Google Play पर रेटिंग दें';
+
+  @override
+  String get settings_rate_play_subtitle =>
+      'Play Store पर समीक्षा और रेटिंग साझा करें';
+
+  @override
+  String get settings_report_bug_title => 'समस्या की रिपोर्ट करें';
+
+  @override
+  String get settings_report_bug_subtitle =>
+      'डेवलपर को सीधे समस्या विवरण ईमेल करें';
+
+  @override
+  String get settings_request_feature_title => 'नई सुविधा का अनुरोध करें';
+
+  @override
+  String get settings_request_feature_subtitle =>
+      'बडी को बेहतर बनाने के लिए अपने विचार साझा करें';
+
+  @override
+  String get settings_buy_chai_title => 'डेवलपर को चाय पिलाएं ☕';
+
+  @override
+  String get settings_buy_chai_subtitle => 'बडी के विकास का समर्थन करें';
+
+  @override
+  String get settings_privacy_policy_title => 'गोपनीयता नीति';
+
+  @override
+  String get settings_privacy_policy_subtitle =>
+      'बडी आपके डेटा और सूचनाओं की सुरक्षा कैसे करता है';
+
+  @override
+  String get settings_terms_title => 'सेवा की शर्तें';
+
+  @override
+  String get settings_terms_subtitle => 'आवेदन के नियम और शर्तें';
+
+  @override
+  String get settings_section_account => 'खाता';
+
+  @override
+  String get settings_save_account_title => 'साइन इन करें / खाता सहेजें';
+
+  @override
+  String get settings_save_account_subtitle =>
+      'अपने सभी गेस्ट डेटा को स्थायी रूप से सुरक्षित रखें';
+
+  @override
+  String get settings_sign_out_title => 'साइन आउट';
+
+  @override
+  String get settings_sign_out_subtitle =>
+      'अपने खाते से सुरक्षित रूप से साइन आउट करें';
+
+  @override
+  String get settings_delete_account_title => 'खाता हटाएं';
+
+  @override
+  String get settings_delete_account_subtitle =>
+      'खाता और क्लाउड डेटा स्थायी रूप से हटाएं';
+
+  @override
+  String get settings_action_msg_wait => 'कृपया प्रतीक्षा करें...';
+
+  @override
+  String get settings_action_msg_wait_moment =>
+      'कृपया कुछ क्षण प्रतीक्षा करें...';
+
+  @override
+  String get settings_logout_dialog_title => 'लॉग आउट करें?';
+
+  @override
+  String get settings_logout_dialog_msg =>
+      'अपने डेटा तक पहुँचने के लिए आपको फिर से साइन इन करना होगा।';
+
+  @override
+  String get settings_btn_logout => 'लॉग आउट';
+
+  @override
+  String get settings_action_msg_logging_out => 'लॉग आउट हो रहा है...';
+
+  @override
+  String get settings_delete_account_dialog_title => 'खाता हटाएं?';
+
+  @override
+  String get settings_delete_account_dialog_msg =>
+      'यह आपके खाते और सभी डेटा (लेनदेन, श्रेणियां, ऋण, सेटिंग्स) को स्थायी रूप से हटा देगा। इसे पूर्ववत नहीं किया जा सकता।';
+
+  @override
+  String get settings_action_msg_deleting => 'खाता हटाया जा रहा है...';
+
+  @override
+  String get settings_snack_account_deleted => 'खाता सफलतापूर्वक हटा दिया गया';
+
+  @override
+  String get settings_reauth_dialog_title => 'सत्यापन आवश्यक';
+
+  @override
+  String get settings_reauth_dialog_msg =>
+      'Google को आपका खाता हटाने के लिए पहचान सत्यापन की आवश्यकता है। क्या आप अभी Google से सत्यापित करना चाहते हैं?';
+
+  @override
+  String get settings_btn_verify_delete => 'सत्यापित करें और हटाएं';
+
+  @override
+  String get settings_snack_deletion_cancelled =>
+      'खाता हटाना रद्द कर दिया गया।';
+
+  @override
+  String get settings_action_msg_verifying_identity =>
+      'पहचान सत्यापित की जा रही है...';
+
+  @override
+  String get settings_snack_google_cancelled =>
+      'Google सत्यापन रद्द कर दिया गया। खाता नहीं हटाया गया।';
+
+  @override
+  String get settings_action_msg_verifying_password =>
+      'पासवर्ड सत्यापित किया जा रहा है...';
+
+  @override
+  String get settings_snack_incorrect_password =>
+      'गलत पासवर्ड। खाता नहीं हटाया गया।';
+
+  @override
+  String get settings_btn_cancel => 'रद्द करें';
+
+  @override
+  String get settings_btn_delete => 'हटाएं';
+
+  @override
+  String get settings_btn_confirm => 'पुष्टि करें';
+
+  @override
+  String get settings_type_delete_title => 'अंतिम पुष्टि';
+
+  @override
+  String get settings_type_delete_prefix => 'टाइप करें ';
+
+  @override
+  String get settings_type_delete_keyword => 'DELETE';
+
+  @override
+  String get settings_type_delete_suffix =>
+      ' अपने खाते और सभी डेटा को स्थायी रूप से हटाने के लिए।';
+
+  @override
+  String get settings_type_delete_hint => 'DELETE';
+
+  @override
+  String get settings_btn_delete_forever => 'हमेशा के लिए हटाएं';
+
+  @override
+  String get settings_password_dialog_title => 'पासवर्ड फिर से दर्ज करें';
+
+  @override
+  String get settings_password_dialog_msg =>
+      'सुरक्षा के लिए, खाता हटाने की पुष्टि करने के लिए कृपया अपना पासवर्ड फिर से दर्ज करें।';
+
+  @override
+  String get settings_password_dialog_hint => 'पासवर्ड';
+
+  @override
+  String settings_footer_version(String version) {
+    return 'बडी $version';
+  }
+
+  @override
+  String get settings_footer_tagline =>
+      'सरल व्यक्तिगत वित्त प्रबंधन के लिए निर्मित';
+
+  @override
   String get settings_export_csv => 'CSV निर्यात करें';
 
   @override

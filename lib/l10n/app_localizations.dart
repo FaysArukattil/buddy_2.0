@@ -474,6 +474,318 @@ abstract class AppLocalizations {
   /// **'Undo failed: {error}'**
   String settings_undo_import_failed(String error);
 
+  /// Settings section header for help and support.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & support'**
+  String get settings_section_help_support;
+
+  /// Settings tile title to rate app on Google Play.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate on Google Play'**
+  String get settings_rate_play_title;
+
+  /// Settings tile subtitle describing rating on Play Store.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a review & rating on Play Store'**
+  String get settings_rate_play_subtitle;
+
+  /// Settings tile title to report a bug.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug'**
+  String get settings_report_bug_title;
+
+  /// Settings tile subtitle describing emailing diagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Email diagnostics directly to developer'**
+  String get settings_report_bug_subtitle;
+
+  /// Settings tile title to request a feature.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a feature'**
+  String get settings_request_feature_title;
+
+  /// Settings tile subtitle describing feature requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Share your ideas to improve Buddy'**
+  String get settings_request_feature_subtitle;
+
+  /// Settings tile title to support the developer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy the developer a chai ☕'**
+  String get settings_buy_chai_title;
+
+  /// Settings tile subtitle describing developer support.
+  ///
+  /// In en, this message translates to:
+  /// **'Support Buddy\'s development'**
+  String get settings_buy_chai_subtitle;
+
+  /// Settings tile title for privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settings_privacy_policy_title;
+
+  /// Settings tile subtitle describing privacy policy.
+  ///
+  /// In en, this message translates to:
+  /// **'How Buddy protects your data & notifications'**
+  String get settings_privacy_policy_subtitle;
+
+  /// Settings tile title for terms of service.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of service'**
+  String get settings_terms_title;
+
+  /// Settings tile subtitle describing terms of service.
+  ///
+  /// In en, this message translates to:
+  /// **'Application terms and conditions'**
+  String get settings_terms_subtitle;
+
+  /// Settings section header for account management.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get settings_section_account;
+
+  /// Settings tile title to sign in or save guest account.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In / Save Account'**
+  String get settings_save_account_title;
+
+  /// Settings tile subtitle describing preserving guest data.
+  ///
+  /// In en, this message translates to:
+  /// **'Preserve all your guest data permanently'**
+  String get settings_save_account_subtitle;
+
+  /// Settings tile title to sign out.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get settings_sign_out_title;
+
+  /// Settings tile subtitle describing signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'Safely sign out of your account'**
+  String get settings_sign_out_subtitle;
+
+  /// Settings tile title to delete account.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settings_delete_account_title;
+
+  /// Settings tile subtitle describing account deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanently remove account & cloud data'**
+  String get settings_delete_account_subtitle;
+
+  /// Progress message while performing an account action.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait...'**
+  String get settings_action_msg_wait;
+
+  /// Secondary progress message while performing an account action.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a moment...'**
+  String get settings_action_msg_wait_moment;
+
+  /// Title of logout confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out?'**
+  String get settings_logout_dialog_title;
+
+  /// Message of logout confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to access your data.'**
+  String get settings_logout_dialog_msg;
+
+  /// Confirm button label on logout dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get settings_btn_logout;
+
+  /// Loading message when signing out.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging out...'**
+  String get settings_action_msg_logging_out;
+
+  /// Title of delete account confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Account?'**
+  String get settings_delete_account_dialog_title;
+
+  /// Message of delete account confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'This will permanently delete your account and ALL your data (transactions, categories, debts, settings). This action CANNOT be undone.'**
+  String get settings_delete_account_dialog_msg;
+
+  /// Loading message when deleting account.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting account...'**
+  String get settings_action_msg_deleting;
+
+  /// Snackbar message confirming account was deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deleted successfully'**
+  String get settings_snack_account_deleted;
+
+  /// Title of re-authentication dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification Required'**
+  String get settings_reauth_dialog_title;
+
+  /// Message of re-authentication dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Google requires identity verification to delete your account. Would you like to verify with Google now?'**
+  String get settings_reauth_dialog_msg;
+
+  /// Confirm button label on re-authentication dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify & Delete'**
+  String get settings_btn_verify_delete;
+
+  /// Snackbar message when account deletion is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion cancelled.'**
+  String get settings_snack_deletion_cancelled;
+
+  /// Loading message when verifying identity.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying identity...'**
+  String get settings_action_msg_verifying_identity;
+
+  /// Snackbar message when Google verification is cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Google verification cancelled. Account was not deleted.'**
+  String get settings_snack_google_cancelled;
+
+  /// Loading message when verifying password.
+  ///
+  /// In en, this message translates to:
+  /// **'Verifying password...'**
+  String get settings_action_msg_verifying_password;
+
+  /// Snackbar message when incorrect password is entered.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Account not deleted.'**
+  String get settings_snack_incorrect_password;
+
+  /// Cancel button label on dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get settings_btn_cancel;
+
+  /// Delete button label on dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get settings_btn_delete;
+
+  /// Confirm button label on dialogs.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get settings_btn_confirm;
+
+  /// Title of type-to-confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Final Confirmation'**
+  String get settings_type_delete_title;
+
+  /// Prefix text in type-to-confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Type '**
+  String get settings_type_delete_prefix;
+
+  /// Expected canonical token in type-to-confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get settings_type_delete_keyword;
+
+  /// Suffix text in type-to-confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **' to permanently remove your account and all data.'**
+  String get settings_type_delete_suffix;
+
+  /// Hint text for type-to-confirm input field.
+  ///
+  /// In en, this message translates to:
+  /// **'DELETE'**
+  String get settings_type_delete_hint;
+
+  /// Action button to permanently delete in type-to-confirm dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Forever'**
+  String get settings_btn_delete_forever;
+
+  /// Title of password re-entry dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-enter Password'**
+  String get settings_password_dialog_title;
+
+  /// Message of password re-entry dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'For security, please re-enter your password to confirm account deletion.'**
+  String get settings_password_dialog_msg;
+
+  /// Hint text for password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get settings_password_dialog_hint;
+
+  /// Footer app version text.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddy {version}'**
+  String settings_footer_version(String version);
+
+  /// Footer tagline text.
+  ///
+  /// In en, this message translates to:
+  /// **'Crafted for effortless personal finance'**
+  String get settings_footer_tagline;
+
   /// Settings tile title to export transactions to CSV.
   ///
   /// In en, this message translates to:

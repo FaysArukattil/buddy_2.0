@@ -374,7 +374,7 @@
 
 #### Checkpoint 4 (CP4) — Split:
 - [x] 4.11 **CP4a:** `profile_screen.dart`, `save_guest_account_modal.dart`, `currency_picker_sheet.dart`, `auth_textfield.dart`, `animated_money_text.dart`, `offline_banner.dart`, `custom_button_*`, `app_snackbar.dart`, and any other widgets in `lib/views/widgets/` (EXCEPT `setting_modal.dart`)
-- [ ] 4.12 **CP4b:** `setting_modal.dart` alone (~2,000 lines, split into at least 3 commits by section)
+- [x] 4.12 **CP4b:** `setting_modal.dart` alone (~2,000 lines, split into at least 3 commits by section)
 - [ ] 4.13 **CP4c:** Dart-side notification text (`notification_service.dart`, `notification_helper.dart`), `support_service.dart`, and `feedback_service.dart` (Developer email subject/body remains English; translate only surrounding UI; document scheduled notification behavior)
 - [ ] 4.14 [DEFERRED to Phase 5.7] `pdf_service.dart` labels (deferred until RTL font shaping is implemented)
 - [x] 4.18 Create `lib/utils/category_l10n.dart` with `localizedCategoryName(BuildContext, String storedName)` ← `lib/utils/category_l10n.dart`

@@ -726,3 +726,42 @@ flutter build appbundle --release
   ```
 - Monitor Firebase Analytics `parse_success`, `parse_ignored`, `parse_failed` filtered by `country_code` and `parser_used`.
 - Expand country allowlist incrementally (`NG,KE,GB,US,SG,BR`).
+
+---
+
+## Checkpoint 4 (CP4) Status & Follow-ups
+
+### 1. Follow-up Confirmations (Items 1–8)
+1. **Legacy-user onboarding test (`test/onboarding_country_flow_test.dart`)**:
+   - Asserted that for a 17.5.1 user (`has_seen_onboarding: true`), `OnboardingScreen` and Step 0 language title (`Choose language`) are strictly absent (`findsNothing`), landing on `LoginScreen`/`AuthWrapper`.
+   - Asserted opposite check: a fresh install (empty prefs `{}`) DOES show `OnboardingScreen` and Step 0 (`find.text('Choose language')` findsOneWidget).
+2. **`HomeScreen.groupTransactionsByDate`**:
+   - Refactored `HomeScreen.groupTransactionsByDate(List<TransactionModel> list)` with **NO locale parameter**, grouping strictly by canonical `DateTime(year, month, day)`. Real home screen and tests share this identical method.
+3. **Debt flows transaction parity**:
+   - Confirmed exact fields written to Firestore by `DebtService.markAsRepaid` and `recordPartialSettlement`:
+     - Full settlement (Lend): `type: 'income'`, `category: 'Lending'`, `icon: 63044`, `note: 'Repayment received from ${debt.personName}${debt.note ? " ($note)" : ""}'`, `amount: debt.amount`.
+     - Full settlement (Borrow): `type: 'expense'`, `category: 'Borrowing'`, `icon: 63050`, `note: 'Repaid borrowed money to ${debt.personName}${debt.note ? " ($note)" : ""}'`, `amount: debt.amount`.
+     - Partial settlement (Lend): `type: 'income'`, `category: 'Lending'`, `icon: 63044`, `note: '$partialNote repayment from ${debt.personName}$noteSuffix'`, `amount: settledAmount_`.
+     - Partial settlement (Borrow): `type: 'expense'`, `category: 'Borrowing'`, `icon: 63050`, `note: '$partialNote repayment to ${debt.personName}$noteSuffix'`, `amount: settledAmount_`.
+     - 100% parity with `f918024:lib/services/debt_service.dart:182-197, 280-299`. Added invariant test in `test/l10n/debt_storage_canonical_test.dart`.
+4. **Stored settlement notes display localization**:
+   - Added `debt_settlement_note_full` and `debt_settlement_note_partial` across all 4 ARBs. Added display helper `BorrowLendScreen.localizedSettlementNote(context, s.note)` to `borrow_lend_screen.dart`. Stored notes remain canonical English.
+5. **Category coverage audit**:
+   - Verified all 45 default category entries (34 expense, 11 income) from `f918024:lib/services/firestore_service.dart:680-770`. Addressed `'Local Food'`, `'Lending'`, `'Borrowing'`, `'Transfer'`, and native chart slice `'Others'`.
+6. **Profile screen & Settings modal type-to-confirm dialogs**:
+   - Both `_ModernTypeToConfirmDialogState` and `_TypeToConfirmDialogState` check `_controller.text.trim().toUpperCase() == 'DELETE'` which is a fixed canonical uppercase token, identical to `main`.
+7. **Remaining hardcoded strings audit**:
+   - `tool/scan_remaining_l10n.dart` tracks remaining strings in `docs/agent/L10N_REMAINING.md` (down to 70 strings across 11 files scheduled for CP4c and Phase 6).
+8. **Decisions & Reminders**:
+   - Decision 47 in `docs/agent/DECISIONS.md`: WhatsApp reminder text uses active app language at composition time (editable by user); do NOT implement `rescheduleAllReminders` now; planned fix is resolving notification text when alarm fires in Phase 6.
+
+### 2. CP4b Completion Summary (`setting_modal.dart`)
+`setting_modal.dart` (~2,500 lines) was migrated across 3 distinct commits:
+1. **Commit 1 (`a860f65`)**: Appearance, Currency & Region, Home Balance, Smart Tracking (notification permissions, autostart, battery optimization, non-India tip banner), Theme Selector tabs (System, Light, Dark). (26 ARB keys)
+2. **Commit 2 (`c371feb`)**: Data Settings (Clear today, Clear month, Clear all data rows, confirmation dialogs, success snackbars, CSV undo failure snackbar). (17 ARB keys)
+3. **Commit 3 (`786e3ea`)**: Help & Support, Account, Danger Zone, Loading Overlays, Dialogs (`_ConfirmDialog`, `_TypeToConfirmDialog`, `_PasswordDialog`), and Footer. (52 ARB keys)
+4. **Verification & Tests**:
+   - `tool/verify_english_arb.dart`: 824 / 824 message keys verified (100% character-for-character parity against `f918024` on `main`).
+   - `test/views/widgets/setting_modal_l10n_test.dart`: 7 tests passing covering English, Arabic RTL, Hindi, Malayalam, and dialogs.
+   - `test/l10n/hardcoded_string_detector_test.dart`: 0 unallowlisted hardcoded text literals in `setting_modal.dart`.
+   - Full test suite: 453/453 tests passing. `flutter analyze`: 0 issues.

@@ -219,6 +219,178 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get settings_section_help_support => 'Help & support';
+
+  @override
+  String get settings_rate_play_title => 'Rate on Google Play';
+
+  @override
+  String get settings_rate_play_subtitle =>
+      'Share a review & rating on Play Store';
+
+  @override
+  String get settings_report_bug_title => 'Report a bug';
+
+  @override
+  String get settings_report_bug_subtitle =>
+      'Email diagnostics directly to developer';
+
+  @override
+  String get settings_request_feature_title => 'Request a feature';
+
+  @override
+  String get settings_request_feature_subtitle =>
+      'Share your ideas to improve Buddy';
+
+  @override
+  String get settings_buy_chai_title => 'Buy the developer a chai ☕';
+
+  @override
+  String get settings_buy_chai_subtitle => 'Support Buddy\'s development';
+
+  @override
+  String get settings_privacy_policy_title => 'Privacy policy';
+
+  @override
+  String get settings_privacy_policy_subtitle =>
+      'How Buddy protects your data & notifications';
+
+  @override
+  String get settings_terms_title => 'Terms of service';
+
+  @override
+  String get settings_terms_subtitle => 'Application terms and conditions';
+
+  @override
+  String get settings_section_account => 'Account';
+
+  @override
+  String get settings_save_account_title => 'Sign In / Save Account';
+
+  @override
+  String get settings_save_account_subtitle =>
+      'Preserve all your guest data permanently';
+
+  @override
+  String get settings_sign_out_title => 'Sign out';
+
+  @override
+  String get settings_sign_out_subtitle => 'Safely sign out of your account';
+
+  @override
+  String get settings_delete_account_title => 'Delete account';
+
+  @override
+  String get settings_delete_account_subtitle =>
+      'Permanently remove account & cloud data';
+
+  @override
+  String get settings_action_msg_wait => 'Please wait...';
+
+  @override
+  String get settings_action_msg_wait_moment => 'Please wait a moment...';
+
+  @override
+  String get settings_logout_dialog_title => 'Log Out?';
+
+  @override
+  String get settings_logout_dialog_msg =>
+      'You will need to sign in again to access your data.';
+
+  @override
+  String get settings_btn_logout => 'Log Out';
+
+  @override
+  String get settings_action_msg_logging_out => 'Logging out...';
+
+  @override
+  String get settings_delete_account_dialog_title => 'Delete Account?';
+
+  @override
+  String get settings_delete_account_dialog_msg =>
+      'This will permanently delete your account and ALL your data (transactions, categories, debts, settings). This action CANNOT be undone.';
+
+  @override
+  String get settings_action_msg_deleting => 'Deleting account...';
+
+  @override
+  String get settings_snack_account_deleted => 'Account deleted successfully';
+
+  @override
+  String get settings_reauth_dialog_title => 'Verification Required';
+
+  @override
+  String get settings_reauth_dialog_msg =>
+      'Google requires identity verification to delete your account. Would you like to verify with Google now?';
+
+  @override
+  String get settings_btn_verify_delete => 'Verify & Delete';
+
+  @override
+  String get settings_snack_deletion_cancelled => 'Account deletion cancelled.';
+
+  @override
+  String get settings_action_msg_verifying_identity => 'Verifying identity...';
+
+  @override
+  String get settings_snack_google_cancelled =>
+      'Google verification cancelled. Account was not deleted.';
+
+  @override
+  String get settings_action_msg_verifying_password => 'Verifying password...';
+
+  @override
+  String get settings_snack_incorrect_password =>
+      'Incorrect password. Account not deleted.';
+
+  @override
+  String get settings_btn_cancel => 'Cancel';
+
+  @override
+  String get settings_btn_delete => 'Delete';
+
+  @override
+  String get settings_btn_confirm => 'Confirm';
+
+  @override
+  String get settings_type_delete_title => 'Final Confirmation';
+
+  @override
+  String get settings_type_delete_prefix => 'Type ';
+
+  @override
+  String get settings_type_delete_keyword => 'DELETE';
+
+  @override
+  String get settings_type_delete_suffix =>
+      ' to permanently remove your account and all data.';
+
+  @override
+  String get settings_type_delete_hint => 'DELETE';
+
+  @override
+  String get settings_btn_delete_forever => 'Delete Forever';
+
+  @override
+  String get settings_password_dialog_title => 'Re-enter Password';
+
+  @override
+  String get settings_password_dialog_msg =>
+      'For security, please re-enter your password to confirm account deletion.';
+
+  @override
+  String get settings_password_dialog_hint => 'Password';
+
+  @override
+  String settings_footer_version(String version) {
+    return 'Buddy $version';
+  }
+
+  @override
+  String get settings_footer_tagline =>
+      'Crafted for effortless personal finance';
+
+  @override
   String get settings_export_csv => 'Export CSV';
 
   @override

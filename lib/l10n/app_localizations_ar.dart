@@ -215,6 +215,178 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get settings_section_help_support => 'المساعدة والدعم';
+
+  @override
+  String get settings_rate_play_title => 'قيمنا على Google Play';
+
+  @override
+  String get settings_rate_play_subtitle =>
+      'شارك تقييمك ومراجعتك على متجر Play';
+
+  @override
+  String get settings_report_bug_title => 'الإبلاغ عن خلل';
+
+  @override
+  String get settings_report_bug_subtitle =>
+      'إرسال تفاصيل التشخيص مباشرة إلى المطور';
+
+  @override
+  String get settings_request_feature_title => 'طلب ميزة جديدة';
+
+  @override
+  String get settings_request_feature_subtitle => 'شارك أفكارك لتحسين بادي';
+
+  @override
+  String get settings_buy_chai_title => 'ادعم المطور بكوب شاي ☕';
+
+  @override
+  String get settings_buy_chai_subtitle => 'ادعم تطوير تطبيق بادي';
+
+  @override
+  String get settings_privacy_policy_title => 'سياسة الخصوصية';
+
+  @override
+  String get settings_privacy_policy_subtitle =>
+      'كيف يحمي بادي بياناتك وإشعاراتك';
+
+  @override
+  String get settings_terms_title => 'شروط الخدمة';
+
+  @override
+  String get settings_terms_subtitle => 'شروط وأحكام استخدام التطبيق';
+
+  @override
+  String get settings_section_account => 'الحساب';
+
+  @override
+  String get settings_save_account_title => 'تسجيل الدخول / حفظ الحساب';
+
+  @override
+  String get settings_save_account_subtitle =>
+      'احتفظ بجميع بيانات الضيف بشكل دائم';
+
+  @override
+  String get settings_sign_out_title => 'تسجيل الخروج';
+
+  @override
+  String get settings_sign_out_subtitle => 'تسجيل الخروج بأمان من حسابك';
+
+  @override
+  String get settings_delete_account_title => 'حذف الحساب';
+
+  @override
+  String get settings_delete_account_subtitle =>
+      'حذف الحساب والبيانات السحابية نهائيًا';
+
+  @override
+  String get settings_action_msg_wait => 'يرجى الانتظار...';
+
+  @override
+  String get settings_action_msg_wait_moment => 'يرجى الانتظار لحظة...';
+
+  @override
+  String get settings_logout_dialog_title => 'هل تريد تسجيل الخروج؟';
+
+  @override
+  String get settings_logout_dialog_msg =>
+      'ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى بياناتك.';
+
+  @override
+  String get settings_btn_logout => 'تسجيل الخروج';
+
+  @override
+  String get settings_action_msg_logging_out => 'جارٍ تسجيل الخروج...';
+
+  @override
+  String get settings_delete_account_dialog_title => 'هل تريد حذف الحساب؟';
+
+  @override
+  String get settings_delete_account_dialog_msg =>
+      'سيؤدي هذا إلى حذف حسابك وجميع بياناتك نهائيًا (المعاملات، الفئات، الديون، الإعدادات). لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get settings_action_msg_deleting => 'جارٍ حذف الحساب...';
+
+  @override
+  String get settings_snack_account_deleted => 'تم حذف الحساب بنجاح';
+
+  @override
+  String get settings_reauth_dialog_title => 'مطلوب التحقق';
+
+  @override
+  String get settings_reauth_dialog_msg =>
+      'تتطلب Google التحقق من الهوية لحذف حسابك. هل ترغب في التحقق عبر Google الآن؟';
+
+  @override
+  String get settings_btn_verify_delete => 'تحقق واحذف';
+
+  @override
+  String get settings_snack_deletion_cancelled => 'تم إلغاء حذف الحساب.';
+
+  @override
+  String get settings_action_msg_verifying_identity =>
+      'جارٍ التحقق من الهوية...';
+
+  @override
+  String get settings_snack_google_cancelled =>
+      'تم إلغاء التحقق من Google. لم يتم حذف الحساب.';
+
+  @override
+  String get settings_action_msg_verifying_password =>
+      'جارٍ التحقق من كلمة المرور...';
+
+  @override
+  String get settings_snack_incorrect_password =>
+      'كلمة المرور غير صحيحة. لم يتم حذف الحساب.';
+
+  @override
+  String get settings_btn_cancel => 'إلغاء';
+
+  @override
+  String get settings_btn_delete => 'حذف';
+
+  @override
+  String get settings_btn_confirm => 'تأكيد';
+
+  @override
+  String get settings_type_delete_title => 'تأكيد نهائي';
+
+  @override
+  String get settings_type_delete_prefix => 'اكتب ';
+
+  @override
+  String get settings_type_delete_keyword => 'DELETE';
+
+  @override
+  String get settings_type_delete_suffix =>
+      ' لإزالة حسابك وجميع بياناتك نهائيًا.';
+
+  @override
+  String get settings_type_delete_hint => 'DELETE';
+
+  @override
+  String get settings_btn_delete_forever => 'حذف نهائي';
+
+  @override
+  String get settings_password_dialog_title => 'أعد إدخال كلمة المرور';
+
+  @override
+  String get settings_password_dialog_msg =>
+      'للأمان، يرجى إعادة إدخال كلمة المرور لتأكيد حذف الحساب.';
+
+  @override
+  String get settings_password_dialog_hint => 'كلمة المرور';
+
+  @override
+  String settings_footer_version(String version) {
+    return 'بادي $version';
+  }
+
+  @override
+  String get settings_footer_tagline => 'صُمم لإدارة أموالك الشخصية بكل سهولة';
+
+  @override
   String get settings_export_csv => 'تصدير CSV';
 
   @override

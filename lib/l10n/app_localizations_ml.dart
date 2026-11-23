@@ -227,6 +227,184 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
+  String get settings_section_help_support => 'സഹായവും പിന്തുണയും';
+
+  @override
+  String get settings_rate_play_title => 'Play Store-ൽ റേറ്റുചെയ്യുക';
+
+  @override
+  String get settings_rate_play_subtitle =>
+      'Play Store-ൽ ഒരു അവലോകനവും റേറ്റിംഗും പങ്കിടുക';
+
+  @override
+  String get settings_report_bug_title => 'ഒരു ബഗ് റിപ്പോർട്ട് ചെയ്യുക';
+
+  @override
+  String get settings_report_bug_subtitle =>
+      'ഡെവലപ്പർക്ക് നേരിട്ട് ഡയഗ്നോസ്റ്റിക്സ് ഇമെയിൽ ചെയ്യുക';
+
+  @override
+  String get settings_request_feature_title => 'ഒരു ഫീച്ചർ അഭ്യർത്ഥിക്കുക';
+
+  @override
+  String get settings_request_feature_subtitle =>
+      'ബഡ്ഡി മെച്ചപ്പെടുത്താൻ നിങ്ങളുടെ ആശയങ്ങൾ പങ്കിടുക';
+
+  @override
+  String get settings_buy_chai_title => 'ഡെവലപ്പർക്ക് ചായ വാങ്ങി തരൂ ☕';
+
+  @override
+  String get settings_buy_chai_subtitle => 'ബഡ്ഡിയുടെ വികസനത്തെ പിന്തുണയ്ക്കുക';
+
+  @override
+  String get settings_privacy_policy_title => 'സ്വകാര്യതാ നയം';
+
+  @override
+  String get settings_privacy_policy_subtitle =>
+      'ബഡ്ഡി നിങ്ങളുടെ ഡാറ്റയും അറിയിപ്പുകളും എങ്ങനെ സംരക്ഷിക്കുന്നു';
+
+  @override
+  String get settings_terms_title => 'സേവന നിബന്ധനകൾ';
+
+  @override
+  String get settings_terms_subtitle => 'ആപ്ലിക്കേഷൻ നിബന്ധനകളും വ്യവസ്ഥകളും';
+
+  @override
+  String get settings_section_account => 'അക്കൗണ്ട്';
+
+  @override
+  String get settings_save_account_title => 'സൈൻ ഇൻ / അക്കൗണ്ട് സംരക്ഷിക്കുക';
+
+  @override
+  String get settings_save_account_subtitle =>
+      'നിങ്ങളുടെ എല്ലാ അതിഥി ഡാറ്റയും ശാശ്വതമായി സൂക്ഷിക്കുക';
+
+  @override
+  String get settings_sign_out_title => 'സൈൻ ഔട്ട്';
+
+  @override
+  String get settings_sign_out_subtitle =>
+      'നിങ്ങളുടെ അക്കൗണ്ടിൽ നിന്ന് സുരക്ഷിതമായി സൈൻ ഔട്ട് ചെയ്യുക';
+
+  @override
+  String get settings_delete_account_title => 'അക്കൗണ്ട് ഇല്ലാതാക്കുക';
+
+  @override
+  String get settings_delete_account_subtitle =>
+      'അക്കൗണ്ടും ക്ലൗഡ് ഡാറ്റയും ശാശ്വതമായി നീക്കംചെയ്യുക';
+
+  @override
+  String get settings_action_msg_wait => 'ദയവായി കാത്തിരിക്കുക...';
+
+  @override
+  String get settings_action_msg_wait_moment =>
+      'ദയവായി ഒരു നിമിഷം കാത്തിരിക്കൂ...';
+
+  @override
+  String get settings_logout_dialog_title => 'ലോഗ് ഔട്ട് ചെയ്യണോ?';
+
+  @override
+  String get settings_logout_dialog_msg =>
+      'നിങ്ങളുടെ ഡാറ്റ ആക്‌സസ് ചെയ്യാൻ നിങ്ങൾ വീണ്ടും സൈൻ ഇൻ ചെയ്യേണ്ടതുണ്ട്.';
+
+  @override
+  String get settings_btn_logout => 'ലോഗ് ഔട്ട്';
+
+  @override
+  String get settings_action_msg_logging_out => 'ലോഗ് ഔട്ട് ചെയ്യുന്നു...';
+
+  @override
+  String get settings_delete_account_dialog_title => 'അക്കൗണ്ട് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get settings_delete_account_dialog_msg =>
+      'ഇത് നിങ്ങളുടെ അക്കൗണ്ടും എല്ലാ ഡാറ്റയും (ഇടപാടുകൾ, വിഭാഗങ്ങൾ, കടങ്ങൾ, ക്രമീകരണങ്ങൾ) ശാശ്വതമായി ഇല്ലാതാക്കും. ഈ പ്രവർത്തനം പഴയപടിയാക്കാൻ കഴിയില്ല.';
+
+  @override
+  String get settings_action_msg_deleting => 'അക്കൗണ്ട് ഇല്ലാതാക്കുന്നു...';
+
+  @override
+  String get settings_snack_account_deleted =>
+      'അക്കൗണ്ട് വിജയകരമായി ഇല്ലാതാക്കി';
+
+  @override
+  String get settings_reauth_dialog_title => 'സ്ഥിരീകരണം ആവശ്യമാണ്';
+
+  @override
+  String get settings_reauth_dialog_msg =>
+      'നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കാൻ Google-ന് ഐഡന്റിറ്റി സ്ഥിരീകരണം ആവശ്യമാണ്. ഇപ്പോൾ Google ഉപയോഗിച്ച് സ്ഥിരീകരിക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുണ്ടോ?';
+
+  @override
+  String get settings_btn_verify_delete => 'സ്ഥിരീകരിച്ച് ഇല്ലാതാക്കുക';
+
+  @override
+  String get settings_snack_deletion_cancelled =>
+      'അക്കൗണ്ട് ഇല്ലാതാക്കൽ റദ്ദാക്കി.';
+
+  @override
+  String get settings_action_msg_verifying_identity =>
+      'ഐഡന്റിറ്റി പരിശോധിക്കുന്നു...';
+
+  @override
+  String get settings_snack_google_cancelled =>
+      'Google സ്ഥിരീകരണം റദ്ദാക്കി. അക്കൗണ്ട് ഇല്ലാതാക്കിയില്ല.';
+
+  @override
+  String get settings_action_msg_verifying_password =>
+      'പാസ്‌വേഡ് പരിശോധിക്കുന്നു...';
+
+  @override
+  String get settings_snack_incorrect_password =>
+      'തെറ്റായ പാസ്‌വേഡ്. അക്കൗണ്ട് ഇല്ലാതാക്കിയില്ല.';
+
+  @override
+  String get settings_btn_cancel => 'റദ്ദാക്കുക';
+
+  @override
+  String get settings_btn_delete => 'ഇല്ലാതാക്കുക';
+
+  @override
+  String get settings_btn_confirm => 'സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get settings_type_delete_title => 'അവസാന സ്ഥിരീകരണം';
+
+  @override
+  String get settings_type_delete_prefix => 'ടൈപ്പ് ചെയ്യുക ';
+
+  @override
+  String get settings_type_delete_keyword => 'DELETE';
+
+  @override
+  String get settings_type_delete_suffix =>
+      ' നിങ്ങളുടെ അക്കൗണ്ടും എല്ലാ ഡാറ്റയും ശാശ്വതമായി നീക്കംചെയ്യുന്നതിന്.';
+
+  @override
+  String get settings_type_delete_hint => 'DELETE';
+
+  @override
+  String get settings_btn_delete_forever => 'എന്നെന്നേക്കുമായി ഇല്ലാതാക്കുക';
+
+  @override
+  String get settings_password_dialog_title => 'പാസ്‌വേഡ് വീണ്ടും നൽകുക';
+
+  @override
+  String get settings_password_dialog_msg =>
+      'സുരക്ഷയ്ക്കായി, അക്കൗണ്ട് ഇല്ലാതാക്കൽ സ്ഥിരീകരിക്കുന്നതിന് ദയവായി നിങ്ങളുടെ പാസ്‌വേഡ് വീണ്ടും നൽകുക.';
+
+  @override
+  String get settings_password_dialog_hint => 'പാസ്‌വേഡ്';
+
+  @override
+  String settings_footer_version(String version) {
+    return 'ബഡ്ഡി $version';
+  }
+
+  @override
+  String get settings_footer_tagline =>
+      'ലളിതമായ വ്യക്തിഗത ധനകാര്യത്തിനായി രൂപകൽപ്പന ചെയ്തത്';
+
+  @override
   String get settings_export_csv => 'CSV എക്സ്പോർട്ട് ചെയ്യുക';
 
   @override

@@ -17,11 +17,11 @@ void main() {
       'lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart',
       'lib/views/screens/bottomnavbarscreen/profile_screen.dart',
       'lib/views/widgets/save_guest_account_modal.dart',
+      'lib/views/widgets/setting_modal.dart',
     ];
 
     // Screens pending migration in upcoming checkpoints (CP4)
     final pendingMigrationScreenPaths = [
-      'lib/views/widgets/setting_modal.dart', // CP4
     ];
 
     // Regex to match Text('...') or Text("...") containing alphabetical characters
