@@ -4335,5 +4335,107 @@
   "settings_snack_enable_buddy": "Enable \"Buddy\" in notification access settings, then come back",
   "@settings_snack_enable_buddy": {
     "description": "Snackbar instructing user to enable notification access for Buddy."
+  },
+  "pdf_receipt_income": "INCOME RECEIPT",
+  "@pdf_receipt_income": {
+    "description": "Header badge on single transaction income receipt PDF."
+  },
+  "pdf_receipt_expense": "EXPENSE RECEIPT",
+  "@pdf_receipt_expense": {
+    "description": "Header badge on single transaction expense receipt PDF."
+  },
+  "pdf_receipt_number": "RECEIPT #{shortId}",
+  "@pdf_receipt_number": {
+    "description": "Receipt number header on PDF.",
+    "placeholders": {
+      "shortId": {
+        "type": "String",
+        "example": "TX12345"
+      }
+    }
+  },
+  "pdf_receipt_total_income": "TOTAL INCOME RECEIVED",
+  "@pdf_receipt_total_income": {
+    "description": "Hero card subtitle for total income on receipt PDF."
+  },
+  "pdf_receipt_total_expense": "TOTAL AMOUNT PAID",
+  "@pdf_receipt_total_expense": {
+    "description": "Hero card subtitle for total expense on receipt PDF."
+  },
+  "pdf_receipt_verified": "[OK] Verified & Recorded in Buddy",
+  "@pdf_receipt_verified": {
+    "description": "Verification pill on receipt PDF."
+  },
+  "pdf_receipt_specs": "TRANSACTION SPECIFICATIONS",
+  "@pdf_receipt_specs": {
+    "description": "Section header for transaction details on receipt PDF."
+  },
+  "pdf_col_category": "Category",
+  "@pdf_col_category": {
+    "description": "Category column label on PDF reports and receipts."
+  },
+  "pdf_col_type": "Transaction Type",
+  "@pdf_col_type": {
+    "description": "Transaction type row label on receipt PDF."
+  },
+  "pdf_col_date": "Date Logged",
+  "@pdf_col_date": {
+    "description": "Date logged row label on receipt PDF."
+  },
+  "pdf_col_time": "Time Logged",
+  "@pdf_col_time": {
+    "description": "Time logged row label on receipt PDF."
+  },
+  "pdf_col_entry_method": "Entry Method",
+  "@pdf_col_entry_method": {
+    "description": "Entry method row label on receipt PDF."
+  },
+  "pdf_col_reference": "Internal Reference",
+  "@pdf_col_reference": {
+    "description": "Internal reference row label on receipt PDF."
+  },
+  "pdf_notes_remarks": "NOTES & REMARKS",
+  "@pdf_notes_remarks": {
+    "description": "Notes card header on receipt PDF."
+  },
+  "pdf_kpi_total_income": "TOTAL INCOME",
+  "@pdf_kpi_total_income": {
+    "description": "KPI summary card title for total income on statement PDF."
+  },
+  "pdf_kpi_total_expense": "TOTAL EXPENSE",
+  "@pdf_kpi_total_expense": {
+    "description": "KPI summary card title for total expense on statement PDF."
+  },
+  "pdf_kpi_net_balance": "NET BALANCE",
+  "@pdf_kpi_net_balance": {
+    "description": "KPI summary card title for net balance on statement PDF."
+  },
+  "pdf_kpi_savings_rate": "SAVINGS RATE",
+  "@pdf_kpi_savings_rate": {
+    "description": "KPI summary card title for savings rate on statement PDF."
+  },
+  "pdf_itemized_log": "ITEMIZED TRANSACTIONS LOG ({count})",
+  "@pdf_itemized_log": {
+    "description": "Header for itemized transactions table on statement PDF.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "42"
+      }
+    }
+  },
+  "pdf_footer_page": "Page {page} of {total}",
+  "@pdf_footer_page": {
+    "description": "Footer pagination on multi-page statement PDF.",
+    "placeholders": {
+      "page": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "5"
+      }
+    }
   }
 }

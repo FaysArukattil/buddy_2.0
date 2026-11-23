@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'package:flutter/material.dart' show Locale, visibleForTesting;
 import 'package:flutter/services.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -6,12 +7,23 @@ import 'package:path_provider/path_provider.dart';
 import 'package:printing/printing.dart';
 import 'package:open_file/open_file.dart';
 import 'package:intl/intl.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:buddy/l10n/app_localizations.dart';
+import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/services/currency_service.dart';
+// ignore: implementation_imports
+import 'package:pdf/src/pdf/font/bidi_utils.dart' as bidi;
 
 class PdfService {
   static pw.MemoryImage? _cachedLogo;
   static pw.Font? _notoSansRegular;
   static pw.Font? _notoSansBold;
+  static pw.Font? _notoSansArabicRegular;
+  static pw.Font? _notoSansArabicBold;
+  static pw.Font? _notoSansDevanagariRegular;
+  static pw.Font? _notoSansDevanagariBold;
+  static pw.Font? _notoSansMalayalamRegular;
+  static pw.Font? _notoSansMalayalamBold;
 
   /// Signature Luxury Theme Colors
   static final bgCanvas = PdfColor.fromHex('#091E1C'); // Deep spruce / dark emerald canvas
@@ -38,8 +50,30 @@ class PdfService {
   static final savingsPurple = PdfColor.fromHex('#A78BFA'); // Lavender purple
   static final goldAccent = PdfColor.fromHex('#FBBF24'); // Amber gold
 
-  /// Loads the Noto Sans Unicode font for proper rendering of currency symbols
-  /// (₹ ₦ ৳ ₫ ₺ ₱ € $ £ ₸ etc.) that Helvetica cannot display.
+  /// Resolves AppLocalizations without requiring a BuildContext.
+  /// Uses LocaleService.currentLocale, falling back to SharedPreferences reload.
+  static Future<AppLocalizations> _getL10n() async {
+    try {
+      if (LocaleService.isInitialized) {
+        return lookupAppLocalizations(LocaleService.currentLocale);
+      }
+    } catch (_) {}
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      final code = prefs.getString('language_code');
+      if (code != null && code.isNotEmpty) {
+        return lookupAppLocalizations(Locale(code));
+      }
+    } catch (_) {}
+    return lookupAppLocalizations(LocaleService.currentLocale);
+  }
+
+  @visibleForTesting
+  static Future<AppLocalizations> getL10nForTesting() => _getL10n();
+
+  /// Loads the Noto Sans Unicode font and multi-script fallback fonts
+  /// (Arabic, Devanagari, Malayalam) for comprehensive script coverage.
   static Future<pw.ThemeData> _getNotoSansTheme() async {
     if (_notoSansRegular == null || _notoSansBold == null) {
       try {
@@ -53,9 +87,45 @@ class PdfService {
         _notoSansBold = pw.Font.helveticaBold();
       }
     }
+
+    final fallbacks = <pw.Font>[];
+    try {
+      if (_notoSansArabicRegular == null || _notoSansArabicBold == null) {
+        final regData = await rootBundle.load('assets/fonts/NotoSansArabic-Regular.ttf');
+        final boldData = await rootBundle.load('assets/fonts/NotoSansArabic-Bold.ttf');
+        _notoSansArabicRegular = pw.Font.ttf(regData);
+        _notoSansArabicBold = pw.Font.ttf(boldData);
+      }
+      if (_notoSansArabicRegular != null) fallbacks.add(_notoSansArabicRegular!);
+      if (_notoSansArabicBold != null) fallbacks.add(_notoSansArabicBold!);
+    } catch (_) {}
+
+    try {
+      if (_notoSansDevanagariRegular == null || _notoSansDevanagariBold == null) {
+        final regData = await rootBundle.load('assets/fonts/NotoSansDevanagari-Regular.ttf');
+        final boldData = await rootBundle.load('assets/fonts/NotoSansDevanagari-Bold.ttf');
+        _notoSansDevanagariRegular = pw.Font.ttf(regData);
+        _notoSansDevanagariBold = pw.Font.ttf(boldData);
+      }
+      if (_notoSansDevanagariRegular != null) fallbacks.add(_notoSansDevanagariRegular!);
+      if (_notoSansDevanagariBold != null) fallbacks.add(_notoSansDevanagariBold!);
+    } catch (_) {}
+
+    try {
+      if (_notoSansMalayalamRegular == null || _notoSansMalayalamBold == null) {
+        final regData = await rootBundle.load('assets/fonts/NotoSansMalayalam-Regular.ttf');
+        final boldData = await rootBundle.load('assets/fonts/NotoSansMalayalam-Bold.ttf');
+        _notoSansMalayalamRegular = pw.Font.ttf(regData);
+        _notoSansMalayalamBold = pw.Font.ttf(boldData);
+      }
+      if (_notoSansMalayalamRegular != null) fallbacks.add(_notoSansMalayalamRegular!);
+      if (_notoSansMalayalamBold != null) fallbacks.add(_notoSansMalayalamBold!);
+    } catch (_) {}
+
     return pw.ThemeData.withFont(
       base: _notoSansRegular!,
       bold: _notoSansBold!,
+      fontFallback: fallbacks,
     );
   }
 
@@ -78,6 +148,20 @@ class PdfService {
       }
     }
     return null;
+  }
+
+  /// Formats user-supplied dynamic text (notes, custom category names) for PDF rendering.
+  /// Pre-shapes Arabic script using bidi.logicalToVisual so cursive Arabic connects
+  /// and renders in correct visual order within LTR PDF table cells.
+  static String _formatUserText(dynamic input) {
+    final clean = _safeText(input);
+    if (clean.isEmpty || clean == '-') return clean;
+    if (RegExp(r'[\u0600-\u06FF]').hasMatch(clean)) {
+      try {
+        return bidi.logicalToVisual(clean);
+      } catch (_) {}
+    }
+    return clean;
   }
 
   /// Sanitizes strings for PDF rendering with Noto Sans Unicode font.
@@ -131,8 +215,10 @@ class PdfService {
   // 1. GENERATE SINGLE TRANSACTION PDF (DIGITAL LUXURY RECEIPT)
   // ─────────────────────────────────────────────────────────────
   static Future<File> generateSingleTransactionPdf(
-    Map<String, dynamic> transaction,
-  ) async {
+    Map<String, dynamic> transaction, {
+    AppLocalizations? l10n,
+  }) async {
+    final effectiveL10n = l10n ?? await _getL10n();
     final pdf = pw.Document();
     final logoImage = await _getAppLogo();
     final notoTheme = await _getNotoSansTheme();
@@ -141,7 +227,7 @@ class PdfService {
     final typeStr = (transaction['type'] as String?)?.toLowerCase().trim() ?? 'expense';
     final isIncome = typeStr == 'income';
     final date = _parseDate(transaction['date']);
-    final category = _safeText(transaction['category'] ?? 'Other');
+    final category = _formatUserText(transaction['category'] ?? 'Other');
 
     // Clean title and notes
     String? noteRaw = transaction['note'] as String?;
@@ -149,7 +235,7 @@ class PdfService {
       noteRaw = transaction['title'] as String?;
     }
     final note = (noteRaw != null && noteRaw.trim().isNotEmpty)
-        ? _safeText(noteRaw)
+        ? _formatUserText(noteRaw)
         : null;
 
     final isAuto = transaction['auto_detected'] == true ||
@@ -282,7 +368,7 @@ class PdfService {
                                 ),
                               ),
                               child: pw.Text(
-                                isIncome ? 'INCOME RECEIPT' : 'EXPENSE RECEIPT',
+                                isIncome ? effectiveL10n.pdf_receipt_income : effectiveL10n.pdf_receipt_expense,
                                 style: pw.TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: pw.FontWeight.bold,
@@ -294,7 +380,7 @@ class PdfService {
                             pw.SizedBox(height: 4),
                             if (shortId != null)
                               pw.Text(
-                                'RECEIPT #$shortId',
+                                effectiveL10n.pdf_receipt_number(shortId),
                                 style: pw.TextStyle(
                                   fontSize: 8.5,
                                   fontWeight: pw.FontWeight.bold,
@@ -332,7 +418,7 @@ class PdfService {
                       crossAxisAlignment: pw.CrossAxisAlignment.center,
                       children: [
                         pw.Text(
-                          isIncome ? 'TOTAL INCOME RECEIVED' : 'TOTAL AMOUNT PAID',
+                          isIncome ? effectiveL10n.pdf_receipt_total_income : effectiveL10n.pdf_receipt_total_expense,
                           style: pw.TextStyle(
                             fontSize: 10,
                             fontWeight: pw.FontWeight.bold,
@@ -368,7 +454,7 @@ class PdfService {
                             mainAxisSize: pw.MainAxisSize.min,
                             children: [
                               pw.Text(
-                                '[OK] Verified & Recorded in Buddy',
+                                effectiveL10n.pdf_receipt_verified,
                                 style: pw.TextStyle(
                                   fontSize: 9.5,
                                   fontWeight: pw.FontWeight.bold,
@@ -386,7 +472,7 @@ class PdfService {
 
                   // ── Itemized Specifications Table ──
                   pw.Text(
-                    'TRANSACTION SPECIFICATIONS',
+                    effectiveL10n.pdf_receipt_specs,
                     style: pw.TextStyle(
                       fontSize: 11,
                       fontWeight: pw.FontWeight.bold,
@@ -407,21 +493,21 @@ class PdfService {
                     ),
                     child: pw.Column(
                       children: [
-                        _buildDarkReceiptRow('Category', category, isBold: true, valueColor: textWhite),
+                        _buildDarkReceiptRow(effectiveL10n.pdf_col_category, category, isBold: true, valueColor: textWhite),
                         _buildDarkDivider(),
                         _buildDarkReceiptRow(
-                          'Transaction Type',
-                          isIncome ? 'Income' : 'Expense',
+                          effectiveL10n.pdf_col_type,
+                          isIncome ? effectiveL10n.type_income : effectiveL10n.type_expense,
                           valueColor: accentColor,
                           isBold: true,
                         ),
                         _buildDarkDivider(),
-                        _buildDarkReceiptRow('Date Logged', dateFormat.format(date)),
+                        _buildDarkReceiptRow(effectiveL10n.pdf_col_date, dateFormat.format(date)),
                         _buildDarkDivider(),
-                        _buildDarkReceiptRow('Time Logged', timeFormat.format(date)),
+                        _buildDarkReceiptRow(effectiveL10n.pdf_col_time, timeFormat.format(date)),
                         _buildDarkDivider(),
                         _buildDarkReceiptRow(
-                          'Entry Method',
+                          effectiveL10n.pdf_col_entry_method,
                           isAuto
                               ? (sourceClean != null ? 'Auto ($sourceClean)' : 'Bank SMS Notification')
                               : 'Manual User Entry',
@@ -429,7 +515,7 @@ class PdfService {
                         ),
                         if (rawId != null && rawId.isNotEmpty) ...[
                           _buildDarkDivider(),
-                          _buildDarkReceiptRow('Internal Reference', _safeText(rawId), valueColor: textSecondary),
+                          _buildDarkReceiptRow(effectiveL10n.pdf_col_reference, _safeText(rawId), valueColor: textSecondary),
                         ],
                       ],
                     ),
@@ -453,7 +539,7 @@ class PdfService {
                         crossAxisAlignment: pw.CrossAxisAlignment.start,
                         children: [
                           pw.Text(
-                            'NOTES & REMARKS',
+                            effectiveL10n.pdf_notes_remarks,
                             style: pw.TextStyle(
                               fontSize: 9,
                               fontWeight: pw.FontWeight.bold,
@@ -529,7 +615,9 @@ class PdfService {
     required List<Map<String, dynamic>> transactions,
     required String title,
     String? subtitle,
+    AppLocalizations? l10n,
   }) async {
+    final effectiveL10n = l10n ?? await _getL10n();
     final pdf = pw.Document();
     final logoImage = await _getAppLogo();
     final notoTheme = await _getNotoSansTheme();
@@ -603,8 +691,10 @@ class PdfService {
         return db.compareTo(da);
       });
 
+    final pageBudget = (transactions.length / 10).ceil() + 50;
     pdf.addPage(
       pw.MultiPage(
+        maxPages: pageBudget > 100 ? pageBudget : 100,
         pageTheme: pw.PageTheme(
           pageFormat: PdfPageFormat.a4,
           margin: const pw.EdgeInsets.symmetric(horizontal: 28, vertical: 26),
@@ -635,7 +725,7 @@ class PdfService {
                   ),
                 ),
                 pw.Text(
-                  'Page ${context.pageNumber} of ${context.pagesCount}',
+                  effectiveL10n.pdf_footer_page(context.pageNumber, context.pagesCount),
                   style: pw.TextStyle(
                     fontSize: 8.5,
                     fontWeight: pw.FontWeight.bold,
@@ -803,7 +893,7 @@ class PdfService {
               children: [
                 pw.Expanded(
                   child: _buildDarkSummaryCard(
-                    'TOTAL INCOME',
+                    effectiveL10n.pdf_kpi_total_income,
                     _formatCurrency(totalIncome),
                     incomeGreen,
                     '$incomeCount txn${incomeCount == 1 ? "" : "s"}',
@@ -812,7 +902,7 @@ class PdfService {
                 pw.SizedBox(width: 8),
                 pw.Expanded(
                   child: _buildDarkSummaryCard(
-                    'TOTAL EXPENSE',
+                    effectiveL10n.pdf_kpi_total_expense,
                     _formatCurrency(totalExpense),
                     expenseRed,
                     '$expenseCount txn${expenseCount == 1 ? "" : "s"}',
@@ -821,7 +911,7 @@ class PdfService {
                 pw.SizedBox(width: 8),
                 pw.Expanded(
                   child: _buildDarkSummaryCard(
-                    'NET BALANCE',
+                    effectiveL10n.pdf_kpi_net_balance,
                     '${netBalance >= 0 ? "+" : ""}${_formatCurrency(netBalance)}',
                     netBalance >= 0 ? surplusBlue : expenseRed,
                     netBalance >= 0 ? 'Surplus Reserve' : 'Deficit',
@@ -830,7 +920,7 @@ class PdfService {
                 pw.SizedBox(width: 8),
                 pw.Expanded(
                   child: _buildDarkSummaryCard(
-                    'SAVINGS RATE',
+                    effectiveL10n.pdf_kpi_savings_rate,
                     savingsRate != null
                         ? '${savingsRate.toStringAsFixed(1)}%'
                         : 'N/A',
@@ -1115,7 +1205,7 @@ class PdfService {
 
             // ── Itemized Transactions Log Table ──
             pw.Text(
-              'ITEMIZED TRANSACTIONS LOG (${transactions.length})',
+              effectiveL10n.pdf_itemized_log(transactions.length),
               style: pw.TextStyle(
                 fontSize: 11,
                 fontWeight: pw.FontWeight.bold,
@@ -1144,7 +1234,7 @@ class PdfService {
                   ),
                   children: [
                     _buildDarkTableCell('Date', isHeader: true),
-                    _buildDarkTableCell('Category', isHeader: true),
+                    _buildDarkTableCell(effectiveL10n.pdf_col_category, isHeader: true),
                     _buildDarkTableCell('Description / Note', isHeader: true),
                     _buildDarkTableCell('Type', isHeader: true),
                     _buildDarkTableCell('Amount', isHeader: true),
@@ -1163,10 +1253,10 @@ class PdfService {
                     noteText = t['title'] as String?;
                   }
                   final noteClean = (noteText != null && noteText.trim().isNotEmpty)
-                      ? _safeText(noteText)
+                      ? _formatUserText(noteText)
                       : '-';
 
-                  final category = _safeText(t['category'] ?? 'Other');
+                  final category = _formatUserText(t['category'] ?? 'Other');
                   final isEven = idx % 2 == 0;
 
                   return pw.TableRow(

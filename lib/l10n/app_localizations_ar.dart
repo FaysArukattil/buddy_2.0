@@ -3196,4 +3196,70 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get settings_snack_enable_buddy =>
       'قم بتمكين \"Buddy\" في إعدادات الوصول إلى الإشعارات، ثم عد';
+
+  @override
+  String get pdf_receipt_income => 'إيصال دخل';
+
+  @override
+  String get pdf_receipt_expense => 'إيصال مصروف';
+
+  @override
+  String pdf_receipt_number(String shortId) {
+    return 'إيصال #$shortId';
+  }
+
+  @override
+  String get pdf_receipt_total_income => 'إجمالي الدخل المستلم';
+
+  @override
+  String get pdf_receipt_total_expense => 'إجمالي المبلغ المدفوع';
+
+  @override
+  String get pdf_receipt_verified => '[OK] تم التحقق والتسجيل في بادي';
+
+  @override
+  String get pdf_receipt_specs => 'تفاصيل المعاملة';
+
+  @override
+  String get pdf_col_category => 'الفئة';
+
+  @override
+  String get pdf_col_type => 'نوع المعاملة';
+
+  @override
+  String get pdf_col_date => 'تاريخ التسجيل';
+
+  @override
+  String get pdf_col_time => 'وقت التسجيل';
+
+  @override
+  String get pdf_col_entry_method => 'طريقة الإدخال';
+
+  @override
+  String get pdf_col_reference => 'المرجع الداخلي';
+
+  @override
+  String get pdf_notes_remarks => 'الملاحظات والتعليقات';
+
+  @override
+  String get pdf_kpi_total_income => 'إجمالي الدخل';
+
+  @override
+  String get pdf_kpi_total_expense => 'إجمالي المصروفات';
+
+  @override
+  String get pdf_kpi_net_balance => 'صافي الرصيد';
+
+  @override
+  String get pdf_kpi_savings_rate => 'معدل الادخار';
+
+  @override
+  String pdf_itemized_log(int count) {
+    return 'سجل المعاملات المفصل ($count)';
+  }
+
+  @override
+  String pdf_footer_page(int page, int total) {
+    return 'صفحة $page من $total';
+  }
 }

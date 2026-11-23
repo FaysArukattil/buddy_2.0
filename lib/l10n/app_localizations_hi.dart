@@ -3168,4 +3168,70 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get settings_snack_enable_buddy =>
       'सूचना एक्सेस सेटिंग्स में \"Buddy\" को सक्षम करें, फिर वापस आएं';
+
+  @override
+  String get pdf_receipt_income => 'आय रसीद';
+
+  @override
+  String get pdf_receipt_expense => 'व्यय रसीद';
+
+  @override
+  String pdf_receipt_number(String shortId) {
+    return 'रसीद #$shortId';
+  }
+
+  @override
+  String get pdf_receipt_total_income => 'प्राप्त कुल आय';
+
+  @override
+  String get pdf_receipt_total_expense => 'कुल भुगतान राशि';
+
+  @override
+  String get pdf_receipt_verified => '[OK] बडी में सत्यापित एवं दर्ज';
+
+  @override
+  String get pdf_receipt_specs => 'लेन-देन विवरण';
+
+  @override
+  String get pdf_col_category => 'श्रेणी';
+
+  @override
+  String get pdf_col_type => 'लेन-देन का प्रकार';
+
+  @override
+  String get pdf_col_date => 'दर्ज करने की तिथि';
+
+  @override
+  String get pdf_col_time => 'दर्ज करने का समय';
+
+  @override
+  String get pdf_col_entry_method => 'प्रविष्टि विधि';
+
+  @override
+  String get pdf_col_reference => 'आंतरिक संदर्भ';
+
+  @override
+  String get pdf_notes_remarks => 'टिप्पणियाँ एवं विवरण';
+
+  @override
+  String get pdf_kpi_total_income => 'कुल आय';
+
+  @override
+  String get pdf_kpi_total_expense => 'कुल व्यय';
+
+  @override
+  String get pdf_kpi_net_balance => 'शुद्ध शेष';
+
+  @override
+  String get pdf_kpi_savings_rate => 'बचत दर';
+
+  @override
+  String pdf_itemized_log(int count) {
+    return 'विस्तृत लेन-देन लॉग ($count)';
+  }
+
+  @override
+  String pdf_footer_page(int page, int total) {
+    return 'पृष्ठ $page में से $total';
+  }
 }

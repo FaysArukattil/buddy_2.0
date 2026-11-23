@@ -3158,4 +3158,70 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settings_snack_enable_buddy =>
       'Enable \"Buddy\" in notification access settings, then come back';
+
+  @override
+  String get pdf_receipt_income => 'INCOME RECEIPT';
+
+  @override
+  String get pdf_receipt_expense => 'EXPENSE RECEIPT';
+
+  @override
+  String pdf_receipt_number(String shortId) {
+    return 'RECEIPT #$shortId';
+  }
+
+  @override
+  String get pdf_receipt_total_income => 'TOTAL INCOME RECEIVED';
+
+  @override
+  String get pdf_receipt_total_expense => 'TOTAL AMOUNT PAID';
+
+  @override
+  String get pdf_receipt_verified => '[OK] Verified & Recorded in Buddy';
+
+  @override
+  String get pdf_receipt_specs => 'TRANSACTION SPECIFICATIONS';
+
+  @override
+  String get pdf_col_category => 'Category';
+
+  @override
+  String get pdf_col_type => 'Transaction Type';
+
+  @override
+  String get pdf_col_date => 'Date Logged';
+
+  @override
+  String get pdf_col_time => 'Time Logged';
+
+  @override
+  String get pdf_col_entry_method => 'Entry Method';
+
+  @override
+  String get pdf_col_reference => 'Internal Reference';
+
+  @override
+  String get pdf_notes_remarks => 'NOTES & REMARKS';
+
+  @override
+  String get pdf_kpi_total_income => 'TOTAL INCOME';
+
+  @override
+  String get pdf_kpi_total_expense => 'TOTAL EXPENSE';
+
+  @override
+  String get pdf_kpi_net_balance => 'NET BALANCE';
+
+  @override
+  String get pdf_kpi_savings_rate => 'SAVINGS RATE';
+
+  @override
+  String pdf_itemized_log(int count) {
+    return 'ITEMIZED TRANSACTIONS LOG ($count)';
+  }
+
+  @override
+  String pdf_footer_page(int page, int total) {
+    return 'Page $page of $total';
+  }
 }

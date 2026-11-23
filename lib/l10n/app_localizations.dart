@@ -5337,6 +5337,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enable \"Buddy\" in notification access settings, then come back'**
   String get settings_snack_enable_buddy;
+
+  /// Header badge on single transaction income receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'INCOME RECEIPT'**
+  String get pdf_receipt_income;
+
+  /// Header badge on single transaction expense receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'EXPENSE RECEIPT'**
+  String get pdf_receipt_expense;
+
+  /// Receipt number header on PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'RECEIPT #{shortId}'**
+  String pdf_receipt_number(String shortId);
+
+  /// Hero card subtitle for total income on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL INCOME RECEIVED'**
+  String get pdf_receipt_total_income;
+
+  /// Hero card subtitle for total expense on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL AMOUNT PAID'**
+  String get pdf_receipt_total_expense;
+
+  /// Verification pill on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'[OK] Verified & Recorded in Buddy'**
+  String get pdf_receipt_verified;
+
+  /// Section header for transaction details on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'TRANSACTION SPECIFICATIONS'**
+  String get pdf_receipt_specs;
+
+  /// Category column label on PDF reports and receipts.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get pdf_col_category;
+
+  /// Transaction type row label on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Type'**
+  String get pdf_col_type;
+
+  /// Date logged row label on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Logged'**
+  String get pdf_col_date;
+
+  /// Time logged row label on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Time Logged'**
+  String get pdf_col_time;
+
+  /// Entry method row label on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry Method'**
+  String get pdf_col_entry_method;
+
+  /// Internal reference row label on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal Reference'**
+  String get pdf_col_reference;
+
+  /// Notes card header on receipt PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'NOTES & REMARKS'**
+  String get pdf_notes_remarks;
+
+  /// KPI summary card title for total income on statement PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL INCOME'**
+  String get pdf_kpi_total_income;
+
+  /// KPI summary card title for total expense on statement PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL EXPENSE'**
+  String get pdf_kpi_total_expense;
+
+  /// KPI summary card title for net balance on statement PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'NET BALANCE'**
+  String get pdf_kpi_net_balance;
+
+  /// KPI summary card title for savings rate on statement PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'SAVINGS RATE'**
+  String get pdf_kpi_savings_rate;
+
+  /// Header for itemized transactions table on statement PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'ITEMIZED TRANSACTIONS LOG ({count})'**
+  String pdf_itemized_log(int count);
+
+  /// Footer pagination on multi-page statement PDF.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String pdf_footer_page(int page, int total);
 }
 
 class _AppLocalizationsDelegate

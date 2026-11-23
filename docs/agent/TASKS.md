@@ -392,6 +392,12 @@
 - [x] 5.8 Text overflow: verified all main screens across `ar`, `hi`, `ml` at 320dp width and 1.3× font scale (36 tests in `rtl_layout_overflow_test.dart`); fixed RenderFlex overflows with responsive `Expanded`, `Flexible`, `FittedBox`, and `Wrap` layouts
 - [x] 5.9 English LTR golden baselines invariance: 26/26 tests in `english_ltr_goldens_test.dart` pass 100% pixel-identical without updating baselines
 #### Part 5C: PDF Export (5.7) [STOPPED - Awaiting Approval]
+- [x] 5.7.1 PDF package version audit (`pdf: 3.12.0`, `bidi: 2.0.13`): identified absence of HarfBuzz OpenType layout engine in `package:pdf`.
+- [x] 5.7.2 Embedded Noto Sans fonts (Arabic, Devanagari, Malayalam; regular and bold; 1.11 MB total, SIL OFL 1.1) in `assets/fonts/`.
+- [x] 5.7.3 Shaping verdict & sample generation: generated full sample statements & receipts under `docs/agent/pdf_samples/`. Option A evaluated (broken Indic conjuncts & disconnected Arabic labels); implemented Option B fallback (executive English financial report layout + multi-script user data with Arabic pre-shaping).
+- [x] 5.7.4 Localized 20 PDF strings across `en`, `ar`, `hi`, `ml` with context-free lookup (`_getL10n()`), Latin digits, and English/ISO filenames.
+- [x] 5.7.5 English PDF invariance against `main` (`f918024`): 100% text, geometry, and page count parity.
+- [x] 5.7.6 Comprehensive unit test suite in `test/pdf/pdf_service_test.dart` (empty, 1 txn, 500 txns stress test, mixed scripts, context-free lookup) — all passing. Full test suite (592 tests) passing; `flutter analyze` 0 issues.
 
 ### PHASE 6 — Native (Android) Text Only
 - [ ] 6.1 Move native user-visible strings to `res/values/strings.xml`; add `values-ar/`, `values-hi/`, `values-ml/` translations; Dart writes `languageCode` to SharedPrefs; native resolves via `createConfigurationContext`

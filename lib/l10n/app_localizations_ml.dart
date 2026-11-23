@@ -3231,4 +3231,70 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get settings_snack_enable_buddy =>
       'അറിയിപ്പ് ആക്‌സസ്സ് ക്രമീകരണങ്ങളിൽ \"Buddy\" പ്രവർത്തനക്ഷമമാക്കുക, തുടർന്ന് തിരികെ വരിക';
+
+  @override
+  String get pdf_receipt_income => 'വരവ് രസീത്';
+
+  @override
+  String get pdf_receipt_expense => 'ചെലവ് രസീത്';
+
+  @override
+  String pdf_receipt_number(String shortId) {
+    return 'രസീത് #$shortId';
+  }
+
+  @override
+  String get pdf_receipt_total_income => 'ലഭിച്ച ആകെ വരവ്';
+
+  @override
+  String get pdf_receipt_total_expense => 'നൽകിയ ആകെ തുക';
+
+  @override
+  String get pdf_receipt_verified => '[OK] ബഡിയിൽ സ്ഥിരീകരിച്ച് രേഖപ്പെടുത്തി';
+
+  @override
+  String get pdf_receipt_specs => 'ഇടപാട് വിവരങ്ങൾ';
+
+  @override
+  String get pdf_col_category => 'വിഭാഗം';
+
+  @override
+  String get pdf_col_type => 'ഇടപാട് തരം';
+
+  @override
+  String get pdf_col_date => 'രേഖപ്പെടുത്തിയ തീയതി';
+
+  @override
+  String get pdf_col_time => 'രേഖപ്പെടുത്തിയ സമയം';
+
+  @override
+  String get pdf_col_entry_method => 'രേഖപ്പെടുത്തിയ രീതി';
+
+  @override
+  String get pdf_col_reference => 'ആന്തരിക റഫറൻസ്';
+
+  @override
+  String get pdf_notes_remarks => 'കുറിപ്പുകളും പരാമർശങ്ങളും';
+
+  @override
+  String get pdf_kpi_total_income => 'ആകെ വരവ്';
+
+  @override
+  String get pdf_kpi_total_expense => 'ആകെ ചെലവ്';
+
+  @override
+  String get pdf_kpi_net_balance => 'അറ്റ നീക്കിയിരിപ്പ്';
+
+  @override
+  String get pdf_kpi_savings_rate => 'സമ്പാദ്യ നിരക്ക്';
+
+  @override
+  String pdf_itemized_log(int count) {
+    return 'ഇടപാടുകളുടെ വിശദമായ ലോഗ് ($count)';
+  }
+
+  @override
+  String pdf_footer_page(int page, int total) {
+    return 'പേജ് $page / $total';
+  }
 }

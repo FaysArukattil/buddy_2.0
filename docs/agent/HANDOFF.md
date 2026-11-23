@@ -907,8 +907,96 @@ flutter build appbundle --release
 4. **Remaining Strings Audit**:
    - `tool/scan_remaining_l10n.dart`: **37 remaining strings across 5 files**, all assigned to Phase 5.7 / Part 5C (PDF), Phase 6, or Brand Markers.
 
-#### E. Current State & Next Steps
-- **Part 5A completed and committed**.
-- **STOPPED**: Awaiting user review and approval before proceeding to:
-  - **Part 5B: RTL Layout & BiDi Geometry** (5.2, 5.3, 5.4)
-  - **Part 5C: PDF Statement Generation** (5.7)
+#### E. Part 5A Completion State
+- **Part 5A completed and committed in `7ff6649`**.
+
+---
+
+## Phase 5B Completion Summary: RTL Layout & BiDi Geometry
+
+### A. Core Enhancements & Verifications (commit `5d8acf2`)
+1. **Literal Alias Map Review**:
+   - `dividend` mapped to `Investment` (income-only).
+   - `bonus` mapped to `Salary` (income-only).
+   - Removed ad-hoc `lower.contains('debt')` block that broke cross-type alias safety; strict type validation enforced in `CategoryMapper.map`.
+   - Custom category named "Transfer" checked before transfer keywords, ensuring user custom categories are imported normally and not skipped.
+2. **Transfer Auto-Skip & UI Toggle**:
+   - Auto-skip keywords sanitized: removed `atm withdrawal`, `card payment`, `credit card bill payment`, `cc payment` so real bank expense transactions are never auto-skipped.
+   - Added expandable skipped transfers card with count and `_importTransfersAnyway` toggle in `import_csv_screen.dart`.
+3. **Directional Single-Flip Audit**:
+   - Flutter Material icons (`arrow_forward_rounded`, `arrow_forward_ios_rounded`, etc.) have `matchTextDirection: true`.
+   - Removed redundant manual `Transform.flip` wrappers in `add_transaction_screen.dart` (lines 897, 1202) preventing double-flip bugs in RTL.
+4. **English Invariance Beyond Goldens**:
+   - Debt status pill: expanded from `maxWidth: 100` to `maxWidth: 135` in `borrow_lend_screen.dart`, ensuring "Paid on time (22 Nov)" and "Overdue by 30 days" never truncate at 360dp / 1.0x text scale.
+   - Category mapping button: constrained with `maxWidth: 115` only when string length > 15, keeping English ("Map Categories", 14 chars) completely natural.
+   - Login & SignUp with keyboard open (`viewInsets.bottom: 300`): zero overflows or shrink bugs detected in en and ar.
+5. **Visual Evidence (Goldens)**:
+   - 26/26 English LTR golden baselines pass 100% pixel-identical (`test/goldens/english_ltr_goldens_test.dart`).
+   - 13 Arabic (RTL) golden images generated and committed under `test/goldens/ar/` (`test/goldens/arabic_rtl_goldens_test.dart`).
+
+---
+
+## Phase 5C Completion Summary: PDF Export (5.7)
+
+### A. PDF Package Version & Layout Capabilities
+1. **Package Versions**:
+   - `pdf: 3.12.0` (locked in `pubspec.lock`, depends on `bidi: 2.0.13`).
+2. **Shaping Engine Audit**:
+   - `package:pdf` has internal `bidi_utils.dart` and `arabic.dart` providing `logicalToVisual()` and Arabic Presentation Forms-B mapping.
+   - **Crucial Limitation**: `package:pdf` has **NO HarfBuzz or OpenType layout engine** (GSUB/GPOS tables are not processed).
+   - In Indic scripts (**Devanagari/Hindi** and **Malayalam**):
+     - Conjunct ligatures (क्ष, त्र, ज्ञ, द्ध, ക്ക, ച്ച, ട്ട, ന്റ) **fail to form**.
+     - Halants/chandrakkala (्, ്) remain explicitly visible between consonants.
+     - Dependent matras (like Hindi short-i `ि`) render after the consonant rather than reordering before it.
+   - In **Arabic**:
+     - Standalone ARB labels in LTR document structures render reversed with disconnected presentation characters (`ل خ د ل ا ي ل ا م ج إ` instead of `إجمالي الدخل`).
+     - Dynamic Arabic user notes pre-shaped with `bidi.logicalToVisual` connect into proper cursive words (e.g. "إيداع الراتب الشهري من شركة التقنية").
+
+### B. Font Status & APK Size Evaluation
+1. **Embedded Fonts in `assets/fonts/`**:
+   - `NotoSansArabic-Regular.ttf` (240 KB) & `NotoSansArabic-Bold.ttf` (248 KB) = 488 KB.
+   - `NotoSansDevanagari-Regular.ttf` (219 KB) & `NotoSansDevanagari-Bold.ttf` (225 KB) = 444 KB.
+   - `NotoSansMalayalam-Regular.ttf` (111 KB) & `NotoSansMalayalam-Bold.ttf` (117 KB) = 228 KB.
+   - **Total Font Addition**: 1,162 KB = **1.11 MB** (strictly below the 1.5 MB threshold).
+2. **Licenses**:
+   - All 6 embedded fonts are licensed under the **SIL Open Font License (OFL) 1.1**.
+
+### C. Shaping Verdict & Strategy
+- **Option A Evaluation**: Fails quality standards. Passing translated ARB strings directly to `package:pdf` produces broken Indic conjuncts, displaced matras, and disconnected Arabic table headers.
+- **Option B Implementation (Selected & Verified)**:
+  - **Structural Financial Report Labels & Layout**: Rendered in English ("TOTAL INCOME", "TOTAL EXPENSE", "NET BALANCE", "SAVINGS RATE", "ITEMIZED TRANSACTIONS LOG", "Page X of Y"), complying with international executive financial statement standards and eliminating broken character artifacts.
+  - **Dynamic User Data**: Notes, transaction titles, and custom category names are rendered using embedded multi-script Noto Sans fallback fonts (`fontFallback: [...]`).
+  - **Arabic Note Pre-shaping**: Arabic user notes pass through `_formatUserText` using `bidi.logicalToVisual`, rendering cursive, joined Arabic words without tofu boxes.
+  - **Numerals & Dates**: Strictly Latin digits (`0-9`) via `CurrencyService.formatForPdf` and standard `DateFormat`.
+  - **Filenames**: English/ISO formatted (`buddy_receipt_<id>.pdf`, `buddy_statement_<date>.pdf`).
+
+### D. ARB Localization Parity
+- Localized all 20 PDF strings across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, and `app_ml.arb`.
+- Context-free lookup implemented via `PdfService._getL10n()`, checking `LocaleService.currentLocale` and falling back to `SharedPreferences.reload()`.
+
+### E. Sample PDFs Generated (`docs/agent/pdf_samples/`)
+- `sample_statement_en.pdf` (and `.png` preview): English statement baseline.
+- `sample_statement_ar.pdf` & `sample_statement_ar_optionB.pdf` (and `.png` previews): Option A vs Option B comparison.
+- `sample_statement_hi.pdf` & `sample_statement_hi_optionB.pdf` (and `.png` previews).
+- `sample_statement_ml.pdf` & `sample_statement_ml_optionB.pdf` (and `.png` previews).
+- `sample_receipt_en.pdf`, `sample_receipt_ar.pdf`, `sample_receipt_hi.pdf`, `sample_receipt_ml.pdf`.
+- `sample_shaping_arabic.pdf`, `sample_shaping_hindi.pdf`, `sample_shaping_malayalam.pdf`.
+
+### F. Verification Evidence
+1. **English Invariance Against `main` (`f918024`)**:
+   - Single-receipt and multi-statement page counts, geometry, and extracted text match `main` 100%.
+2. **Test Suite**:
+   - `test/pdf/pdf_service_test.dart` (5/5 tests pass):
+     - Empty transaction list across all 4 locales.
+     - Single transaction receipt across all 4 locales.
+     - 500 transactions multi-page stress test (generates 22+ pages in ~650 ms, file size 553 KB, with `maxPages` budget).
+     - Mixed script notes (Arabic, Devanagari, Malayalam, Latin, special chars, 350-char notes).
+     - Context-free `_getL10n()` fallback resolution.
+   - All 39 goldens (26 English LTR + 13 Arabic RTL) pass 100%.
+   - Full test suite: **592 / 592 tests passing**.
+   - Static analysis: `flutter analyze` reports **0 issues**.
+
+### G. Current State & Next Steps
+- **Part 5C completed and verified**.
+- **STOPPED**: Awaiting user review and approval before proceeding to **Phase 6 (Native Android Text)**.
+
