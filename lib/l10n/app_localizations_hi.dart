@@ -3151,4 +3151,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get notif_debt_due_summary_borrow => 'ऋणदाता पुनर्भुगतान देय';
+
+  @override
+  String csv_export_err_prefix(String error) {
+    return 'निर्यात त्रुटि: $error';
+  }
+
+  @override
+  String get settings_snack_enable_buddy =>
+      'सूचना एक्सेस सेटिंग्स में \"Buddy\" को सक्षम करें, फिर वापस आएं';
 }

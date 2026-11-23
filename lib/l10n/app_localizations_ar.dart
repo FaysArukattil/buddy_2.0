@@ -3179,4 +3179,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get notif_debt_due_summary_borrow => 'استحقاق سداد المقرض';
+
+  @override
+  String csv_export_err_prefix(String error) {
+    return 'خطأ في التصدير: $error';
+  }
+
+  @override
+  String get settings_snack_enable_buddy =>
+      'قم بتمكين \"Buddy\" في إعدادات الوصول إلى الإشعارات، ثم عد';
 }

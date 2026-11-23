@@ -3141,4 +3141,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get notif_debt_due_summary_borrow => 'Lender Repayment Due';
+
+  @override
+  String csv_export_err_prefix(String error) {
+    return 'Export error: $error';
+  }
+
+  @override
+  String get settings_snack_enable_buddy =>
+      'Enable \"Buddy\" in notification access settings, then come back';
 }

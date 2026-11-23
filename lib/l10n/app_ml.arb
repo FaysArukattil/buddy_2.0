@@ -1315,5 +1315,7 @@
   "notif_debt_due_body_lend": "{person} ഇന്ന് {amount} തിരിച്ചടക്കാൻ നിശ്ചയിച്ചിട്ടുണ്ട്. വിശദാംശങ്ങൾ പരിശോധിക്കാൻ ടാപ്പ് ചെയ്യുക!",
   "notif_debt_due_body_borrow": "ഇന്ന് {person}-ന് {amount} തിരിച്ചടയ്ക്കാനുള്ള നിങ്ങളുടെ നിശ്ചിത തീയതിയാണ്.",
   "notif_debt_due_summary_lend": "കടം വാങ്ങിയയാളുടെ തിരിച്ചടവ് തീയതി",
-  "notif_debt_due_summary_borrow": "കടം കൊടുത്തയാളുടെ തിരിച്ചടവ് തീയതി"
+  "notif_debt_due_summary_borrow": "കടം കൊടുത്തയാളുടെ തിരിച്ചടവ് തീയതി",
+  "csv_export_err_prefix": "എക്സ്പോർട്ട് പിശക്: {error}",
+  "settings_snack_enable_buddy": "അറിയിപ്പ് ആക്‌സസ്സ് ക്രമീകരണങ്ങളിൽ \"Buddy\" പ്രവർത്തനക്ഷമമാക്കുക, തുടർന്ന് തിരികെ വരിക"
 }

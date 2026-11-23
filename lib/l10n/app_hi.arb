@@ -1315,5 +1315,7 @@
   "notif_debt_due_body_lend": "{person} आज {amount} चुकाने वाला है। विवरण जांचने के लिए टैप करें!",
   "notif_debt_due_body_borrow": "आज {person} को {amount} चुकाने की आपकी निर्धारित तिथि है।",
   "notif_debt_due_summary_lend": "उधारकर्ता पुनर्भुगतान देय",
-  "notif_debt_due_summary_borrow": "ऋणदाता पुनर्भुगतान देय"
+  "notif_debt_due_summary_borrow": "ऋणदाता पुनर्भुगतान देय",
+  "csv_export_err_prefix": "निर्यात त्रुटि: {error}",
+  "settings_snack_enable_buddy": "सूचना एक्सेस सेटिंग्स में \"Buddy\" को सक्षम करें, फिर वापस आएं"
 }

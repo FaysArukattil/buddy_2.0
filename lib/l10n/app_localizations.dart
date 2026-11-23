@@ -5313,6 +5313,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Lender Repayment Due'**
   String get notif_debt_due_summary_borrow;
+
+  /// Snackbar error message when CSV export fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Export error: {error}'**
+  String csv_export_err_prefix(String error);
+
+  /// Snackbar instructing user to enable notification access for Buddy.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable \"Buddy\" in notification access settings, then come back'**
+  String get settings_snack_enable_buddy;
 }
 
 class _AppLocalizationsDelegate

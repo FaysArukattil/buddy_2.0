@@ -3213,4 +3213,13 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get notif_debt_due_summary_borrow =>
       'കടം കൊടുത്തയാളുടെ തിരിച്ചടവ് തീയതി';
+
+  @override
+  String csv_export_err_prefix(String error) {
+    return 'എക്സ്പോർട്ട് പിശക്: $error';
+  }
+
+  @override
+  String get settings_snack_enable_buddy =>
+      'അറിയിപ്പ് ആക്‌സസ്സ് ക്രമീകരണങ്ങളിൽ \"Buddy\" പ്രവർത്തനക്ഷമമാക്കുക, തുടർന്ന് തിരികെ വരിക';
 }

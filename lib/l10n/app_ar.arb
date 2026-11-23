@@ -1315,5 +1315,7 @@
   "notif_debt_due_body_lend": "من المقرر أن يسدد {person} مبلغ {amount} اليوم. اضغط للتحقق من التفاصيل!",
   "notif_debt_due_body_borrow": "اليوم هو تاريخك المحدد لسداد مبلغ {amount} إلى {person}.",
   "notif_debt_due_summary_lend": "استحقاق سداد المقترض",
-  "notif_debt_due_summary_borrow": "استحقاق سداد المقرض"
+  "notif_debt_due_summary_borrow": "استحقاق سداد المقرض",
+  "csv_export_err_prefix": "خطأ في التصدير: {error}",
+  "settings_snack_enable_buddy": "قم بتمكين \"Buddy\" في إعدادات الوصول إلى الإشعارات، ثم عد"
 }

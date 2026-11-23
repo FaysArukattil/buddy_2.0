@@ -4307,5 +4307,19 @@
   "notif_debt_due_summary_borrow": "Lender Repayment Due",
   "@notif_debt_due_summary_borrow": {
     "description": "Summary text for borrowing due date."
+  },
+  "csv_export_err_prefix": "Export error: {error}",
+  "@csv_export_err_prefix": {
+    "description": "Snackbar error message when CSV export fails.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Permission denied"
+      }
+    }
+  },
+  "settings_snack_enable_buddy": "Enable \"Buddy\" in notification access settings, then come back",
+  "@settings_snack_enable_buddy": {
+    "description": "Snackbar instructing user to enable notification access for Buddy."
   }
 }
