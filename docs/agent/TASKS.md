@@ -368,9 +368,9 @@
 - [x] 4.5 `transaction_detail_screen.dart`
 - [x] 4.6 `filtered_transactions_screen.dart`
 - [x] 4.7 `statistics_screen.dart`
-- [ ] 4.8 `borrow_lend_screen.dart` — Section A (debt list, headers)
-- [ ] 4.9 `borrow_lend_screen.dart` — Section B (add/edit debt sheet)
-- [ ] 4.10 `borrow_lend_screen.dart` — Section C (settlement, reminder, detail)
+- [x] 4.8 `borrow_lend_screen.dart` — Section A (debt list, headers)
+- [x] 4.9 `borrow_lend_screen.dart` — Section B (add/edit debt sheet)
+- [x] 4.10 `borrow_lend_screen.dart` — Section C (settlement, reminder, detail)
 - [ ] 4.11 `profile_screen.dart`
 - [ ] 4.12 `setting_modal.dart`
 - [ ] 4.13 `lib/views/widgets/` — all widget files (`save_guest_account_modal.dart`, `currency_picker_sheet.dart`, `auth_textfield.dart`, `animated_money_text.dart`, `offline_banner.dart`, `custom_button_*.dart`)
@@ -379,7 +379,7 @@
 - [ ] 4.16 `pdf_service.dart` — PDF report labels
 - [ ] 4.17 `support_service.dart` / `feedback_service.dart`
 - [x] 4.18 Create `lib/utils/category_l10n.dart` with `localizedCategoryName(BuildContext, String storedName)` ← `lib/utils/category_l10n.dart`
-- [ ] 4.19 Add `tool/find_hardcoded_strings.dart` linter test; wire into `flutter test`
+- [x] 4.19 Add `tool/find_hardcoded_strings.dart` linter test; wire into `flutter test`
 
 ### PHASE 5 — RTL, Fonts, Numbers/Dates, PDF
 - [ ] 5.1 Bundle Noto Sans Arabic, Devanagari (Hindi), Malayalam fonts; register in `pubspec.yaml`; set `fontFamilyFallback` in ThemeData; note licenses in DECISIONS.md; check APK size delta
