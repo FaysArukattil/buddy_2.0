@@ -73,8 +73,56 @@ All 3 screens in Checkpoint 2 have been systematically migrated to ARB strings w
   - Added `test/views/screens/add_transaction_screen_l10n_test.dart` verifying all 4 languages.
 
 ### 2. Category Storage vs. Display Separation:
-- Canonical English names (`Food & Drinks`, `Shopping`, `Salary`, `expense`, `income`, etc.) remain unchanged in Firestore and models.
+- Canonical English names (`Food & Dining`, `Groceries`, `Salary`, `expense`, `income`, etc.) remain unchanged in Firestore and models.
 - Display in the UI is strictly translated via `lib/utils/category_l10n.dart` (`localizedCategoryName` and `localizedTransactionType`).
+
+### 3. Verification Confirmations & Analysis (CP2 Follow-up):
+
+#### 1. Legacy-Key Verification (Commit f918024):
+- The 17.5.1 onboarding on `main` wrote:
+  1. `has_seen_onboarding` (bool: `true`) on onboarding completion (`OnboardingScreen._finish`).
+  2. `country_code`, `currency_code`, `locale_code`, `currency_symbol`, `has_explicitly_selected_country` (via `CurrencyService.setCountry` on Step 4).
+  3. `is_logged_in`, `userId`, `name`, `email` (via `AuthService` on login).
+- Verification Test: [`test/onboarding_country_flow_test.dart`](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/onboarding_country_flow_test.dart#L147) (`'Live v17.5.1 user prefs state (has_seen_onboarding, is_logged_in, country_code) skips Step 0'`). Sets mock legacy prefs and proves `find.text('Choose language')` is `findsNothing` and the app immediately displays Step 1 in English (`en`).
+
+#### 2. Home Date Headers Grouping Parity:
+- Verification Test: [`test/views/screens/home_screen_l10n_test.dart`](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/views/screens/home_screen_l10n_test.dart#L88) (`'Date grouping and sorting uses canonical DateTime keys, producing identical groups and order regardless of locale'`).
+- Proves that across `en`, `ar`, `hi`, and `ml`, transaction grouping and sorting uses canonical `DateTime(year, month, day)` keys, producing 100% identical groups, order, and transaction IDs across all locales.
+
+#### 3. Category Names & Canonical Parity:
+- Checked default category list in `f918024:lib/services/firestore_service.dart`:
+  - 34 Expense categories: `'Food & Dining'`, `'Groceries'`, `'Transport'`, `'Fuel'`, `'Gym & Fitness'`, `'Medical'`, `'Education'`, `'Rent'`, `'Bills & Utilities'`, `'Recharge'`, `'Coffee'`, `'Travel'`, `'Party'`, `'Gifts & Charity'`, `'Subscriptions'`, `'Local Food'`, `'WiFi'`, `'Lending'`, `'Other'`, plus 15 brand presets (`'Swiggy'`, `'Zomato'`, `'Zepto'`, `'Instamart'`, `'Amazon'`, `'Flipkart'`, `'Myntra'`, `'Uber'`, `'Ola'`, `'Rapido'`, `'Netflix'`, `'YouTube'`, `'Spotify'`, `'Hotstar'`, `'Jio Internet'`).
+  - 11 Income categories: `'Salary'`, `'Freelance'`, `'Business'`, `'Investment'`, `'Interest'`, `'Refund'`, `'Gift'`, `'Cashback'`, `'Rental Income'`, `'Borrowing'`, `'Other'`.
+- Verified in [`test/l10n/category_l10n_test.dart`](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/l10n/category_l10n_test.dart):
+  - `'Food & Dining'` is canonical (`expect(defaultExpense.any((c) => c.name == 'Food & Dining'), isTrue)`).
+  - `'Food & Drinks'` does **not** exist in code or stored data (`expect(defaultExpense.any((c) => c.name == 'Food & Drinks'), isFalse)`).
+  - `localizedCategoryName` translates all generic categories, while custom categories and brand names fall through to their exact string unmodified.
+
+#### 4. "Strings Used as Logic" in L10N_AUDIT.md:
+- Section 6 in `docs/agent/L10N_AUDIT.md` documents all canonical strings: category names (6a), transaction & debt types (6b), chart & stats map keys (6c), filter & route arguments (6d), SharedPreferences keys (6e), Firestore collections & field names (6f), SMS parser keywords (6g).
+- Expanded with all Debt logic fields (`'lend'`, `'borrow'`, `'active'`, `'settled'`, `'overdue'`, `'low'`, `'medium'`, `'high'`, `personName`, `note`, `settlements`).
+
+#### 5. English Identity Proof:
+- Script created and committed: [`tool/verify_english_arb.dart`](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/tool/verify_english_arb.dart).
+- Verification results:
+  - Total keys in `app_en.arb`: 458
+  - Verbatim exact matches in `f918024`: 320
+  - Parameterized & ICU plural matches in `f918024`: 24
+  - Deconstructed ternary / interpolated matches in `f918024`: 23
+  - New v17.6.0 feature strings (CSV export/import, Language picker, Common infra): 91
+  - **Mismatches found:** **0**.
+  - **English strings changed:** **NONE (0)**. Every English string is 100% identical to `main`.
+
+#### 6. Firestore Getter Behavior in Production:
+- `FirestoreService.instance` is an eager static singleton (`static final FirestoreService instance = FirestoreService._internal()`).
+- Changing `final _firestore = FirestoreService.instance;` to `FirestoreService get _firestore => FirestoreService.instance;` evaluates `FirestoreService.instance` on demand rather than at field instantiation.
+- In production, Firebase is initialized in `main()` before `runApp()`. Every access to the getter returns the exact same singleton instance.
+- Verified: Zero difference in `initState`, `build`, or any lifecycle method in production. The only effect is deferring evaluation in headless widget tests so `try-catch` blocks handle mockless testing cleanly.
+
+#### 7. Reminder & Scheduled Notifications Analysis (Borrow/Lend):
+- **Scheduling text location:** `NotificationHelper.scheduleRepaymentReminder` (`lib/services/notification_helper.dart:308-437`) generates static English strings (`advanceTitle`, `advanceBody`, `dueDayTitle`, `dueDayBody`) at the moment a debt is created/edited, and passes them to `_notifications.zonedSchedule`.
+- **Impact of language change:** Because `flutter_local_notifications` registers scheduled alarms with the Android OS `AlarmManager` with static text, changing the language in the app does **not** update already-scheduled OS alarms. The alarm fires with the English text it was scheduled with.
+- **Proposed fix (for Phase 4.15 / Phase 6):** When `LocaleService.setLocale()` is called, invoke a background rescheduling helper `await DebtService.rescheduleAllReminders(context)` to cancel and re-register active alarms with the newly active locale's strings. (No scheduling logic modified in CP3).
 
 ### 3. Test & Analyzer Status:
 - `flutter analyze`: **0 issues found** across the entire project.

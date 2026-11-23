@@ -160,7 +160,15 @@ Canonical English category names stored in Firestore, models, CSV, and color reg
 
 ### 6b. Transaction Types & Debt Types
 - `'expense'` and `'income'`: Stored in `TransactionModel.type` and Firestore. Display uses `localizedTransactionType(context, type)`.
-- `'lending'` and `'borrowing'`: Stored in debt models and filtered in `FirestoreService`. Display uses localized strings.
+- `'lend'` and `'borrow'`: Stored in `DebtModel.type` and Firestore (`type: 'lend'`, `type: 'borrow'`). Code checks `type.toLowerCase() == 'lend'`. Display uses localized strings.
+- `'low'`, `'medium'`, `'high'`: Stored in `DebtModel.urgency` and Firestore. Code checks `urgency.toLowerCase() == 'high'` (Strict), `'low'` (Lenient). Display uses localized strings.
+- `'isRepaid'`: Stored in `DebtModel.isRepaid` (boolean). Code checks `isRepaid == true` for settled debts.
+- `personName` and `note`: Free-form user inputs in debts. Stored verbatim, never translated.
+- `'debts'`: Firestore subcollection name under `/users/{uid}/debts`.
+- Debt field keys: `'type'`, `'personName'`, `'amount'`, `'originalAmount'`, `'date'`, `'dueDate'`, `'isRepaid'`, `'repaidDate'`, `'note'`, `'transactionId'`, `'repaymentTransactionId'`, `'remindOnDueDate'`, `'notificationId'`, `'createdAt'`, `'settlements'`, `'urgency'`.
+- Settlement keys: `'amount'`, `'date'`, `'note'`.
+- Filter states in `BorrowLendScreenState`: `_typeFilter` integer values (`0` = All, `1` = Lent, `2` = Borrowed); `_statusFilter` integer values (`0` = All, `1` = Pending, `2` = Settled).
+- SharedPreferences debt preference: `'include_debts_in_home'`.
 
 ### 6c. Chart & Statistics Aggregation Keys
 - Map keys in statistics screen (`byCategory`, `dailyTotals`, `monthlyTotals`, `dayOfWeekTotals`) must use canonical dates (`DateTime`), numbers, or canonical English category names (`'Food & Dining'`, `'Other'`).
