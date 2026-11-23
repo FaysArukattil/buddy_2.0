@@ -268,5 +268,68 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       expect(find.text('Final Confirmation'), findsNothing);
     });
+
+    testWidgets(
+        'Password dialog in SettingsModal renders in Arabic and handles input & cancellation correctly',
+        (WidgetTester tester) async {
+      String? passwordResult;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () async {
+                    passwordResult =
+                        await SettingsModal.showPasswordDialogForTesting(context);
+                  },
+                  child: const Text('Open Password Dialog'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // Open dialog
+      await tester.tap(find.text('Open Password Dialog'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      // Verify Arabic title, hint, buttons
+      expect(find.text('أعد إدخال كلمة المرور'), findsOneWidget);
+      expect(find.text('إلغاء'), findsOneWidget);
+      expect(find.text('تأكيد'), findsOneWidget);
+
+      // 1. Cancel returns null
+      await tester.tap(find.text('إلغاء'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(passwordResult, isNull);
+      expect(find.byType(TextField), findsNothing);
+
+      // 2. Open again and enter password
+      await tester.tap(find.text('Open Password Dialog'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      final textField = find.byType(TextField);
+      await tester.enterText(textField, 'my_pass_456');
+      await tester.pump();
+
+      // Tap confirm ("تأكيد")
+      await tester.tap(find.text('تأكيد'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+
+      expect(passwordResult, 'my_pass_456');
+      expect(find.byType(TextField), findsNothing);
+    });
   });
 }

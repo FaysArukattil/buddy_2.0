@@ -35,6 +35,15 @@ class ProfileScreen extends StatefulWidget {
     );
   }
 
+  @visibleForTesting
+  static Future<String?> showPasswordDialogForTesting(BuildContext context) {
+    return showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const _ModernPasswordDialog(),
+    );
+  }
+
   @override
   State<ProfileScreen> createState() => ProfileScreenState();
 }

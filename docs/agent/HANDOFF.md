@@ -737,19 +737,21 @@ flutter build appbundle --release
    - Asserted opposite check: a fresh install (empty prefs `{}`) DOES show `OnboardingScreen` and Step 0 (`find.text('Choose language')` findsOneWidget).
 2. **`HomeScreen.groupTransactionsByDate`**:
    - Refactored `HomeScreen.groupTransactionsByDate(List<TransactionModel> list)` with **NO locale parameter**, grouping strictly by canonical `DateTime(year, month, day)`. Real home screen and tests share this identical method.
-3. **Debt flows transaction parity**:
+3. **Debt flows transaction parity & Auto-generated repayment notes**:
    - Confirmed exact fields written to Firestore by `DebtService.markAsRepaid` and `recordPartialSettlement`:
      - Full settlement (Lend): `type: 'income'`, `category: 'Lending'`, `icon: 63044`, `note: 'Repayment received from ${debt.personName}${debt.note ? " ($note)" : ""}'`, `amount: debt.amount`.
      - Full settlement (Borrow): `type: 'expense'`, `category: 'Borrowing'`, `icon: 63050`, `note: 'Repaid borrowed money to ${debt.personName}${debt.note ? " ($note)" : ""}'`, `amount: debt.amount`.
      - Partial settlement (Lend): `type: 'income'`, `category: 'Lending'`, `icon: 63044`, `note: '$partialNote repayment from ${debt.personName}$noteSuffix'`, `amount: settledAmount_`.
      - Partial settlement (Borrow): `type: 'expense'`, `category: 'Borrowing'`, `icon: 63050`, `note: '$partialNote repayment to ${debt.personName}$noteSuffix'`, `amount: settledAmount_`.
      - 100% parity with `f918024:lib/services/debt_service.dart:182-197, 280-299`. Added invariant test in `test/l10n/debt_storage_canonical_test.dart`.
+   - **Open Product Decision**: Auto-generated repayment notes (`"Repayment received from X"`, `"Repaid borrowed money to X"`, etc.) are stored in canonical English and displayed as stored. Whether to dynamically localize them on display in the transaction list or keep them literal as stored remains an open product decision.
 4. **Stored settlement notes display localization**:
    - Added `debt_settlement_note_full` and `debt_settlement_note_partial` across all 4 ARBs. Added display helper `BorrowLendScreen.localizedSettlementNote(context, s.note)` to `borrow_lend_screen.dart`. Stored notes remain canonical English.
 5. **Category coverage audit**:
    - Verified all 45 default category entries (34 expense, 11 income) from `f918024:lib/services/firestore_service.dart:680-770`. Addressed `'Local Food'`, `'Lending'`, `'Borrowing'`, `'Transfer'`, and native chart slice `'Others'`.
-6. **Profile screen & Settings modal type-to-confirm dialogs**:
+6. **Profile screen & Settings modal type-to-confirm and password dialogs**:
    - Both `_ModernTypeToConfirmDialogState` and `_TypeToConfirmDialogState` check `_controller.text.trim().toUpperCase() == 'DELETE'` which is a fixed canonical uppercase token, identical to `main`.
+   - Password dialogs (`_ModernPasswordDialog` and `_PasswordDialog`) verified in Arabic: empty input rejected, cancellation returns null, valid password returns string.
 7. **Remaining hardcoded strings audit**:
    - `tool/scan_remaining_l10n.dart` tracks remaining strings in `docs/agent/L10N_REMAINING.md` (down to 70 strings across 11 files scheduled for CP4c and Phase 6).
 8. **Decisions & Reminders**:

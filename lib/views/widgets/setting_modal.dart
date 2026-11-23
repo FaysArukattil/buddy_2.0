@@ -40,6 +40,15 @@ class SettingsModal extends StatefulWidget {
 
   const SettingsModal({super.key, required this.onDataCleared});
 
+  @visibleForTesting
+  static Future<String?> showPasswordDialogForTesting(BuildContext context) {
+    return showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => const _PasswordDialog(),
+    );
+  }
+
   @override
   State<SettingsModal> createState() => _SettingsModalState();
 }

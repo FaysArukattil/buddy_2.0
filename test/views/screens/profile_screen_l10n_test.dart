@@ -297,5 +297,69 @@ void main() {
       expect(dialogResult, isTrue);
       expect(find.byType(TextField), findsNothing); // dialog closed
     });
+
+    testWidgets(
+        'Password dialog in ProfileScreen renders in Arabic and handles input & cancellation correctly',
+        (WidgetTester tester) async {
+      String? passwordResult;
+
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('ar'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (context) {
+                return ElevatedButton(
+                  onPressed: () async {
+                    passwordResult =
+                        await ProfileScreen.showPasswordDialogForTesting(context);
+                  },
+                  child: const Text('Open Password Dialog'),
+                );
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open dialog
+      await tester.tap(find.text('Open Password Dialog'));
+      await tester.pumpAndSettle();
+
+      // Verify Arabic title, hint, buttons
+      expect(find.text('تأكيد كلمة المرور'), findsOneWidget);
+      expect(find.text('إلغاء'), findsOneWidget);
+      expect(find.text('حذف الحساب'), findsOneWidget);
+
+      // 1. Empty input rejection: tapping confirm with empty password keeps dialog open
+      await tester.tap(find.text('حذف الحساب'));
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(passwordResult, isNull);
+      expect(find.byType(TextField), findsOneWidget);
+
+      // 2. Cancel returns null
+      await tester.tap(find.text('إلغاء'));
+      await tester.pumpAndSettle();
+      expect(passwordResult, isNull);
+      expect(find.byType(TextField), findsNothing);
+
+      // 3. Open again and enter valid password
+      await tester.tap(find.text('Open Password Dialog'));
+      await tester.pumpAndSettle();
+
+      final textField = find.byType(TextField);
+      await tester.enterText(textField, 'secret123');
+      await tester.pump();
+
+      // Tap confirm ("حذف الحساب")
+      await tester.tap(find.text('حذف الحساب'));
+      await tester.pumpAndSettle();
+
+      expect(passwordResult, 'secret123');
+      expect(find.byType(TextField), findsNothing);
+    });
   });
 }
