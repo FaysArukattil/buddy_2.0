@@ -970,9 +970,13 @@ flutter build appbundle --release
   - **Numerals & Dates**: Strictly Latin digits (`0-9`) via `CurrencyService.formatForPdf` and standard `DateFormat`.
   - **Filenames**: English/ISO formatted (`buddy_receipt_<id>.pdf`, `buddy_statement_<date>.pdf`).
 
-### D. ARB Localization Parity
+### D. ARB Localization Parity & Maintainer Note
 - Localized all 20 PDF strings across `app_en.arb`, `app_ar.arb`, `app_hi.arb`, and `app_ml.arb`.
 - Context-free lookup implemented via `PdfService._getL10n()`, checking `LocaleService.currentLocale` and falling back to `SharedPreferences.reload()`.
+- **Maintainer Note (Option B Active & Uncalled Keys)**:
+  The 20 `pdf_*` ARB keys in `app_*.arb` are intentionally uncalled by `PdfService` while Option B is active (structural labels remain English to comply with international financial reporting standards and avoid disconnected text artifacts in PDF engines without HarfBuzz). These keys are intentionally preserved in all 4 ARB files to maintain 100% key parity across locales and ensure translations are readily available if a native/WASM PDF engine with HarfBuzz is introduced in the future.
+- **Indic Script Rasterization**:
+  User notes and custom category names containing Devanagari or Malayalam characters are rasterized using Flutter's native text engine (`TextPainter` to PNG) and embedded in the PDF with an in-memory cache (`_indicRasterCache` capped at 150 entries). If rasterization fails for any reason, it automatically falls back to embedded Noto Sans fonts.
 
 ### E. Sample PDFs Generated (`docs/agent/pdf_samples/`)
 - `sample_statement_en.pdf` (and `.png` preview): English statement baseline.
