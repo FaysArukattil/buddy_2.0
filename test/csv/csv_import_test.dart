@@ -636,6 +636,42 @@ Date,Category,Amount,Note,Wallet,Currency
       expect(resultIncome.mappedCategory, 'Transfer');
     });
 
+    test('Transfer keywords match CATEGORY column only, never note/description', () {
+      const csvData = '''Date,Category,Amount,Note
+22/11/2026,Rent,1500.00,Paid via IMPS transfer to landlord
+22/11/2026,Transfer,500.00,Transfer to savings account''';
+
+      final preview = CsvImportService.processString(csvData);
+
+      // Total rows: 2
+      expect(preview.totalRows, 2);
+
+      // Row 1: Category "Rent", Note mentions "transfer" -> Must import normally (NOT skipped as transfer)
+      final rentRow = preview.rows.firstWhere((r) => r.category == 'Rent');
+      expect(rentRow.isTransfer, isFalse, reason: 'Rent category with transfer note must NOT be flagged as transfer');
+      expect(rentRow.category, 'Rent');
+      expect(rentRow.note, 'Paid via IMPS transfer to landlord');
+      expect(rentRow.isValid, isTrue);
+
+      // Row 2: Category "Transfer" -> Must be flagged as transfer and skipped
+      final transferRow = preview.rows.firstWhere((r) => r.category == 'Transfer');
+      expect(transferRow.isTransfer, isTrue, reason: 'Category "Transfer" must be flagged as transfer');
+      expect(transferRow.category, 'Transfer');
+      expect(transferRow.note, 'Transfer to savings account');
+
+      // Check preview counts
+      expect(preview.transfersSkippedCount, 1);
+      expect(preview.transferRows.length, 1);
+      expect(preview.transferRows.first.category, 'Transfer');
+
+      // Ready count by default excludes transfers: only the Rent row is ready
+      expect(preview.readyCount(includeTransfers: false), 1);
+      expect(preview.readyRows(includeTransfers: false).first.category, 'Rent');
+
+      // Including transfers allows importing both
+      expect(preview.readyCount(includeTransfers: true), 2);
+    });
+
     test('ATM withdrawals and card payments are NOT skipped as transfers', () {
       final bankingTerms = [
         'ATM withdrawal',
