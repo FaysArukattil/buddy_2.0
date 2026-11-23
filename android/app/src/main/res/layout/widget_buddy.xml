@@ -38,7 +38,7 @@
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="-0.02"
             android:maxLines="1"
-            android:text="Buddy"
+            android:text="@string/widget_app_name"
             android:textColor="@color/widget_text_primary"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -55,7 +55,7 @@
             android:paddingTop="3dp"
             android:paddingEnd="8dp"
             android:paddingBottom="3dp"
-            android:text="Today"
+            android:text="@string/widget_today"
             android:textColor="@color/widget_tab_active_text"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -104,7 +104,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:text="Today"
+                android:text="@string/widget_today"
                 android:textColor="@color/widget_tab_active_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -136,7 +136,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:text="Month"
+                android:text="@string/widget_month"
                 android:textColor="@color/widget_tab_inactive_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -168,7 +168,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:text="Donut"
+                android:text="@string/widget_donut"
                 android:textColor="@color/widget_tab_inactive_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -200,7 +200,7 @@
                 android:layout_marginStart="4dp"
                 android:fontFamily="sans-serif-medium"
                 android:maxLines="1"
-                android:text="Heatmap"
+                android:text="@string/widget_heatmap"
                 android:textColor="@color/widget_tab_inactive_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -254,7 +254,7 @@
             android:layout_height="wrap_content"
             android:layout_marginStart="6dp"
             android:fontFamily="sans-serif-medium"
-            android:text="Add Transaction"
+            android:text="@string/widget_add_transaction"
             android:textColor="@color/widget_accent_text"
             android:textSize="12.5sp"
             android:textStyle="bold" />

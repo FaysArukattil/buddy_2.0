@@ -47,7 +47,7 @@
                     android:layout_marginStart="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:letterSpacing="0.04"
-                    android:text="SPENT TODAY"
+                    android:text="@string/widget_spent_today"
                     android:textColor="@color/widget_text_muted"
                     android:textSize="9.5sp"
                     android:textStyle="bold" />
@@ -100,7 +100,7 @@
                     android:layout_marginStart="4dp"
                     android:fontFamily="sans-serif-medium"
                     android:letterSpacing="0.04"
-                    android:text="EARNED TODAY"
+                    android:text="@string/widget_earned_today"
                     android:textColor="@color/widget_text_muted"
                     android:textSize="9.5sp"
                     android:textStyle="bold" />
@@ -146,19 +146,21 @@
                 android:src="@drawable/ic_widget_wallet" />
 
             <TextView
+                android:id="@+id/tv_empty_txns_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:fontFamily="sans-serif-medium"
-                android:text="No transactions today"
+                android:text="@string/widget_no_transactions_today"
                 android:textColor="@color/widget_text_secondary"
                 android:textSize="12.5sp" />
 
             <TextView
+                android:id="@+id/tv_empty_txns_hint"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Tap + Add below to log spend"
+                android:text="@string/widget_tap_add_hint"
                 android:textColor="@color/widget_text_muted"
                 android:textSize="11sp" />
         </LinearLayout>

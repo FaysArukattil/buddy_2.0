@@ -412,7 +412,7 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
             views.setDisplayedChild(R.id.flipper_pages, activePage)
 
             // Row 1: Brand Header (Buddy Logo + Name on left, Date Badge on right)
-            bindHeaderAndBranding(views, data)
+            bindHeaderAndBranding(context, views, data)
 
             // Row 2: Tab Bar Switcher
             if (is3x2) {
@@ -421,14 +421,14 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
             } else {
                 // In 4×2 and 3×3+: show tab switcher
                 views.setViewVisibility(R.id.layout_tab_bar, View.VISIBLE)
-                updateTabBar(views, activePage, widthDp, isDark, showChartsAllowed)
+                updateTabBar(context, views, activePage, widthDp, isDark, showChartsAllowed)
             }
 
             // Page 0: Today (In 3×2 / 4×2, hides the transaction list frame to prevent vertical overflow)
             bindTodayPage(context, views, heightDp, data, isCompact = is3x2 || widthDp < 300, isTallMode = isTallMode)
 
             // Page 1: Month (In 4×2, forces all 3 tiles: Spent, Earned, Balance into 1 row)
-            bindMonthPage(views, widthDp, heightDp, data, isDark, force3Col = is4x2 || !isTallMode)
+            bindMonthPage(context, views, widthDp, heightDp, data, isDark, force3Col = is4x2 || !isTallMode)
 
             // Page 2: Donut (3×3+ only)
             if (showChartsAllowed) {
@@ -452,8 +452,9 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
     // ==========================================
     // 1. ROW 1: BRAND HEADER (App Icon + Name on left, Date on right)
     // ==========================================
-    private fun bindHeaderAndBranding(views: RemoteViews, data: SharedPreferences) {
-        val dateLabel = data.getString("today_date_label", "Today") ?: "Today"
+    private fun bindHeaderAndBranding(context: Context, views: RemoteViews, data: SharedPreferences) {
+        val defaultToday = LocaleHelper.getString(context, R.string.widget_today)
+        val dateLabel = data.getString("today_date_label", defaultToday) ?: defaultToday
         views.setTextViewText(R.id.tv_today_date, dateLabel)
     }
 
@@ -461,6 +462,7 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
     // 2. ROW 2: SEGMENTED TAB SWITCHER
     // ==========================================
     private fun updateTabBar(
+        context: Context,
         views: RemoteViews,
         activePage: Int,
         widthDp: Int,
@@ -473,6 +475,11 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
 
         val activeTextColor = if (isDark) 0xFF2DD4BF.toInt() else 0xFF1E5D57.toInt()
         val inactiveTextColor = if (isDark) 0x99EBEBF5.toInt() else 0x993C3C43.toInt()
+
+        views.setTextViewText(R.id.tv_tab_today_label, LocaleHelper.getString(context, R.string.widget_today))
+        views.setTextViewText(R.id.tv_tab_month_label, LocaleHelper.getString(context, R.string.widget_month))
+        views.setTextViewText(R.id.tv_tab_donut_label, LocaleHelper.getString(context, R.string.widget_donut))
+        views.setTextViewText(R.id.tv_tab_heatmap_label, LocaleHelper.getString(context, R.string.widget_heatmap))
 
         for (i in tabIds.indices) {
             val isActive = (i == activePage)
@@ -503,6 +510,8 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
         val spentToday = getFormattedAmount(data, "today_spent_raw", "today_spent", isCompact)
         val incomeToday = getFormattedAmount(data, "today_income_raw", "today_income_formatted", isCompact, isIncome = true)
 
+        views.setTextViewText(R.id.tv_spent_today_label, LocaleHelper.getString(context, R.string.widget_spent_today))
+        views.setTextViewText(R.id.tv_earned_today_label, LocaleHelper.getString(context, R.string.widget_earned_today))
         views.setTextViewText(R.id.tv_hero_spent, spentToday)
         views.setTextViewText(R.id.tv_hero_earned, incomeToday)
 
@@ -516,6 +525,8 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
         if (todayTxnsCount <= 0) {
             views.setViewVisibility(R.id.layout_empty_txns, View.VISIBLE)
             views.setViewVisibility(R.id.layout_txns_container, View.GONE)
+            views.setTextViewText(R.id.tv_empty_txns_title, LocaleHelper.getString(context, R.string.widget_no_transactions_today))
+            views.setTextViewText(R.id.tv_empty_txns_hint, LocaleHelper.getString(context, R.string.widget_tap_add_hint))
             return
         }
 
@@ -542,7 +553,7 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
         val overflow = todayTxnsCount - visibleCount
         if (overflow > 0 && maxWholeRows > 0) {
             views.setViewVisibility(R.id.tv_more_txns_hint, View.VISIBLE)
-            views.setTextViewText(R.id.tv_more_txns_hint, "+$overflow more · tap to open Buddy")
+            views.setTextViewText(R.id.tv_more_txns_hint, LocaleHelper.getString(context, R.string.widget_more_txns_hint, overflow))
         } else {
             views.setViewVisibility(R.id.tv_more_txns_hint, View.GONE)
         }
@@ -585,6 +596,7 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
     // In 4×2 mode: forces all 3 tiles (Spent, Earned, Balance) into 1 row!
     // ==========================================
     private fun bindMonthPage(
+        context: Context,
         views: RemoteViews,
         widthDp: Int,
         heightDp: Int,
@@ -603,20 +615,23 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
         val monthBalance = getFormattedAmount(data, "month_balance_raw", "month_balance", isCompact)
 
         val balanceColor = if (isNegative) COLOR_EXPENSE else (if (isDark) 0xFF2DD4BF.toInt() else 0xFF1E5D57.toInt())
-        val balanceLabel = if (isNegative) "$monthName · Deficit" else "$monthName · Balance"
+        val spentLabel = LocaleHelper.getString(context, R.string.widget_spent)
+        val earnedLabel = LocaleHelper.getString(context, R.string.widget_earned)
+        val balanceLabelStr = LocaleHelper.getString(context, if (isNegative) R.string.widget_deficit else R.string.widget_balance)
+        val balanceLabel = "$monthName · $balanceLabelStr"
 
         if (force3Col) {
             // 4×2 mode: All 3 metrics in single horizontal row
             views.setViewVisibility(R.id.layout_month_3_col, View.VISIBLE)
             views.setViewVisibility(R.id.layout_month_hero_plus_dual, View.GONE)
 
-            views.setTextViewText(R.id.tv_month_3col_spent_label, "SPENT".uppercase())
+            views.setTextViewText(R.id.tv_month_3col_spent_label, spentLabel.uppercase())
             views.setTextViewText(R.id.tv_month_3col_spent, monthSpent)
 
-            views.setTextViewText(R.id.tv_month_3col_earned_label, "EARNED".uppercase())
+            views.setTextViewText(R.id.tv_month_3col_earned_label, earnedLabel.uppercase())
             views.setTextViewText(R.id.tv_month_3col_earned, monthEarned)
 
-            views.setTextViewText(R.id.tv_month_3col_balance_label, (if (isNegative) "DEFICIT" else "BALANCE").uppercase())
+            views.setTextViewText(R.id.tv_month_3col_balance_label, balanceLabelStr.uppercase())
             views.setTextViewText(R.id.tv_month_3col_balance, monthBalance)
             views.setTextColor(R.id.tv_month_3col_balance, balanceColor)
             views.setInt(R.id.iv_month_3col_balance_icon, "setColorFilter", balanceColor)
@@ -637,10 +652,10 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
                 views.setViewVisibility(R.id.tv_month_delta_chip, View.GONE)
             }
 
-            views.setTextViewText(R.id.tv_month_spent_label, "$monthName · SPENT".uppercase())
+            views.setTextViewText(R.id.tv_month_spent_label, "$monthName · $spentLabel".uppercase())
             views.setTextViewText(R.id.tv_month_spent_value, monthSpent)
 
-            views.setTextViewText(R.id.tv_month_earned_label, "$monthName · EARNED".uppercase())
+            views.setTextViewText(R.id.tv_month_earned_label, "$monthName · $earnedLabel".uppercase())
             views.setTextViewText(R.id.tv_month_earned_value, monthEarned)
         }
     }
@@ -812,6 +827,7 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
         }
         val addPi = PendingIntent.getActivity(context, widgetId * 40 + 1, addIntent, piFlags)
         views.setOnClickPendingIntent(R.id.btn_widget_add, addPi)
+        views.setTextViewText(R.id.tv_btn_add_label, LocaleHelper.getString(context, R.string.widget_add_transaction))
 
         // Widget Background Tap -> Opens Main App
         val openIntent = Intent(context, MainActivity::class.java).apply {

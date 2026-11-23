@@ -148,7 +148,7 @@ object BuddyChartRenderer {
                 val donutCy = heightPx / 2f
 
                 drawDonutRing(
-                    canvas, donutCx, donutCy, donutDiameter, slices, totalAmount,
+                    context, canvas, donutCx, donutCy, donutDiameter, slices, totalAmount,
                     isExpense, isDark, textColor, textMuted, density
                 )
 
@@ -172,7 +172,7 @@ object BuddyChartRenderer {
                 val donutCy = 6f * density + donutDiameter / 2f
 
                 drawDonutRing(
-                    canvas, donutCx, donutCy, donutDiameter, slices, totalAmount,
+                    context, canvas, donutCx, donutCy, donutDiameter, slices, totalAmount,
                     isExpense, isDark, textColor, textMuted, density
                 )
 
@@ -194,7 +194,7 @@ object BuddyChartRenderer {
                 val donutCy = heightPx / 2f
 
                 drawDonutRing(
-                    canvas, donutCx, donutCy, donutDiameter, slices, totalAmount,
+                    context, canvas, donutCx, donutCy, donutDiameter, slices, totalAmount,
                     isExpense, isDark, textColor, textMuted, density
                 )
             }
@@ -208,6 +208,7 @@ object BuddyChartRenderer {
     }
 
     private fun drawDonutRing(
+        context: Context,
         canvas: Canvas,
         cx: Float,
         cy: Float,
@@ -253,7 +254,10 @@ object BuddyChartRenderer {
             typeface = Typeface.create("sans-serif-medium", Typeface.BOLD)
         }
 
-        val modeStr = if (isExpense) "Spent" else "Earned"
+        val modeStr = LocaleHelper.getString(
+            context,
+            if (isExpense) R.string.chart_spent else R.string.chart_earned
+        )
         textPaint.color = textMuted
         textPaint.textSize = (diameter * 0.095f).coerceIn(8.5f * density, 16f * density)
         canvas.drawText(modeStr, cx, cy - diameter * 0.11f, textPaint)
@@ -275,7 +279,8 @@ object BuddyChartRenderer {
         // Category count: scales with diameter
         textPaint.color = textMuted
         textPaint.textSize = (diameter * 0.085f).coerceIn(7.5f * density, 13f * density)
-        canvas.drawText("${slices.size} categories", cx, cy + diameter * 0.20f, textPaint)
+        val catCountStr = LocaleHelper.getString(context, R.string.chart_categories_count, slices.size)
+        canvas.drawText(catCountStr, cx, cy + diameter * 0.20f, textPaint)
     }
 
     private fun drawLedgerBreakdown(
@@ -473,8 +478,13 @@ object BuddyChartRenderer {
                 color = textColor
             }
 
-            // 1. Draw Weekday Headers: M T W T F S S
-            val weekdays = arrayOf("M", "T", "W", "T", "F", "S", "S")
+            // 1. Draw Weekday Headers: M T W T F S S (or Arabic equivalent)
+            val isAr = LocaleHelper.getLanguageCode(context) == "ar"
+            val weekdays = if (isAr) {
+                arrayOf("ن", "ث", "ر", "خ", "ج", "س", "ح")
+            } else {
+                arrayOf("M", "T", "W", "T", "F", "S", "S")
+            }
             textPaint.color = textMuted
             textPaint.textSize = (headerHeight * 0.65f).coerceIn(8f * density, 11f * density)
 

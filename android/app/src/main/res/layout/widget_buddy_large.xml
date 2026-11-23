@@ -570,7 +570,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
-            android:text="Add Transaction"
+            android:text="@string/widget_add_transaction"
             android:textColor="@color/widget_accent_text"
             android:textSize="13.5sp"
             android:textStyle="bold" />
