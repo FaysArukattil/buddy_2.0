@@ -11,11 +11,11 @@ void main() {
       'lib/views/widgets/auth_shell.dart',
       'lib/views/screens/bottomnavbarscreen/home_screen.dart',
       'lib/views/screens/add_transaction_screen.dart',
+      'lib/views/screens/transaction_detail_screen.dart',
     ];
 
     // Screens pending migration in upcoming checkpoints (CP2, CP3, CP4)
     final pendingMigrationScreenPaths = [
-      'lib/views/screens/transaction_detail_screen.dart', // CP2
       'lib/views/screens/filtered_transactions_screen.dart', // CP2
       'lib/views/screens/bottomnavbarscreen/statistics_screen.dart', // CP2
       'lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart', // CP3

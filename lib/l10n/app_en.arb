@@ -1716,5 +1716,162 @@
         "type": "String"
       }
     }
+  },
+  "detail_appbar_title": "Transaction Details",
+  "@detail_appbar_title": {
+    "description": "AppBar title on TransactionDetailScreen."
+  },
+  "detail_subtitle_income": "Income • Recorded in Buddy",
+  "@detail_subtitle_income": {
+    "description": "AppBar subtitle for income transaction in details screen."
+  },
+  "detail_subtitle_expense": "Expense • Recorded in Buddy",
+  "@detail_subtitle_expense": {
+    "description": "AppBar subtitle for expense transaction in details screen."
+  },
+  "detail_badge_auto": "Auto",
+  "@detail_badge_auto": {
+    "description": "Badge indicating transaction was auto-detected."
+  },
+  "detail_total_income_received": "Total Income Received",
+  "@detail_total_income_received": {
+    "description": "Header above amount for income in details screen."
+  },
+  "detail_total_amount_spent": "Total Amount Spent",
+  "@detail_total_amount_spent": {
+    "description": "Header above amount for expense in details screen."
+  },
+  "detail_recorded_in_buddy": "Recorded in Buddy",
+  "@detail_recorded_in_buddy": {
+    "description": "Status pill label in transaction details."
+  },
+  "detail_meta_time_label": "Time",
+  "@detail_meta_time_label": {
+    "description": "Meta grid label for time in details screen."
+  },
+  "detail_meta_time_subvalue": "Logged at",
+  "@detail_meta_time_subvalue": {
+    "description": "Meta grid subvalue for time in details screen."
+  },
+  "detail_meta_category_subvalue": "Classification",
+  "@detail_meta_category_subvalue": {
+    "description": "Meta grid subvalue for category in details screen."
+  },
+  "detail_meta_id_label": "Transaction ID",
+  "@detail_meta_id_label": {
+    "description": "Meta grid label for transaction ID."
+  },
+  "detail_meta_id_subvalue": "System Reference",
+  "@detail_meta_id_subvalue": {
+    "description": "Meta grid subvalue for transaction ID."
+  },
+  "detail_entry_source_header": "ENTRY SOURCE",
+  "@detail_entry_source_header": {
+    "description": "Header for entry source section in details screen."
+  },
+  "detail_source_manual_name": "Manual Entry",
+  "@detail_source_manual_name": {
+    "description": "Name for manually created transaction source."
+  },
+  "detail_source_manual_sub": "Created manually in Buddy",
+  "@detail_source_manual_sub": {
+    "description": "Subtitle for manually created transaction source."
+  },
+  "detail_source_manual_badge": "Manual",
+  "@detail_source_manual_badge": {
+    "description": "Badge for manually created transaction source."
+  },
+  "detail_source_bank_sms": "Bank SMS",
+  "@detail_source_bank_sms": {
+    "description": "Name for bank SMS source."
+  },
+  "detail_source_smart_auto": "Smart Auto-Detection",
+  "@detail_source_smart_auto": {
+    "description": "Subtitle for smart auto detection source."
+  },
+  "detail_source_auto_payment": "Auto-detected payment",
+  "@detail_source_auto_payment": {
+    "description": "Subtitle for auto-detected payment source."
+  },
+  "detail_source_auto_bank_alert": "Auto-detected bank alert",
+  "@detail_source_auto_bank_alert": {
+    "description": "Subtitle for auto-detected bank alert source."
+  },
+  "detail_source_smart_sms": "Smart SMS Detection",
+  "@detail_source_smart_sms": {
+    "description": "Subtitle for smart SMS detection source."
+  },
+  "detail_source_auto_sms": "Auto-detected via SMS",
+  "@detail_source_auto_sms": {
+    "description": "Subtitle for SMS detected transaction."
+  },
+  "detail_source_auto_generic": "Auto-detected",
+  "@detail_source_auto_generic": {
+    "description": "Generic auto-detected subtitle."
+  },
+  "detail_source_auto_app": "Auto-detected application",
+  "@detail_source_auto_app": {
+    "description": "Subtitle for app package detected transaction."
+  },
+  "detail_source_auto_card": "Auto-detected card/payment",
+  "@detail_source_auto_card": {
+    "description": "Subtitle for card detected transaction."
+  },
+  "detail_notes_and_remarks": "NOTES & REMARKS",
+  "@detail_notes_and_remarks": {
+    "description": "Header for notes and remarks section in details screen."
+  },
+  "detail_open_receipt": "Open Receipt",
+  "@detail_open_receipt": {
+    "description": "Bottom button in details screen to open receipt."
+  },
+  "detail_sheet_title": "Receipt & Export",
+  "@detail_sheet_title": {
+    "description": "Title of receipt and export bottom sheet."
+  },
+  "detail_sheet_subtitle": "Digital PDF Statement ready",
+  "@detail_sheet_subtitle": {
+    "description": "Subtitle of receipt and export bottom sheet."
+  },
+  "detail_action_open_title": "Open Document",
+  "@detail_action_open_title": {
+    "description": "Action tile title to open receipt document."
+  },
+  "detail_action_open_sub": "View high-resolution receipt on your device",
+  "@detail_action_open_sub": {
+    "description": "Action tile subtitle to open receipt document."
+  },
+  "detail_action_share_title": "Share PDF Receipt",
+  "@detail_action_share_title": {
+    "description": "Action tile title to share PDF receipt."
+  },
+  "detail_action_share_sub": "Send via WhatsApp, Mail, Telegram, or AirDrop",
+  "@detail_action_share_sub": {
+    "description": "Action tile subtitle to share PDF receipt."
+  },
+  "detail_action_print_title": "Print Receipt",
+  "@detail_action_print_title": {
+    "description": "Action tile title to print receipt."
+  },
+  "detail_action_print_sub": "Send to connected wireless printer",
+  "@detail_action_print_sub": {
+    "description": "Action tile subtitle to print receipt."
+  },
+  "detail_delete_title": "Delete transaction?",
+  "@detail_delete_title": {
+    "description": "Title of delete transaction confirmation dialog."
+  },
+  "detail_delete_confirm": "Are you sure you want to delete this transaction? This action cannot be undone.",
+  "@detail_delete_confirm": {
+    "description": "Content of delete transaction confirmation dialog."
+  },
+  "detail_pdf_error": "Error generating PDF: {error}",
+  "@detail_pdf_error": {
+    "description": "Snackbar error message when generating PDF fails.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
   }
 }

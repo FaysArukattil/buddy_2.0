@@ -1305,4 +1305,122 @@ class AppLocalizationsAr extends AppLocalizations {
   String cat_added_success(String name) {
     return 'تمت إضافة الفئة \"$name\"';
   }
+
+  @override
+  String get detail_appbar_title => 'تفاصيل المعاملة';
+
+  @override
+  String get detail_subtitle_income => 'دخل • مسجل في بدي';
+
+  @override
+  String get detail_subtitle_expense => 'مصروف • مسجل في بدي';
+
+  @override
+  String get detail_badge_auto => 'تلقائي';
+
+  @override
+  String get detail_total_income_received => 'إجمالي الدخل المستلم';
+
+  @override
+  String get detail_total_amount_spent => 'إجمالي المبلغ المنفق';
+
+  @override
+  String get detail_recorded_in_buddy => 'مسجل في بدي';
+
+  @override
+  String get detail_meta_time_label => 'الوقت';
+
+  @override
+  String get detail_meta_time_subvalue => 'سجل في';
+
+  @override
+  String get detail_meta_category_subvalue => 'التصنيف';
+
+  @override
+  String get detail_meta_id_label => 'معرف المعاملة';
+
+  @override
+  String get detail_meta_id_subvalue => 'مرجع النظام';
+
+  @override
+  String get detail_entry_source_header => 'مصدر الإدخال';
+
+  @override
+  String get detail_source_manual_name => 'إدخال يدوي';
+
+  @override
+  String get detail_source_manual_sub => 'تم إنشاؤه يدوياً في بدي';
+
+  @override
+  String get detail_source_manual_badge => 'يدوي';
+
+  @override
+  String get detail_source_bank_sms => 'رسالة بنكية';
+
+  @override
+  String get detail_source_smart_auto => 'اكتشاف ذكي تلقائي';
+
+  @override
+  String get detail_source_auto_payment => 'دفعة مكتشفة تلقائياً';
+
+  @override
+  String get detail_source_auto_bank_alert => 'تنبيه بنكي مكتشف تلقائياً';
+
+  @override
+  String get detail_source_smart_sms => 'اكتشاف ذكي للرسائل';
+
+  @override
+  String get detail_source_auto_sms => 'مكتشف تلقائياً عبر الرسائل';
+
+  @override
+  String get detail_source_auto_generic => 'مكتشف تلقائياً';
+
+  @override
+  String get detail_source_auto_app => 'تطبيق مكتشف تلقائياً';
+
+  @override
+  String get detail_source_auto_card => 'بطاقة/دفعة مكتشفة تلقائياً';
+
+  @override
+  String get detail_notes_and_remarks => 'الملاحظات والتعليقات';
+
+  @override
+  String get detail_open_receipt => 'فتح الإيصال';
+
+  @override
+  String get detail_sheet_title => 'الإيصال والتصدير';
+
+  @override
+  String get detail_sheet_subtitle => 'كشف حساب PDF الرقمي جاهز';
+
+  @override
+  String get detail_action_open_title => 'فتح المستند';
+
+  @override
+  String get detail_action_open_sub => 'عرض إيصال عالي الدقة على جهازك';
+
+  @override
+  String get detail_action_share_title => 'مشاركة إيصال PDF';
+
+  @override
+  String get detail_action_share_sub =>
+      'إرسال عبر واتساب، البريد، تيليجرام، أو أيردروب';
+
+  @override
+  String get detail_action_print_title => 'طباعة الإيصال';
+
+  @override
+  String get detail_action_print_sub => 'إرسال إلى طابعة لاسلكية متصلة';
+
+  @override
+  String get detail_delete_title => 'حذف المعاملة؟';
+
+  @override
+  String get detail_delete_confirm =>
+      'هل أنت متأكد من رغبتك في حذف هذه المعاملة؟ لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String detail_pdf_error(String error) {
+    return 'حدث خطأ أثناء إنشاء ملف PDF: $error';
+  }
 }

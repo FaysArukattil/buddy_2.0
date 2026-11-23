@@ -2243,6 +2243,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Category \"{name}\" added'**
   String cat_added_success(String name);
+
+  /// AppBar title on TransactionDetailScreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction Details'**
+  String get detail_appbar_title;
+
+  /// AppBar subtitle for income transaction in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Income • Recorded in Buddy'**
+  String get detail_subtitle_income;
+
+  /// AppBar subtitle for expense transaction in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense • Recorded in Buddy'**
+  String get detail_subtitle_expense;
+
+  /// Badge indicating transaction was auto-detected.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get detail_badge_auto;
+
+  /// Header above amount for income in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Income Received'**
+  String get detail_total_income_received;
+
+  /// Header above amount for expense in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Amount Spent'**
+  String get detail_total_amount_spent;
+
+  /// Status pill label in transaction details.
+  ///
+  /// In en, this message translates to:
+  /// **'Recorded in Buddy'**
+  String get detail_recorded_in_buddy;
+
+  /// Meta grid label for time in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get detail_meta_time_label;
+
+  /// Meta grid subvalue for time in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Logged at'**
+  String get detail_meta_time_subvalue;
+
+  /// Meta grid subvalue for category in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Classification'**
+  String get detail_meta_category_subvalue;
+
+  /// Meta grid label for transaction ID.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction ID'**
+  String get detail_meta_id_label;
+
+  /// Meta grid subvalue for transaction ID.
+  ///
+  /// In en, this message translates to:
+  /// **'System Reference'**
+  String get detail_meta_id_subvalue;
+
+  /// Header for entry source section in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'ENTRY SOURCE'**
+  String get detail_entry_source_header;
+
+  /// Name for manually created transaction source.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual Entry'**
+  String get detail_source_manual_name;
+
+  /// Subtitle for manually created transaction source.
+  ///
+  /// In en, this message translates to:
+  /// **'Created manually in Buddy'**
+  String get detail_source_manual_sub;
+
+  /// Badge for manually created transaction source.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get detail_source_manual_badge;
+
+  /// Name for bank SMS source.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank SMS'**
+  String get detail_source_bank_sms;
+
+  /// Subtitle for smart auto detection source.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Auto-Detection'**
+  String get detail_source_smart_auto;
+
+  /// Subtitle for auto-detected payment source.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detected payment'**
+  String get detail_source_auto_payment;
+
+  /// Subtitle for auto-detected bank alert source.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detected bank alert'**
+  String get detail_source_auto_bank_alert;
+
+  /// Subtitle for smart SMS detection source.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart SMS Detection'**
+  String get detail_source_smart_sms;
+
+  /// Subtitle for SMS detected transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detected via SMS'**
+  String get detail_source_auto_sms;
+
+  /// Generic auto-detected subtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detected'**
+  String get detail_source_auto_generic;
+
+  /// Subtitle for app package detected transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detected application'**
+  String get detail_source_auto_app;
+
+  /// Subtitle for card detected transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detected card/payment'**
+  String get detail_source_auto_card;
+
+  /// Header for notes and remarks section in details screen.
+  ///
+  /// In en, this message translates to:
+  /// **'NOTES & REMARKS'**
+  String get detail_notes_and_remarks;
+
+  /// Bottom button in details screen to open receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Receipt'**
+  String get detail_open_receipt;
+
+  /// Title of receipt and export bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt & Export'**
+  String get detail_sheet_title;
+
+  /// Subtitle of receipt and export bottom sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital PDF Statement ready'**
+  String get detail_sheet_subtitle;
+
+  /// Action tile title to open receipt document.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Document'**
+  String get detail_action_open_title;
+
+  /// Action tile subtitle to open receipt document.
+  ///
+  /// In en, this message translates to:
+  /// **'View high-resolution receipt on your device'**
+  String get detail_action_open_sub;
+
+  /// Action tile title to share PDF receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF Receipt'**
+  String get detail_action_share_title;
+
+  /// Action tile subtitle to share PDF receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Send via WhatsApp, Mail, Telegram, or AirDrop'**
+  String get detail_action_share_sub;
+
+  /// Action tile title to print receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Print Receipt'**
+  String get detail_action_print_title;
+
+  /// Action tile subtitle to print receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to connected wireless printer'**
+  String get detail_action_print_sub;
+
+  /// Title of delete transaction confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete transaction?'**
+  String get detail_delete_title;
+
+  /// Content of delete transaction confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this transaction? This action cannot be undone.'**
+  String get detail_delete_confirm;
+
+  /// Snackbar error message when generating PDF fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Error generating PDF: {error}'**
+  String detail_pdf_error(String error);
 }
 
 class _AppLocalizationsDelegate

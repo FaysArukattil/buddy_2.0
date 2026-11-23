@@ -1301,4 +1301,126 @@ class AppLocalizationsMl extends AppLocalizations {
   String cat_added_success(String name) {
     return 'വിഭാഗം \"$name\" ചേർത്തു';
   }
+
+  @override
+  String get detail_appbar_title => 'ഇടപാട് വിവരങ്ങൾ';
+
+  @override
+  String get detail_subtitle_income => 'വരുമാനം • ബഡിയിൽ രേഖപ്പെടുത്തിയത്';
+
+  @override
+  String get detail_subtitle_expense => 'ചെലവ് • ബഡിയിൽ രേഖപ്പെടുത്തിയത്';
+
+  @override
+  String get detail_badge_auto => 'ഓട്ടോ';
+
+  @override
+  String get detail_total_income_received => 'ലഭിച്ച ആകെ വരുമാനം';
+
+  @override
+  String get detail_total_amount_spent => 'ചെലവഴിച്ച ആകെ തുക';
+
+  @override
+  String get detail_recorded_in_buddy => 'ബഡിയിൽ രേഖപ്പെടുത്തിയത്';
+
+  @override
+  String get detail_meta_time_label => 'സമയം';
+
+  @override
+  String get detail_meta_time_subvalue => 'രേഖപ്പെടുത്തിയത്';
+
+  @override
+  String get detail_meta_category_subvalue => 'വർഗ്ഗീകരണം';
+
+  @override
+  String get detail_meta_id_label => 'ഇടപാട് ഐഡി';
+
+  @override
+  String get detail_meta_id_subvalue => 'സിസ്റ്റം റഫറൻസ്';
+
+  @override
+  String get detail_entry_source_header => 'എൻട്രി ഉറവിടം';
+
+  @override
+  String get detail_source_manual_name => 'മാനുവൽ എൻട്രി';
+
+  @override
+  String get detail_source_manual_sub => 'ബഡിയിൽ സ്വമേധയാ ചേർത്തത്';
+
+  @override
+  String get detail_source_manual_badge => 'മാനുവൽ';
+
+  @override
+  String get detail_source_bank_sms => 'ബാങ്ക് എസ്എംഎസ്';
+
+  @override
+  String get detail_source_smart_auto => 'സ്മാർട്ട് ഓട്ടോ-ഡിറ്റക്ഷൻ';
+
+  @override
+  String get detail_source_auto_payment => 'സ്വയമേവ തിരിച്ചറിഞ്ഞ പേയ്‌മെന്റ്';
+
+  @override
+  String get detail_source_auto_bank_alert =>
+      'സ്വയമേവ തിരിച്ചറിഞ്ഞ ബാങ്ക് അലേർട്ട്';
+
+  @override
+  String get detail_source_smart_sms => 'സ്മാർട്ട് എസ്എംഎസ് ഡിറ്റക്ഷൻ';
+
+  @override
+  String get detail_source_auto_sms => 'എസ്എംഎസ് വഴി കണ്ടെത്തിയത്';
+
+  @override
+  String get detail_source_auto_generic => 'ഓട്ടോ-ഡിറ്റക്റ്റഡ്';
+
+  @override
+  String get detail_source_auto_app => 'സ്വയമേവ തിരിച്ചറിഞ്ഞ ആപ്ലിക്കേഷൻ';
+
+  @override
+  String get detail_source_auto_card =>
+      'സ്വയമേവ തിരിച്ചറിഞ്ഞ കാർഡ്/പേയ്‌മെന്റ്';
+
+  @override
+  String get detail_notes_and_remarks => 'കുറിപ്പുകളും പരാമർശങ്ങളും';
+
+  @override
+  String get detail_open_receipt => 'രസീത് തുറക്കുക';
+
+  @override
+  String get detail_sheet_title => 'രസീതും എക്‌സ്‌പോർട്ടും';
+
+  @override
+  String get detail_sheet_subtitle =>
+      'ഡിജിറ്റൽ പിഡിഎഫ് സ്റ്റേറ്റ്‌മെന്റ് തയാറാണ്';
+
+  @override
+  String get detail_action_open_title => 'രേഖ തുറക്കുക';
+
+  @override
+  String get detail_action_open_sub =>
+      'നിങ്ങളുടെ ഉപകരണത്തിൽ ഹൈ-റെസല്യൂഷൻ രസീത് കാണുക';
+
+  @override
+  String get detail_action_share_title => 'പിഡിഎഫ് രസീത് പങ്കിടുക';
+
+  @override
+  String get detail_action_share_sub =>
+      'വാട്ട്‌സ്ആപ്പ്, മെയിൽ, ടെലിഗ്രാം അല്ലെങ്കിൽ എയർഡ്രോപ്പ് വഴി അയയ്ക്കുക';
+
+  @override
+  String get detail_action_print_title => 'രസീത് പ്രിന്റ് ചെയ്യുക';
+
+  @override
+  String get detail_action_print_sub => 'വയർലെസ് പ്രിന്ററിലേക്ക് അയയ്ക്കുക';
+
+  @override
+  String get detail_delete_title => 'ഇടപാട് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String get detail_delete_confirm =>
+      'ഈ ഇടപാട് ഇല്ലാതാക്കാൻ നിങ്ങൾ ആഗ്രഹിക്കുന്നുവെന്ന് ഉറപ്പാണോ? ഈ നടപടി തിരിച്ചെടുക്കാൻ കഴിയില്ല.';
+
+  @override
+  String detail_pdf_error(String error) {
+    return 'പിഡിഎഫ് തയ്യാറാക്കുന്നതിൽ പിശക്: $error';
+  }
 }

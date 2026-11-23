@@ -12,6 +12,8 @@ import 'package:buddy/utils/app_snackbar.dart';
 import 'package:buddy/models/transaction.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 
 class TransactionDetailScreen extends StatefulWidget {
   final Map<String, dynamic> data;
@@ -63,12 +65,12 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
   String? get _source => widget.data['notificationSource'] as String?;
 
-  Map<String, dynamic> get _entrySourceInfo {
+  Map<String, dynamic> _getEntrySourceInfo(BuildContext context) {
     if (!_isAutoDetected) {
       return {
-        'name': 'Manual Entry',
-        'subtitle': 'Created manually in Buddy',
-        'badge': 'Manual',
+        'name': context.l10n.detail_source_manual_name,
+        'subtitle': context.l10n.detail_source_manual_sub,
+        'badge': context.l10n.detail_source_manual_badge,
         'icon': Icons.touch_app_rounded,
         'iconColor': const Color(0xFFFFD54F),
       };
@@ -77,9 +79,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     final raw = (_source ?? '').trim();
     if (raw.isEmpty) {
       return {
-        'name': 'Bank SMS',
-        'subtitle': 'Smart Auto-Detection',
-        'badge': 'Auto',
+        'name': context.l10n.detail_source_bank_sms,
+        'subtitle': context.l10n.detail_source_smart_auto,
+        'badge': context.l10n.detail_badge_auto,
         'icon': Icons.sms_rounded,
         'iconColor': const Color(0xFF80CBC4),
       };
@@ -93,7 +95,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         lower.contains('google pay')) {
       return {
         'name': 'Google Pay',
-        'subtitle': 'Auto-detected payment',
+        'subtitle': context.l10n.detail_source_auto_payment,
         'badge': 'UPI',
         'icon': Icons.account_balance_wallet_rounded,
         'iconColor': const Color(0xFF4285F4),
@@ -103,7 +105,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('phonepe')) {
       return {
         'name': 'PhonePe',
-        'subtitle': 'Auto-detected payment',
+        'subtitle': context.l10n.detail_source_auto_payment,
         'badge': 'UPI',
         'icon': Icons.account_balance_wallet_rounded,
         'iconColor': const Color(0xFF6739B7),
@@ -113,7 +115,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('paytm') || lower.contains('one97')) {
       return {
         'name': 'Paytm',
-        'subtitle': 'Auto-detected payment',
+        'subtitle': context.l10n.detail_source_auto_payment,
         'badge': 'UPI',
         'icon': Icons.account_balance_wallet_rounded,
         'iconColor': const Color(0xFF00BAF2),
@@ -123,7 +125,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('amazon')) {
       return {
         'name': 'Amazon Pay',
-        'subtitle': 'Auto-detected payment',
+        'subtitle': context.l10n.detail_source_auto_payment,
         'badge': 'UPI',
         'icon': Icons.shopping_bag_rounded,
         'iconColor': const Color(0xFFFF9900),
@@ -133,7 +135,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('cred') || lower.contains('dreamplug')) {
       return {
         'name': 'CRED',
-        'subtitle': 'Auto-detected card/payment',
+        'subtitle': context.l10n.detail_source_auto_card,
         'badge': 'Credit Card',
         'icon': Icons.credit_card_rounded,
         'iconColor': const Color(0xFFECEFF1),
@@ -143,7 +145,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('bhim') || lower.contains('npci')) {
       return {
         'name': 'BHIM UPI',
-        'subtitle': 'Auto-detected payment',
+        'subtitle': context.l10n.detail_source_auto_payment,
         'badge': 'UPI',
         'icon': Icons.account_balance_rounded,
         'iconColor': const Color(0xFF00A859),
@@ -153,7 +155,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('whatsapp')) {
       return {
         'name': 'WhatsApp Pay',
-        'subtitle': 'Auto-detected payment',
+        'subtitle': context.l10n.detail_source_auto_payment,
         'badge': 'UPI',
         'icon': Icons.chat_bubble_rounded,
         'iconColor': const Color(0xFF25D366),
@@ -168,7 +170,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('sbi')) {
       return {
         'name': isSms ? 'SBI (Bank SMS)' : 'State Bank of India',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF29B6F6),
@@ -178,7 +180,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('hdfc')) {
       return {
         'name': isSms ? 'HDFC Bank (SMS)' : 'HDFC Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF004C8F),
@@ -188,7 +190,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('icici')) {
       return {
         'name': isSms ? 'ICICI Bank (SMS)' : 'ICICI Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFFFF7043),
@@ -198,7 +200,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('axis')) {
       return {
         'name': isSms ? 'Axis Bank (SMS)' : 'Axis Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF97144D),
@@ -208,7 +210,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('kotak')) {
       return {
         'name': isSms ? 'Kotak Bank (SMS)' : 'Kotak Mahindra Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFFE53935),
@@ -220,7 +222,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         lower.contains('fedmobile')) {
       return {
         'name': isSms ? 'Federal Bank (SMS)' : 'Federal Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFFFFB300),
@@ -230,7 +232,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('idfc')) {
       return {
         'name': isSms ? 'IDFC FIRST (SMS)' : 'IDFC FIRST Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF9C27B0),
@@ -240,7 +242,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('canara')) {
       return {
         'name': isSms ? 'Canara Bank (SMS)' : 'Canara Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF00ACC1),
@@ -250,7 +252,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('baroda') || lower.contains('bob')) {
       return {
         'name': isSms ? 'Bank of Baroda (SMS)' : 'Bank of Baroda',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFFF4511E),
@@ -260,7 +262,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('pnb')) {
       return {
         'name': isSms ? 'PNB (Bank SMS)' : 'Punjab National Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFFFFC107),
@@ -270,7 +272,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('union')) {
       return {
         'name': isSms ? 'Union Bank (SMS)' : 'Union Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF0288D1),
@@ -280,7 +282,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (lower.contains('indusind')) {
       return {
         'name': isSms ? 'IndusInd Bank (SMS)' : 'IndusInd Bank',
-        'subtitle': isSms ? 'Smart SMS Detection' : 'Auto-detected bank alert',
+        'subtitle': isSms ? context.l10n.detail_source_smart_sms : context.l10n.detail_source_auto_bank_alert,
         'badge': isSms ? 'SMS' : 'Bank',
         'icon': isSms ? Icons.sms_rounded : Icons.account_balance_rounded,
         'iconColor': const Color(0xFF880E4F),
@@ -293,7 +295,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         lower.contains('sms')) {
       return {
         'name': 'Bank SMS Alert',
-        'subtitle': 'Auto-detected via SMS',
+        'subtitle': context.l10n.detail_source_auto_sms,
         'badge': 'SMS',
         'icon': Icons.sms_rounded,
         'iconColor': const Color(0xFF80CBC4),
@@ -307,7 +309,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
       final code = match.group(1)?.toUpperCase() ?? raw.toUpperCase();
       return {
         'name': 'Bank SMS ($code)',
-        'subtitle': 'Smart SMS Detection',
+        'subtitle': context.l10n.detail_source_smart_sms,
         'badge': 'SMS',
         'icon': Icons.sms_rounded,
         'iconColor': const Color(0xFF80CBC4),
@@ -318,8 +320,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     if (!raw.contains('.')) {
       return {
         'name': raw,
-        'subtitle': 'Auto-detected',
-        'badge': 'Auto',
+        'subtitle': context.l10n.detail_source_auto_generic,
+        'badge': context.l10n.detail_badge_auto,
         'icon': Icons.auto_awesome,
         'iconColor': const Color(0xFF80CBC4),
       };
@@ -339,8 +341,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
     return {
       'name': cleanName,
-      'subtitle': 'Auto-detected application',
-      'badge': 'Auto',
+      'subtitle': context.l10n.detail_source_auto_app,
+      'badge': context.l10n.detail_badge_auto,
       'icon': Icons.auto_awesome,
       'iconColor': const Color(0xFF80CBC4),
     };
@@ -421,9 +423,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         title: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text(
-              'Transaction Details',
-              style: TextStyle(
+            Text(
+              context.l10n.detail_appbar_title,
+              style: const TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w800,
                 color: Colors.white,
@@ -432,7 +434,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             ),
             const SizedBox(height: 1),
             Text(
-              '${_isIncome ? "Income" : "Expense"} • Recorded in Buddy',
+              _isIncome
+                  ? context.l10n.detail_subtitle_income
+                  : context.l10n.detail_subtitle_expense,
               style: TextStyle(
                 fontSize: 11,
                 fontWeight: FontWeight.w500,
@@ -580,7 +584,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Text(
-                                _title,
+                                _title == _category
+                                    ? localizedCategoryName(context, _category)
+                                    : _title,
                                 softWrap: true,
                                 style: const TextStyle(
                                   fontSize: 16,
@@ -606,7 +612,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                       borderRadius: BorderRadius.circular(6),
                                     ),
                                     child: Text(
-                                      _category,
+                                      localizedCategoryName(context, _category),
                                       style: const TextStyle(
                                         fontSize: 10.5,
                                         fontWeight: FontWeight.w700,
@@ -641,7 +647,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                         ),
                                         const SizedBox(width: 3),
                                         Text(
-                                          _isIncome ? 'Income' : 'Expense',
+                                          _isIncome
+                                              ? context.l10n.type_income
+                                              : context.l10n.type_expense,
                                           style: TextStyle(
                                             fontSize: 10.5,
                                             fontWeight: FontWeight.w700,
@@ -668,18 +676,18 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                         ),
                                         borderRadius: BorderRadius.circular(6),
                                       ),
-                                      child: const Row(
+                                      child: Row(
                                         mainAxisSize: MainAxisSize.min,
                                         children: [
-                                          Icon(
+                                          const Icon(
                                             Icons.auto_awesome,
                                             size: 10,
                                             color: Colors.white,
                                           ),
-                                          SizedBox(width: 3),
+                                          const SizedBox(width: 3),
                                           Text(
-                                            'Auto',
-                                            style: TextStyle(
+                                            context.l10n.detail_badge_auto,
+                                            style: const TextStyle(
                                               fontSize: 10,
                                               fontWeight: FontWeight.w800,
                                               color: Colors.white,
@@ -701,7 +709,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
 
                   // Amount Display
                   Text(
-                    _isIncome ? 'Total Income Received' : 'Total Amount Spent',
+                    _isIncome
+                        ? context.l10n.detail_total_income_received
+                        : context.l10n.detail_total_amount_spent,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -748,7 +758,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         ),
                         const SizedBox(width: 6),
                         Text(
-                          'Recorded in Buddy',
+                          context.l10n.detail_recorded_in_buddy,
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.w600,
@@ -781,7 +791,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                               child: _buildMetaItem(
                                 icon: Icons.calendar_today_rounded,
                                 iconColor: const Color(0xFF69F0AE),
-                                label: 'Date',
+                                label: context.l10n.txn_date_label,
                                 value: _formatDate(dt),
                                 subvalue: _formatDayOfWeek(dt),
                               ),
@@ -796,9 +806,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                               child: _buildMetaItem(
                                 icon: Icons.access_time_rounded,
                                 iconColor: const Color(0xFF80CBC4),
-                                label: 'Time',
+                                label: context.l10n.detail_meta_time_label,
                                 value: _formatTime(dt),
-                                subvalue: 'Logged at',
+                                subvalue: context.l10n.detail_meta_time_subvalue,
                               ),
                             ),
                           ],
@@ -818,9 +828,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                               child: _buildMetaItem(
                                 icon: Icons.category_rounded,
                                 iconColor: catColor,
-                                label: 'Category',
-                                value: _category,
-                                subvalue: 'Classification',
+                                label: context.l10n.txn_category_label,
+                                value: localizedCategoryName(context, _category),
+                                subvalue: context.l10n.detail_meta_category_subvalue,
                               ),
                             ),
                             if (rawId != null && rawId.isNotEmpty) ...[
@@ -834,9 +844,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                 child: _buildMetaItem(
                                   icon: Icons.tag_rounded,
                                   iconColor: Colors.white70,
-                                  label: 'Transaction ID',
+                                  label: context.l10n.detail_meta_id_label,
                                   value: '#${shortId ?? rawId}',
-                                  subvalue: 'System Reference',
+                                  subvalue: context.l10n.detail_meta_id_subvalue,
                                 ),
                               ),
                             ],
@@ -851,7 +861,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         const SizedBox(height: 10),
 
                         // Grid Row 3: Dedicated Full-Width Entry Source Tile
-                        _buildEntrySourceTile(_entrySourceInfo),
+                        _buildEntrySourceTile(_getEntrySourceInfo(context)),
                       ],
                     ),
                   ),
@@ -894,7 +904,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                           ),
                           const SizedBox(width: 8),
                           Text(
-                            'NOTES & REMARKS',
+                            context.l10n.detail_notes_and_remarks,
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
@@ -958,14 +968,14 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                 onPressed: _isDownloading ? null : _downloadPdf,
                 child: _isDownloading
                     ? const BuddyLoadingIndicator(size: 24)
-                    : const Row(
+                    : Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Icon(Icons.file_open_rounded, size: 20),
-                          SizedBox(width: 8),
+                          const Icon(Icons.file_open_rounded, size: 20),
+                          const SizedBox(width: 8),
                           Text(
-                            'Open Receipt',
-                            style: TextStyle(
+                            context.l10n.detail_open_receipt,
+                            style: const TextStyle(
                               fontWeight: FontWeight.bold,
                               fontSize: 15,
                               letterSpacing: 0.2,
@@ -1085,7 +1095,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'ENTRY SOURCE',
+                context.l10n.detail_entry_source_header,
                 style: TextStyle(
                   fontSize: 10,
                   fontWeight: FontWeight.w600,
@@ -1228,7 +1238,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            'Receipt & Export',
+                            ctx.l10n.detail_sheet_title,
                             style: TextStyle(
                               fontSize: 18,
                               fontWeight: FontWeight.w800,
@@ -1238,7 +1248,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            'Digital PDF Statement ready',
+                            ctx.l10n.detail_sheet_subtitle,
                             style: TextStyle(
                               fontSize: 12,
                               color: AppColors.textSecondaryOf(ctx),
@@ -1339,8 +1349,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   ctx,
                   icon: Icons.file_open_rounded,
                   iconColor: AppColors.primary,
-                  title: 'Open Document',
-                  subtitle: 'View high-resolution receipt on your device',
+                  title: ctx.l10n.detail_action_open_title,
+                  subtitle: ctx.l10n.detail_action_open_sub,
                   onTap: () {
                     Navigator.pop(ctx);
                     PdfService.openPdf(file);
@@ -1353,8 +1363,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   ctx,
                   icon: Icons.share_rounded,
                   iconColor: AppColors.secondary,
-                  title: 'Share PDF Receipt',
-                  subtitle: 'Send via WhatsApp, Mail, Telegram, or AirDrop',
+                  title: ctx.l10n.detail_action_share_title,
+                  subtitle: ctx.l10n.detail_action_share_sub,
                   onTap: () {
                     Navigator.pop(ctx);
                     PdfService.sharePdf(file);
@@ -1367,8 +1377,8 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                   ctx,
                   icon: Icons.print_rounded,
                   iconColor: const Color(0xFF10B981),
-                  title: 'Print Receipt',
-                  subtitle: 'Send to connected wireless printer',
+                  title: ctx.l10n.detail_action_print_title,
+                  subtitle: ctx.l10n.detail_action_print_sub,
                   onTap: () {
                     Navigator.pop(ctx);
                     PdfService.printPdf(file);
@@ -1381,7 +1391,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
       );
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Error generating PDF: $e');
+      AppSnackbar.showError(context, context.l10n.detail_pdf_error(e.toString()));
     } finally {
       if (mounted) {
         setState(() => _isDownloading = false);
@@ -1480,14 +1490,14 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
         backgroundColor: AppColors.cardOf(ctx),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
         title: Text(
-          'Delete transaction?',
+          ctx.l10n.detail_delete_title,
           style: TextStyle(
             color: AppColors.textPrimaryOf(ctx),
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
-          'Are you sure you want to delete this transaction? This action cannot be undone.',
+          ctx.l10n.detail_delete_confirm,
           style: TextStyle(
             color: AppColors.textSecondaryOf(ctx),
           ),
@@ -1496,7 +1506,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
             child: Text(
-              'Cancel',
+              ctx.l10n.common_cancel,
               style: TextStyle(color: AppColors.textSecondaryOf(ctx)),
             ),
           ),
@@ -1509,7 +1519,7 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
               ),
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete'),
+            child: Text(ctx.l10n.common_delete),
           ),
         ],
       ),

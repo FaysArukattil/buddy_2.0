@@ -1270,4 +1270,123 @@ class AppLocalizationsHi extends AppLocalizations {
   String cat_added_success(String name) {
     return 'श्रेणी \"$name\" जोड़ी गई';
   }
+
+  @override
+  String get detail_appbar_title => 'लेनदेन विवरण';
+
+  @override
+  String get detail_subtitle_income => 'आय • बडी में दर्ज';
+
+  @override
+  String get detail_subtitle_expense => 'खर्च • बडी में दर्ज';
+
+  @override
+  String get detail_badge_auto => 'ऑटो';
+
+  @override
+  String get detail_total_income_received => 'प्राप्त कुल आय';
+
+  @override
+  String get detail_total_amount_spent => 'खर्च की गई कुल राशि';
+
+  @override
+  String get detail_recorded_in_buddy => 'बडी में दर्ज';
+
+  @override
+  String get detail_meta_time_label => 'समय';
+
+  @override
+  String get detail_meta_time_subvalue => 'दर्ज किया गया';
+
+  @override
+  String get detail_meta_category_subvalue => 'वर्गीकरण';
+
+  @override
+  String get detail_meta_id_label => 'लेनदेन आईडी';
+
+  @override
+  String get detail_meta_id_subvalue => 'सिस्टम संदर्भ';
+
+  @override
+  String get detail_entry_source_header => 'प्रविष्टि स्रोत';
+
+  @override
+  String get detail_source_manual_name => 'मैन्युअल प्रविष्टि';
+
+  @override
+  String get detail_source_manual_sub => 'बडी में मैन्युअल रूप से बनाया गया';
+
+  @override
+  String get detail_source_manual_badge => 'मैन्युअल';
+
+  @override
+  String get detail_source_bank_sms => 'बैंक एसएमएस';
+
+  @override
+  String get detail_source_smart_auto => 'स्मार्ट ऑटो-डिटेक्शन';
+
+  @override
+  String get detail_source_auto_payment => 'ऑटो-डिटेक्टेड भुगतान';
+
+  @override
+  String get detail_source_auto_bank_alert => 'ऑटो-डिटेक्टेड बैंक अलर्ट';
+
+  @override
+  String get detail_source_smart_sms => 'स्मार्ट एसएमएस डिटेक्शन';
+
+  @override
+  String get detail_source_auto_sms => 'एसएमएस के माध्यम से ऑटो-डिटेक्टेड';
+
+  @override
+  String get detail_source_auto_generic => 'ऑटो-डिटेक्टेड';
+
+  @override
+  String get detail_source_auto_app => 'ऑटो-डिटेक्टेड एप्लिकेशन';
+
+  @override
+  String get detail_source_auto_card => 'ऑटो-डिटेक्टेड कार्ड/भुगतान';
+
+  @override
+  String get detail_notes_and_remarks => 'नोट्स और टिप्पणियाँ';
+
+  @override
+  String get detail_open_receipt => 'रसीद खोलें';
+
+  @override
+  String get detail_sheet_title => 'रसीद और निर्यात';
+
+  @override
+  String get detail_sheet_subtitle => 'डिजिटल पीडीएफ विवरण तैयार है';
+
+  @override
+  String get detail_action_open_title => 'दस्तावेज़ खोलें';
+
+  @override
+  String get detail_action_open_sub =>
+      'अपने डिवाइस पर उच्च-रिज़ॉल्यूशन रसीद देखें';
+
+  @override
+  String get detail_action_share_title => 'पीडीएफ रसीद साझा करें';
+
+  @override
+  String get detail_action_share_sub =>
+      'व्हाट्सएप, मेल, टेलीग्राम या एयरड्रॉप के माध्यम से भेजें';
+
+  @override
+  String get detail_action_print_title => 'रसीद प्रिंट करें';
+
+  @override
+  String get detail_action_print_sub => 'कनेक्टेड वायरलेस प्रिंटर पर भेजें';
+
+  @override
+  String get detail_delete_title => 'लेनदेन हटाएं?';
+
+  @override
+  String get detail_delete_confirm =>
+      'क्या आप वाकई इस लेनदेन को हटाना चाहते हैं? यह क्रिया पूर्ववत नहीं की जा सकती।';
+
+  @override
+  String detail_pdf_error(String error) {
+    return 'पीडीएफ जनरेट करने में त्रुटि: $error';
+  }
 }

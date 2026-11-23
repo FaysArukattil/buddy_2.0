@@ -1276,4 +1276,123 @@ class AppLocalizationsEn extends AppLocalizations {
   String cat_added_success(String name) {
     return 'Category \"$name\" added';
   }
+
+  @override
+  String get detail_appbar_title => 'Transaction Details';
+
+  @override
+  String get detail_subtitle_income => 'Income • Recorded in Buddy';
+
+  @override
+  String get detail_subtitle_expense => 'Expense • Recorded in Buddy';
+
+  @override
+  String get detail_badge_auto => 'Auto';
+
+  @override
+  String get detail_total_income_received => 'Total Income Received';
+
+  @override
+  String get detail_total_amount_spent => 'Total Amount Spent';
+
+  @override
+  String get detail_recorded_in_buddy => 'Recorded in Buddy';
+
+  @override
+  String get detail_meta_time_label => 'Time';
+
+  @override
+  String get detail_meta_time_subvalue => 'Logged at';
+
+  @override
+  String get detail_meta_category_subvalue => 'Classification';
+
+  @override
+  String get detail_meta_id_label => 'Transaction ID';
+
+  @override
+  String get detail_meta_id_subvalue => 'System Reference';
+
+  @override
+  String get detail_entry_source_header => 'ENTRY SOURCE';
+
+  @override
+  String get detail_source_manual_name => 'Manual Entry';
+
+  @override
+  String get detail_source_manual_sub => 'Created manually in Buddy';
+
+  @override
+  String get detail_source_manual_badge => 'Manual';
+
+  @override
+  String get detail_source_bank_sms => 'Bank SMS';
+
+  @override
+  String get detail_source_smart_auto => 'Smart Auto-Detection';
+
+  @override
+  String get detail_source_auto_payment => 'Auto-detected payment';
+
+  @override
+  String get detail_source_auto_bank_alert => 'Auto-detected bank alert';
+
+  @override
+  String get detail_source_smart_sms => 'Smart SMS Detection';
+
+  @override
+  String get detail_source_auto_sms => 'Auto-detected via SMS';
+
+  @override
+  String get detail_source_auto_generic => 'Auto-detected';
+
+  @override
+  String get detail_source_auto_app => 'Auto-detected application';
+
+  @override
+  String get detail_source_auto_card => 'Auto-detected card/payment';
+
+  @override
+  String get detail_notes_and_remarks => 'NOTES & REMARKS';
+
+  @override
+  String get detail_open_receipt => 'Open Receipt';
+
+  @override
+  String get detail_sheet_title => 'Receipt & Export';
+
+  @override
+  String get detail_sheet_subtitle => 'Digital PDF Statement ready';
+
+  @override
+  String get detail_action_open_title => 'Open Document';
+
+  @override
+  String get detail_action_open_sub =>
+      'View high-resolution receipt on your device';
+
+  @override
+  String get detail_action_share_title => 'Share PDF Receipt';
+
+  @override
+  String get detail_action_share_sub =>
+      'Send via WhatsApp, Mail, Telegram, or AirDrop';
+
+  @override
+  String get detail_action_print_title => 'Print Receipt';
+
+  @override
+  String get detail_action_print_sub => 'Send to connected wireless printer';
+
+  @override
+  String get detail_delete_title => 'Delete transaction?';
+
+  @override
+  String get detail_delete_confirm =>
+      'Are you sure you want to delete this transaction? This action cannot be undone.';
+
+  @override
+  String detail_pdf_error(String error) {
+    return 'Error generating PDF: $error';
+  }
 }
