@@ -147,24 +147,49 @@ Icons that need `matchTextDirection: true` or logic check in RTL:
 
 ---
 
-## 6. Category Names Used as Storage/Logic Keys
+## 6. Strings Used as Logic (NEVER Translate)
 
-These usages are **safe** — they reference stored canonical English names for logic/colors/dedup. They must **not** be changed to translated values.
+These string literals are used in business logic, data models, database storage, routing, and preferences. They must **NEVER** be translated, modified, or replaced with localized strings. Any localization must occur strictly at the UI display layer using helper functions (such as `localizedCategoryName` and `localizedTransactionType`).
 
-| File | Canonical Name Used | Purpose |
-|------|---------------------|---------|
-| `lib/features/onboarding/onboarding_screen.dart:1297,1299` | `'Food & Dining'` | Demo card color + display |
-| `lib/features/onboarding/onboarding_screen.dart:2088,2089` | `'Food & Dining'`, `'Groceries'` | Color lookup for heatmap preview |
-| `lib/features/onboarding/onboarding_screen.dart:2219,2227` | `'Food & Dining'`, `'Groceries'` | Static preview tiles |
-| `lib/models/transaction.dart:56` | `'Other'` | Default fallback |
-| `lib/parsing/generic_parser.dart:467,502,509,522` | `'Transport'`, `'Other'`, `'Salary'` | Parser output — stored names |
-| `lib/services/firestore_service.dart` | default category seeding | Stored names |
-| `lib/views/screens/filtered_transactions_screen.dart:166,436` | `'Other'` | Fallback + color lookup |
-| `lib/views/screens/bottomnavbarscreen/statistics_screen.dart:423,2197` | `'Other'` | Aggregation key |
-| `lib/views/screens/add_transaction_screen.dart` | category default | Stored value |
-| `lib/services/widget_service.dart` | category for widget | Stored value |
+### 6a. Canonical Category Names (Storage & Database Keys)
+Canonical English category names stored in Firestore, models, CSV, and color registries:
+- **Default Expense:** `'Food & Dining'`, `'Groceries'`, `'Transport'`, `'Fuel'`, `'Gym & Fitness'`, `'Medical'`, `'Education'`, `'Rent'`, `'Bills & Utilities'`, `'Recharge'`, `'Coffee'`, `'Travel'`, `'Party'`, `'Gifts & Charity'`, `'Subscriptions'`, `'Local Food'`, `'WiFi'`, `'Lending'`, `'Other'`, plus brand presets (`'Swiggy'`, `'Zomato'`, `'Zepto'`, `'Instamart'`, `'Amazon'`, `'Flipkart'`, `'Myntra'`, `'Uber'`, `'Ola'`, `'Rapido'`, `'Netflix'`, `'YouTube'`, `'Spotify'`, `'Hotstar'`, `'Jio Internet'`).
+- **Default Income:** `'Salary'`, `'Freelance'`, `'Business'`, `'Investment'`, `'Interest'`, `'Refund'`, `'Gift'`, `'Cashback'`, `'Rental Income'`, `'Borrowing'`, `'Other'`.
+- **Category Aliases:** `'Grocery'` maps to `'Groceries'`.
+- **Display Layer Rule:** `localizedCategoryName(context, storedName)` maps known defaults to localized labels for display ONLY. Custom categories and brands fall through to `storedName` unmodified.
 
-**Action for Phase 4:** Create `lib/utils/category_l10n.dart` → `localizedCategoryName(BuildContext, String storedName)`. Use ONLY in display widgets, never in logic, colors, stats, dedup, CSV, or Firestore.
+### 6b. Transaction Types & Debt Types
+- `'expense'` and `'income'`: Stored in `TransactionModel.type` and Firestore. Display uses `localizedTransactionType(context, type)`.
+- `'lending'` and `'borrowing'`: Stored in debt models and filtered in `FirestoreService`. Display uses localized strings.
+
+### 6c. Chart & Statistics Aggregation Keys
+- Map keys in statistics screen (`byCategory`, `dailyTotals`, `monthlyTotals`, `dayOfWeekTotals`) must use canonical dates (`DateTime`), numbers, or canonical English category names (`'Food & Dining'`, `'Other'`).
+- Chart axis and tooltip builders must format strings for display from canonical keys, never aggregate by translated strings.
+
+### 6d. Filter Keys & Screen Route Arguments
+- `seeAllType`: `'Income'`, `'Expense'`, `'All'` passed to `FilteredTransactionsScreen`. Filter state matches against canonical stored values.
+- Search query in filtered transactions must match against stored category name and note text.
+
+### 6e. SharedPreferences Keys
+- `'has_seen_onboarding'`, `'is_logged_in'`, `'userId'`, `'name'`, `'email'`, `'country_code'`, `'currency_code'`, `'currency_symbol'`, `'has_explicitly_selected_country'`, `'selected_locale'`, `'has_explicitly_selected_language'`, `'active_import_batches'`, `'include_debts_in_balance'`, `'home_balance_view_mode'`, `'auto_detect_transactions'`, `'prompted_country_selection_popup'`, `'prompted_auto_tracking_popup'`.
+
+### 6f. Firestore Collections & Field Names
+- Collections: `'users'`, `'transactions'`, `'categories'`, `'debts'`.
+- Fields: `'amount'`, `'type'`, `'category'`, `'date'`, `'note'`, `'icon'`, `'createdAt'`, `'updatedAt'`, `'importBatchId'`, `'isDefault'`, `'order'`.
+
+### 6g. SMS & Bank Parser Keywords
+- `BankSmsParser`, `GlobalBankParser`, `generic_parser.dart` regex tokens, debit/credit markers, and ignored patterns.
+
+| File | Canonical Logic Strings | Purpose |
+|------|-------------------------|---------|
+| `lib/features/onboarding/onboarding_screen.dart` | `'Food & Dining'`, `'Groceries'` | Demo card color + preview tiles |
+| `lib/models/transaction.dart` | `'Other'`, `'expense'`, `'income'` | Model defaults & type safety |
+| `lib/parsing/generic_parser.dart` | `'Transport'`, `'Other'`, `'Salary'` | Parser output — stored names |
+| `lib/services/firestore_service.dart` | Default category seeding, collections | Stored names |
+| `lib/views/screens/filtered_transactions_screen.dart` | `'Other'`, `'All'`, `'Income'`, `'Expense'` | Filter state & category matching |
+| `lib/views/screens/bottomnavbarscreen/statistics_screen.dart` | `'Other'`, category map keys | Aggregation keys |
+| `lib/views/screens/bottomnavbarscreen/home_screen.dart` | `DateTime(year, month, day)` | Date grouping map keys |
+| `lib/services/widget_service.dart` | Canonical category & amounts | Native widget payload |
 
 ---
 

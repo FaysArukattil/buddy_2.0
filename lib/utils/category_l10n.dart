@@ -12,6 +12,7 @@ String localizedCategoryName(BuildContext context, String storedName) {
     case 'Food & Dining':
       return l10n.category_food_and_dining;
     case 'Groceries':
+    case 'Grocery':
       return l10n.category_groceries;
     case 'Transport':
       return l10n.category_transport;

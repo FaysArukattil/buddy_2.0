@@ -1,0 +1,100 @@
+# Buddy — Translation Review & Localization Quality Document
+
+**Last updated:** 2026-11-23  
+**Branch:** `feature/l10n-csv-import`  
+**Current Phase:** Phase 4 (Screen-by-Screen ARB Migration)  
+**Supported Locales:**
+- **English (`en`)**: Default base locale. English literals are 100% identical character-for-character to legacy v17.5.1.
+- **Arabic (`ar`)**: Modern Standard Arabic with RTL layout consideration.
+- **Hindi (`hi`)**: Natural conversational Hindi financial terminology.
+- **Malayalam (`ml`)**: Natural South Indian Malayalam financial terminology.
+
+---
+
+## 1. Localization Philosophy & Golden Rules
+
+1. **Zero English Rewording:**
+   Every English string in `lib/l10n/app_en.arb` is copied character-for-character from the original source files. No styling, punctuation, or wording changes.
+2. **Canonical Data Independence:**
+   Database storage (Firestore, models, SharedPreferences, CSV exports, SMS parsers, analytics) operates strictly on canonical English keys (`'expense'`, `'income'`, `'Food & Dining'`, `'Groceries'`, `'Salary'`, etc.). Localization happens purely at the UI display layer via helpers like `localizedCategoryName()` and `localizedTransactionType()`.
+3. **Number & Currency Preservation in Phase 4:**
+   All numerical formatting, decimal handling, and currency symbols (`₹`, `$`, `AED`, etc.) remain in standard Latin numerals in Phase 4. Phase 5 handles locale digits and number shaping.
+4. **ARB Key Parity:**
+   Every key defined in `app_en.arb` must exist with a valid, non-empty translation in `app_ar.arb`, `app_hi.arb`, and `app_ml.arb`, enforced by `test/l10n/arb_key_parity_test.dart`.
+
+---
+
+## 2. Checkpoint Review Status
+
+| Checkpoint | Scope | Screens / Files | Status | Verification |
+|---|---|---|---|---|
+| **CP1** | Onboarding, Auth, Home, Add Txn | `onboarding_screen.dart`, `login_screen.dart`, `signup_screen.dart`, `auth_shell.dart`, `home_screen.dart`, `add_transaction_screen.dart` | ✅ **DONE & COMMITTED** | 412/412 tests green, 0 analyzer issues |
+| **CP2** | Details, Filtered, Statistics | `transaction_detail_screen.dart`, `filtered_transactions_screen.dart`, `statistics_screen.dart` | ⏳ **In Progress** | Next upon approval |
+| **CP3** | Debt & Borrow/Lend | `borrow_lend_screen.dart` (3 commits) | ⏸️ **Pending** | Awaits CP2 completion |
+| **CP4** | Profile, Settings, Widgets, Services | `profile_screen.dart`, `setting_modal.dart`, `lib/views/widgets/`, `app_snackbar.dart`, `pdf_service.dart`, support | ⏸️ **Pending** | Awaits CP3 completion |
+
+---
+
+## 3. Core Terminology Alignment
+
+| Concept / Field | English (`en`) | Arabic (`ar`) | Hindi (`hi`) | Malayalam (`ml`) |
+|---|---|---|---|---|
+| **Balance** | Balance | الرصيد | बैलेंस | ബാക്കി തുക |
+| **Income** | Income | دخل / الدخل | आय | വരുമാനം |
+| **Expense** | Expense | مصروف / المصاريف | व्यय / खर्च | ചെലവ് |
+| **New Transaction** | New Transaction | معاملة جديدة | नया लेनदेन | പുതിയ ഇടപാട് |
+| **Edit Transaction** | Edit Transaction | تعديل المعاملة | लेनदेन संपादित करें | ഇടപാട് എഡിറ്റ് ചെയ്യുക |
+| **Save Expense** | Save Expense | حفظ المصروف | खर्च सहेजें | ചെലവ് സംരക്ഷിക്കുക |
+| **Save Income** | Save Income | حفظ الدخل | आय सहेजें | വരുമാനം സംരക്ഷിക്കുക |
+| **Category** | Category | الفئة | श्रेणी | വിഭാഗം |
+| **Date** | Date | التاريخ | तारीख | തീയതി |
+| **Today** | Today | اليوم | आज | ഇന്ന് |
+| **Yesterday** | Yesterday | أمس | कल | ഇന്നലെ |
+| **Delete** | Delete | حذف | हटाएं | ഇല്ലാതാക്കുക |
+| **Cancel** | Cancel | إلغاء | रद्द करें | റദ്ദാക്കുക |
+| **Done** | Done | تم | हो गया | ചെയ്തു |
+| **Continue** | Continue | متابعة | जारी रखें | തുടരുക |
+
+---
+
+## 4. Default Categories Translation Verification
+
+| Canonical Name (in DB) | English (`en`) | Arabic (`ar`) | Hindi (`hi`) | Malayalam (`ml`) |
+|---|---|---|---|---|
+| `Food & Dining` | Food & Dining | طعام ومطاعم | भोजन और भोजन | ഭക്ഷണവും ഡൈനിംഗും |
+| `Groceries` | Groceries | بقالة | किराना | പലചരക്ക് |
+| `Transport` | Transport | نقل ومواصلات | परिवहन | ഗതാഗതം |
+| `Fuel` | Fuel | وقود | ईंधन | ഇന്ധനം |
+| `Gym & Fitness` | Gym & Fitness | لياقة بدنية | जिम और फिटनेस | ജിമ്മും ഫിറ്റ്നസും |
+| `Medical` | Medical | رعاية صحية | चिकित्सा | മെഡിക്കൽ |
+| `Education` | Education | تعليم | शिक्षा | വിദ്യാഭ്യാസം |
+| `Rent` | Rent | إيجار | किराया | വാടക |
+| `Bills & Utilities` | Bills & Utilities | فواتير وخدمات | बिल और उपयोगिताएं | ബില്ലുകളും യൂട്ടിലിറ്റികളും |
+| `Recharge` | Recharge | شحن رصيد | रिचार्ज | റീചാർജ്ജ് |
+| `Coffee` | Coffee | قهوة | कॉफ़ी | കോഫി |
+| `Travel` | Travel | سفر | यात्रा | യാത്ര |
+| `Party` | Party | حفلات | पार्टी | പാർട്ടി |
+| `Gifts & Charity` | Gifts & Charity | هدايا وتبرعات | उपहार और दान | സമ്മാനങ്ങളും ജീവകാരുണ്യവും |
+| `Subscriptions` | Subscriptions | اشتراكات | सदस्यता | സബ്‌സ്‌ക്രിപ്‌ഷനുകൾ |
+| `Local Food` | Local Food | مأكولات محلية | स्थानीय भोजन | നാടൻ ഭക്ഷണം |
+| `WiFi` | WiFi | واي فاي | वाई-फ़ाई | വൈഫൈ |
+| `Lending` | Lending | إقراض | उधार देना | വായ്പ നൽകൽ |
+| `Other` | Other | أخرى | अन्य | മറ്റുള്ളവ |
+| `Salary` | Salary | راتب | वेतन | ശമ്പളം |
+| `Freelance` | Freelance | عمل حر | फ्रीलांस | ഫ്രീലാൻസ് |
+| `Business` | Business | أعمال | व्यापार | ബിസിനസ്സ് |
+| `Investment` | Investment | استثمار | निवेश | നിക്ഷേപം |
+| `Interest` | Interest | فائدة | ब्याज | പലിശ |
+| `Refund` | Refund | استرداد | धनवापसी | റീഫണ്ട് |
+| `Gift` | Gift | هدية | उपहार | സമ്മാനം |
+| `Cashback` | Cashback | استرداد نقدي | कैशबैक | ക്യാഷ്ബാക്ക് |
+| `Rental Income` | Rental Income | دخل إيجار | किराए से आय | വാടക വരുമാനം |
+| `Borrowing` | Borrowing | اقتراض | उधार लेना | വായ്പ വാങ്ങൽ |
+| *Brand Presets* (`Swiggy`, `Uber`, etc.) | *Brand name* | *Brand name* | *Brand name* | *Brand name* |
+
+---
+
+## 5. Parity & Hardcoded String Detection Verification
+
+- **ARB Key Parity:** Maintained by `test/l10n/arb_key_parity_test.dart`.
+- **Hardcoded String Detector:** Maintained by `test/l10n/hardcoded_string_detector_test.dart` with explicit allowlist for pending screens in CP2–CP4.
