@@ -2339,24 +2339,23 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
     final formattedDate = DateFormat('dd MMM yyyy').format(debt.date);
     final formattedDueDate = DateFormat('dd MMM yyyy').format(debt.dueDate);
 
-    final message = '''
-Hi ${debt.personName},
-
-Hope you are doing well! Just a friendly reminder regarding the $formattedAmount borrowed on $formattedDate.
-As discussed, the expected repayment date was $formattedDueDate.
-
-Please let me know once convenient to transfer. Thank you!''';
+    final message = context.l10n.debt_reminder_msg(
+      debt.personName,
+      formattedAmount,
+      formattedDate,
+      formattedDueDate,
+    );
 
     try {
       await SharePlus.instance.share(
         ShareParams(
           text: message,
-          subject: 'Friendly Repayment Reminder ($formattedAmount)',
+          subject: context.l10n.debt_reminder_subject(formattedAmount),
         ),
       );
     } catch (e) {
       if (mounted) {
-        AppSnackbar.showError(context, 'Failed to open share: $e');
+        AppSnackbar.showError(context, context.l10n.debt_snack_share_failed(e.toString()));
       }
     }
   }
@@ -2452,8 +2451,8 @@ Please let me know once convenient to transfer. Thank you!''';
                                     children: [
                                       Text(
                                         isLend
-                                            ? 'Settle Lent Amount'
-                                            : 'Record Repayment',
+                                            ? context.l10n.debt_settle_title_lent
+                                            : context.l10n.debt_settle_title_borrow,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -2465,7 +2464,10 @@ Please let me know once convenient to transfer. Thank you!''';
                                       ),
                                       const SizedBox(height: 1),
                                       Text(
-                                        '${debt.personName} • Remaining: ${_formatAmount(totalAmount)}',
+                                        context.l10n.debt_settle_sub(
+                                          debt.personName,
+                                          _formatAmount(totalAmount),
+                                        ),
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -2515,8 +2517,8 @@ Please let me know once convenient to transfer. Thank you!''';
                           // Amount input
                     Text(
                       isLend
-                          ? 'How much did they pay back?'
-                          : 'How much are you repaying?',
+                          ? context.l10n.debt_settle_prompt_lent
+                          : context.l10n.debt_settle_prompt_borrow,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w600,
@@ -2612,7 +2614,7 @@ Please let me know once convenient to transfer. Thank you!''';
                         ),
                         const SizedBox(width: 8),
                         _quickAmountChip(
-                          'Full',
+                          context.l10n.debt_settle_full_chip,
                           totalAmount,
                           accentColor,
                           amountCtrl,
@@ -2645,7 +2647,7 @@ Please let me know once convenient to transfer. Thank you!''';
                             size: 18,
                             color: AppColors.textLightOf(context),
                           ),
-                          hintText: 'Note (optional, e.g. GPay, Cash, Part 1)',
+                          hintText: context.l10n.debt_settle_note_hint,
                           hintStyle: TextStyle(
                             fontSize: 12,
                             color: AppColors.textLightOf(context),
@@ -2671,7 +2673,7 @@ Please let me know once convenient to transfer. Thank you!''';
                           Expanded(
                             child: _summaryCell(
                               context,
-                              'Settling',
+                              context.l10n.debt_settle_label_settling,
                               _formatAmount(settledAmount.clamp(0.0, totalAmount)),
                               accentColor,
                             ),
@@ -2685,10 +2687,10 @@ Please let me know once convenient to transfer. Thank you!''';
                             child: _summaryCell(
                               context,
                               isFullSettle
-                                  ? '✅ Fully Settled'
-                                  : 'Remaining',
+                                  ? context.l10n.debt_settle_label_fully_settled
+                                  : context.l10n.debt_settle_label_remaining,
                               isFullSettle
-                                  ? 'Done!'
+                                  ? context.l10n.debt_settle_value_done
                                   : _formatAmount(remaining),
                               isFullSettle
                                   ? AppColors.income
@@ -2715,8 +2717,8 @@ Please let me know once convenient to transfer. Thank you!''';
                         controlAffinity: ListTileControlAffinity.leading,
                         title: Text(
                           isLend
-                              ? 'Record as Income in your tracker'
-                              : 'Record as Expense in your tracker',
+                              ? context.l10n.debt_settle_record_as_income
+                              : context.l10n.debt_settle_record_as_expense,
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -2751,8 +2753,10 @@ Please let me know once convenient to transfer. Thank you!''';
                                   AppSnackbar.showSuccess(
                                     this.context,
                                     isFully
-                                        ? 'Fully settled!'
-                                        : 'Partial payment of ${_formatAmount(settledAmount)} recorded.',
+                                        ? this.context.l10n.debt_snack_fully_settled
+                                        : this.context.l10n.debt_snack_partial_payment(
+                                            _formatAmount(settledAmount),
+                                          ),
                                   );
                                 }
                               },
@@ -2770,10 +2774,12 @@ Please let me know once convenient to transfer. Thank you!''';
                           fit: BoxFit.scaleDown,
                           child: Text(
                             isFullSettle
-                                ? (isLend ? 'Confirm Full Settlement' : 'Confirm Full Repayment')
+                                ? (isLend
+                                    ? context.l10n.debt_btn_confirm_full_settlement
+                                    : context.l10n.debt_btn_confirm_full_repayment)
                                 : (isLend
-                                    ? 'Record Partial Settlement'
-                                    : 'Record Partial Repayment'),
+                                    ? context.l10n.debt_btn_record_partial_settlement
+                                    : context.l10n.debt_btn_record_partial_repayment),
                             style: const TextStyle(
                               fontWeight: FontWeight.w800,
                               fontSize: 15,
@@ -2871,7 +2877,7 @@ Please let me know once convenient to transfer. Thank you!''';
     // Only handles reopening a settled debt
     await _debtService.markAsRepaid(debt: debt, isRepaid: false);
     if (mounted) {
-      AppSnackbar.showInfo(context, 'Record reopened as pending');
+      AppSnackbar.showInfo(context, context.l10n.debt_snack_reopened);
     }
   }
 
@@ -2971,9 +2977,9 @@ Please let me know once convenient to transfer. Thank you!''';
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  const Text(
-                                    'Due Record Details',
-                                    style: TextStyle(
+                                  Text(
+                                    context.l10n.debt_detail_title,
+                                    style: const TextStyle(
                                       fontSize: 19,
                                       fontWeight: FontWeight.w800,
                                       color: Colors.white,
@@ -2982,7 +2988,9 @@ Please let me know once convenient to transfer. Thank you!''';
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
-                                    '${debt.personName} • ${isLend ? "Money Lent" : "Money Borrowed"}',
+                                    isLend
+                                        ? context.l10n.debt_detail_sub_lent(debt.personName)
+                                        : context.l10n.debt_detail_sub_borrowed(debt.personName),
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: TextStyle(
@@ -3152,8 +3160,8 @@ Please let me know once convenient to transfer. Thank you!''';
                                         Flexible(
                                           child: Text(
                                             isLend
-                                                ? 'You Lent (To Receive)'
-                                                : 'You Borrowed (To Pay)',
+                                                ? context.l10n.debt_detail_direction_lent
+                                                : context.l10n.debt_detail_direction_borrowed,
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
                                             style: TextStyle(
@@ -3181,10 +3189,12 @@ Please let me know once convenient to transfer. Thank you!''';
                         // Amount Block
                         Text(
                           debt.isRepaid
-                              ? 'Fully Settled'
+                              ? context.l10n.debt_detail_amount_fully_settled
                               : (debt.hasPartialSettlements
-                                  ? 'Remaining Balance'
-                                  : (isLend ? 'Amount to Receive' : 'Amount to Repay')),
+                                  ? context.l10n.debt_detail_amount_remaining
+                                  : (isLend
+                                      ? context.l10n.debt_detail_amount_to_receive
+                                      : context.l10n.debt_detail_amount_to_repay)),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -3214,7 +3224,7 @@ Please let me know once convenient to transfer. Thank you!''';
                               if (debt.hasPartialSettlements && !debt.isRepaid) ...[
                                 const SizedBox(width: 8),
                                 Text(
-                                  'of ${_formatAmount(debt.originalAmount)}',
+                                  context.l10n.debt_detail_of_original(_formatAmount(debt.originalAmount)),
                                   style: TextStyle(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
@@ -3240,7 +3250,10 @@ Please let me know once convenient to transfer. Thank you!''';
                                 children: [
                                   Expanded(
                                     child: Text(
-                                      'Paid: ${_formatAmount(debt.totalPaid)} (${(debt.progressPercent * 100).toInt()}%)',
+                                      context.l10n.debt_detail_paid_progress(
+                                        _formatAmount(debt.totalPaid),
+                                        (debt.progressPercent * 100).toInt(),
+                                      ),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
@@ -3253,8 +3266,8 @@ Please let me know once convenient to transfer. Thank you!''';
                                   const SizedBox(width: 8),
                                   Text(
                                     debt.isRepaid
-                                        ? '100% Repaid'
-                                        : 'Left: ${_formatAmount(debt.amount)}',
+                                        ? context.l10n.debt_detail_100_repaid
+                                        : context.l10n.debt_detail_left_amount(_formatAmount(debt.amount)),
                                     style: TextStyle(
                                       fontSize: 11.5,
                                       fontWeight: FontWeight.w600,
@@ -3305,7 +3318,7 @@ Please let me know once convenient to transfer. Thank you!''';
                                       iconColor: isLend
                                           ? const Color(0xFF69F0AE)
                                           : const Color(0xFF80CBC4),
-                                      label: 'Date Initiated',
+                                      label: context.l10n.debt_detail_meta_initiated,
                                       value: DateFormat('dd MMM yyyy').format(debt.date),
                                       subvalue: DateFormat('EEEE').format(debt.date),
                                       isHeaderStyle: true,
@@ -3328,17 +3341,17 @@ Please let me know once convenient to transfer. Thank you!''';
                                               : (isLend
                                                   ? const Color(0xFF69F0AE)
                                                   : const Color(0xFF80CBC4))),
-                                      label: 'Repayment Date',
+                                      label: context.l10n.debt_date_repayment,
                                       value: DateFormat('dd MMM yyyy').format(debt.dueDate),
                                       subvalue: debt.isRepaid
                                           ? (debt.repaidDate != null
-                                              ? 'Repaid ${DateFormat('dd MMM').format(debt.repaidDate!)}'
-                                              : 'Settled')
+                                              ? context.l10n.debt_detail_repaid_on(DateFormat('dd MMM').format(debt.repaidDate!))
+                                              : context.l10n.debt_detail_settled)
                                           : (debt.isDueToday
-                                              ? 'Due today'
+                                              ? context.l10n.debt_detail_due_today
                                               : (debt.isOverdue
-                                                  ? '${debt.daysDifference.abs()}d overdue'
-                                                  : 'In ${debt.daysDifference} days')),
+                                                  ? context.l10n.debt_detail_days_overdue(debt.daysDifference.abs())
+                                                  : context.l10n.debt_detail_in_days(debt.daysDifference))),
                                       isHeaderStyle: true,
                                     ),
                                   ),
@@ -3361,7 +3374,7 @@ Please let me know once convenient to transfer. Thank you!''';
                                     const SizedBox(width: 6),
                                     Expanded(
                                       child: Text(
-                                        'Due date push notification reminder is active',
+                                        context.l10n.debt_detail_notif_active,
                                         maxLines: 1,
                                         overflow: TextOverflow.ellipsis,
                                         style: TextStyle(
@@ -3413,7 +3426,7 @@ Please let me know once convenient to transfer. Thank you!''';
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        'Note',
+                                        context.l10n.debt_detail_note_label,
                                         style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w700,
@@ -3466,7 +3479,7 @@ Please let me know once convenient to transfer. Thank you!''';
                                         ),
                                         const SizedBox(width: 6),
                                         Text(
-                                          'Settlement History (${debt.settlements.length})',
+                                          context.l10n.debt_detail_history_title(debt.settlements.length),
                                           style: TextStyle(
                                             fontSize: 13.5,
                                             fontWeight: FontWeight.w700,
@@ -3482,7 +3495,7 @@ Please let me know once convenient to transfer. Thank you!''';
                                         borderRadius: BorderRadius.circular(10),
                                       ),
                                       child: Text(
-                                        'Total: +${_formatAmount(debt.totalSettled)}',
+                                        context.l10n.debt_detail_history_total(_formatAmount(debt.totalSettled)),
                                         style: const TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w800,
@@ -3589,7 +3602,9 @@ Please let me know once convenient to transfer. Thank you!''';
                               },
                               icon: const Icon(Icons.check_circle_rounded, size: 20),
                               label: Text(
-                                isLend ? 'Record Settlement' : 'Record Repayment',
+                                isLend
+                                    ? context.l10n.debt_btn_record_settlement
+                                    : context.l10n.debt_btn_record_repayment,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 15,
@@ -3636,7 +3651,7 @@ Please let me know once convenient to transfer. Thank you!''';
                                       ),
                                       const SizedBox(width: 6),
                                       Text(
-                                        'Send WhatsApp Reminder',
+                                        context.l10n.debt_btn_send_whatsapp,
                                         style: TextStyle(
                                           fontSize: 12.5,
                                           fontWeight: FontWeight.w600,
@@ -3660,9 +3675,9 @@ Please let me know once convenient to transfer. Thank you!''';
                                 await _toggleSettled(debt);
                               },
                               icon: const Icon(Icons.restart_alt_rounded, size: 18),
-                              label: const Text(
-                                'Reopen as Pending Due',
-                                style: TextStyle(
+                              label: Text(
+                                context.l10n.debt_btn_reopen,
+                                style: const TextStyle(
                                   fontWeight: FontWeight.w700,
                                   fontSize: 14,
                                 ),
@@ -3699,17 +3714,17 @@ Please let me know once convenient to transfer. Thank you!''';
     if (debt.isUrgent) {
       bg = const Color(0xFFEF4444).withValues(alpha: 0.22);
       fg = const Color(0xFFFF8A80);
-      label = 'Strict';
+      label = context.l10n.debt_urgency_strict;
       icon = Icons.bolt_rounded;
     } else if (debt.isLenient) {
       bg = const Color(0xFF10B981).withValues(alpha: 0.22);
       fg = const Color(0xFF69F0AE);
-      label = 'Flexible';
+      label = context.l10n.debt_urgency_flexible;
       icon = Icons.spa_rounded;
     } else {
       bg = const Color(0xFFF59E0B).withValues(alpha: 0.22);
       fg = const Color(0xFFFFD54F);
-      label = 'Normal';
+      label = context.l10n.debt_urgency_normal;
       icon = Icons.schedule_rounded;
     }
 
@@ -3748,23 +3763,25 @@ Please let me know once convenient to transfer. Thank you!''';
       bg = const Color(0xFF10B981).withValues(alpha: 0.22);
       fg = const Color(0xFF69F0AE);
       label = debt.isRepaidOnTime
-          ? 'Paid on time'
-          : (debt.isRepaidLate ? 'Paid ${debt.daysLateRepaid}d late' : 'Settled');
+          ? context.l10n.debt_status_paid_on_time
+          : (debt.isRepaidLate
+              ? context.l10n.debt_status_paid_late(debt.daysLateRepaid)
+              : context.l10n.debt_status_settled_alone);
       icon = Icons.check_circle_rounded;
     } else if (debt.isDueToday) {
       bg = const Color(0xFFF59E0B).withValues(alpha: 0.22);
       fg = const Color(0xFFFFD54F);
-      label = 'Due Today';
+      label = context.l10n.debt_status_due_today_caps;
       icon = Icons.access_time_filled_rounded;
     } else if (debt.isOverdue) {
       bg = const Color(0xFFEF4444).withValues(alpha: 0.22);
       fg = const Color(0xFFFF8A80);
-      label = 'Overdue by ${debt.daysDifference.abs()} days';
+      label = context.l10n.debt_status_overdue_days_abs(debt.daysDifference.abs());
       icon = Icons.warning_rounded;
     } else {
       bg = Colors.white.withValues(alpha: 0.16);
       fg = Colors.white;
-      label = 'Pending • Due in ${debt.daysDifference} days';
+      label = context.l10n.debt_status_pending_due_in(debt.daysDifference);
       icon = Icons.timelapse_rounded;
     }
 
@@ -3894,16 +3911,19 @@ Please let me know once convenient to transfer. Thank you!''';
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(18),
               ),
-              title: const Text(
-                'Delete Record?',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              title: Text(
+                context.l10n.debt_delete_dialog_title,
+                style: const TextStyle(fontWeight: FontWeight.w700),
               ),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Are you sure you want to delete this debt record for ${debt.personName} (${_formatAmount(debt.amount)})?',
+                    context.l10n.debt_delete_dialog_message(
+                      debt.personName,
+                      _formatAmount(debt.amount),
+                    ),
                     style: TextStyle(color: AppColors.textPrimaryOf(context)),
                   ),
                   const SizedBox(height: 12),
@@ -3919,9 +3939,9 @@ Please let me know once convenient to transfer. Thank you!''';
                             setDialogState(() => deleteLinked = val ?? true),
                         activeColor: AppColors.error,
                         dense: true,
-                        title: const Text(
-                          'Also delete associated Expense/Income transaction',
-                          style: TextStyle(fontSize: 11),
+                        title: Text(
+                          context.l10n.debt_delete_linked_txn,
+                          style: const TextStyle(fontSize: 11),
                         ),
                         controlAffinity: ListTileControlAffinity.leading,
                       ),
@@ -3932,7 +3952,7 @@ Please let me know once convenient to transfer. Thank you!''';
                 TextButton(
                   onPressed: () => Navigator.pop(ctx),
                   child: Text(
-                    'Cancel',
+                    context.l10n.common_cancel,
                     style: TextStyle(color: AppColors.textSecondaryOf(context)),
                   ),
                 ),
@@ -3944,14 +3964,14 @@ Please let me know once convenient to transfer. Thank you!''';
                       deleteLinkedTransactions: deleteLinked,
                     );
                     if (mounted) {
-                      AppSnackbar.showSuccess(this.context, 'Record deleted');
+                      AppSnackbar.showSuccess(this.context, this.context.l10n.debt_snack_deleted);
                     }
                   },
                   style: ElevatedButton.styleFrom(
                     backgroundColor: AppColors.error,
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text('Delete'),
+                  child: Text(context.l10n.common_delete),
                 ),
               ],
             );

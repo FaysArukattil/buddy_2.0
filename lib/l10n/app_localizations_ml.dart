@@ -2100,4 +2100,226 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String get debt_btn_save_borrow => 'വാങ്ങിയ റെക്കോർഡ് സംരക്ഷിക്കുക';
+
+  @override
+  String debt_reminder_subject(String amount) {
+    return 'സൗഹൃദപരമായ തിരിച്ചടവ് ഓർമ്മപ്പെടുത്തൽ ($amount)';
+  }
+
+  @override
+  String debt_reminder_msg(
+    String name,
+    String amount,
+    String date,
+    String dueDate,
+  ) {
+    return 'ഹലോ $name,\n\nസുഖമെന്ന് കരുതുന്നു! $date-ൽ വാങ്ങിയ $amount-നെ സംബന്ധിച്ചുള്ള ഒരു സൗഹൃദ ഓർമ്മപ്പെടുത്തൽ മാത്രമാണിത്.\nനമ്മൾ സംസാരിച്ചതുപോലെ, തിരിച്ചടക്കേണ്ട തീയതി $dueDate ആയിരുന്നു.\n\nപണം അയക്കാൻ സൗകര്യപ്രദമാകുമ്പോൾ ദയവായി അറിയിക്കുക. നന്ദി!';
+  }
+
+  @override
+  String debt_snack_share_failed(String error) {
+    return 'പങ്കിടൽ തുറക്കുന്നതിൽ പരാജയപ്പെട്ടു: $error';
+  }
+
+  @override
+  String get debt_settle_title_lent => 'നൽകിയ തുക തീർപ്പാക്കുക';
+
+  @override
+  String get debt_settle_title_borrow => 'തിരിച്ചടവ് രേഖപ്പെടുത്തുക';
+
+  @override
+  String debt_settle_sub(String name, String remaining) {
+    return '$name • ബാക്കി: $remaining';
+  }
+
+  @override
+  String get debt_settle_prompt_lent => 'അവർ എത്ര രൂപ തിരികെ നൽകി?';
+
+  @override
+  String get debt_settle_prompt_borrow => 'നിങ്ങൾ എത്ര തിരിച്ചടയ്ക്കുന്നു?';
+
+  @override
+  String get debt_settle_full_chip => 'മുഴുവൻ';
+
+  @override
+  String get debt_settle_note_hint =>
+      'കുറിപ്പ് (ഐച്ഛികം, ഉദാ. GPay, പണം, ഭാഗം 1)';
+
+  @override
+  String get debt_settle_label_settling => 'തീർപ്പാക്കുന്നു';
+
+  @override
+  String get debt_settle_label_fully_settled => '✅ പൂർണ്ണമായി തീർപ്പാക്കി';
+
+  @override
+  String get debt_settle_label_remaining => 'ബാക്കി';
+
+  @override
+  String get debt_settle_value_done => 'പൂർത്തിയായി!';
+
+  @override
+  String get debt_settle_record_as_income =>
+      'ട്രാക്കറിൽ വരുമാനമായി രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_settle_record_as_expense =>
+      'ട്രാക്കറിൽ ചെലവായി രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_snack_fully_settled => 'പൂർണ്ണമായി തീർപ്പാക്കി!';
+
+  @override
+  String debt_snack_partial_payment(String amount) {
+    return '$amount-ന്റെ ഭാഗിക പേയ്‌മെന്റ് രേഖപ്പെടുത്തി.';
+  }
+
+  @override
+  String get debt_btn_confirm_full_settlement =>
+      'പൂർണ്ണമായ തീർപ്പാക്കൽ സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get debt_btn_confirm_full_repayment =>
+      'പൂർണ്ണമായ തിരിച്ചടവ് സ്ഥിരീകരിക്കുക';
+
+  @override
+  String get debt_btn_record_partial_settlement =>
+      'ഭാഗിക തീർപ്പാക്കൽ രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_btn_record_partial_repayment =>
+      'ഭാഗിക തിരിച്ചടവ് രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_snack_reopened =>
+      'റെക്കോർഡ് തീർപ്പുകൽപ്പിക്കാത്തതായി വീണ്ടും തുറന്നു';
+
+  @override
+  String get debt_detail_title => 'കുടിശ്ശിക റെക്കോർഡ് വിശദാംശങ്ങൾ';
+
+  @override
+  String debt_detail_sub_lent(String name) {
+    return '$name • നൽകിയ പണം';
+  }
+
+  @override
+  String debt_detail_sub_borrowed(String name) {
+    return '$name • വാങ്ങിയ പണം';
+  }
+
+  @override
+  String get debt_detail_direction_lent => 'നിങ്ങൾ നൽകിയത് (ലഭിക്കാനുള്ളത്)';
+
+  @override
+  String get debt_detail_direction_borrowed => 'നിങ്ങൾ വാങ്ങിയത് (നൽകാനുള്ളത്)';
+
+  @override
+  String get debt_detail_amount_fully_settled => 'പൂർണ്ണമായി തീർപ്പാക്കി';
+
+  @override
+  String get debt_detail_amount_remaining => 'ബാക്കി ബാലൻസ്';
+
+  @override
+  String get debt_detail_amount_to_receive => 'ലഭിക്കാനുള്ള തുക';
+
+  @override
+  String get debt_detail_amount_to_repay => 'തിരിച്ചടയ്ക്കാനുള്ള തുക';
+
+  @override
+  String debt_detail_of_original(String amount) {
+    return '$amount-ൽ';
+  }
+
+  @override
+  String debt_detail_paid_progress(String amount, int percent) {
+    return 'അടച്ചത്: $amount ($percent%)';
+  }
+
+  @override
+  String get debt_detail_100_repaid => '100% തിരിച്ചടച്ചു';
+
+  @override
+  String debt_detail_left_amount(String amount) {
+    return 'ബാക്കി: $amount';
+  }
+
+  @override
+  String get debt_detail_meta_initiated => 'ആരംഭിച്ച തീയതി';
+
+  @override
+  String debt_detail_repaid_on(String date) {
+    return '$date-ൽ തിരിച്ചടച്ചു';
+  }
+
+  @override
+  String get debt_detail_settled => 'തീർപ്പാക്കി';
+
+  @override
+  String get debt_detail_due_today => 'ഇന്ന് നൽകണം';
+
+  @override
+  String debt_detail_days_overdue(num days) {
+    return '$days ദിവസം വൈകി';
+  }
+
+  @override
+  String debt_detail_in_days(num days) {
+    return '$days ദിവസത്തിനുള്ളിൽ';
+  }
+
+  @override
+  String get debt_detail_notif_active => 'ഡ്യൂ ഡേറ്റ് പുഷ് അറിയിപ്പ് സജീവമാണ്';
+
+  @override
+  String get debt_detail_note_label => 'കുറിപ്പ്';
+
+  @override
+  String debt_detail_history_title(int count) {
+    return 'തീർപ്പാക്കൽ ചരിത്രം ($count)';
+  }
+
+  @override
+  String debt_detail_history_total(String amount) {
+    return 'ആകെ: +$amount';
+  }
+
+  @override
+  String get debt_btn_record_settlement => 'തീർപ്പാക്കൽ രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_btn_record_repayment => 'തിരിച്ചടവ് രേഖപ്പെടുത്തുക';
+
+  @override
+  String get debt_btn_send_whatsapp => 'വാട്ട്‌സ്ആപ്പ് ഓർമ്മപ്പെടുത്തൽ അയക്കുക';
+
+  @override
+  String get debt_btn_reopen =>
+      'തീർപ്പുകൽപ്പിക്കാത്ത കുടിശ്ശികയായി വീണ്ടും തുറക്കുക';
+
+  @override
+  String get debt_status_due_today_caps => 'ഇന്ന് നൽകണം';
+
+  @override
+  String debt_status_overdue_days_abs(num days) {
+    return '$days ദിവസങ്ങൾ വൈകി';
+  }
+
+  @override
+  String debt_status_pending_due_in(num days) {
+    return 'തീർപ്പുകൽപ്പിക്കാത്തവ • $days ദിവസത്തിനുള്ളിൽ നൽകണം';
+  }
+
+  @override
+  String get debt_delete_dialog_title => 'റെക്കോർഡ് ഇല്ലാതാക്കണോ?';
+
+  @override
+  String debt_delete_dialog_message(String name, String amount) {
+    return '$name-നുള്ള ഈ കുടിശ്ശിക റെക്കോർഡ് ($amount) ഇല്ലാതാക്കണമെന്ന് ഉറപ്പാണോ?';
+  }
+
+  @override
+  String get debt_delete_linked_txn =>
+      'ബന്ധപ്പെട്ട ചെലവ്/വരുമാന ഇടപാടുകൂടി ഇല്ലാതാക്കുക';
+
+  @override
+  String get debt_snack_deleted => 'റെക്കോർഡ് ഇല്ലാതാക്കി';
 }

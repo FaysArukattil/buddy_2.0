@@ -2109,4 +2109,218 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get debt_btn_save_borrow => 'حفظ سجل الاقتراض';
+
+  @override
+  String debt_reminder_subject(String amount) {
+    return 'تذكير ودي بالسداد ($amount)';
+  }
+
+  @override
+  String debt_reminder_msg(
+    String name,
+    String amount,
+    String date,
+    String dueDate,
+  ) {
+    return 'مرحباً $name،\n\nأتمنى أن تكون بخير! مجرد تذكير ودي بشأن مبلغ $amount المستدان بتاريخ $date.\nكما اتفقنا، كان تاريخ السداد المتوقع $dueDate.\n\nيرجى إخباري متى ما كان مناسباً لك للتحويل. شكراً لك!';
+  }
+
+  @override
+  String debt_snack_share_failed(String error) {
+    return 'فشلت مشاركة الرسالة: $error';
+  }
+
+  @override
+  String get debt_settle_title_lent => 'تسوية المبلغ المُقرض';
+
+  @override
+  String get debt_settle_title_borrow => 'تسجيل السداد';
+
+  @override
+  String debt_settle_sub(String name, String remaining) {
+    return '$name • المتبقي: $remaining';
+  }
+
+  @override
+  String get debt_settle_prompt_lent => 'كم دفعوا لك؟';
+
+  @override
+  String get debt_settle_prompt_borrow => 'كم المبلغ الذي تسدده؟';
+
+  @override
+  String get debt_settle_full_chip => 'الكل';
+
+  @override
+  String get debt_settle_note_hint =>
+      'ملاحظة (اختياري، مثلاً GPay، نقداً، دفعة 1)';
+
+  @override
+  String get debt_settle_label_settling => 'التسوية';
+
+  @override
+  String get debt_settle_label_fully_settled => '✅ تمت التسوية بالكامل';
+
+  @override
+  String get debt_settle_label_remaining => 'المتبقي';
+
+  @override
+  String get debt_settle_value_done => 'تم!';
+
+  @override
+  String get debt_settle_record_as_income => 'تسجيل كدخل في متتبعك';
+
+  @override
+  String get debt_settle_record_as_expense => 'تسجيل كمصروف في متتبعك';
+
+  @override
+  String get debt_snack_fully_settled => 'تمت التسوية بالكامل!';
+
+  @override
+  String debt_snack_partial_payment(String amount) {
+    return 'تم تسجيل دفعة جزئية بقيمة $amount.';
+  }
+
+  @override
+  String get debt_btn_confirm_full_settlement => 'تأكيد التسوية الكاملة';
+
+  @override
+  String get debt_btn_confirm_full_repayment => 'تأكيد السداد الكامل';
+
+  @override
+  String get debt_btn_record_partial_settlement => 'تسجيل تسوية جزئية';
+
+  @override
+  String get debt_btn_record_partial_repayment => 'تسجيل سداد جزئي';
+
+  @override
+  String get debt_snack_reopened => 'تمت إعادة فتح السجل كمعلق';
+
+  @override
+  String get debt_detail_title => 'تفاصيل سجل المستحقات';
+
+  @override
+  String debt_detail_sub_lent(String name) {
+    return '$name • أموال مُقرضة';
+  }
+
+  @override
+  String debt_detail_sub_borrowed(String name) {
+    return '$name • أموال مستدانة';
+  }
+
+  @override
+  String get debt_detail_direction_lent => 'أنت أقرضت (للاستلام)';
+
+  @override
+  String get debt_detail_direction_borrowed => 'أنت اقترضت (للدفع)';
+
+  @override
+  String get debt_detail_amount_fully_settled => 'تمت التسوية بالكامل';
+
+  @override
+  String get debt_detail_amount_remaining => 'الرصيد المتبقي';
+
+  @override
+  String get debt_detail_amount_to_receive => 'المبلغ المطلوب استلامه';
+
+  @override
+  String get debt_detail_amount_to_repay => 'المبلغ المطلوب سداده';
+
+  @override
+  String debt_detail_of_original(String amount) {
+    return 'من أصل $amount';
+  }
+
+  @override
+  String debt_detail_paid_progress(String amount, int percent) {
+    return 'المدفوع: $amount ($percent%)';
+  }
+
+  @override
+  String get debt_detail_100_repaid => 'تم السداد 100%';
+
+  @override
+  String debt_detail_left_amount(String amount) {
+    return 'المتبقي: $amount';
+  }
+
+  @override
+  String get debt_detail_meta_initiated => 'تاريخ البدء';
+
+  @override
+  String debt_detail_repaid_on(String date) {
+    return 'دُفع في $date';
+  }
+
+  @override
+  String get debt_detail_settled => 'تمت التسوية';
+
+  @override
+  String get debt_detail_due_today => 'مستحق اليوم';
+
+  @override
+  String debt_detail_days_overdue(num days) {
+    return 'متأخر $days يوم';
+  }
+
+  @override
+  String debt_detail_in_days(num days) {
+    return 'خلال $days يوم';
+  }
+
+  @override
+  String get debt_detail_notif_active => 'تذكير إشعار تاريخ الاستحقاق مفعّل';
+
+  @override
+  String get debt_detail_note_label => 'ملاحظة';
+
+  @override
+  String debt_detail_history_title(int count) {
+    return 'سجل التسويات ($count)';
+  }
+
+  @override
+  String debt_detail_history_total(String amount) {
+    return 'الإجمالي: +$amount';
+  }
+
+  @override
+  String get debt_btn_record_settlement => 'تسجيل تسوية';
+
+  @override
+  String get debt_btn_record_repayment => 'تسجيل سداد';
+
+  @override
+  String get debt_btn_send_whatsapp => 'إرسال تذكير عبر واتساب';
+
+  @override
+  String get debt_btn_reopen => 'إعادة فتح كمستحق معلق';
+
+  @override
+  String get debt_status_due_today_caps => 'مستحق اليوم';
+
+  @override
+  String debt_status_overdue_days_abs(num days) {
+    return 'متأخر بـ $days أيام';
+  }
+
+  @override
+  String debt_status_pending_due_in(num days) {
+    return 'معلق • مستحق خلال $days يوم';
+  }
+
+  @override
+  String get debt_delete_dialog_title => 'هل تريد حذف السجل؟';
+
+  @override
+  String debt_delete_dialog_message(String name, String amount) {
+    return 'هل أنت متأكد من رغبتك في حذف سجل المستحقات هذا لـ $name ($amount)؟';
+  }
+
+  @override
+  String get debt_delete_linked_txn =>
+      'احذف أيضاً معاملة المصروف/الدخل المرتبطة';
+
+  @override
+  String get debt_snack_deleted => 'تم حذف السجل';
 }

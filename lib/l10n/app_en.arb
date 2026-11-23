@@ -2709,5 +2709,365 @@
   "debt_btn_save_borrow": "Save Borrow Record",
   "@debt_btn_save_borrow": {
     "description": "Save button text when saving new borrow record."
+  },
+  "debt_reminder_subject": "Friendly Repayment Reminder ({amount})",
+  "@debt_reminder_subject": {
+    "description": "Email/Share subject for repayment reminder.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      }
+    }
+  },
+  "debt_reminder_msg": "Hi {name},\n\nHope you are doing well! Just a friendly reminder regarding the {amount} borrowed on {date}.\nAs discussed, the expected repayment date was {dueDate}.\n\nPlease let me know once convenient to transfer. Thank you!",
+  "@debt_reminder_msg": {
+    "description": "WhatsApp/Share message template for friendly repayment reminder.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      },
+      "date": {
+        "type": "String",
+        "example": "12 Nov 2026"
+      },
+      "dueDate": {
+        "type": "String",
+        "example": "19 Nov 2026"
+      }
+    }
+  },
+  "debt_snack_share_failed": "Failed to open share: {error}",
+  "@debt_snack_share_failed": {
+    "description": "Snackbar error when sharing reminder fails.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Error details"
+      }
+    }
+  },
+  "debt_settle_title_lent": "Settle Lent Amount",
+  "@debt_settle_title_lent": {
+    "description": "Title of settlement sheet for lent debt."
+  },
+  "debt_settle_title_borrow": "Record Repayment",
+  "@debt_settle_title_borrow": {
+    "description": "Title of settlement sheet for borrowed debt."
+  },
+  "debt_settle_sub": "{name} • Remaining: {remaining}",
+  "@debt_settle_sub": {
+    "description": "Subtitle of settlement sheet with person name and remaining balance.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "remaining": {
+        "type": "String",
+        "example": "₹500"
+      }
+    }
+  },
+  "debt_settle_prompt_lent": "How much did they pay back?",
+  "@debt_settle_prompt_lent": {
+    "description": "Amount input prompt for settling lent debt."
+  },
+  "debt_settle_prompt_borrow": "How much are you repaying?",
+  "@debt_settle_prompt_borrow": {
+    "description": "Amount input prompt for repaying borrowed debt."
+  },
+  "debt_settle_full_chip": "Full",
+  "@debt_settle_full_chip": {
+    "description": "Quick chip to settle full amount."
+  },
+  "debt_settle_note_hint": "Note (optional, e.g. GPay, Cash, Part 1)",
+  "@debt_settle_note_hint": {
+    "description": "Hint text for optional settlement note."
+  },
+  "debt_settle_label_settling": "Settling",
+  "@debt_settle_label_settling": {
+    "description": "Summary label for amount currently being settled."
+  },
+  "debt_settle_label_fully_settled": "✅ Fully Settled",
+  "@debt_settle_label_fully_settled": {
+    "description": "Summary label when full amount is settled."
+  },
+  "debt_settle_label_remaining": "Remaining",
+  "@debt_settle_label_remaining": {
+    "description": "Summary label for remaining amount after partial settlement."
+  },
+  "debt_settle_value_done": "Done!",
+  "@debt_settle_value_done": {
+    "description": "Summary value when debt is fully settled."
+  },
+  "debt_settle_record_as_income": "Record as Income in your tracker",
+  "@debt_settle_record_as_income": {
+    "description": "Checkbox option to create income transaction on settlement."
+  },
+  "debt_settle_record_as_expense": "Record as Expense in your tracker",
+  "@debt_settle_record_as_expense": {
+    "description": "Checkbox option to create expense transaction on repayment."
+  },
+  "debt_snack_fully_settled": "Fully settled!",
+  "@debt_snack_fully_settled": {
+    "description": "Snackbar message when debt is fully settled."
+  },
+  "debt_snack_partial_payment": "Partial payment of {amount} recorded.",
+  "@debt_snack_partial_payment": {
+    "description": "Snackbar message when partial payment is recorded.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹200"
+      }
+    }
+  },
+  "debt_btn_confirm_full_settlement": "Confirm Full Settlement",
+  "@debt_btn_confirm_full_settlement": {
+    "description": "Button label to confirm full settlement for lent debt."
+  },
+  "debt_btn_confirm_full_repayment": "Confirm Full Repayment",
+  "@debt_btn_confirm_full_repayment": {
+    "description": "Button label to confirm full repayment for borrowed debt."
+  },
+  "debt_btn_record_partial_settlement": "Record Partial Settlement",
+  "@debt_btn_record_partial_settlement": {
+    "description": "Button label to record partial settlement for lent debt."
+  },
+  "debt_btn_record_partial_repayment": "Record Partial Repayment",
+  "@debt_btn_record_partial_repayment": {
+    "description": "Button label to record partial repayment for borrowed debt."
+  },
+  "debt_snack_reopened": "Record reopened as pending",
+  "@debt_snack_reopened": {
+    "description": "Snackbar message when a settled debt is reopened."
+  },
+  "debt_detail_title": "Due Record Details",
+  "@debt_detail_title": {
+    "description": "Title of debt detail modal sheet."
+  },
+  "debt_detail_sub_lent": "{name} • Money Lent",
+  "@debt_detail_sub_lent": {
+    "description": "Subtitle of debt detail modal for lent debt.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "debt_detail_sub_borrowed": "{name} • Money Borrowed",
+  "@debt_detail_sub_borrowed": {
+    "description": "Subtitle of debt detail modal for borrowed debt.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      }
+    }
+  },
+  "debt_detail_direction_lent": "You Lent (To Receive)",
+  "@debt_detail_direction_lent": {
+    "description": "Direction badge text for lent debt in detail modal."
+  },
+  "debt_detail_direction_borrowed": "You Borrowed (To Pay)",
+  "@debt_detail_direction_borrowed": {
+    "description": "Direction badge text for borrowed debt in detail modal."
+  },
+  "debt_detail_amount_fully_settled": "Fully Settled",
+  "@debt_detail_amount_fully_settled": {
+    "description": "Amount block label when debt is fully repaid."
+  },
+  "debt_detail_amount_remaining": "Remaining Balance",
+  "@debt_detail_amount_remaining": {
+    "description": "Amount block label when debt has partial payments."
+  },
+  "debt_detail_amount_to_receive": "Amount to Receive",
+  "@debt_detail_amount_to_receive": {
+    "description": "Amount block label for unpaid lent debt."
+  },
+  "debt_detail_amount_to_repay": "Amount to Repay",
+  "@debt_detail_amount_to_repay": {
+    "description": "Amount block label for unpaid borrowed debt."
+  },
+  "debt_detail_of_original": "of {amount}",
+  "@debt_detail_of_original": {
+    "description": "Original amount subtitle next to remaining amount.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹1,000"
+      }
+    }
+  },
+  "debt_detail_paid_progress": "Paid: {amount} ({percent}%)",
+  "@debt_detail_paid_progress": {
+    "description": "Paid progress label above progress bar.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      },
+      "percent": {
+        "type": "int",
+        "example": "50"
+      }
+    }
+  },
+  "debt_detail_100_repaid": "100% Repaid",
+  "@debt_detail_100_repaid": {
+    "description": "Progress label when 100% repaid."
+  },
+  "debt_detail_left_amount": "Left: {amount}",
+  "@debt_detail_left_amount": {
+    "description": "Remaining progress label above progress bar.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      }
+    }
+  },
+  "debt_detail_meta_initiated": "Date Initiated",
+  "@debt_detail_meta_initiated": {
+    "description": "Metadata label for date the debt was initiated."
+  },
+  "debt_detail_repaid_on": "Repaid {date}",
+  "@debt_detail_repaid_on": {
+    "description": "Metadata subvalue when debt was repaid on date.",
+    "placeholders": {
+      "date": {
+        "type": "String",
+        "example": "15 Nov"
+      }
+    }
+  },
+  "debt_detail_settled": "Settled",
+  "@debt_detail_settled": {
+    "description": "Metadata subvalue when debt was settled."
+  },
+  "debt_detail_due_today": "Due today",
+  "@debt_detail_due_today": {
+    "description": "Metadata subvalue when debt is due today."
+  },
+  "debt_detail_days_overdue": "{days}d overdue",
+  "@debt_detail_days_overdue": {
+    "description": "Metadata subvalue when debt is overdue.",
+    "placeholders": {
+      "days": {
+        "type": "num",
+        "example": "3"
+      }
+    }
+  },
+  "debt_detail_in_days": "In {days} days",
+  "@debt_detail_in_days": {
+    "description": "Metadata subvalue when debt is due in days.",
+    "placeholders": {
+      "days": {
+        "type": "num",
+        "example": "5"
+      }
+    }
+  },
+  "debt_detail_notif_active": "Due date push notification reminder is active",
+  "@debt_detail_notif_active": {
+    "description": "Notice that push notification reminder is scheduled."
+  },
+  "debt_detail_note_label": "Note",
+  "@debt_detail_note_label": {
+    "description": "Label for note section in detail modal."
+  },
+  "debt_detail_history_title": "Settlement History ({count})",
+  "@debt_detail_history_title": {
+    "description": "Section header for settlement history with count.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "debt_detail_history_total": "Total: +{amount}",
+  "@debt_detail_history_total": {
+    "description": "Total settled amount badge.",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      }
+    }
+  },
+  "debt_btn_record_settlement": "Record Settlement",
+  "@debt_btn_record_settlement": {
+    "description": "Detail modal action button for lent debt."
+  },
+  "debt_btn_record_repayment": "Record Repayment",
+  "@debt_btn_record_repayment": {
+    "description": "Detail modal action button for borrowed debt."
+  },
+  "debt_btn_send_whatsapp": "Send WhatsApp Reminder",
+  "@debt_btn_send_whatsapp": {
+    "description": "Button to trigger WhatsApp reminder for lent debt."
+  },
+  "debt_btn_reopen": "Reopen as Pending Due",
+  "@debt_btn_reopen": {
+    "description": "Button to reopen settled debt as pending."
+  },
+  "debt_status_due_today_caps": "Due Today",
+  "@debt_status_due_today_caps": {
+    "description": "Caps status badge for debt due today."
+  },
+  "debt_status_overdue_days_abs": "Overdue by {days} days",
+  "@debt_status_overdue_days_abs": {
+    "description": "Status badge for overdue days.",
+    "placeholders": {
+      "days": {
+        "type": "num",
+        "example": "3"
+      }
+    }
+  },
+  "debt_status_pending_due_in": "Pending • Due in {days} days",
+  "@debt_status_pending_due_in": {
+    "description": "Status badge for pending debt with days.",
+    "placeholders": {
+      "days": {
+        "type": "num",
+        "example": "4"
+      }
+    }
+  },
+  "debt_delete_dialog_title": "Delete Record?",
+  "@debt_delete_dialog_title": {
+    "description": "Title of delete confirmation dialog."
+  },
+  "debt_delete_dialog_message": "Are you sure you want to delete this debt record for {name} ({amount})?",
+  "@debt_delete_dialog_message": {
+    "description": "Body message of delete confirmation dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Alex"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500"
+      }
+    }
+  },
+  "debt_delete_linked_txn": "Also delete associated Expense/Income transaction",
+  "@debt_delete_linked_txn": {
+    "description": "Checkbox to delete linked transaction."
+  },
+  "debt_snack_deleted": "Record deleted",
+  "@debt_snack_deleted": {
+    "description": "Snackbar message when debt is deleted."
   }
 }

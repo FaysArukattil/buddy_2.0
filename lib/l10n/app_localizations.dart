@@ -3479,6 +3479,353 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save Borrow Record'**
   String get debt_btn_save_borrow;
+
+  /// Email/Share subject for repayment reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly Repayment Reminder ({amount})'**
+  String debt_reminder_subject(String amount);
+
+  /// WhatsApp/Share message template for friendly repayment reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi {name},\n\nHope you are doing well! Just a friendly reminder regarding the {amount} borrowed on {date}.\nAs discussed, the expected repayment date was {dueDate}.\n\nPlease let me know once convenient to transfer. Thank you!'**
+  String debt_reminder_msg(
+    String name,
+    String amount,
+    String date,
+    String dueDate,
+  );
+
+  /// Snackbar error when sharing reminder fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to open share: {error}'**
+  String debt_snack_share_failed(String error);
+
+  /// Title of settlement sheet for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle Lent Amount'**
+  String get debt_settle_title_lent;
+
+  /// Title of settlement sheet for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Repayment'**
+  String get debt_settle_title_borrow;
+
+  /// Subtitle of settlement sheet with person name and remaining balance.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • Remaining: {remaining}'**
+  String debt_settle_sub(String name, String remaining);
+
+  /// Amount input prompt for settling lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'How much did they pay back?'**
+  String get debt_settle_prompt_lent;
+
+  /// Amount input prompt for repaying borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'How much are you repaying?'**
+  String get debt_settle_prompt_borrow;
+
+  /// Quick chip to settle full amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get debt_settle_full_chip;
+
+  /// Hint text for optional settlement note.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional, e.g. GPay, Cash, Part 1)'**
+  String get debt_settle_note_hint;
+
+  /// Summary label for amount currently being settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settling'**
+  String get debt_settle_label_settling;
+
+  /// Summary label when full amount is settled.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Fully Settled'**
+  String get debt_settle_label_fully_settled;
+
+  /// Summary label for remaining amount after partial settlement.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining'**
+  String get debt_settle_label_remaining;
+
+  /// Summary value when debt is fully settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Done!'**
+  String get debt_settle_value_done;
+
+  /// Checkbox option to create income transaction on settlement.
+  ///
+  /// In en, this message translates to:
+  /// **'Record as Income in your tracker'**
+  String get debt_settle_record_as_income;
+
+  /// Checkbox option to create expense transaction on repayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Record as Expense in your tracker'**
+  String get debt_settle_record_as_expense;
+
+  /// Snackbar message when debt is fully settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully settled!'**
+  String get debt_snack_fully_settled;
+
+  /// Snackbar message when partial payment is recorded.
+  ///
+  /// In en, this message translates to:
+  /// **'Partial payment of {amount} recorded.'**
+  String debt_snack_partial_payment(String amount);
+
+  /// Button label to confirm full settlement for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Full Settlement'**
+  String get debt_btn_confirm_full_settlement;
+
+  /// Button label to confirm full repayment for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Full Repayment'**
+  String get debt_btn_confirm_full_repayment;
+
+  /// Button label to record partial settlement for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Partial Settlement'**
+  String get debt_btn_record_partial_settlement;
+
+  /// Button label to record partial repayment for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Partial Repayment'**
+  String get debt_btn_record_partial_repayment;
+
+  /// Snackbar message when a settled debt is reopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Record reopened as pending'**
+  String get debt_snack_reopened;
+
+  /// Title of debt detail modal sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Record Details'**
+  String get debt_detail_title;
+
+  /// Subtitle of debt detail modal for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • Money Lent'**
+  String debt_detail_sub_lent(String name);
+
+  /// Subtitle of debt detail modal for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • Money Borrowed'**
+  String debt_detail_sub_borrowed(String name);
+
+  /// Direction badge text for lent debt in detail modal.
+  ///
+  /// In en, this message translates to:
+  /// **'You Lent (To Receive)'**
+  String get debt_detail_direction_lent;
+
+  /// Direction badge text for borrowed debt in detail modal.
+  ///
+  /// In en, this message translates to:
+  /// **'You Borrowed (To Pay)'**
+  String get debt_detail_direction_borrowed;
+
+  /// Amount block label when debt is fully repaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully Settled'**
+  String get debt_detail_amount_fully_settled;
+
+  /// Amount block label when debt has partial payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining Balance'**
+  String get debt_detail_amount_remaining;
+
+  /// Amount block label for unpaid lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to Receive'**
+  String get debt_detail_amount_to_receive;
+
+  /// Amount block label for unpaid borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to Repay'**
+  String get debt_detail_amount_to_repay;
+
+  /// Original amount subtitle next to remaining amount.
+  ///
+  /// In en, this message translates to:
+  /// **'of {amount}'**
+  String debt_detail_of_original(String amount);
+
+  /// Paid progress label above progress bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid: {amount} ({percent}%)'**
+  String debt_detail_paid_progress(String amount, int percent);
+
+  /// Progress label when 100% repaid.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Repaid'**
+  String get debt_detail_100_repaid;
+
+  /// Remaining progress label above progress bar.
+  ///
+  /// In en, this message translates to:
+  /// **'Left: {amount}'**
+  String debt_detail_left_amount(String amount);
+
+  /// Metadata label for date the debt was initiated.
+  ///
+  /// In en, this message translates to:
+  /// **'Date Initiated'**
+  String get debt_detail_meta_initiated;
+
+  /// Metadata subvalue when debt was repaid on date.
+  ///
+  /// In en, this message translates to:
+  /// **'Repaid {date}'**
+  String debt_detail_repaid_on(String date);
+
+  /// Metadata subvalue when debt was settled.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debt_detail_settled;
+
+  /// Metadata subvalue when debt is due today.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get debt_detail_due_today;
+
+  /// Metadata subvalue when debt is overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{days}d overdue'**
+  String debt_detail_days_overdue(num days);
+
+  /// Metadata subvalue when debt is due in days.
+  ///
+  /// In en, this message translates to:
+  /// **'In {days} days'**
+  String debt_detail_in_days(num days);
+
+  /// Notice that push notification reminder is scheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Due date push notification reminder is active'**
+  String get debt_detail_notif_active;
+
+  /// Label for note section in detail modal.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get debt_detail_note_label;
+
+  /// Section header for settlement history with count.
+  ///
+  /// In en, this message translates to:
+  /// **'Settlement History ({count})'**
+  String debt_detail_history_title(int count);
+
+  /// Total settled amount badge.
+  ///
+  /// In en, this message translates to:
+  /// **'Total: +{amount}'**
+  String debt_detail_history_total(String amount);
+
+  /// Detail modal action button for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Settlement'**
+  String get debt_btn_record_settlement;
+
+  /// Detail modal action button for borrowed debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Record Repayment'**
+  String get debt_btn_record_repayment;
+
+  /// Button to trigger WhatsApp reminder for lent debt.
+  ///
+  /// In en, this message translates to:
+  /// **'Send WhatsApp Reminder'**
+  String get debt_btn_send_whatsapp;
+
+  /// Button to reopen settled debt as pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen as Pending Due'**
+  String get debt_btn_reopen;
+
+  /// Caps status badge for debt due today.
+  ///
+  /// In en, this message translates to:
+  /// **'Due Today'**
+  String get debt_status_due_today_caps;
+
+  /// Status badge for overdue days.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue by {days} days'**
+  String debt_status_overdue_days_abs(num days);
+
+  /// Status badge for pending debt with days.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending • Due in {days} days'**
+  String debt_status_pending_due_in(num days);
+
+  /// Title of delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Record?'**
+  String get debt_delete_dialog_title;
+
+  /// Body message of delete confirmation dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this debt record for {name} ({amount})?'**
+  String debt_delete_dialog_message(String name, String amount);
+
+  /// Checkbox to delete linked transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Also delete associated Expense/Income transaction'**
+  String get debt_delete_linked_txn;
+
+  /// Snackbar message when debt is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Record deleted'**
+  String get debt_snack_deleted;
 }
 
 class _AppLocalizationsDelegate

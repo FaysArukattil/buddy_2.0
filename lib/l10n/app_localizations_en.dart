@@ -2063,4 +2063,220 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get debt_btn_save_borrow => 'Save Borrow Record';
+
+  @override
+  String debt_reminder_subject(String amount) {
+    return 'Friendly Repayment Reminder ($amount)';
+  }
+
+  @override
+  String debt_reminder_msg(
+    String name,
+    String amount,
+    String date,
+    String dueDate,
+  ) {
+    return 'Hi $name,\n\nHope you are doing well! Just a friendly reminder regarding the $amount borrowed on $date.\nAs discussed, the expected repayment date was $dueDate.\n\nPlease let me know once convenient to transfer. Thank you!';
+  }
+
+  @override
+  String debt_snack_share_failed(String error) {
+    return 'Failed to open share: $error';
+  }
+
+  @override
+  String get debt_settle_title_lent => 'Settle Lent Amount';
+
+  @override
+  String get debt_settle_title_borrow => 'Record Repayment';
+
+  @override
+  String debt_settle_sub(String name, String remaining) {
+    return '$name • Remaining: $remaining';
+  }
+
+  @override
+  String get debt_settle_prompt_lent => 'How much did they pay back?';
+
+  @override
+  String get debt_settle_prompt_borrow => 'How much are you repaying?';
+
+  @override
+  String get debt_settle_full_chip => 'Full';
+
+  @override
+  String get debt_settle_note_hint =>
+      'Note (optional, e.g. GPay, Cash, Part 1)';
+
+  @override
+  String get debt_settle_label_settling => 'Settling';
+
+  @override
+  String get debt_settle_label_fully_settled => '✅ Fully Settled';
+
+  @override
+  String get debt_settle_label_remaining => 'Remaining';
+
+  @override
+  String get debt_settle_value_done => 'Done!';
+
+  @override
+  String get debt_settle_record_as_income => 'Record as Income in your tracker';
+
+  @override
+  String get debt_settle_record_as_expense =>
+      'Record as Expense in your tracker';
+
+  @override
+  String get debt_snack_fully_settled => 'Fully settled!';
+
+  @override
+  String debt_snack_partial_payment(String amount) {
+    return 'Partial payment of $amount recorded.';
+  }
+
+  @override
+  String get debt_btn_confirm_full_settlement => 'Confirm Full Settlement';
+
+  @override
+  String get debt_btn_confirm_full_repayment => 'Confirm Full Repayment';
+
+  @override
+  String get debt_btn_record_partial_settlement => 'Record Partial Settlement';
+
+  @override
+  String get debt_btn_record_partial_repayment => 'Record Partial Repayment';
+
+  @override
+  String get debt_snack_reopened => 'Record reopened as pending';
+
+  @override
+  String get debt_detail_title => 'Due Record Details';
+
+  @override
+  String debt_detail_sub_lent(String name) {
+    return '$name • Money Lent';
+  }
+
+  @override
+  String debt_detail_sub_borrowed(String name) {
+    return '$name • Money Borrowed';
+  }
+
+  @override
+  String get debt_detail_direction_lent => 'You Lent (To Receive)';
+
+  @override
+  String get debt_detail_direction_borrowed => 'You Borrowed (To Pay)';
+
+  @override
+  String get debt_detail_amount_fully_settled => 'Fully Settled';
+
+  @override
+  String get debt_detail_amount_remaining => 'Remaining Balance';
+
+  @override
+  String get debt_detail_amount_to_receive => 'Amount to Receive';
+
+  @override
+  String get debt_detail_amount_to_repay => 'Amount to Repay';
+
+  @override
+  String debt_detail_of_original(String amount) {
+    return 'of $amount';
+  }
+
+  @override
+  String debt_detail_paid_progress(String amount, int percent) {
+    return 'Paid: $amount ($percent%)';
+  }
+
+  @override
+  String get debt_detail_100_repaid => '100% Repaid';
+
+  @override
+  String debt_detail_left_amount(String amount) {
+    return 'Left: $amount';
+  }
+
+  @override
+  String get debt_detail_meta_initiated => 'Date Initiated';
+
+  @override
+  String debt_detail_repaid_on(String date) {
+    return 'Repaid $date';
+  }
+
+  @override
+  String get debt_detail_settled => 'Settled';
+
+  @override
+  String get debt_detail_due_today => 'Due today';
+
+  @override
+  String debt_detail_days_overdue(num days) {
+    return '${days}d overdue';
+  }
+
+  @override
+  String debt_detail_in_days(num days) {
+    return 'In $days days';
+  }
+
+  @override
+  String get debt_detail_notif_active =>
+      'Due date push notification reminder is active';
+
+  @override
+  String get debt_detail_note_label => 'Note';
+
+  @override
+  String debt_detail_history_title(int count) {
+    return 'Settlement History ($count)';
+  }
+
+  @override
+  String debt_detail_history_total(String amount) {
+    return 'Total: +$amount';
+  }
+
+  @override
+  String get debt_btn_record_settlement => 'Record Settlement';
+
+  @override
+  String get debt_btn_record_repayment => 'Record Repayment';
+
+  @override
+  String get debt_btn_send_whatsapp => 'Send WhatsApp Reminder';
+
+  @override
+  String get debt_btn_reopen => 'Reopen as Pending Due';
+
+  @override
+  String get debt_status_due_today_caps => 'Due Today';
+
+  @override
+  String debt_status_overdue_days_abs(num days) {
+    return 'Overdue by $days days';
+  }
+
+  @override
+  String debt_status_pending_due_in(num days) {
+    return 'Pending • Due in $days days';
+  }
+
+  @override
+  String get debt_delete_dialog_title => 'Delete Record?';
+
+  @override
+  String debt_delete_dialog_message(String name, String amount) {
+    return 'Are you sure you want to delete this debt record for $name ($amount)?';
+  }
+
+  @override
+  String get debt_delete_linked_txn =>
+      'Also delete associated Expense/Income transaction';
+
+  @override
+  String get debt_snack_deleted => 'Record deleted';
 }

@@ -170,6 +170,21 @@ void main() async {
       'debt_status_due_in_days': ['Due in', 'days'],
       'debt_contact_record_count': ['due record'],
       'debt_timeline_days_remaining': ['d remaining'],
+      'debt_reminder_msg': [
+        'Hope you are doing well',
+        'friendly reminder regarding the',
+        'Please let me know once convenient to transfer'
+      ],
+      'debt_detail_paid_progress': ['Paid:', '%'],
+      'debt_status_pending_due_in': ['Pending • Due in', 'days'],
+      'debt_status_overdue_days_abs': ['Overdue by', 'days'],
+      'debt_delete_dialog_message': ['Are you sure you want to delete this debt record for'],
+      'debt_settle_sub': ['Remaining:'],
+      'debt_detail_sub_lent': ['Money Lent'],
+      'debt_detail_sub_borrowed': ['Money Borrowed'],
+      'debt_detail_repaid_on': ['Repaid'],
+      'debt_detail_history_title': ['Settlement History'],
+      'debt_detail_history_total': ['Total: +'],
     };
 
     if (ternaryDeconstructions.containsKey(key)) {

@@ -2059,4 +2059,220 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get debt_btn_save_borrow => 'उधार लिया रिकॉर्ड सहेजें';
+
+  @override
+  String debt_reminder_subject(String amount) {
+    return 'दोस्ताना चुकौती अनुस्मारक ($amount)';
+  }
+
+  @override
+  String debt_reminder_msg(
+    String name,
+    String amount,
+    String date,
+    String dueDate,
+  ) {
+    return 'नमस्ते $name,\n\nआशा है आप सकुशल होंगे! $date को उधार लिए गए $amount के संबंध में बस एक दोस्ताना अनुस्मारक।\nजैसी चर्चा हुई थी, अपेक्षित चुकौती तिथि $dueDate थी।\n\nकृपया ट्रांसफर करने के लिए सुविधाजनक समय बताएं। धन्यवाद!';
+  }
+
+  @override
+  String debt_snack_share_failed(String error) {
+    return 'शेयर खोलने में विफल: $error';
+  }
+
+  @override
+  String get debt_settle_title_lent => 'उधार दी गई राशि चुकता करें';
+
+  @override
+  String get debt_settle_title_borrow => 'चुकौती दर्ज करें';
+
+  @override
+  String debt_settle_sub(String name, String remaining) {
+    return '$name • शेष: $remaining';
+  }
+
+  @override
+  String get debt_settle_prompt_lent => 'उन्होंने कितना वापस भुगतान किया?';
+
+  @override
+  String get debt_settle_prompt_borrow => 'आप कितना चुका रहे हैं?';
+
+  @override
+  String get debt_settle_full_chip => 'पूरा';
+
+  @override
+  String get debt_settle_note_hint => 'नोट (वैकल्पिक, उदा. GPay, नकद, भाग 1)';
+
+  @override
+  String get debt_settle_label_settling => 'चुकता कर रहे हैं';
+
+  @override
+  String get debt_settle_label_fully_settled => '✅ पूरी तरह चुकता';
+
+  @override
+  String get debt_settle_label_remaining => 'शेष';
+
+  @override
+  String get debt_settle_value_done => 'हो गया!';
+
+  @override
+  String get debt_settle_record_as_income =>
+      'अपने ट्रैकर में आय के रूप में दर्ज करें';
+
+  @override
+  String get debt_settle_record_as_expense =>
+      'अपने ट्रैकर में व्यय के रूप में दर्ज करें';
+
+  @override
+  String get debt_snack_fully_settled => 'पूरी तरह चुकता किया गया!';
+
+  @override
+  String debt_snack_partial_payment(String amount) {
+    return '$amount का आंशिक भुगतान दर्ज किया गया।';
+  }
+
+  @override
+  String get debt_btn_confirm_full_settlement => 'पूर्ण निपटान की पुष्टि करें';
+
+  @override
+  String get debt_btn_confirm_full_repayment => 'पूर्ण चुकौती की पुष्टि करें';
+
+  @override
+  String get debt_btn_record_partial_settlement => 'आंशिक निपटान दर्ज करें';
+
+  @override
+  String get debt_btn_record_partial_repayment => 'आंशिक चुकौती दर्ज करें';
+
+  @override
+  String get debt_snack_reopened =>
+      'रिकॉर्ड को लंबित के रूप में फिर से खोला गया';
+
+  @override
+  String get debt_detail_title => 'बकाया रिकॉर्ड का विवरण';
+
+  @override
+  String debt_detail_sub_lent(String name) {
+    return '$name • उधार दिया धन';
+  }
+
+  @override
+  String debt_detail_sub_borrowed(String name) {
+    return '$name • उधार लिया धन';
+  }
+
+  @override
+  String get debt_detail_direction_lent => 'आपने उधार दिया (लेना है)';
+
+  @override
+  String get debt_detail_direction_borrowed => 'आपने उधार लिया (देना है)';
+
+  @override
+  String get debt_detail_amount_fully_settled => 'पूरी तरह चुकता';
+
+  @override
+  String get debt_detail_amount_remaining => 'शेष राशि';
+
+  @override
+  String get debt_detail_amount_to_receive => 'प्राप्त करने योग्य राशि';
+
+  @override
+  String get debt_detail_amount_to_repay => 'चुकाने योग्य राशि';
+
+  @override
+  String debt_detail_of_original(String amount) {
+    return '$amount में से';
+  }
+
+  @override
+  String debt_detail_paid_progress(String amount, int percent) {
+    return 'भुगतान किया: $amount ($percent%)';
+  }
+
+  @override
+  String get debt_detail_100_repaid => '100% चुकता';
+
+  @override
+  String debt_detail_left_amount(String amount) {
+    return 'शेष: $amount';
+  }
+
+  @override
+  String get debt_detail_meta_initiated => 'प्रारंभ तिथि';
+
+  @override
+  String debt_detail_repaid_on(String date) {
+    return '$date को चुकाया';
+  }
+
+  @override
+  String get debt_detail_settled => 'चुकता';
+
+  @override
+  String get debt_detail_due_today => 'आज देय है';
+
+  @override
+  String debt_detail_days_overdue(num days) {
+    return '$days दिन से अतिदेय';
+  }
+
+  @override
+  String debt_detail_in_days(num days) {
+    return '$days दिनों में';
+  }
+
+  @override
+  String get debt_detail_notif_active =>
+      'देय तिथि पुश सूचना अनुस्मारक सक्रिय है';
+
+  @override
+  String get debt_detail_note_label => 'नोट';
+
+  @override
+  String debt_detail_history_title(int count) {
+    return 'निपटान इतिहास ($count)';
+  }
+
+  @override
+  String debt_detail_history_total(String amount) {
+    return 'कुल: +$amount';
+  }
+
+  @override
+  String get debt_btn_record_settlement => 'निपटान दर्ज करें';
+
+  @override
+  String get debt_btn_record_repayment => 'चुकौती दर्ज करें';
+
+  @override
+  String get debt_btn_send_whatsapp => 'व्हाट्सएप अनुस्मारक भेजें';
+
+  @override
+  String get debt_btn_reopen => 'लंबित बकाया के रूप में पुनः खोलें';
+
+  @override
+  String get debt_status_due_today_caps => 'आज देय है';
+
+  @override
+  String debt_status_overdue_days_abs(num days) {
+    return '$days दिनों से बकाया';
+  }
+
+  @override
+  String debt_status_pending_due_in(num days) {
+    return 'लंबित • $days दिनों में देय';
+  }
+
+  @override
+  String get debt_delete_dialog_title => 'रिकॉर्ड हटाएं?';
+
+  @override
+  String debt_delete_dialog_message(String name, String amount) {
+    return 'क्या आप वाकई $name ($amount) के लिए इस बकाया रिकॉर्ड को हटाना चाहते हैं?';
+  }
+
+  @override
+  String get debt_delete_linked_txn => 'संबंधित व्यय/आय लेनदेन भी हटाएं';
+
+  @override
+  String get debt_snack_deleted => 'रिकॉर्ड हटा दिया गया';
 }
