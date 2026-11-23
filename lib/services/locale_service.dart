@@ -45,6 +45,11 @@ class LocaleService {
   }
 
   @visibleForTesting
+  static void setInitializedForTesting(bool value) {
+    _initialized = value;
+  }
+
+  @visibleForTesting
   static void resetForTesting() {
     localeNotifier.value = const Locale('en');
     _hasExplicitlySelectedLanguage = false;
@@ -100,6 +105,7 @@ class LocaleService {
     final code = _resolveCode(languageCode);
     localeNotifier.value = Locale(code);
     _hasExplicitlySelectedLanguage = true;
+    _initialized = true;
 
     try {
       final prefs = await SharedPreferences.getInstance();

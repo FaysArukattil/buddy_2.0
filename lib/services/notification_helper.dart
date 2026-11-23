@@ -21,16 +21,18 @@ class NotificationHelper {
   /// Works in background isolates or before runApp by falling back to SharedPreferences.
   static Future<AppLocalizations> _getL10n() async {
     try {
-      return lookupAppLocalizations(LocaleService.currentLocale);
-    } catch (_) {
-      try {
-        final prefs = await SharedPreferences.getInstance();
-        final code = prefs.getString('language_code') ?? 'en';
-        return lookupAppLocalizations(Locale(code));
-      } catch (_) {
-        return lookupAppLocalizations(const Locale('en'));
+      if (LocaleService.isInitialized) {
+        return lookupAppLocalizations(LocaleService.currentLocale);
       }
-    }
+    } catch (_) {}
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final code = prefs.getString('language_code');
+      if (code != null && code.isNotEmpty) {
+        return lookupAppLocalizations(Locale(code));
+      }
+    } catch (_) {}
+    return lookupAppLocalizations(LocaleService.currentLocale);
   }
 
   @visibleForTesting
