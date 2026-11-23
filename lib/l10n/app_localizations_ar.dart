@@ -1455,4 +1455,238 @@ class AppLocalizationsAr extends AppLocalizations {
   String filtered_empty_for_date(String date) {
     return 'لـ $date';
   }
+
+  @override
+  String get stats_appbar_title => 'الإحصائيات';
+
+  @override
+  String get stats_pdf_no_txns => 'لم يتم العثور على معاملات لهذه الفترة';
+
+  @override
+  String get stats_report_daily => 'تقرير يومي';
+
+  @override
+  String get stats_report_weekly => 'تقرير أسبوعي';
+
+  @override
+  String get stats_report_monthly => 'تقرير شهري';
+
+  @override
+  String get stats_report_yearly => 'تقرير سنوي';
+
+  @override
+  String get stats_report_ready => 'التقرير جاهز';
+
+  @override
+  String get stats_pdf_open => 'فتح PDF';
+
+  @override
+  String get stats_pdf_share => 'مشاركة PDF';
+
+  @override
+  String get stats_pdf_print => 'طباعة PDF';
+
+  @override
+  String get stats_picker_select_day => 'اختر اليوم';
+
+  @override
+  String get stats_picker_select_week => 'اختر الأسبوع';
+
+  @override
+  String get stats_picker_select_month => 'اختر الشهر';
+
+  @override
+  String get stats_picker_select_year => 'اختر السنة';
+
+  @override
+  String get stats_this_week => 'هذا الأسبوع';
+
+  @override
+  String get stats_last_week => 'الأسبوع الماضي';
+
+  @override
+  String get stats_period_day => 'يوم';
+
+  @override
+  String get stats_period_week => 'أسبوع';
+
+  @override
+  String get stats_period_month => 'شهر';
+
+  @override
+  String get stats_period_year => 'سنة';
+
+  @override
+  String get stats_mode_chart => 'رسم بياني';
+
+  @override
+  String get stats_mode_calendar => 'التقويم';
+
+  @override
+  String get stats_total_spent => 'إجمالي المنصرف';
+
+  @override
+  String get stats_total_earned => 'إجمالي المكتسب';
+
+  @override
+  String stats_pct_of_total(String pct) {
+    return '$pct% من الإجمالي';
+  }
+
+  @override
+  String stats_category_count(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString فئات',
+      one: 'فئة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_compare_yesterday => 'أمس';
+
+  @override
+  String get stats_compare_last_week => 'الأسبوع الماضي';
+
+  @override
+  String get stats_compare_last_month => 'الشهر الماضي';
+
+  @override
+  String get stats_compare_last_year => 'العام الماضي';
+
+  @override
+  String stats_reset_filter(String name) {
+    return 'إعادة ضبط: $name';
+  }
+
+  @override
+  String stats_vs_comparison(String pct, String period) {
+    return '$pct% مقارنة بـ $period';
+  }
+
+  @override
+  String get stats_tap_slice_to_filter => 'اضغط على شريحة للتصفية';
+
+  @override
+  String get stats_no_txns_today => 'لم يتم تسجيل أي معاملات لليوم';
+
+  @override
+  String stats_nothing_recorded(String range) {
+    return 'لم يتم تسجيل أي شيء لـ $range';
+  }
+
+  @override
+  String get stats_category_breakdown => 'تفصيل الفئات';
+
+  @override
+  String get stats_reset => 'إعادة ضبط';
+
+  @override
+  String get stats_peak_none => 'لا شيء';
+
+  @override
+  String get stats_avg_txn => 'المتوسط / معاملة';
+
+  @override
+  String stats_avg_sub_day(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString معاملات اليوم',
+      one: 'معاملة واحدة اليوم',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_avg_monthly => 'المتوسط الشهري';
+
+  @override
+  String stats_avg_sub_year(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString أشهر نشطة',
+      one: 'شهر واحد نشط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_avg_daily => 'المتوسط اليومي';
+
+  @override
+  String stats_avg_sub_month(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString أيام نشطة',
+      one: 'يوم واحد نشط',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_peak_spend => 'أعلى إنفاق';
+
+  @override
+  String get stats_peak_income => 'أعلى دخل';
+
+  @override
+  String stats_peak_label(String label) {
+    return 'الذروة · $label';
+  }
+
+  @override
+  String get stats_no_activity => 'لا يوجد نشاط';
+
+  @override
+  String stats_txn_count(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString معاملات',
+      one: 'معاملة واحدة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_empty_title_expense => 'لا توجد مصروفات هنا';
+
+  @override
+  String get stats_empty_title_income => 'لا يوجد دخل هنا';
+
+  @override
+  String get stats_empty_sub => 'استخدم الأسهم أعلاه للنظر في فترة أخرى.';
+
+  @override
+  String get stats_no_txns_found => 'لم يتم العثور على أي معاملات.';
 }

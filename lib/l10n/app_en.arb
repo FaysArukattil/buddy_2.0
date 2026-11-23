@@ -1918,5 +1918,275 @@
         "type": "String"
       }
     }
+  },
+  "stats_appbar_title": "Statistics",
+  "@stats_appbar_title": {
+    "description": "App bar title on statistics screen."
+  },
+  "stats_pdf_no_txns": "No transactions found for this period",
+  "@stats_pdf_no_txns": {
+    "description": "Snackbar info when exporting PDF with no transactions."
+  },
+  "stats_report_daily": "Daily Report",
+  "@stats_report_daily": {
+    "description": "Daily PDF report title."
+  },
+  "stats_report_weekly": "Weekly Report",
+  "@stats_report_weekly": {
+    "description": "Weekly PDF report title."
+  },
+  "stats_report_monthly": "Monthly Report",
+  "@stats_report_monthly": {
+    "description": "Monthly PDF report title."
+  },
+  "stats_report_yearly": "Yearly Report",
+  "@stats_report_yearly": {
+    "description": "Yearly PDF report title."
+  },
+  "stats_report_ready": "Report ready",
+  "@stats_report_ready": {
+    "description": "Title of sheet when PDF report is ready."
+  },
+  "stats_pdf_open": "Open PDF",
+  "@stats_pdf_open": {
+    "description": "Option to open PDF report."
+  },
+  "stats_pdf_share": "Share PDF",
+  "@stats_pdf_share": {
+    "description": "Option to share PDF report."
+  },
+  "stats_pdf_print": "Print PDF",
+  "@stats_pdf_print": {
+    "description": "Option to print PDF report."
+  },
+  "stats_picker_select_day": "Select day",
+  "@stats_picker_select_day": {
+    "description": "Picker sheet title to select day."
+  },
+  "stats_picker_select_week": "Select week",
+  "@stats_picker_select_week": {
+    "description": "Picker sheet title to select week."
+  },
+  "stats_picker_select_month": "Select month",
+  "@stats_picker_select_month": {
+    "description": "Picker sheet title to select month."
+  },
+  "stats_picker_select_year": "Select year",
+  "@stats_picker_select_year": {
+    "description": "Picker sheet title to select year."
+  },
+  "stats_this_week": "This week",
+  "@stats_this_week": {
+    "description": "Tag badge for current week in picker."
+  },
+  "stats_last_week": "Last week",
+  "@stats_last_week": {
+    "description": "Tag badge for last week in picker."
+  },
+  "stats_period_day": "Day",
+  "@stats_period_day": {
+    "description": "Period tab label for day."
+  },
+  "stats_period_week": "Week",
+  "@stats_period_week": {
+    "description": "Period tab label for week."
+  },
+  "stats_period_month": "Month",
+  "@stats_period_month": {
+    "description": "Period tab label for month."
+  },
+  "stats_period_year": "Year",
+  "@stats_period_year": {
+    "description": "Period tab label for year."
+  },
+  "stats_mode_chart": "Chart",
+  "@stats_mode_chart": {
+    "description": "Visual mode selector tab label for chart."
+  },
+  "stats_mode_calendar": "Calendar",
+  "@stats_mode_calendar": {
+    "description": "Visual mode selector tab label for calendar."
+  },
+  "stats_total_spent": "Total spent",
+  "@stats_total_spent": {
+    "description": "Center donut label when showing expense."
+  },
+  "stats_total_earned": "Total earned",
+  "@stats_total_earned": {
+    "description": "Center donut label when showing income."
+  },
+  "stats_pct_of_total": "{pct}% of total",
+  "@stats_pct_of_total": {
+    "description": "Center donut subvalue showing percentage of total.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "stats_category_count": "{count, plural, =1{1 category} other{{count} categories}}",
+  "@stats_category_count": {
+    "description": "Count of categories.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "stats_compare_yesterday": "yesterday",
+  "@stats_compare_yesterday": {
+    "description": "Comparison period name: yesterday."
+  },
+  "stats_compare_last_week": "last week",
+  "@stats_compare_last_week": {
+    "description": "Comparison period name: last week."
+  },
+  "stats_compare_last_month": "last month",
+  "@stats_compare_last_month": {
+    "description": "Comparison period name: last month."
+  },
+  "stats_compare_last_year": "last year",
+  "@stats_compare_last_year": {
+    "description": "Comparison period name: last year."
+  },
+  "stats_reset_filter": "Reset: {name}",
+  "@stats_reset_filter": {
+    "description": "Reset slice filter pill with category name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "stats_vs_comparison": "{pct}% vs {period}",
+  "@stats_vs_comparison": {
+    "description": "Comparison badge text.",
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "stats_tap_slice_to_filter": "Tap a slice to filter",
+  "@stats_tap_slice_to_filter": {
+    "description": "Donut hint to tap slice."
+  },
+  "stats_no_txns_today": "No transactions recorded for today",
+  "@stats_no_txns_today": {
+    "description": "Empty timeline message for today in hero calendar."
+  },
+  "stats_nothing_recorded": "Nothing recorded for {range}",
+  "@stats_nothing_recorded": {
+    "description": "Empty state subtitle in hero header.",
+    "placeholders": {
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "stats_category_breakdown": "Category Breakdown",
+  "@stats_category_breakdown": {
+    "description": "Header title of category breakdown section."
+  },
+  "stats_reset": "Reset",
+  "@stats_reset": {
+    "description": "Reset button in category breakdown header."
+  },
+  "stats_peak_none": "None",
+  "@stats_peak_none": {
+    "description": "Label when there is no peak activity."
+  },
+  "stats_avg_txn": "Avg / Txn",
+  "@stats_avg_txn": {
+    "description": "Average per transaction label on day tab."
+  },
+  "stats_avg_sub_day": "{count, plural, =1{1 txn today} other{{count} txns today}}",
+  "@stats_avg_sub_day": {
+    "description": "Average subtitle on day tab.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "stats_avg_monthly": "Monthly Avg",
+  "@stats_avg_monthly": {
+    "description": "Monthly average label on year tab."
+  },
+  "stats_avg_sub_year": "{count, plural, =1{1 active mo} other{{count} active mos}}",
+  "@stats_avg_sub_year": {
+    "description": "Active months subtitle on year tab.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "stats_avg_daily": "Daily Avg",
+  "@stats_avg_daily": {
+    "description": "Daily average label on week/month tab."
+  },
+  "stats_avg_sub_month": "{count, plural, =1{1 active day} other{{count} active days}}",
+  "@stats_avg_sub_month": {
+    "description": "Active days subtitle on week/month tab.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "stats_peak_spend": "Peak Spend",
+  "@stats_peak_spend": {
+    "description": "Peak spend tile title for expenses."
+  },
+  "stats_peak_income": "Peak Income",
+  "@stats_peak_income": {
+    "description": "Peak income tile title for income."
+  },
+  "stats_peak_label": "Peak · {label}",
+  "@stats_peak_label": {
+    "description": "Peak tile subtitle when peak exists.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "stats_no_activity": "No activity",
+  "@stats_no_activity": {
+    "description": "Peak tile subtitle when no activity."
+  },
+  "stats_txn_count": "{count, plural, =1{1 transaction} other{{count} transactions}}",
+  "@stats_txn_count": {
+    "description": "Transaction count subtitle in category ledger and sheet.",
+    "placeholders": {
+      "count": {
+        "type": "num",
+        "format": "compact"
+      }
+    }
+  },
+  "stats_empty_title_expense": "No expenses here",
+  "@stats_empty_title_expense": {
+    "description": "Empty state title when there are no expenses in period."
+  },
+  "stats_empty_title_income": "No income here",
+  "@stats_empty_title_income": {
+    "description": "Empty state title when there is no income in period."
+  },
+  "stats_empty_sub": "Use the arrows above to look at another period.",
+  "@stats_empty_sub": {
+    "description": "Empty state subtitle in bottom section."
+  },
+  "stats_no_txns_found": "No transactions found.",
+  "@stats_no_txns_found": {
+    "description": "Empty state inside transactions sheet."
   }
 }

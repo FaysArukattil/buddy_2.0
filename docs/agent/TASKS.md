@@ -367,7 +367,7 @@
 - [x] 4.4 `add_transaction_screen.dart` ← `lib/views/screens/add_transaction_screen.dart`
 - [x] 4.5 `transaction_detail_screen.dart`
 - [x] 4.6 `filtered_transactions_screen.dart`
-- [ ] 4.7 `statistics_screen.dart`
+- [x] 4.7 `statistics_screen.dart`
 - [ ] 4.8 `borrow_lend_screen.dart` — Section A (debt list, headers)
 - [ ] 4.9 `borrow_lend_screen.dart` — Section B (add/edit debt sheet)
 - [ ] 4.10 `borrow_lend_screen.dart` — Section C (settlement, reminder, detail)

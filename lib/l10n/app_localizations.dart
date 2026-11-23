@@ -2531,6 +2531,324 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'for {date}'**
   String filtered_empty_for_date(String date);
+
+  /// App bar title on statistics screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Statistics'**
+  String get stats_appbar_title;
+
+  /// Snackbar info when exporting PDF with no transactions.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions found for this period'**
+  String get stats_pdf_no_txns;
+
+  /// Daily PDF report title.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Report'**
+  String get stats_report_daily;
+
+  /// Weekly PDF report title.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly Report'**
+  String get stats_report_weekly;
+
+  /// Monthly PDF report title.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Report'**
+  String get stats_report_monthly;
+
+  /// Yearly PDF report title.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly Report'**
+  String get stats_report_yearly;
+
+  /// Title of sheet when PDF report is ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Report ready'**
+  String get stats_report_ready;
+
+  /// Option to open PDF report.
+  ///
+  /// In en, this message translates to:
+  /// **'Open PDF'**
+  String get stats_pdf_open;
+
+  /// Option to share PDF report.
+  ///
+  /// In en, this message translates to:
+  /// **'Share PDF'**
+  String get stats_pdf_share;
+
+  /// Option to print PDF report.
+  ///
+  /// In en, this message translates to:
+  /// **'Print PDF'**
+  String get stats_pdf_print;
+
+  /// Picker sheet title to select day.
+  ///
+  /// In en, this message translates to:
+  /// **'Select day'**
+  String get stats_picker_select_day;
+
+  /// Picker sheet title to select week.
+  ///
+  /// In en, this message translates to:
+  /// **'Select week'**
+  String get stats_picker_select_week;
+
+  /// Picker sheet title to select month.
+  ///
+  /// In en, this message translates to:
+  /// **'Select month'**
+  String get stats_picker_select_month;
+
+  /// Picker sheet title to select year.
+  ///
+  /// In en, this message translates to:
+  /// **'Select year'**
+  String get stats_picker_select_year;
+
+  /// Tag badge for current week in picker.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get stats_this_week;
+
+  /// Tag badge for last week in picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Last week'**
+  String get stats_last_week;
+
+  /// Period tab label for day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get stats_period_day;
+
+  /// Period tab label for week.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get stats_period_week;
+
+  /// Period tab label for month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get stats_period_month;
+
+  /// Period tab label for year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get stats_period_year;
+
+  /// Visual mode selector tab label for chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get stats_mode_chart;
+
+  /// Visual mode selector tab label for calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar'**
+  String get stats_mode_calendar;
+
+  /// Center donut label when showing expense.
+  ///
+  /// In en, this message translates to:
+  /// **'Total spent'**
+  String get stats_total_spent;
+
+  /// Center donut label when showing income.
+  ///
+  /// In en, this message translates to:
+  /// **'Total earned'**
+  String get stats_total_earned;
+
+  /// Center donut subvalue showing percentage of total.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% of total'**
+  String stats_pct_of_total(String pct);
+
+  /// Count of categories.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 category} other{{count} categories}}'**
+  String stats_category_count(num count);
+
+  /// Comparison period name: yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get stats_compare_yesterday;
+
+  /// Comparison period name: last week.
+  ///
+  /// In en, this message translates to:
+  /// **'last week'**
+  String get stats_compare_last_week;
+
+  /// Comparison period name: last month.
+  ///
+  /// In en, this message translates to:
+  /// **'last month'**
+  String get stats_compare_last_month;
+
+  /// Comparison period name: last year.
+  ///
+  /// In en, this message translates to:
+  /// **'last year'**
+  String get stats_compare_last_year;
+
+  /// Reset slice filter pill with category name.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset: {name}'**
+  String stats_reset_filter(String name);
+
+  /// Comparison badge text.
+  ///
+  /// In en, this message translates to:
+  /// **'{pct}% vs {period}'**
+  String stats_vs_comparison(String pct, String period);
+
+  /// Donut hint to tap slice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a slice to filter'**
+  String get stats_tap_slice_to_filter;
+
+  /// Empty timeline message for today in hero calendar.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions recorded for today'**
+  String get stats_no_txns_today;
+
+  /// Empty state subtitle in hero header.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing recorded for {range}'**
+  String stats_nothing_recorded(String range);
+
+  /// Header title of category breakdown section.
+  ///
+  /// In en, this message translates to:
+  /// **'Category Breakdown'**
+  String get stats_category_breakdown;
+
+  /// Reset button in category breakdown header.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get stats_reset;
+
+  /// Label when there is no peak activity.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get stats_peak_none;
+
+  /// Average per transaction label on day tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Avg / Txn'**
+  String get stats_avg_txn;
+
+  /// Average subtitle on day tab.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 txn today} other{{count} txns today}}'**
+  String stats_avg_sub_day(num count);
+
+  /// Monthly average label on year tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly Avg'**
+  String get stats_avg_monthly;
+
+  /// Active months subtitle on year tab.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active mo} other{{count} active mos}}'**
+  String stats_avg_sub_year(num count);
+
+  /// Daily average label on week/month tab.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily Avg'**
+  String get stats_avg_daily;
+
+  /// Active days subtitle on week/month tab.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 active day} other{{count} active days}}'**
+  String stats_avg_sub_month(num count);
+
+  /// Peak spend tile title for expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Spend'**
+  String get stats_peak_spend;
+
+  /// Peak income tile title for income.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak Income'**
+  String get stats_peak_income;
+
+  /// Peak tile subtitle when peak exists.
+  ///
+  /// In en, this message translates to:
+  /// **'Peak · {label}'**
+  String stats_peak_label(String label);
+
+  /// Peak tile subtitle when no activity.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity'**
+  String get stats_no_activity;
+
+  /// Transaction count subtitle in category ledger and sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction} other{{count} transactions}}'**
+  String stats_txn_count(num count);
+
+  /// Empty state title when there are no expenses in period.
+  ///
+  /// In en, this message translates to:
+  /// **'No expenses here'**
+  String get stats_empty_title_expense;
+
+  /// Empty state title when there is no income in period.
+  ///
+  /// In en, this message translates to:
+  /// **'No income here'**
+  String get stats_empty_title_income;
+
+  /// Empty state subtitle in bottom section.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the arrows above to look at another period.'**
+  String get stats_empty_sub;
+
+  /// Empty state inside transactions sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions found.'**
+  String get stats_no_txns_found;
 }
 
 class _AppLocalizationsDelegate

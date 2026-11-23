@@ -24,6 +24,8 @@ import 'package:buddy/services/firestore_service.dart';
 import 'package:buddy/services/pdf_service.dart';
 import 'package:buddy/services/preference_service.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/utils/category_l10n.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/views/screens/transaction_detail_screen.dart';
@@ -41,7 +43,6 @@ class StatisticsScreenState extends State<StatisticsScreen>
 
   int _selectedTab = 2; // 0 Day · 1 Week · 2 Month · 3 Year
   String _type = 'Expense';
-  final List<String> _tabs = const ['Day', 'Week', 'Month', 'Year'];
   DateTime _selectedDate = DateTime.now();
 
   int? _selectedBucket; // selected calendar cell
@@ -53,7 +54,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
   bool _includeDebtsInHome = true;
 
   final ScrollController _scrollController = ScrollController();
-  final FirestoreService _firestore = FirestoreService.instance;
+  FirestoreService get _firestore => FirestoreService.instance;
   List<Map<String, dynamic>> _rows = [];
   int _dataVersion = 0;
 
@@ -480,27 +481,28 @@ class StatisticsScreenState extends State<StatisticsScreen>
   String _getDateRangeLabel() {
     final d = _selectedDate;
     final now = DateTime.now();
+    final locale = Localizations.localeOf(context).toString();
     switch (_selectedTab) {
       case 0:
         if (d.year == now.year && d.month == now.month && d.day == now.day) {
-          return 'Today, ${DateFormat('MMM d').format(d)}';
+          return '${context.l10n.date_today}, ${DateFormat.MMMd(locale).format(d)}';
         }
         final yesterday = now.subtract(const Duration(days: 1));
         if (d.year == yesterday.year &&
             d.month == yesterday.month &&
             d.day == yesterday.day) {
-          return 'Yesterday, ${DateFormat('MMM d').format(d)}';
+          return '${context.l10n.date_yesterday}, ${DateFormat.MMMd(locale).format(d)}';
         }
-        return DateFormat('EEE, MMM d, yyyy').format(d);
+        return DateFormat.yMMMEd(locale).format(d);
       case 1:
         final (s, e) = _periodRange();
         final end = e.subtract(const Duration(days: 1));
         final endFmt = end.year == s.year ? 'MMM d' : 'MMM d, yyyy';
-        return '${DateFormat('MMM d').format(s)} – ${DateFormat(endFmt).format(end)}';
+        return '${DateFormat('MMM d', locale).format(s)} – ${DateFormat(endFmt, locale).format(end)}';
       case 2:
-        return DateFormat('MMMM yyyy').format(d);
+        return DateFormat('MMMM yyyy', locale).format(d);
       default:
-        return DateFormat('yyyy').format(d);
+        return DateFormat('yyyy', locale).format(d);
     }
   }
 
@@ -589,16 +591,16 @@ class StatisticsScreenState extends State<StatisticsScreen>
         return d != null && !d.isBefore(start) && d.isBefore(end);
       }).toList();
 
-      const titles = [
-        'Daily Report',
-        'Weekly Report',
-        'Monthly Report',
-        'Yearly Report',
+      final titles = [
+        context.l10n.stats_report_daily,
+        context.l10n.stats_report_weekly,
+        context.l10n.stats_report_monthly,
+        context.l10n.stats_report_yearly,
       ];
 
       if (txns.isEmpty) {
         if (!mounted) return;
-        AppSnackbar.showInfo(context, 'No transactions found for this period');
+        AppSnackbar.showInfo(context, context.l10n.stats_pdf_no_txns);
         return;
       }
 
@@ -611,7 +613,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
       _showPdfOptions(file);
     } catch (e) {
       if (!mounted) return;
-      AppSnackbar.showError(context, 'Error generating PDF: $e');
+      AppSnackbar.showError(context, context.l10n.detail_pdf_error(e.toString()));
     } finally {
       if (mounted) setState(() => _isDownloading = false);
     }
@@ -669,7 +671,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
             ),
             const SizedBox(height: 18),
             Text(
-              'Report ready',
+              context.l10n.stats_report_ready,
               style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
@@ -680,19 +682,19 @@ class StatisticsScreenState extends State<StatisticsScreen>
             option(
               Icons.open_in_new_rounded,
               AppColors.primary,
-              'Open PDF',
+              context.l10n.stats_pdf_open,
               () => PdfService.openPdf(file),
             ),
             option(
               Icons.share_rounded,
               AppColors.secondary,
-              'Share PDF',
+              context.l10n.stats_pdf_share,
               () => PdfService.sharePdf(file),
             ),
             option(
               Icons.print_rounded,
               AppColors.income,
-              'Print PDF',
+              context.l10n.stats_pdf_print,
               () => PdfService.printPdf(file),
             ),
           ],
@@ -708,7 +710,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     switch (_selectedTab) {
       case 0:
         await _pickDate(
-          title: 'Select day',
+          title: context.l10n.stats_picker_select_day,
           mode: CupertinoDatePickerMode.date,
         );
         break;
@@ -717,7 +719,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
         break;
       case 2:
         await _pickDate(
-          title: 'Select month',
+          title: context.l10n.stats_picker_select_month,
           mode: CupertinoDatePickerMode.monthYear,
         );
         break;
@@ -768,7 +770,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     }
 
     return _showPickerSheet(
-      title: 'Select week',
+      title: context.l10n.stats_picker_select_week,
       onDone: () {
         setState(() => _selectedDate = index == 0 ? now : weekStart(index));
         _computeData();
@@ -780,7 +782,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
           childCount: count,
           onSelectedItemChanged: (i) => index = i,
           itemBuilder: (context, i) {
-            final tag = i == 0 ? 'This week' : (i == 1 ? 'Last week' : null);
+            final tag = i == 0
+                ? context.l10n.stats_this_week
+                : (i == 1 ? context.l10n.stats_last_week : null);
             return Center(
               child: Row(
                 mainAxisSize: MainAxisSize.min,
@@ -827,7 +831,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     final currentYear = DateTime.now().year;
     int selectedYear = _selectedDate.year;
     return _showPickerSheet(
-      title: 'Select year',
+      title: context.l10n.stats_picker_select_year,
       onDone: () {
         setState(() => _selectedDate = DateTime(selectedYear, 1, 1));
         _computeData();
@@ -908,7 +912,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                         TextButton(
                           onPressed: () => Navigator.pop(context),
                           child: Text(
-                            'Cancel',
+                            context.l10n.common_cancel,
                             style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w600,
@@ -930,9 +934,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
                             onDone();
                             Navigator.pop(context);
                           },
-                          child: const Text(
-                            'Done',
-                            style: TextStyle(
+                          child: Text(
+                            context.l10n.common_done,
+                            style: const TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.w800,
                               color: AppColors.primary,
@@ -1116,7 +1120,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Statistics',
+                  context.l10n.stats_appbar_title,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: (26 * s).clamp(22.0, 28.0),
@@ -1347,7 +1351,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'Expense',
+                              context.l10n.type_expense,
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: isExpense
@@ -1384,7 +1388,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                             ),
                             const SizedBox(width: 6),
                             Text(
-                              'Income',
+                              context.l10n.type_income,
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: !isExpense
@@ -1407,6 +1411,20 @@ class StatisticsScreenState extends State<StatisticsScreen>
         },
       ),
     );
+  }
+
+  String _tabLabel(BuildContext context, int i) {
+    switch (i) {
+      case 0:
+        return context.l10n.stats_period_day;
+      case 1:
+        return context.l10n.stats_period_week;
+      case 2:
+        return context.l10n.stats_period_month;
+      case 3:
+      default:
+        return context.l10n.stats_period_year;
+    }
   }
 
   Widget _buildPeriodSwitch(double s, Color accent) {
@@ -1470,7 +1488,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       },
                       child: Center(
                         child: Text(
-                          _tabs[i],
+                          _tabLabel(context, i),
                           style: TextStyle(
                             fontSize: (12.0 * s).clamp(11.0, 13.5),
                             fontWeight: isSelected
@@ -1647,9 +1665,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _visualTabItem(0, Icons.pie_chart_rounded, 'Chart', s, activeMode == 0),
+              _visualTabItem(0, Icons.pie_chart_rounded, context.l10n.stats_mode_chart, s, activeMode == 0),
               const SizedBox(width: 4),
-              _visualTabItem(1, Icons.calendar_month_rounded, 'Calendar', s, activeMode == 1),
+              _visualTabItem(1, Icons.calendar_month_rounded, context.l10n.stats_mode_calendar, s, activeMode == 1),
             ],
           ),
         );
@@ -1737,13 +1755,18 @@ class StatisticsScreenState extends State<StatisticsScreen>
     final hasTouch = _touchedPieIndex >= 0 && _touchedPieIndex < slices.length;
     final t = hasTouch ? slices[_touchedPieIndex] : null;
 
-    final centerTitle =
-        t?.name ?? (_type == 'Expense' ? 'Total spent' : 'Total earned');
+    final centerTitle = t != null
+        ? localizedCategoryName(context, t.name)
+        : (_type == 'Expense'
+            ? context.l10n.stats_total_spent
+            : context.l10n.stats_total_earned);
     final centerValue = _money(t?.amount ?? total);
     final centerColor = t?.color ?? Colors.white;
     final centerSub = t != null
-        ? '${(t.amount / total * 100).toStringAsFixed(1)}% of total'
-        : '${cats.length} ${cats.length == 1 ? 'category' : 'categories'}';
+        ? context.l10n.stats_pct_of_total(
+            (t.amount / total * 100).toStringAsFixed(1),
+          )
+        : context.l10n.stats_category_count(cats.length);
 
     final prev = _cachedPrevTotal;
     final hasPrev = prev > 0;
@@ -1752,7 +1775,12 @@ class StatisticsScreenState extends State<StatisticsScreen>
     final isExpense = _type == 'Expense';
     final good = isExpense ? !isUp : isUp;
     final badgeColor = good ? const Color(0xFF69F0AE) : const Color(0xFFFF8A80);
-    const compareNames = ['yesterday', 'last week', 'last month', 'last year'];
+    final compareNames = [
+      context.l10n.stats_compare_yesterday,
+      context.l10n.stats_compare_last_week,
+      context.l10n.stats_compare_last_month,
+      context.l10n.stats_compare_last_year,
+    ];
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -1896,7 +1924,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
                   ),
                   const SizedBox(width: 5),
                   Text(
-                    'Reset: ${t?.name ?? ''}',
+                    context.l10n.stats_reset_filter(
+                      t != null ? localizedCategoryName(context, t.name) : '',
+                    ),
                     style: const TextStyle(
                       fontSize: 11.5,
                       fontWeight: FontWeight.w700,
@@ -1928,7 +1958,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
                 ),
                 const SizedBox(width: 5),
                 Text(
-                  '${deltaPct.abs().toStringAsFixed(1)}% vs ${compareNames[_selectedTab]}',
+                  context.l10n.stats_vs_comparison(
+                    deltaPct.abs().toStringAsFixed(1),
+                    compareNames[_selectedTab],
+                  ),
                   style: TextStyle(
                     color: badgeColor,
                     fontSize: 11,
@@ -1950,7 +1983,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
               ),
             ),
             child: Text(
-              'Tap a slice to filter',
+              context.l10n.stats_tap_slice_to_filter,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.8),
                 fontSize: 11,
@@ -2007,8 +2040,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
                   _showTransactionsSheet(
                     title: _bucketLabel(i),
                     subtitle: txns.isNotEmpty
-                        ? '${txns.length} ${txns.length == 1 ? 'transaction' : 'transactions'}'
-                        : 'No ${_type.toLowerCase()} transactions',
+                        ? context.l10n.stats_txn_count(txns.length)
+                        : (_type == 'Expense'
+                            ? context.l10n.filtered_empty_expense
+                            : context.l10n.filtered_empty_income),
                     txns: txns,
                     color: accent,
                     icon: Icons.event_note_rounded,
@@ -2173,10 +2208,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
   Widget _buildHeaderDayTimeline(Color accent, double s) {
     final txns = _cachedTxns;
     if (txns.isEmpty) {
-      return const Center(
+      return Center(
         child: Text(
-          'No transactions recorded for today',
-          style: TextStyle(
+          context.l10n.stats_no_txns_today,
+          style: const TextStyle(
             color: Colors.white70,
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -2315,7 +2350,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
             ),
             const SizedBox(height: 10),
             Text(
-              'No ${_type.toLowerCase()} transactions',
+              _type == 'Expense'
+                  ? context.l10n.filtered_empty_expense
+                  : context.l10n.filtered_empty_income,
               style: const TextStyle(
                 color: Colors.white,
                 fontSize: 14.5,
@@ -2325,7 +2362,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
             ),
             const SizedBox(height: 3),
             Text(
-              'Nothing recorded for ${_getDateRangeLabel()}',
+              context.l10n.stats_nothing_recorded(_getDateRangeLabel()),
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.65),
                 fontSize: 11.5,
@@ -2444,7 +2481,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'Category Breakdown',
+                        context.l10n.stats_category_breakdown,
                         style: TextStyle(
                           fontSize: (16.5 * s).clamp(15.0, 18.0),
                           fontWeight: FontWeight.w800,
@@ -2490,7 +2527,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                               ),
                               const SizedBox(width: 4),
                               Text(
-                                'Reset',
+                                context.l10n.stats_reset,
                                 style: TextStyle(
                                   fontSize: 11.5,
                                   fontWeight: FontWeight.w700,
@@ -2522,7 +2559,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                           ),
                         ),
                         child: Text(
-                          '${cats.length} ${cats.length == 1 ? 'category' : 'categories'}',
+                          context.l10n.stats_category_count(cats.length),
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -2575,7 +2612,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     // Peak bucket
     final peakVal = points.isEmpty ? 0.0 : points.reduce(math.max);
     final peakIdx = points.indexOf(peakVal);
-    String peakLabel = 'None';
+    String peakLabel = context.l10n.stats_peak_none;
     if (peakIdx >= 0 && peakVal > 0) {
       if (_selectedTab == 0) {
         peakLabel = DateFormat('h a').format(_bucketStart(peakIdx));
@@ -2591,18 +2628,18 @@ class StatisticsScreenState extends State<StatisticsScreen>
     final String avgSub;
     if (isDay) {
       avg = txns.isEmpty ? 0.0 : total / txns.length;
-      avgLabel = 'Avg / Txn';
-      avgSub = '${txns.length} ${txns.length == 1 ? 'txn' : 'txns'} today';
+      avgLabel = context.l10n.stats_avg_txn;
+      avgSub = context.l10n.stats_avg_sub_day(txns.length);
     } else if (_selectedTab == 3) {
       final elapsed = _elapsedBuckets(points.length);
       avg = total / elapsed;
-      avgLabel = 'Monthly Avg';
-      avgSub = '$elapsed active ${elapsed == 1 ? 'mo' : 'mos'}';
+      avgLabel = context.l10n.stats_avg_monthly;
+      avgSub = context.l10n.stats_avg_sub_year(elapsed);
     } else {
       final elapsed = _elapsedBuckets(points.length);
       avg = total / elapsed;
-      avgLabel = 'Daily Avg';
-      avgSub = '$elapsed active ${elapsed == 1 ? 'day' : 'days'}';
+      avgLabel = context.l10n.stats_avg_daily;
+      avgSub = context.l10n.stats_avg_sub_month(elapsed);
     }
 
     final avgColor = isDark ? const Color(0xFF4DD0E1) : const Color(0xFF0F766E);
@@ -2610,8 +2647,12 @@ class StatisticsScreenState extends State<StatisticsScreen>
         ? (isDark ? const Color(0xFFFF7043) : const Color(0xFFEA580C))
         : (isDark ? const Color(0xFF10B981) : const Color(0xFF059669));
 
-    final peakTitle = _type == 'Expense' ? 'Peak Spend' : 'Peak Income';
-    final peakSub = peakVal > 0 ? 'Peak · $peakLabel' : 'No activity';
+    final peakTitle = _type == 'Expense'
+        ? context.l10n.stats_peak_spend
+        : context.l10n.stats_peak_income;
+    final peakSub = peakVal > 0
+        ? context.l10n.stats_peak_label(peakLabel)
+        : context.l10n.stats_no_activity;
     final peakTxns = peakIdx >= 0 ? _txnsForBucket(peakIdx) : <Map<String, dynamic>>[];
     final avgTxns = _cachedTxns;
 
@@ -2666,7 +2707,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                         _showTransactionsSheet(
                           title: avgLabel,
                           subtitle:
-                              '${avgTxns.length} ${avgTxns.length == 1 ? 'transaction' : 'transactions'} • Total ${_money(total)}',
+                              '${context.l10n.stats_txn_count(avgTxns.length)} • Total ${_money(total)}',
                           txns: avgTxns,
                           color: avgColor,
                           icon: Icons.analytics_rounded,
@@ -2701,8 +2742,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                         HapticFeedback.lightImpact();
                         _showTransactionsSheet(
                           title: '$peakTitle ($peakLabel)',
-                          subtitle:
-                              '${peakTxns.length} ${peakTxns.length == 1 ? 'transaction' : 'transactions'}',
+                          subtitle: context.l10n.stats_txn_count(peakTxns.length),
                           txns: peakTxns,
                           color: peakColor,
                           icon: Icons.local_fire_department_rounded,
@@ -2844,10 +2884,11 @@ class StatisticsScreenState extends State<StatisticsScreen>
         onTap: () {
           HapticFeedback.lightImpact();
           final txns = _txnsForCategory(name);
+          final locCatName = localizedCategoryName(context, name);
           _showTransactionsSheet(
-            title: name,
+            title: locCatName,
             subtitle:
-                '$count ${count == 1 ? 'transaction' : 'transactions'} • ${_getDateRangeLabel()}',
+                '${context.l10n.stats_txn_count(count)} • ${_getDateRangeLabel()}',
             txns: txns,
             color: color,
             icon: IconHelper.getIcon(cat['icon']),
@@ -2893,7 +2934,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       children: [
                         Expanded(
                           child: Text(
-                            name,
+                            localizedCategoryName(context, name),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -2936,7 +2977,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       children: [
                         Expanded(
                           child: Text(
-                            '$count ${count == 1 ? 'transaction' : 'transactions'}',
+                            context.l10n.stats_txn_count(count),
                             style: TextStyle(
                               fontSize: (11.5 * s).clamp(10.5, 12.5),
                               fontWeight: FontWeight.w600,
@@ -3008,7 +3049,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
           ),
           const SizedBox(height: 16),
           Text(
-            'No ${_type == 'Expense' ? 'expenses' : 'income'} here',
+            _type == 'Expense'
+                ? context.l10n.stats_empty_title_expense
+                : context.l10n.stats_empty_title_income,
             style: TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w800,
@@ -3019,7 +3062,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
           ),
           const SizedBox(height: 4),
           Text(
-            'Use the arrows above to look at another period.',
+            context.l10n.stats_empty_sub,
             textAlign: TextAlign.center,
             style: TextStyle(
               fontSize: 12.5,
@@ -3155,7 +3198,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                     ? Padding(
                         padding: const EdgeInsets.all(32),
                         child: Text(
-                          'No transactions found.',
+                          context.l10n.stats_no_txns_found,
                           style: TextStyle(
                             color: isDark
                                 ? Colors.white60
@@ -3181,8 +3224,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
                           final catIcon = IconHelper.getIcon(item['icon']);
 
                           final hasNote = note.isNotEmpty;
-                          final rowTitle = hasNote ? note : cat;
-                          final rowSub = hasNote ? '$cat • $date' : date;
+                          final locCat = localizedCategoryName(context, cat);
+                          final rowTitle = hasNote ? note : locCat;
+                          final rowSub = hasNote ? '$locCat • $date' : date;
 
                           return Container(
                             padding: const EdgeInsets.symmetric(

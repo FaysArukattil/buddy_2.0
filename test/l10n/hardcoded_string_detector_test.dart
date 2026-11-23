@@ -13,11 +13,11 @@ void main() {
       'lib/views/screens/add_transaction_screen.dart',
       'lib/views/screens/transaction_detail_screen.dart',
       'lib/views/screens/filtered_transactions_screen.dart',
+      'lib/views/screens/bottomnavbarscreen/statistics_screen.dart',
     ];
 
-    // Screens pending migration in upcoming checkpoints (CP2, CP3, CP4)
+    // Screens pending migration in upcoming checkpoints (CP3, CP4)
     final pendingMigrationScreenPaths = [
-      'lib/views/screens/bottomnavbarscreen/statistics_screen.dart', // CP2
       'lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart', // CP3
       'lib/views/screens/bottomnavbarscreen/profile_screen.dart', // CP4
       'lib/views/widgets/setting_modal.dart', // CP4
@@ -52,6 +52,11 @@ void main() {
       'C',
       'D',
       'X',
+      'M', // Weekday initial (Mon)
+      'T', // Weekday initial (Tue/Thu)
+      'W', // Weekday initial (Wed)
+      'F', // Weekday initial (Fri)
+      'S', // Weekday initial (Sat/Sun)
       '--',
       'N/A',
       'PREVIEW', // Design badge in custom category modal

@@ -1427,4 +1427,239 @@ class AppLocalizationsEn extends AppLocalizations {
   String filtered_empty_for_date(String date) {
     return 'for $date';
   }
+
+  @override
+  String get stats_appbar_title => 'Statistics';
+
+  @override
+  String get stats_pdf_no_txns => 'No transactions found for this period';
+
+  @override
+  String get stats_report_daily => 'Daily Report';
+
+  @override
+  String get stats_report_weekly => 'Weekly Report';
+
+  @override
+  String get stats_report_monthly => 'Monthly Report';
+
+  @override
+  String get stats_report_yearly => 'Yearly Report';
+
+  @override
+  String get stats_report_ready => 'Report ready';
+
+  @override
+  String get stats_pdf_open => 'Open PDF';
+
+  @override
+  String get stats_pdf_share => 'Share PDF';
+
+  @override
+  String get stats_pdf_print => 'Print PDF';
+
+  @override
+  String get stats_picker_select_day => 'Select day';
+
+  @override
+  String get stats_picker_select_week => 'Select week';
+
+  @override
+  String get stats_picker_select_month => 'Select month';
+
+  @override
+  String get stats_picker_select_year => 'Select year';
+
+  @override
+  String get stats_this_week => 'This week';
+
+  @override
+  String get stats_last_week => 'Last week';
+
+  @override
+  String get stats_period_day => 'Day';
+
+  @override
+  String get stats_period_week => 'Week';
+
+  @override
+  String get stats_period_month => 'Month';
+
+  @override
+  String get stats_period_year => 'Year';
+
+  @override
+  String get stats_mode_chart => 'Chart';
+
+  @override
+  String get stats_mode_calendar => 'Calendar';
+
+  @override
+  String get stats_total_spent => 'Total spent';
+
+  @override
+  String get stats_total_earned => 'Total earned';
+
+  @override
+  String stats_pct_of_total(String pct) {
+    return '$pct% of total';
+  }
+
+  @override
+  String stats_category_count(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString categories',
+      one: '1 category',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_compare_yesterday => 'yesterday';
+
+  @override
+  String get stats_compare_last_week => 'last week';
+
+  @override
+  String get stats_compare_last_month => 'last month';
+
+  @override
+  String get stats_compare_last_year => 'last year';
+
+  @override
+  String stats_reset_filter(String name) {
+    return 'Reset: $name';
+  }
+
+  @override
+  String stats_vs_comparison(String pct, String period) {
+    return '$pct% vs $period';
+  }
+
+  @override
+  String get stats_tap_slice_to_filter => 'Tap a slice to filter';
+
+  @override
+  String get stats_no_txns_today => 'No transactions recorded for today';
+
+  @override
+  String stats_nothing_recorded(String range) {
+    return 'Nothing recorded for $range';
+  }
+
+  @override
+  String get stats_category_breakdown => 'Category Breakdown';
+
+  @override
+  String get stats_reset => 'Reset';
+
+  @override
+  String get stats_peak_none => 'None';
+
+  @override
+  String get stats_avg_txn => 'Avg / Txn';
+
+  @override
+  String stats_avg_sub_day(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString txns today',
+      one: '1 txn today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_avg_monthly => 'Monthly Avg';
+
+  @override
+  String stats_avg_sub_year(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString active mos',
+      one: '1 active mo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_avg_daily => 'Daily Avg';
+
+  @override
+  String stats_avg_sub_month(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString active days',
+      one: '1 active day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_peak_spend => 'Peak Spend';
+
+  @override
+  String get stats_peak_income => 'Peak Income';
+
+  @override
+  String stats_peak_label(String label) {
+    return 'Peak · $label';
+  }
+
+  @override
+  String get stats_no_activity => 'No activity';
+
+  @override
+  String stats_txn_count(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString transactions',
+      one: '1 transaction',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_empty_title_expense => 'No expenses here';
+
+  @override
+  String get stats_empty_title_income => 'No income here';
+
+  @override
+  String get stats_empty_sub =>
+      'Use the arrows above to look at another period.';
+
+  @override
+  String get stats_no_txns_found => 'No transactions found.';
 }

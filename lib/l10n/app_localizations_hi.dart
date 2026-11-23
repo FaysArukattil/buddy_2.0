@@ -1421,4 +1421,240 @@ class AppLocalizationsHi extends AppLocalizations {
   String filtered_empty_for_date(String date) {
     return '$date के लिए';
   }
+
+  @override
+  String get stats_appbar_title => 'आँकड़े';
+
+  @override
+  String get stats_pdf_no_txns => 'इस अवधि के लिए कोई लेनदेन नहीं मिला';
+
+  @override
+  String get stats_report_daily => 'दैनिक रिपोर्ट';
+
+  @override
+  String get stats_report_weekly => 'साप्ताहिक रिपोर्ट';
+
+  @override
+  String get stats_report_monthly => 'मासिक रिपोर्ट';
+
+  @override
+  String get stats_report_yearly => 'वार्षिक रिपोर्ट';
+
+  @override
+  String get stats_report_ready => 'रिपोर्ट तैयार है';
+
+  @override
+  String get stats_pdf_open => 'पीडीएफ खोलें';
+
+  @override
+  String get stats_pdf_share => 'पीडीएफ साझा करें';
+
+  @override
+  String get stats_pdf_print => 'पीडीएफ प्रिंट करें';
+
+  @override
+  String get stats_picker_select_day => 'दिन चुनें';
+
+  @override
+  String get stats_picker_select_week => 'सप्ताह चुनें';
+
+  @override
+  String get stats_picker_select_month => 'महीना चुनें';
+
+  @override
+  String get stats_picker_select_year => 'वर्ष चुनें';
+
+  @override
+  String get stats_this_week => 'इस सप्ताह';
+
+  @override
+  String get stats_last_week => 'पिछले सप्ताह';
+
+  @override
+  String get stats_period_day => 'दिन';
+
+  @override
+  String get stats_period_week => 'सप्ताह';
+
+  @override
+  String get stats_period_month => 'महीना';
+
+  @override
+  String get stats_period_year => 'वर्ष';
+
+  @override
+  String get stats_mode_chart => 'चार्ट';
+
+  @override
+  String get stats_mode_calendar => 'कैलेंडर';
+
+  @override
+  String get stats_total_spent => 'कुल खर्च';
+
+  @override
+  String get stats_total_earned => 'कुल कमाई';
+
+  @override
+  String stats_pct_of_total(String pct) {
+    return 'कुल का $pct%';
+  }
+
+  @override
+  String stats_category_count(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString श्रेणियां',
+      one: '1 श्रेणी',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_compare_yesterday => 'कल';
+
+  @override
+  String get stats_compare_last_week => 'पिछले सप्ताह';
+
+  @override
+  String get stats_compare_last_month => 'पिछले महीने';
+
+  @override
+  String get stats_compare_last_year => 'पिछले वर्ष';
+
+  @override
+  String stats_reset_filter(String name) {
+    return 'रीसेट: $name';
+  }
+
+  @override
+  String stats_vs_comparison(String pct, String period) {
+    return '$period की तुलना में $pct%';
+  }
+
+  @override
+  String get stats_tap_slice_to_filter =>
+      'फ़िल्टर करने के लिए किसी भाग पर टैप करें';
+
+  @override
+  String get stats_no_txns_today => 'आज के लिए कोई लेनदेन दर्ज नहीं है';
+
+  @override
+  String stats_nothing_recorded(String range) {
+    return '$range के लिए कुछ भी दर्ज नहीं है';
+  }
+
+  @override
+  String get stats_category_breakdown => 'श्रेणी विवरण';
+
+  @override
+  String get stats_reset => 'रीसेट';
+
+  @override
+  String get stats_peak_none => 'कोई नहीं';
+
+  @override
+  String get stats_avg_txn => 'औसत / लेनदेन';
+
+  @override
+  String stats_avg_sub_day(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आज $countString लेनदेन',
+      one: 'आज 1 लेनदेन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_avg_monthly => 'मासिक औसत';
+
+  @override
+  String stats_avg_sub_year(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString सक्रिय महीने',
+      one: '1 सक्रिय महीना',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_avg_daily => 'दैनिक औसत';
+
+  @override
+  String stats_avg_sub_month(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString सक्रिय दिन',
+      one: '1 सक्रिय दिन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_peak_spend => 'अधिकतम खर्च';
+
+  @override
+  String get stats_peak_income => 'अधिकतम आय';
+
+  @override
+  String stats_peak_label(String label) {
+    return 'अधिकतम · $label';
+  }
+
+  @override
+  String get stats_no_activity => 'कोई गतिविधि नहीं';
+
+  @override
+  String stats_txn_count(num count) {
+    final intl.NumberFormat countNumberFormat = intl.NumberFormat.compact(
+      locale: localeName,
+    );
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString लेनदेन',
+      one: '1 लेनदेन',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stats_empty_title_expense => 'यहाँ कोई खर्च नहीं है';
+
+  @override
+  String get stats_empty_title_income => 'यहाँ कोई आय नहीं है';
+
+  @override
+  String get stats_empty_sub =>
+      'किसी अन्य अवधि को देखने के लिए ऊपर दिए गए तीरों का उपयोग करें।';
+
+  @override
+  String get stats_no_txns_found => 'कोई लेनदेन नहीं मिला।';
 }
