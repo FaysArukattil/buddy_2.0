@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">بادي</string>
+    <string name="widget_app_name">بادي</string>
+    <string name="widget_stats_title">إحصائيات بادي</string>
+    <string name="widget_description">نظرة سريعة على الرصيد والدخل والمصروفات والمعاملات الأخيرة.</string>
+    <string name="widget_quick_add_description">تسجيل وإضافة معاملة جديدة بسرعة بنقرة واحدة.</string>
+    <string name="widget_stats_description">نظرة عامة 3×3 مع تحليلات اليوم والشهر والرسم الدائري والخريطة الحرارية.</string>
+    <string name="widget_full_description">لوحة تحكم مالية كاملة 4×4 مع جميع الإحصائيات والرسوم البيانية.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">اليوم</string>
+    <string name="widget_month">الشهر</string>
+    <string name="widget_donut">رسم دائري</string>
+    <string name="widget_heatmap">خريطة حرارية</string>
+    <string name="widget_add_transaction">إضافة معاملة</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">المصروف اليوم</string>
+    <string name="widget_earned_today">الدخل اليوم</string>
+    <string name="widget_spent">المصروف</string>
+    <string name="widget_earned">الدخل</string>
+    <string name="widget_balance">الرصيد</string>
+    <string name="widget_deficit">العجز</string>
+    <string name="widget_spending">المصروفات</string>
+    <string name="widget_earning">الإيرادات</string>
+    <string name="widget_month_balance">الشهر · الرصيد</string>
+    <string name="widget_month_spent">الشهر · المصروف</string>
+    <string name="widget_month_earned">الشهر · الدخل</string>
+    <string name="widget_no_transactions_today">لا توجد معاملات اليوم</string>
+    <string name="widget_tap_add_hint">انقر فوق + إضافة لتسجيل المصروف</string>
+    <string name="widget_no_spending_today">لا يوجد إنفاق اليوم</string>
+    <string name="widget_more_txns_hint">+%1$d المزيد · انقر للفتح</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ تمت إضافة المعاملة</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ تم اكتشاف نفس المبلغ اليوم: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — لم تتم إضافتها تلقائيًا. انقر فوق إضافة إذا كانت جديدة.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nتم تسجيل هذا المبلغ بالفعل اليوم. لمنع التكرار، لم تتم إضافته تلقائيًا.\n\nإذا كانت هذه معاملة منفصلة، فانقر فوق \"إضافة\" أدناه.</string>
+    <string name="notif_action_add">➕ إضافة</string>
+    <string name="notif_action_ignore">✕ تجاهل</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">هل المعاملة مكررة؟</string>
+    <string name="dialog_duplicate_yes">✅ نعم، أضفها</string>
+    <string name="dialog_duplicate_no">❌ لا، تجاهل</string>
+    <string name="dialog_duplicate_header">⚠️ احتمال تكرار المعاملة</string>
+    <string name="dialog_duplicate_amount">%1$s المبلغ: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 الفئة: %1$s</string>
+    <string name="dialog_duplicate_type">📊 النوع: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 تم العثور على %1$d معاملة مماثلة في آخر 24 ساعة</string>
+    <string name="dialog_duplicate_prompt">هل هذه معاملة جديدة؟</string>
+    <string name="type_expense_label">مصروف</string>
+    <string name="type_income_label">دخل</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">المصروف</string>
+    <string name="chart_earned">الدخل</string>
+    <string name="chart_categories_count">%1$d فئات</string>
+</resources>
