@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../utils/app_snackbar.dart';
+import 'locale_service.dart';
 
 class FeedbackService {
   static const String developerEmail = 'faysarukattil@gmail.com';
@@ -77,7 +78,7 @@ class FeedbackService {
           mode: LaunchMode.externalApplication,
         );
         if (!webLaunched && context.mounted) {
-          AppSnackbar.showError(context, 'Could not open Google Play Store');
+          AppSnackbar.showError(context, context.l10n.feedback_err_play_store);
         }
       }
     } catch (_) {
@@ -87,11 +88,11 @@ class FeedbackService {
           mode: LaunchMode.externalApplication,
         );
         if (!webLaunched && context.mounted) {
-          AppSnackbar.showError(context, 'Could not open Google Play Store');
+          AppSnackbar.showError(context, context.l10n.feedback_err_play_store);
         }
       } catch (e) {
         if (context.mounted) {
-          AppSnackbar.showError(context, 'Could not open Google Play Store');
+          AppSnackbar.showError(context, context.l10n.feedback_err_play_store);
         }
       }
     }
@@ -213,7 +214,7 @@ App Version: $version${buildNumber.isNotEmpty ? '+$buildNumber' : ''}
     Clipboard.setData(const ClipboardData(text: developerEmail));
     AppSnackbar.showInfo(
       context,
-      'No mail app found. Dev email ($developerEmail) copied to clipboard!',
+      context.l10n.feedback_info_email_copied(developerEmail),
       duration: const Duration(seconds: 4),
     );
   }
