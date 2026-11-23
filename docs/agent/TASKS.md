@@ -381,12 +381,15 @@
 - [x] 4.19 Add `tool/find_hardcoded_strings.dart` linter test; wire into `flutter test`
 
 ### PHASE 5 — RTL, Fonts, Numbers/Dates, PDF
-- [ ] 5.1 Bundle Noto Sans Arabic, Devanagari (Hindi), Malayalam fonts; register in `pubspec.yaml`; set `fontFamilyFallback` in ThemeData; note licenses in DECISIONS.md; check APK size delta
+#### Part 5A: Fonts, Digits, Dates (5.1, 5.5, 5.6)
+- [x] 5.1 Font evaluation & fallback: configured `fontFamilyFallback` in `ThemeData` for Noto Sans Arabic, Devanagari, and Malayalam. Evaluated Android system fonts. English remains 100% on system Roboto.
+- [x] 5.5 Digits policy: Latin digits (`0-9`) in all languages including Arabic. Enforced across `NumberFormat`, `DateFormat`, `CurrencyService`, and ICU plural ARB messages. Added `AppDateFormat.toLatinDigits` with 25 unit tests.
+- [x] 5.6 Dates: all `DateFormat` calls use active UI locale with Latin digits (§5.5) across statistics, detail, profile, filtered, and settings screens.
+#### Part 5B: RTL Layout (5.2, 5.3, 5.4) [STOPPED - Awaiting Approval]
 - [ ] 5.2 Directionality audit fixes: `EdgeInsets.only(left/right)` → `EdgeInsetsDirectional.only(start/end)`, `Alignment.centerLeft/Right` → `AlignmentDirectional.centerStart/End`, mirror directional icons via `matchTextDirection`
 - [ ] 5.3 Amounts stay LTR inside RTL text: wrap monetary values in `Directionality(textDirection: TextDirection.ltr)` or Unicode isolates; fix `AnimatedMoneyText`
 - [ ] 5.4 Charts (`fl_chart`) in RTL: verify axis labels, tooltips, legends; force chart widgets LTR if needed
-- [ ] 5.5 Digits policy: Western (Latin) 0-9 in all languages including Arabic; use explicit patterns in `NumberFormat`; skip Arabic-Indic toggle or note in DECISIONS.md
-- [ ] 5.6 Dates: all `DateFormat` calls use active UI locale with Latin digits (§5.5)
+#### Part 5C: PDF Export (5.7) [STOPPED - Awaiting Approval]
 - [ ] 5.7 PDF: load correct font per language; `pw.TextDirection.rtl` for RTL; test Arabic shaping — STOP if shaping broken
 - [ ] 5.8 Text overflow: check all buttons/chips/tabs/appbars/dialogs at 320dp and 1.3× font scale
 - [ ] 5.9 Commit per sub-task

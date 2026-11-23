@@ -21,6 +21,7 @@ import '../../../services/Network_services.dart';
 import '../../../utils/app_snackbar.dart';
 import '../../../services/preference_service.dart';
 import '../../../services/locale_service.dart';
+import '../../../utils/app_date_format.dart';
 import '../../widgets/buddy_loading_indicator.dart';
 import '../../widgets/buddy_refresh_control.dart';
 
@@ -5385,8 +5386,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          DateFormat('dd MMM yyyy')
-                                              .format(_loanDate),
+                                          AppDateFormat.formatDate(_loanDate),
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w800,
@@ -5395,7 +5395,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           ),
                                         ),
                                         Text(
-                                          DateFormat('EEEE').format(_loanDate),
+                                          AppDateFormat.formatDayOfWeek(_loanDate),
                                           style: TextStyle(
                                             fontSize: 10,
                                             color:
@@ -5445,8 +5445,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                         ),
                                         const SizedBox(height: 2),
                                         Text(
-                                          DateFormat('dd MMM yyyy')
-                                              .format(_dueDate),
+                                          AppDateFormat.formatDate(_dueDate),
                                           style: TextStyle(
                                             fontSize: 13,
                                             fontWeight: FontWeight.w800,

@@ -18,6 +18,7 @@ import 'dart:async';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
+import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/screens/add_transaction_screen.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart';
 import 'package:buddy/utils/app_snackbar.dart';
@@ -382,7 +383,9 @@ class HomeScreenState extends State<HomeScreen>
   }
 
   String _formatTime(DateTime d, BuildContext context) {
-    return DateFormat.jm(Localizations.localeOf(context).toString()).format(d);
+    return AppDateFormat.toLatinDigits(
+      DateFormat.jm(Localizations.localeOf(context).languageCode).format(d),
+    );
   }
 
   String _getDateHeader(DateTime date, BuildContext context) {
@@ -393,11 +396,11 @@ class HomeScreenState extends State<HomeScreen>
 
     if (diff == 0) return context.l10n.date_today;
     if (diff == 1) return context.l10n.date_yesterday;
-    final locale = Localizations.localeOf(context).toString();
+    final locale = Localizations.localeOf(context).languageCode;
     if (diff < 7) {
       return DateFormat.E(locale).format(date);
     }
-    return DateFormat.MMMd(locale).format(date);
+    return AppDateFormat.toLatinDigits(DateFormat.MMMd(locale).format(date));
   }
 
   @override

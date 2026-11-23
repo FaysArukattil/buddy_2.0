@@ -1,6 +1,6 @@
 # Buddy — Remaining Hardcoded Strings Audit
 
-**Generated:** 2026-11-23T10:49:13.312138ZZ
+**Generated:** 2026-11-23T11:08:53.180665ZZ
 **Scope:** Entire `lib/` codebase (87 Dart files)
 
 Found **37** hardcoded user-visible text occurrences across **5** files.
@@ -23,8 +23,8 @@ Found **37** hardcoded user-visible text occurrences across **5** files.
 
 | Line | Literal | Code Snippet |
 |---|---|---|
-| 2046 | `RK` | `child: Text(` |
-| 2082 | `Rahul Kumar` | `Text(` |
+| 2049 | `RK` | `child: Text(` |
+| 2085 | `Rahul Kumar` | `Text(` |
 
 ### `lib/main.dart` (1 occurrences)
 

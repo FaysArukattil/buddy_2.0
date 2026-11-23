@@ -226,10 +226,17 @@ class AppColors {
 }
 
 class AppTheme {
+  static const List<String> fontFamilyFallback = [
+    'Noto Sans Arabic',
+    'Noto Sans Devanagari',
+    'Noto Sans Malayalam',
+  ];
+
   static ThemeData get lightTheme {
     return ThemeData(
       brightness: Brightness.light,
       primaryColor: AppColors.primary,
+      fontFamilyFallback: fontFamilyFallback,
       scaffoldBackgroundColor: AppColors.background,
       colorScheme: const ColorScheme.light(
         primary: AppColors.primary,
@@ -263,6 +270,7 @@ class AppTheme {
     return ThemeData(
       brightness: Brightness.dark,
       primaryColor: AppColors.primary,
+      fontFamilyFallback: fontFamilyFallback,
       scaffoldBackgroundColor: AppColors.darkBackground,
       colorScheme: const ColorScheme.dark(
         primary: AppColors.primary,

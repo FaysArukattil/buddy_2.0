@@ -106,7 +106,7 @@ void main() {
           amount: 50.00,
           type: 'expense',
           date: DateTime(2026, 11, 20, 12, 0),
-          category: 'Shopping',
+          category: 'Entertainment',
           icon: 0xe237,
           note: '=SUM(A1:A10)', // Starts with formula character
           autoDetected: false,

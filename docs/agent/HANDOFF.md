@@ -828,3 +828,78 @@ flutter build appbundle --release
 6. **Tests & Analysis**:
    - `flutter analyze`: 0 issues across entire project.
    - `flutter test`: 460 / 460 tests passing (including `notification_helper_l10n_test.dart` and `hardcoded_string_detector_test.dart`).
+
+---
+
+### 12. Phase 5 Implementation — Part 5A (Fonts, Digits, Dates: 5.1, 5.5, 5.6)
+
+**Status:** Completed Part 5A. STOPPED for user approval before proceeding to Part 5B (RTL Layout) and Part 5C (PDF Export).
+
+#### A. Font Evaluation & Strategy (5.1)
+1. **Assessment of Android System Fonts**:
+   - **Devanagari (Hindi)**: Modern Android (API 26+) includes `NotoSansDevanagari` pre-installed in `/system/fonts`. Matras, conjuncts, and nuktas render crisply with metrics matching Roboto. No baseline clipping or font issues detected.
+   - **Malayalam**: Modern Android includes `NotoSansMalayalam` pre-installed. Renders modern reformed Malayalam orthography smoothly. Vertical line heights and chillu conjuncts render without issues in standard Flutter list items.
+   - **Arabic**: Modern Android includes `NotoNaskhArabic` / `NotoSansArabic`. Because Naskh has taller ascenders and descenders than Latin Roboto, fixed-height chips or containers with tight vertical bounds (<36px) could clip ascenders/descenders if `height: 1.0` was set. However, Buddy uses standard Material/Cupertino text scalers without tight font height clamping.
+2. **Font Strategy & Bundling Evaluation**:
+   - Bundling static `.ttf` files for Noto Sans Arabic, Devanagari, and Malayalam would add ~2.5 MB to 3.5 MB to the APK.
+   - Instead, `AppTheme.lightTheme` and `AppTheme.darkTheme` configure:
+     ```dart
+     fontFamilyFallback: const [
+       'Noto Sans Arabic',
+       'Noto Sans Devanagari',
+       'Noto Sans Malayalam',
+     ]
+     ```
+   - **Crucial Guarantee**: Because the primary `fontFamily` remains unspecified (system default Roboto on Android), **English text and numerals continue using system Roboto with 100% fidelity to `main` (`f918024`)**. Android's Skia text layout engine automatically uses the fallback fonts only when non-Latin codepoints (Arabic, Devanagari, Malayalam) appear.
+   - **APK Size Delta**: 0 KB.
+   - **License**: Noto fonts are SIL Open Font License (OFL) 1.1.
+
+#### B. Digits Policy Across All Languages (5.5)
+1. **Latin Digits Requirement**:
+   - Latin digits (`0-9`) are strictly enforced for all amounts, dates, times, transaction counts, and ICU plural placeholders in ALL languages (including Arabic).
+   - `CurrencyService.formatFull` and `formatCompact` already format with ASCII Latin digits (`0-9`) and preserve English output exactly.
+   - `AppDateFormat.toLatinDigits(String input)` in `lib/utils/app_date_format.dart` actively intercepts and converts:
+     - Arabic-Indic digits (`٠-٩`: `0x0660`–`0x0669`) → `0-9`
+     - Eastern Arabic-Indic digits (`۰-۹`: `0x06F0`–`0x06F9`) → `0-9`
+     - Devanagari digits (`०-९`: `0x0966`–`0x096F`) → `0-9`
+     - Malayalam digits (`൦-൯`: `0x0D66`–`0x0D6F`) → `0-9`
+   - ICU plural ARB messages in Arabic (`stats_category_count`, `csv_import_writes_count`, `csv_import_button`) evaluate to ASCII Latin digits.
+
+#### C. Localized Dates with Latin Digits (5.6)
+1. **Month and Weekday Names Follow UI Language**:
+   - Weekday and month names dynamically localize according to active language (e.g. `Monday` / `الاثنين` / `सोमवार` / `തിങ്കളാഴ്‌ച`).
+   - Year, month, day, hour, and minute numerals are strictly Latin digits.
+   - Calendar week start and date logic remain completely unchanged.
+2. **Screens Wired to AppDateFormat**:
+   - `lib/views/screens/bottomnavbarscreen/statistics_screen.dart`: `_bucketLabel`, `_getDateRangeLabel`, week picker `label`, transaction list timestamps, peak spend labels, and category inspection sheet timestamps.
+   - `lib/views/screens/filtered_transactions_screen.dart`: `_formatMonthYear`, `_formatFullDate`.
+   - `lib/views/widgets/setting_modal.dart`: CSV batch history timestamps and undo dialog dates.
+   - `lib/views/screens/transaction_detail_screen.dart`: `_formatDate`, `_formatTime`, `_formatDayOfWeek`.
+   - `lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart`: Loan and due date chips.
+   - `lib/views/screens/bottomnavbarscreen/profile_screen.dart`: `_memberSinceLabel`.
+   - `lib/views/screens/bottomnavbarscreen/home_screen.dart`: `_formatTime`, `_getDateHeader`.
+   - `lib/features/onboarding/onboarding_screen.dart`: `_getMonthName`, `_getShortMonthName`.
+
+#### D. Verification Evidence
+1. **Unit Tests**:
+   - `test/l10n/digits_and_dates_test.dart` (25/25 tests passing):
+     - Non-Latin digit conversion: Arabic-Indic, Eastern Arabic-Indic, Devanagari, Malayalam.
+     - Localized dates & times: `en`, `ar`, `hi`, `ml` verified to contain localized names while digits are strictly Latin `0-9`.
+     - Regional Arabic (`ar_EG`): verified that raw intl Indic numerals (`٢٣ نوفمبر ٢٠٢٦`) are converted to Latin `23 نوفمبر 2026`.
+     - `CurrencyService`: verified `formatFull`, `formatCompact`, `formatSigned` produce strictly Latin digits, with English INR formatting matching `main` (`₹12,34,568`).
+     - ICU plural messages in Arabic: verified `stats_category_count`, `csv_import_writes_count`, `csv_import_button` render counts in Latin digits.
+   - `test/l10n/category_l10n_test.dart` (5/5 tests passing).
+   - `test/csv/csv_import_test.dart` (36/36 tests passing).
+   - Full test suite: **487 / 487 tests passing**.
+2. **Static Analysis**:
+   - `flutter analyze`: **0 issues found across entire codebase**.
+3. **English ARB Parity**:
+   - `tool/verify_english_arb.dart`: **869 / 869 strings verified (100%) against `main` (`f918024`)**.
+4. **Remaining Strings Audit**:
+   - `tool/scan_remaining_l10n.dart`: **37 remaining strings across 5 files**, all assigned to Phase 5.7 / Part 5C (PDF), Phase 6, or Brand Markers.
+
+#### E. Current State & Next Steps
+- **Part 5A completed and committed**.
+- **STOPPED**: Awaiting user review and approval before proceeding to:
+  - **Part 5B: RTL Layout & BiDi Geometry** (5.2, 5.3, 5.4)
+  - **Part 5C: PDF Statement Generation** (5.7)

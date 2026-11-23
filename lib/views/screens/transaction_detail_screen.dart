@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/icon_helper.dart';
 import 'package:buddy/views/widgets/animated_money_text.dart';
@@ -14,6 +13,7 @@ import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
+import 'package:buddy/utils/app_date_format.dart';
 
 class TransactionDetailScreen extends StatefulWidget {
   final Map<String, dynamic> data;
@@ -349,15 +349,15 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
   }
 
   String _formatTime(DateTime d) {
-    return DateFormat('hh:mm a').format(d);
+    return AppDateFormat.formatTime(d);
   }
 
   String _formatDate(DateTime dt) {
-    return DateFormat('dd MMM yyyy').format(dt);
+    return AppDateFormat.formatDate(dt);
   }
 
   String _formatDayOfWeek(DateTime dt) {
-    return DateFormat('EEEE').format(dt);
+    return AppDateFormat.formatDayOfWeek(dt);
   }
 
   @override

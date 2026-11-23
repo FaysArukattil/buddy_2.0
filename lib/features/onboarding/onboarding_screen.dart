@@ -12,6 +12,7 @@ import 'package:buddy/l10n/supported_languages.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/services/preference_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
+import 'package:buddy/utils/app_date_format.dart';
 
 /// Buddy Onboarding v6 — same visual language as the Home screen.
 ///
@@ -1633,7 +1634,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   // ─────────────────────────────────────────────────────────────
   String _getMonthName(BuildContext context) {
     try {
-      return DateFormat.MMMM(Localizations.localeOf(context).toString()).format(DateTime.now());
+      final loc = Localizations.localeOf(context).languageCode;
+      return AppDateFormat.toLatinDigits(DateFormat.MMMM(loc).format(DateTime.now()));
     } catch (_) {
       return _kMonths[DateTime.now().month - 1];
     }
@@ -1641,7 +1643,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   String _getShortMonthName(BuildContext context) {
     try {
-      return DateFormat.MMM(Localizations.localeOf(context).toString()).format(DateTime.now());
+      final loc = Localizations.localeOf(context).languageCode;
+      return AppDateFormat.toLatinDigits(DateFormat.MMM(loc).format(DateTime.now()));
     } catch (_) {
       return _kMonths[DateTime.now().month - 1].substring(0, 3);
     }

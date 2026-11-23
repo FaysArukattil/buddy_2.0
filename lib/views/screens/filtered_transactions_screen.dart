@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
 import 'package:buddy/utils/icon_helper.dart';
@@ -12,6 +11,7 @@ import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
+import 'package:buddy/utils/app_date_format.dart';
 
 class FilteredTransactionsScreen extends StatefulWidget {
   final String type; // 'Income', 'Expense', or 'All'
@@ -351,11 +351,11 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
       FormatUtils.formatCurrency(v, compact: true);
 
   String _formatMonthYear(DateTime dt) {
-    return DateFormat.yMMM(Localizations.localeOf(context).toString()).format(dt);
+    return AppDateFormat.formatMonthYear(dt, locale: Localizations.localeOf(context).languageCode);
   }
 
   String _formatFullDate(DateTime dt) {
-    return DateFormat.yMMMd(Localizations.localeOf(context).toString()).format(dt);
+    return AppDateFormat.formatDate(dt, locale: Localizations.localeOf(context).languageCode);
   }
 
   IconData _iconForNote(String? note) {

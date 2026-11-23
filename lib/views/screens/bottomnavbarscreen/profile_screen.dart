@@ -3,7 +3,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
@@ -18,6 +17,7 @@ import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/views/screens/filtered_transactions_screen.dart';
 import 'package:buddy/views/widgets/save_guest_account_modal.dart';
+import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/services/legal_service.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/locale_service.dart';
@@ -184,7 +184,7 @@ class ProfileScreenState extends State<ProfileScreen>
 
   String _memberSinceLabel() {
     if (_memberSince == null) return context.l10n.profile_member_recent;
-    return DateFormat('MMM yyyy', LocaleService.localeNotifier.value.languageCode).format(_memberSince!);
+    return AppDateFormat.formatMonthYear(_memberSince!);
   }
 
   List<Color> _avatarGradient() {

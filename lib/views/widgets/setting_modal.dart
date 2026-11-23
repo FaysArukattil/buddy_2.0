@@ -33,6 +33,7 @@ import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/l10n/supported_languages.dart';
 import 'package:buddy/l10n/app_localizations.dart';
+import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/widgets/language_picker_sheet.dart';
 
 class SettingsModal extends StatefulWidget {
@@ -491,8 +492,10 @@ class _SettingsModalState extends State<SettingsModal> {
                 ),
                 itemBuilder: (ctx, i) {
                   final batch = batches[i];
-                  final dateFormatted =
-                      DateFormat.yMMMd().add_jm().format(batch.startedAt);
+                  final locale = Localizations.localeOf(ctx).languageCode;
+                  final dateFormatted = AppDateFormat.toLatinDigits(
+                    DateFormat.yMMMd(locale).add_jm().format(batch.startedAt),
+                  );
                   final rowCount =
                       batch.committedCount > 0 ? batch.committedCount : batch.count;
 
@@ -551,7 +554,10 @@ class _SettingsModalState extends State<SettingsModal> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final rowCount =
         batch.committedCount > 0 ? batch.committedCount : batch.count;
-    final dateFormatted = DateFormat.yMMMd().format(batch.startedAt);
+    final locale = Localizations.localeOf(context).languageCode;
+    final dateFormatted = AppDateFormat.toLatinDigits(
+      DateFormat.yMMMd(locale).format(batch.startedAt),
+    );
 
     bool deleteCategories = batch.createdCategoryIds.isNotEmpty;
 

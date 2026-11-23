@@ -26,6 +26,7 @@ import 'package:buddy/services/preference_service.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
+import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/views/screens/transaction_detail_screen.dart';
@@ -328,13 +329,16 @@ class StatisticsScreenState extends State<StatisticsScreen>
 
   String _bucketLabel(int i) {
     final s = _bucketStart(i);
+    final locale = Localizations.localeOf(context).languageCode;
     switch (_selectedTab) {
       case 0:
-        return '${DateFormat('MMM d').format(s)} • ${DateFormat('h a').format(s)}';
+        final dFmt = AppDateFormat.toLatinDigits(DateFormat('MMM d', locale).format(s));
+        final tFmt = AppDateFormat.toLatinDigits(DateFormat('h a', locale).format(s));
+        return '$dFmt • $tFmt';
       case 3:
-        return DateFormat('MMMM yyyy').format(s);
+        return AppDateFormat.toLatinDigits(DateFormat('MMMM yyyy', locale).format(s));
       default:
-        return DateFormat('EEE, MMM d').format(s);
+        return AppDateFormat.toLatinDigits(DateFormat('EEE, MMM d', locale).format(s));
     }
   }
 
@@ -481,28 +485,32 @@ class StatisticsScreenState extends State<StatisticsScreen>
   String _getDateRangeLabel() {
     final d = _selectedDate;
     final now = DateTime.now();
-    final locale = Localizations.localeOf(context).toString();
+    final locale = Localizations.localeOf(context).languageCode;
     switch (_selectedTab) {
       case 0:
         if (d.year == now.year && d.month == now.month && d.day == now.day) {
-          return '${context.l10n.date_today}, ${DateFormat.MMMd(locale).format(d)}';
+          final mmmd = AppDateFormat.toLatinDigits(DateFormat.MMMd(locale).format(d));
+          return '${context.l10n.date_today}, $mmmd';
         }
         final yesterday = now.subtract(const Duration(days: 1));
         if (d.year == yesterday.year &&
             d.month == yesterday.month &&
             d.day == yesterday.day) {
-          return '${context.l10n.date_yesterday}, ${DateFormat.MMMd(locale).format(d)}';
+          final mmmd = AppDateFormat.toLatinDigits(DateFormat.MMMd(locale).format(d));
+          return '${context.l10n.date_yesterday}, $mmmd';
         }
-        return DateFormat.yMMMEd(locale).format(d);
+        return AppDateFormat.toLatinDigits(DateFormat.yMMMEd(locale).format(d));
       case 1:
         final (s, e) = _periodRange();
         final end = e.subtract(const Duration(days: 1));
         final endFmt = end.year == s.year ? 'MMM d' : 'MMM d, yyyy';
-        return '${DateFormat('MMM d', locale).format(s)} – ${DateFormat(endFmt, locale).format(end)}';
+        final sStr = AppDateFormat.toLatinDigits(DateFormat('MMM d', locale).format(s));
+        final eStr = AppDateFormat.toLatinDigits(DateFormat(endFmt, locale).format(end));
+        return '$sStr – $eStr';
       case 2:
-        return DateFormat('MMMM yyyy', locale).format(d);
+        return AppDateFormat.toLatinDigits(DateFormat('MMMM yyyy', locale).format(d));
       default:
-        return DateFormat('yyyy', locale).format(d);
+        return AppDateFormat.toLatinDigits(DateFormat('yyyy', locale).format(d));
     }
   }
 
@@ -766,7 +774,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
       final s = weekStart(i);
       final e = DateTime(s.year, s.month, s.day + 6);
       final endFmt = e.year == now.year ? 'MMM d' : 'MMM d, yyyy';
-      return '${DateFormat('MMM d').format(s)} – ${DateFormat(endFmt).format(e)}';
+      final locale = Localizations.localeOf(context).languageCode;
+      final sStr = AppDateFormat.toLatinDigits(DateFormat('MMM d', locale).format(s));
+      final eStr = AppDateFormat.toLatinDigits(DateFormat(endFmt, locale).format(e));
+      return '$sStr – $eStr';
     }
 
     return _showPickerSheet(
@@ -2228,7 +2239,8 @@ class StatisticsScreenState extends State<StatisticsScreen>
       itemBuilder: (context, i) {
         final t = txns[i];
         final dt = DateTime.tryParse(t['date'] as String);
-        final time = dt != null ? DateFormat('h:mm a').format(dt) : '';
+        final locale = Localizations.localeOf(context).languageCode;
+        final time = dt != null ? AppDateFormat.toLatinDigits(DateFormat('h:mm a', locale).format(dt)) : '';
         final cat = (t['category'] as String?)?.trim() ?? 'Other';
         final note = (t['note'] as String?)?.trim() ?? '';
         final color = AppColors.getCategoryColor(cat);
@@ -2614,10 +2626,11 @@ class StatisticsScreenState extends State<StatisticsScreen>
     final peakIdx = points.indexOf(peakVal);
     String peakLabel = context.l10n.stats_peak_none;
     if (peakIdx >= 0 && peakVal > 0) {
+      final locale = Localizations.localeOf(context).languageCode;
       if (_selectedTab == 0) {
-        peakLabel = DateFormat('h a').format(_bucketStart(peakIdx));
+        peakLabel = AppDateFormat.toLatinDigits(DateFormat('h a', locale).format(_bucketStart(peakIdx)));
       } else if (_selectedTab == 2) {
-        peakLabel = DateFormat('MMM d').format(_bucketStart(peakIdx));
+        peakLabel = AppDateFormat.toLatinDigits(DateFormat('MMM d', locale).format(_bucketStart(peakIdx)));
       } else {
         peakLabel = _cachedLabels[peakIdx];
       }
@@ -3214,8 +3227,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
                         itemBuilder: (context, i) {
                           final item = txns[i];
                           final dt = DateTime.tryParse(item['date'] as String);
+                          final locale = Localizations.localeOf(context).languageCode;
                           final date = dt != null
-                              ? DateFormat('MMM dd, hh:mm a').format(dt)
+                              ? AppDateFormat.toLatinDigits(DateFormat('MMM dd, hh:mm a', locale).format(dt))
                               : '';
                           final note = (item['note'] as String?)?.trim() ?? '';
                           final cat =
