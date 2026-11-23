@@ -2964,4 +2964,181 @@ class AppLocalizationsEn extends AppLocalizations {
   String profile_snack_error(String error) {
     return 'Error: $error';
   }
+
+  @override
+  String get feedback_err_play_store => 'Could not open Google Play Store';
+
+  @override
+  String feedback_info_email_copied(String email) {
+    return 'No mail app found. Dev email ($email) copied to clipboard!';
+  }
+
+  @override
+  String support_snack_copied(String url) {
+    return 'Support link copied to clipboard: $url';
+  }
+
+  @override
+  String get support_prompt_title => 'Enjoying Buddy? ☕';
+
+  @override
+  String get support_prompt_msg =>
+      'You\'ve been tracking your expenses with Buddy for over a month! 💛\n\nBuddy is completely free and ad-free. If it has made your financial life easier, consider buying the developer a chai to help keep the app growing!';
+
+  @override
+  String get support_prompt_btn_chai => 'Buy Me a Chai ☕';
+
+  @override
+  String get support_prompt_btn_rate => 'Rate App / Send Feedback';
+
+  @override
+  String get support_prompt_btn_later => 'Maybe later';
+
+  @override
+  String legal_err_cannot_open(String label) {
+    return 'Could not open $label';
+  }
+
+  @override
+  String legal_err_opening(String label, String error) {
+    return 'Error opening $label: $error';
+  }
+
+  @override
+  String get nav_home => 'Home';
+
+  @override
+  String get nav_stats => 'Stats';
+
+  @override
+  String get nav_debts => 'Debts';
+
+  @override
+  String get nav_profile => 'Profile';
+
+  @override
+  String csv_import_err_prefix(String error) {
+    return 'Import error: $error';
+  }
+
+  @override
+  String csv_import_failed_msg(String message) {
+    return 'Import failed: $message';
+  }
+
+  @override
+  String get csv_import_btn_keep_saved => 'Keep saved';
+
+  @override
+  String get csv_import_btn_undo_now => 'Undo now';
+
+  @override
+  String csv_import_undo_failed(String error) {
+    return 'Undo failed: $error';
+  }
+
+  @override
+  String get csv_import_no_categories_type =>
+      'No categories found for this type';
+
+  @override
+  String get settings_btn_enable => 'Enable';
+
+  @override
+  String get notif_action_yes => '✅ Yes, Add';
+
+  @override
+  String get notif_action_no => '❌ No, Ignore';
+
+  @override
+  String notif_duplicate_big_text(int count) {
+    return 'Found $count similar transaction(s) in last 24 hours.\n\nTap \"Yes\" to add this transaction or \"No\" to ignore it.';
+  }
+
+  @override
+  String get notif_duplicate_big_title => '⚠️ Possible Duplicate';
+
+  @override
+  String notif_duplicate_summary(String type, String amount) {
+    return '$type: $amount';
+  }
+
+  @override
+  String get notif_duplicate_title => '⚠️ Duplicate Transaction?';
+
+  @override
+  String notif_duplicate_body(
+    String typeIcon,
+    String amount,
+    String category,
+    int count,
+  ) {
+    return '$typeIcon $amount ($category) - Found $count similar';
+  }
+
+  @override
+  String get notif_added_big_text =>
+      'Your transaction has been automatically added to your expense tracker.';
+
+  @override
+  String get notif_added_title => '✅ Transaction Added';
+
+  @override
+  String notif_added_summary(String type, String amount) {
+    return '$type: $amount';
+  }
+
+  @override
+  String notif_added_body(String typeIcon, String amount, String category) {
+    return '$typeIcon $amount - $category';
+  }
+
+  @override
+  String notif_debt_advance_title_lend(String person, String amount) {
+    return '📅 Upcoming: $person owes $amount';
+  }
+
+  @override
+  String notif_debt_advance_title_borrow(String person, String amount) {
+    return '📅 Upcoming: You owe $amount to $person';
+  }
+
+  @override
+  String notif_debt_advance_body_lend(String person, String amount) {
+    return '$person is scheduled to repay $amount in 2 days. You may want to send a reminder!';
+  }
+
+  @override
+  String notif_debt_advance_body_borrow(String person, String amount) {
+    return 'Your repayment of $amount to $person is due in 2 days. Plan ahead!';
+  }
+
+  @override
+  String get notif_debt_advance_summary => 'Due in 2 days';
+
+  @override
+  String notif_debt_due_title_lend(String person) {
+    return '💰 Repayment Due Today: $person';
+  }
+
+  @override
+  String notif_debt_due_title_borrow(String person) {
+    return '🔔 Repayment Due Today: $person';
+  }
+
+  @override
+  String notif_debt_due_body_lend(String person, String amount) {
+    return '$person is scheduled to repay $amount today. Tap to check details!';
+  }
+
+  @override
+  String notif_debt_due_body_borrow(String person, String amount) {
+    return 'Today is your scheduled date to repay $amount to $person.';
+  }
+
+  @override
+  String get notif_debt_due_summary_lend => 'Borrower Repayment Due';
+
+  @override
+  String get notif_debt_due_summary_borrow => 'Lender Repayment Due';
 }

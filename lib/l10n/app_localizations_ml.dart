@@ -3033,4 +3033,184 @@ class AppLocalizationsMl extends AppLocalizations {
   String profile_snack_error(String error) {
     return 'പിശക്: $error';
   }
+
+  @override
+  String get feedback_err_play_store => 'Google Play Store തുറക്കാനായില്ല';
+
+  @override
+  String feedback_info_email_copied(String email) {
+    return 'മെയിൽ ആപ്പ് കണ്ടെത്തിയില്ല. ഡെവലപ്പർ ഇമെയിൽ ($email) ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി!';
+  }
+
+  @override
+  String support_snack_copied(String url) {
+    return 'പിന്തുണ ലിങ്ക് ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തി: $url';
+  }
+
+  @override
+  String get support_prompt_title => 'ബഡ്ഡി ഇഷ്ടപ്പെടുന്നുണ്ടോ? ☕';
+
+  @override
+  String get support_prompt_msg =>
+      'നിങ്ങൾ ഒരു മാസത്തിലേറെയായി ബഡ്ഡി ഉപയോഗിച്ച് നിങ്ങളുടെ ചെലവുകൾ ട്രാക്ക് ചെയ്യുന്നു! 💛\n\nബഡ്ഡി പൂർണ്ണമായും സൗജന്യവും പരസ്യരഹിതവുമാണ്. ഇത് നിങ്ങളുടെ സാമ്പത്തിക ജീവിതം എളുപ്പമാക്കിയെങ്കിൽ, ആപ്പ് വളർത്താൻ ഡെവലപ്പർക്ക് ഒരു ചായ വാങ്ങി നൽകുന്നത് പരിഗണിക്കുക!';
+
+  @override
+  String get support_prompt_btn_chai => 'എനിക്ക് ഒരു ചായ വാങ്ങി തരൂ ☕';
+
+  @override
+  String get support_prompt_btn_rate =>
+      'ആപ്പ് റേറ്റ് ചെയ്യുക / ഫീഡ്‌ബാക്ക് അയക്കുക';
+
+  @override
+  String get support_prompt_btn_later => 'ഒരുപക്ഷേ പിന്നീട്';
+
+  @override
+  String legal_err_cannot_open(String label) {
+    return '$label തുറക്കാനായില്ല';
+  }
+
+  @override
+  String legal_err_opening(String label, String error) {
+    return '$label തുറക്കുന്നതിൽ പിശക്: $error';
+  }
+
+  @override
+  String get nav_home => 'ഹോം';
+
+  @override
+  String get nav_stats => 'സ്ഥിതിവിവരങ്ങൾ';
+
+  @override
+  String get nav_debts => 'കടങ്ങൾ';
+
+  @override
+  String get nav_profile => 'പ്രൊഫൈൽ';
+
+  @override
+  String csv_import_err_prefix(String error) {
+    return 'ഇറക്കുമതി പിശക്: $error';
+  }
+
+  @override
+  String csv_import_failed_msg(String message) {
+    return 'ഇറക്കുമതി പരാജയപ്പെട്ടു: $message';
+  }
+
+  @override
+  String get csv_import_btn_keep_saved => 'സംരക്ഷിച്ചത് സൂക്ഷിക്കുക';
+
+  @override
+  String get csv_import_btn_undo_now => 'ഇപ്പോൾ പഴയപടിയാക്കുക';
+
+  @override
+  String csv_import_undo_failed(String error) {
+    return 'പഴയപടിയാക്കൽ പരാജയപ്പെട്ടു: $error';
+  }
+
+  @override
+  String get csv_import_no_categories_type =>
+      'ഈ തരത്തിൽ വിഭാഗങ്ങളൊന്നും കണ്ടെത്തിയില്ല';
+
+  @override
+  String get settings_btn_enable => 'പ്രവർത്തനക്ഷമമാക്കുക';
+
+  @override
+  String get notif_action_yes => '✅ അതെ, ചേർക്കുക';
+
+  @override
+  String get notif_action_no => '❌ അല്ല, അവഗണിക്കുക';
+
+  @override
+  String notif_duplicate_big_text(int count) {
+    return 'കഴിഞ്ഞ 24 മണിക്കൂറിനുള്ളിൽ സമാനമായ $count ഇടപാടുകൾ കണ്ടെത്തി.\n\nഈ ഇടപാട് ചേർക്കാൻ \"അതെ\" അല്ലെങ്കിൽ അവഗണിക്കാൻ \"അല്ല\" എന്നത് ടാപ്പ് ചെയ്യുക.';
+  }
+
+  @override
+  String get notif_duplicate_big_title => '⚠️ സാധ്യമായ തനിപ്പകർപ്പ്';
+
+  @override
+  String notif_duplicate_summary(String type, String amount) {
+    return '$type: $amount';
+  }
+
+  @override
+  String get notif_duplicate_title => '⚠️ തനിപ്പകർപ്പ് ഇടപാടാണോ?';
+
+  @override
+  String notif_duplicate_body(
+    String typeIcon,
+    String amount,
+    String category,
+    int count,
+  ) {
+    return '$typeIcon $amount ($category) - സമാനമായ $count എണ്ണം കണ്ടെത്തി';
+  }
+
+  @override
+  String get notif_added_big_text =>
+      'നിങ്ങളുടെ ഇടപാട് ചെലവ് ട്രാക്കറിലേക്ക് സ്വയമേവ ചേർത്തു.';
+
+  @override
+  String get notif_added_title => '✅ ഇടപാട് ചേർത്തു';
+
+  @override
+  String notif_added_summary(String type, String amount) {
+    return '$type: $amount';
+  }
+
+  @override
+  String notif_added_body(String typeIcon, String amount, String category) {
+    return '$typeIcon $amount - $category';
+  }
+
+  @override
+  String notif_debt_advance_title_lend(String person, String amount) {
+    return '📅 വരാനിരിക്കുന്നത്: $person $amount നൽകാനുണ്ട്';
+  }
+
+  @override
+  String notif_debt_advance_title_borrow(String person, String amount) {
+    return '📅 വരാനിരിക്കുന്നത്: നിങ്ങൾ $person-ന് $amount നൽകാനുണ്ട്';
+  }
+
+  @override
+  String notif_debt_advance_body_lend(String person, String amount) {
+    return '$person 2 ദിവസത്തിനുള്ളിൽ $amount തിരിച്ചടക്കാൻ നിശ്ചയിച്ചിട്ടുണ്ട്. നിങ്ങൾക്ക് ഒരു ഓർമ്മപ്പെടുത്തൽ അയക്കാം!';
+  }
+
+  @override
+  String notif_debt_advance_body_borrow(String person, String amount) {
+    return '$person-നുള്ള നിങ്ങളുടെ $amount തിരിച്ചടവ് 2 ദിവസത്തിനുള്ളിൽ നൽകേണ്ടതാണ്. മുൻകൂട്ടി ആസൂത്രണം ചെയ്യുക!';
+  }
+
+  @override
+  String get notif_debt_advance_summary => '2 ദിവസത്തിനുള്ളിൽ നൽകണം';
+
+  @override
+  String notif_debt_due_title_lend(String person) {
+    return '💰 ഇന്ന് തിരിച്ചടവ് നൽകേണ്ട ദിവസം: $person';
+  }
+
+  @override
+  String notif_debt_due_title_borrow(String person) {
+    return '🔔 ഇന്ന് തിരിച്ചടവ് നൽകേണ്ട ദിവസം: $person';
+  }
+
+  @override
+  String notif_debt_due_body_lend(String person, String amount) {
+    return '$person ഇന്ന് $amount തിരിച്ചടക്കാൻ നിശ്ചയിച്ചിട്ടുണ്ട്. വിശദാംശങ്ങൾ പരിശോധിക്കാൻ ടാപ്പ് ചെയ്യുക!';
+  }
+
+  @override
+  String notif_debt_due_body_borrow(String person, String amount) {
+    return 'ഇന്ന് $person-ന് $amount തിരിച്ചടയ്ക്കാനുള്ള നിങ്ങളുടെ നിശ്ചിത തീയതിയാണ്.';
+  }
+
+  @override
+  String get notif_debt_due_summary_lend =>
+      'കടം വാങ്ങിയയാളുടെ തിരിച്ചടവ് തീയതി';
+
+  @override
+  String get notif_debt_due_summary_borrow =>
+      'കടം കൊടുത്തയാളുടെ തിരിച്ചടവ് തീയതി';
 }

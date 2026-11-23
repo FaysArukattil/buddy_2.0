@@ -5050,6 +5050,269 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Error: {error}'**
   String profile_snack_error(String error);
+
+  /// Error message when Play Store cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Google Play Store'**
+  String get feedback_err_play_store;
+
+  /// Info message when developer email is copied.
+  ///
+  /// In en, this message translates to:
+  /// **'No mail app found. Dev email ({email}) copied to clipboard!'**
+  String feedback_info_email_copied(String email);
+
+  /// Snackbar when support link is copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Support link copied to clipboard: {url}'**
+  String support_snack_copied(String url);
+
+  /// Title of monthly support prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Buddy? ☕'**
+  String get support_prompt_title;
+
+  /// Message of monthly support prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ve been tracking your expenses with Buddy for over a month! 💛\n\nBuddy is completely free and ad-free. If it has made your financial life easier, consider buying the developer a chai to help keep the app growing!'**
+  String get support_prompt_msg;
+
+  /// Primary button on monthly support prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Me a Chai ☕'**
+  String get support_prompt_btn_chai;
+
+  /// Secondary button on monthly support prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate App / Send Feedback'**
+  String get support_prompt_btn_rate;
+
+  /// Dismiss button on monthly support prompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Maybe later'**
+  String get support_prompt_btn_later;
+
+  /// Error message when legal URL cannot be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open {label}'**
+  String legal_err_cannot_open(String label);
+
+  /// Error message when launching legal URL fails with exception.
+  ///
+  /// In en, this message translates to:
+  /// **'Error opening {label}: {error}'**
+  String legal_err_opening(String label, String error);
+
+  /// Bottom navigation label for Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get nav_home;
+
+  /// Bottom navigation label for Statistics.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get nav_stats;
+
+  /// Bottom navigation label for Debts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get nav_debts;
+
+  /// Bottom navigation label for Profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get nav_profile;
+
+  /// Error snackbar when CSV import encounters an error.
+  ///
+  /// In en, this message translates to:
+  /// **'Import error: {error}'**
+  String csv_import_err_prefix(String error);
+
+  /// Header in import failure dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Import failed: {message}'**
+  String csv_import_failed_msg(String message);
+
+  /// Button to keep saved rows in partial import failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep saved'**
+  String get csv_import_btn_keep_saved;
+
+  /// Button to undo saved rows in partial import failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo now'**
+  String get csv_import_btn_undo_now;
+
+  /// Error snackbar when CSV batch undo fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo failed: {error}'**
+  String csv_import_undo_failed(String error);
+
+  /// Placeholder when no categories exist for current type.
+  ///
+  /// In en, this message translates to:
+  /// **'No categories found for this type'**
+  String get csv_import_no_categories_type;
+
+  /// Snackbar action label to enable auto-detection.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get settings_btn_enable;
+
+  /// Action button to add duplicate transaction from notification.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Yes, Add'**
+  String get notif_action_yes;
+
+  /// Action button to ignore duplicate transaction from notification.
+  ///
+  /// In en, this message translates to:
+  /// **'❌ No, Ignore'**
+  String get notif_action_no;
+
+  /// Big text description in duplicate confirmation notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Found {count} similar transaction(s) in last 24 hours.\n\nTap \"Yes\" to add this transaction or \"No\" to ignore it.'**
+  String notif_duplicate_big_text(int count);
+
+  /// Big text title in duplicate confirmation notification.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Possible Duplicate'**
+  String get notif_duplicate_big_title;
+
+  /// Big text summary in duplicate confirmation notification.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}: {amount}'**
+  String notif_duplicate_summary(String type, String amount);
+
+  /// Title of duplicate confirmation notification.
+  ///
+  /// In en, this message translates to:
+  /// **'⚠️ Duplicate Transaction?'**
+  String get notif_duplicate_title;
+
+  /// Body of duplicate confirmation notification.
+  ///
+  /// In en, this message translates to:
+  /// **'{typeIcon} {amount} ({category}) - Found {count} similar'**
+  String notif_duplicate_body(
+    String typeIcon,
+    String amount,
+    String category,
+    int count,
+  );
+
+  /// Big text description when transaction is added.
+  ///
+  /// In en, this message translates to:
+  /// **'Your transaction has been automatically added to your expense tracker.'**
+  String get notif_added_big_text;
+
+  /// Title when transaction is added via notification.
+  ///
+  /// In en, this message translates to:
+  /// **'✅ Transaction Added'**
+  String get notif_added_title;
+
+  /// Summary text when transaction is added.
+  ///
+  /// In en, this message translates to:
+  /// **'{type}: {amount}'**
+  String notif_added_summary(String type, String amount);
+
+  /// Body text when transaction is added.
+  ///
+  /// In en, this message translates to:
+  /// **'{typeIcon} {amount} - {category}'**
+  String notif_added_body(String typeIcon, String amount, String category);
+
+  /// Advance reminder title for lending.
+  ///
+  /// In en, this message translates to:
+  /// **'📅 Upcoming: {person} owes {amount}'**
+  String notif_debt_advance_title_lend(String person, String amount);
+
+  /// Advance reminder title for borrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'📅 Upcoming: You owe {amount} to {person}'**
+  String notif_debt_advance_title_borrow(String person, String amount);
+
+  /// Advance reminder body for lending.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is scheduled to repay {amount} in 2 days. You may want to send a reminder!'**
+  String notif_debt_advance_body_lend(String person, String amount);
+
+  /// Advance reminder body for borrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your repayment of {amount} to {person} is due in 2 days. Plan ahead!'**
+  String notif_debt_advance_body_borrow(String person, String amount);
+
+  /// Summary text for advance repayment reminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in 2 days'**
+  String get notif_debt_advance_summary;
+
+  /// Due date reminder title for lending.
+  ///
+  /// In en, this message translates to:
+  /// **'💰 Repayment Due Today: {person}'**
+  String notif_debt_due_title_lend(String person);
+
+  /// Due date reminder title for borrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'🔔 Repayment Due Today: {person}'**
+  String notif_debt_due_title_borrow(String person);
+
+  /// Due date reminder body for lending.
+  ///
+  /// In en, this message translates to:
+  /// **'{person} is scheduled to repay {amount} today. Tap to check details!'**
+  String notif_debt_due_body_lend(String person, String amount);
+
+  /// Due date reminder body for borrowing.
+  ///
+  /// In en, this message translates to:
+  /// **'Today is your scheduled date to repay {amount} to {person}.'**
+  String notif_debt_due_body_borrow(String person, String amount);
+
+  /// Summary text for lending due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Borrower Repayment Due'**
+  String get notif_debt_due_summary_lend;
+
+  /// Summary text for borrowing due date.
+  ///
+  /// In en, this message translates to:
+  /// **'Lender Repayment Due'**
+  String get notif_debt_due_summary_borrow;
 }
 
 class _AppLocalizationsDelegate

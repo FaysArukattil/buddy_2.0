@@ -3959,5 +3959,353 @@
         "example": "Network failed"
       }
     }
+  },
+  "feedback_err_play_store": "Could not open Google Play Store",
+  "@feedback_err_play_store": {
+    "description": "Error message when Play Store cannot be opened."
+  },
+  "feedback_info_email_copied": "No mail app found. Dev email ({email}) copied to clipboard!",
+  "@feedback_info_email_copied": {
+    "description": "Info message when developer email is copied.",
+    "placeholders": {
+      "email": {
+        "type": "String",
+        "example": "dev@example.com"
+      }
+    }
+  },
+  "support_snack_copied": "Support link copied to clipboard: {url}",
+  "@support_snack_copied": {
+    "description": "Snackbar when support link is copied.",
+    "placeholders": {
+      "url": {
+        "type": "String",
+        "example": "https://buymeacoffee.com/buddy"
+      }
+    }
+  },
+  "support_prompt_title": "Enjoying Buddy? ☕",
+  "@support_prompt_title": {
+    "description": "Title of monthly support prompt."
+  },
+  "support_prompt_msg": "You've been tracking your expenses with Buddy for over a month! 💛\n\nBuddy is completely free and ad-free. If it has made your financial life easier, consider buying the developer a chai to help keep the app growing!",
+  "@support_prompt_msg": {
+    "description": "Message of monthly support prompt."
+  },
+  "support_prompt_btn_chai": "Buy Me a Chai ☕",
+  "@support_prompt_btn_chai": {
+    "description": "Primary button on monthly support prompt."
+  },
+  "support_prompt_btn_rate": "Rate App / Send Feedback",
+  "@support_prompt_btn_rate": {
+    "description": "Secondary button on monthly support prompt."
+  },
+  "support_prompt_btn_later": "Maybe later",
+  "@support_prompt_btn_later": {
+    "description": "Dismiss button on monthly support prompt."
+  },
+  "legal_err_cannot_open": "Could not open {label}",
+  "@legal_err_cannot_open": {
+    "description": "Error message when legal URL cannot be opened.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Privacy Policy"
+      }
+    }
+  },
+  "legal_err_opening": "Error opening {label}: {error}",
+  "@legal_err_opening": {
+    "description": "Error message when launching legal URL fails with exception.",
+    "placeholders": {
+      "label": {
+        "type": "String",
+        "example": "Privacy Policy"
+      },
+      "error": {
+        "type": "String",
+        "example": "Network failed"
+      }
+    }
+  },
+  "nav_home": "Home",
+  "@nav_home": {
+    "description": "Bottom navigation label for Home."
+  },
+  "nav_stats": "Stats",
+  "@nav_stats": {
+    "description": "Bottom navigation label for Statistics."
+  },
+  "nav_debts": "Debts",
+  "@nav_debts": {
+    "description": "Bottom navigation label for Debts."
+  },
+  "nav_profile": "Profile",
+  "@nav_profile": {
+    "description": "Bottom navigation label for Profile."
+  },
+  "csv_import_err_prefix": "Import error: {error}",
+  "@csv_import_err_prefix": {
+    "description": "Error snackbar when CSV import encounters an error.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Invalid file format"
+      }
+    }
+  },
+  "csv_import_failed_msg": "Import failed: {message}",
+  "@csv_import_failed_msg": {
+    "description": "Header in import failure dialog.",
+    "placeholders": {
+      "message": {
+        "type": "String",
+        "example": "Quota exceeded"
+      }
+    }
+  },
+  "csv_import_btn_keep_saved": "Keep saved",
+  "@csv_import_btn_keep_saved": {
+    "description": "Button to keep saved rows in partial import failure."
+  },
+  "csv_import_btn_undo_now": "Undo now",
+  "@csv_import_btn_undo_now": {
+    "description": "Button to undo saved rows in partial import failure."
+  },
+  "csv_import_undo_failed": "Undo failed: {error}",
+  "@csv_import_undo_failed": {
+    "description": "Error snackbar when CSV batch undo fails.",
+    "placeholders": {
+      "error": {
+        "type": "String",
+        "example": "Network error"
+      }
+    }
+  },
+  "csv_import_no_categories_type": "No categories found for this type",
+  "@csv_import_no_categories_type": {
+    "description": "Placeholder when no categories exist for current type."
+  },
+  "settings_btn_enable": "Enable",
+  "@settings_btn_enable": {
+    "description": "Snackbar action label to enable auto-detection."
+  },
+  "notif_action_yes": "✅ Yes, Add",
+  "@notif_action_yes": {
+    "description": "Action button to add duplicate transaction from notification."
+  },
+  "notif_action_no": "❌ No, Ignore",
+  "@notif_action_no": {
+    "description": "Action button to ignore duplicate transaction from notification."
+  },
+  "notif_duplicate_big_text": "Found {count} similar transaction(s) in last 24 hours.\n\nTap \"Yes\" to add this transaction or \"No\" to ignore it.",
+  "@notif_duplicate_big_text": {
+    "description": "Big text description in duplicate confirmation notification.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "notif_duplicate_big_title": "⚠️ Possible Duplicate",
+  "@notif_duplicate_big_title": {
+    "description": "Big text title in duplicate confirmation notification."
+  },
+  "notif_duplicate_summary": "{type}: {amount}",
+  "@notif_duplicate_summary": {
+    "description": "Big text summary in duplicate confirmation notification.",
+    "placeholders": {
+      "type": {
+        "type": "String",
+        "example": "expense"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_duplicate_title": "⚠️ Duplicate Transaction?",
+  "@notif_duplicate_title": {
+    "description": "Title of duplicate confirmation notification."
+  },
+  "notif_duplicate_body": "{typeIcon} {amount} ({category}) - Found {count} similar",
+  "@notif_duplicate_body": {
+    "description": "Body of duplicate confirmation notification.",
+    "placeholders": {
+      "typeIcon": {
+        "type": "String",
+        "example": "💸"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      },
+      "category": {
+        "type": "String",
+        "example": "Food & Dining"
+      },
+      "count": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "notif_added_big_text": "Your transaction has been automatically added to your expense tracker.",
+  "@notif_added_big_text": {
+    "description": "Big text description when transaction is added."
+  },
+  "notif_added_title": "✅ Transaction Added",
+  "@notif_added_title": {
+    "description": "Title when transaction is added via notification."
+  },
+  "notif_added_summary": "{type}: {amount}",
+  "@notif_added_summary": {
+    "description": "Summary text when transaction is added.",
+    "placeholders": {
+      "type": {
+        "type": "String",
+        "example": "expense"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_added_body": "{typeIcon} {amount} - {category}",
+  "@notif_added_body": {
+    "description": "Body text when transaction is added.",
+    "placeholders": {
+      "typeIcon": {
+        "type": "String",
+        "example": "💸"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      },
+      "category": {
+        "type": "String",
+        "example": "Food & Dining"
+      }
+    }
+  },
+  "notif_debt_advance_title_lend": "📅 Upcoming: {person} owes {amount}",
+  "@notif_debt_advance_title_lend": {
+    "description": "Advance reminder title for lending.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_debt_advance_title_borrow": "📅 Upcoming: You owe {amount} to {person}",
+  "@notif_debt_advance_title_borrow": {
+    "description": "Advance reminder title for borrowing.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_debt_advance_body_lend": "{person} is scheduled to repay {amount} in 2 days. You may want to send a reminder!",
+  "@notif_debt_advance_body_lend": {
+    "description": "Advance reminder body for lending.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_debt_advance_body_borrow": "Your repayment of {amount} to {person} is due in 2 days. Plan ahead!",
+  "@notif_debt_advance_body_borrow": {
+    "description": "Advance reminder body for borrowing.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_debt_advance_summary": "Due in 2 days",
+  "@notif_debt_advance_summary": {
+    "description": "Summary text for advance repayment reminder."
+  },
+  "notif_debt_due_title_lend": "💰 Repayment Due Today: {person}",
+  "@notif_debt_due_title_lend": {
+    "description": "Due date reminder title for lending.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      }
+    }
+  },
+  "notif_debt_due_title_borrow": "🔔 Repayment Due Today: {person}",
+  "@notif_debt_due_title_borrow": {
+    "description": "Due date reminder title for borrowing.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      }
+    }
+  },
+  "notif_debt_due_body_lend": "{person} is scheduled to repay {amount} today. Tap to check details!",
+  "@notif_debt_due_body_lend": {
+    "description": "Due date reminder body for lending.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_debt_due_body_borrow": "Today is your scheduled date to repay {amount} to {person}.",
+  "@notif_debt_due_body_borrow": {
+    "description": "Due date reminder body for borrowing.",
+    "placeholders": {
+      "person": {
+        "type": "String",
+        "example": "John"
+      },
+      "amount": {
+        "type": "String",
+        "example": "₹500.00"
+      }
+    }
+  },
+  "notif_debt_due_summary_lend": "Borrower Repayment Due",
+  "@notif_debt_due_summary_lend": {
+    "description": "Summary text for lending due date."
+  },
+  "notif_debt_due_summary_borrow": "Lender Repayment Due",
+  "@notif_debt_due_summary_borrow": {
+    "description": "Summary text for borrowing due date."
   }
 }

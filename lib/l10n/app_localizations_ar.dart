@@ -3002,4 +3002,181 @@ class AppLocalizationsAr extends AppLocalizations {
   String profile_snack_error(String error) {
     return 'خطأ: $error';
   }
+
+  @override
+  String get feedback_err_play_store => 'تعذر فتح متجر Google Play';
+
+  @override
+  String feedback_info_email_copied(String email) {
+    return 'لم يتم العثور على تطبيق بريد. تم نسخ بريد المطور ($email) إلى الحافظة!';
+  }
+
+  @override
+  String support_snack_copied(String url) {
+    return 'تم نسخ رابط الدعم إلى الحافظة: $url';
+  }
+
+  @override
+  String get support_prompt_title => 'هل تستمتع بـ Buddy؟ ☕';
+
+  @override
+  String get support_prompt_msg =>
+      'لقد كنت تتبع نفقاتك مع Buddy لأكثر من شهر! 💛\n\nBuddy مجاني تمامًا وخالٍ من الإعلانات. إذا جعل حياتك المالية أسهل، ففكر في شراء شاي للمطور للمساعدة في استمرار تطوير التطبيق!';
+
+  @override
+  String get support_prompt_btn_chai => 'اشترِ لي شايًا ☕';
+
+  @override
+  String get support_prompt_btn_rate => 'تقييم التطبيق / إرسال ملاحظات';
+
+  @override
+  String get support_prompt_btn_later => 'ربما لاحقًا';
+
+  @override
+  String legal_err_cannot_open(String label) {
+    return 'تعذر فتح $label';
+  }
+
+  @override
+  String legal_err_opening(String label, String error) {
+    return 'خطأ أثناء فتح $label: $error';
+  }
+
+  @override
+  String get nav_home => 'الرئيسية';
+
+  @override
+  String get nav_stats => 'الإحصائيات';
+
+  @override
+  String get nav_debts => 'الديون';
+
+  @override
+  String get nav_profile => 'الملف الشخصي';
+
+  @override
+  String csv_import_err_prefix(String error) {
+    return 'خطأ في الاستيراد: $error';
+  }
+
+  @override
+  String csv_import_failed_msg(String message) {
+    return 'فشل الاستيراد: $message';
+  }
+
+  @override
+  String get csv_import_btn_keep_saved => 'الاحتفاظ بالبيانات المحفوظة';
+
+  @override
+  String get csv_import_btn_undo_now => 'التراجع الآن';
+
+  @override
+  String csv_import_undo_failed(String error) {
+    return 'فشل التراجع: $error';
+  }
+
+  @override
+  String get csv_import_no_categories_type =>
+      'لم يتم العثور على فئات لهذا النوع';
+
+  @override
+  String get settings_btn_enable => 'تفعيل';
+
+  @override
+  String get notif_action_yes => '✅ نعم، أضف';
+
+  @override
+  String get notif_action_no => '❌ لا، تجاهل';
+
+  @override
+  String notif_duplicate_big_text(int count) {
+    return 'تم العثور على $count معاملة مماثلة في آخر 24 ساعة.\n\nاضغط على \"نعم\" لإضافة هذه المعاملة أو \"لا\" لتجاهلها.';
+  }
+
+  @override
+  String get notif_duplicate_big_title => '⚠️ معاملة مكررة محتملة';
+
+  @override
+  String notif_duplicate_summary(String type, String amount) {
+    return '$type: $amount';
+  }
+
+  @override
+  String get notif_duplicate_title => '⚠️ هل المعاملة مكررة؟';
+
+  @override
+  String notif_duplicate_body(
+    String typeIcon,
+    String amount,
+    String category,
+    int count,
+  ) {
+    return '$typeIcon $amount ($category) - تم العثور على $count مماثلة';
+  }
+
+  @override
+  String get notif_added_big_text =>
+      'تمت إضافة معاملتك تلقائيًا إلى متتبع النفقات الخاص بك.';
+
+  @override
+  String get notif_added_title => '✅ تمت إضافة المعاملة';
+
+  @override
+  String notif_added_summary(String type, String amount) {
+    return '$type: $amount';
+  }
+
+  @override
+  String notif_added_body(String typeIcon, String amount, String category) {
+    return '$typeIcon $amount - $category';
+  }
+
+  @override
+  String notif_debt_advance_title_lend(String person, String amount) {
+    return '📅 قادم: $person يدين بمبلغ $amount';
+  }
+
+  @override
+  String notif_debt_advance_title_borrow(String person, String amount) {
+    return '📅 قادم: أنت مدين بمبلغ $amount إلى $person';
+  }
+
+  @override
+  String notif_debt_advance_body_lend(String person, String amount) {
+    return 'من المقرر أن يسدد $person مبلغ $amount خلال يومين. قد ترغب في إرسال تذكير!';
+  }
+
+  @override
+  String notif_debt_advance_body_borrow(String person, String amount) {
+    return 'يحين موعد سدادك لمبلغ $amount إلى $person خلال يومين. خطط مسبقًا!';
+  }
+
+  @override
+  String get notif_debt_advance_summary => 'مستحق خلال يومين';
+
+  @override
+  String notif_debt_due_title_lend(String person) {
+    return '💰 موعد السداد اليوم: $person';
+  }
+
+  @override
+  String notif_debt_due_title_borrow(String person) {
+    return '🔔 موعد السداد اليوم: $person';
+  }
+
+  @override
+  String notif_debt_due_body_lend(String person, String amount) {
+    return 'من المقرر أن يسدد $person مبلغ $amount اليوم. اضغط للتحقق من التفاصيل!';
+  }
+
+  @override
+  String notif_debt_due_body_borrow(String person, String amount) {
+    return 'اليوم هو تاريخك المحدد لسداد مبلغ $amount إلى $person.';
+  }
+
+  @override
+  String get notif_debt_due_summary_lend => 'استحقاق سداد المقترض';
+
+  @override
+  String get notif_debt_due_summary_borrow => 'استحقاق سداد المقرض';
 }
