@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy 统计</string>
+    <string name="widget_description">余额、收入、支出和近期交易一目了然。</string>
+    <string name="widget_quick_add_description">一键快速记录并添加新交易。</string>
+    <string name="widget_stats_description">3×3 概览，包含今日、本月、环形图和热力图分析。</string>
+    <string name="widget_full_description">4×4 完整财务仪表盘，包含所有统计数据和图表。</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">今日</string>
+    <string name="widget_month">本月</string>
+    <string name="widget_donut">环形图</string>
+    <string name="widget_heatmap">热力图</string>
+    <string name="widget_add_transaction">添加交易</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">今日支出</string>
+    <string name="widget_earned_today">今日收入</string>
+    <string name="widget_spent">支出</string>
+    <string name="widget_earned">收入</string>
+    <string name="widget_balance">结余</string>
+    <string name="widget_deficit">亏损</string>
+    <string name="widget_spending">支出</string>
+    <string name="widget_earning">收入</string>
+    <string name="widget_month_balance">月度 · 结余</string>
+    <string name="widget_month_spent">月度 · 支出</string>
+    <string name="widget_month_earned">月度 · 收入</string>
+    <string name="widget_no_transactions_today">今日无交易</string>
+    <string name="widget_tap_add_hint">点击下方“+ 添加”记录支出</string>
+    <string name="widget_no_spending_today">今日无支出</string>
+    <string name="widget_more_txns_hint">+%1$d 更多 · 点击打开 Buddy</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ 已添加交易</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ 今日检测到相同金额：%1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — 未自动添加。若是新交易请点击添加。</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\n今日已记录该金额。为避免重复，未自动添加。\n\n如果这是另一笔独立交易，请点击下方的\"添加\"。</string>
+    <string name="notif_action_add">➕ 添加</string>
+    <string name="notif_action_ignore">✕ 忽略</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">是否重复交易？</string>
+    <string name="dialog_duplicate_yes">✅ 是，添加</string>
+    <string name="dialog_duplicate_no">❌ 否，忽略</string>
+    <string name="dialog_duplicate_header">⚠️ 可能重复的交易</string>
+    <string name="dialog_duplicate_amount">%1$s 金额：%2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 分类：%1$s</string>
+    <string name="dialog_duplicate_type">📊 类型：%1$s</string>
+    <string name="dialog_duplicate_similar">🔄 在过去 24 小时内发现 %1$d 笔相似交易</string>
+    <string name="dialog_duplicate_prompt">这是新交易吗？</string>
+    <string name="type_expense_label">支出</string>
+    <string name="type_income_label">收入</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">支出</string>
+    <string name="chart_earned">收入</string>
+    <string name="chart_categories_count">%1$d 个分类</string>
+</resources>
