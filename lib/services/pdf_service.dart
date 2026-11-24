@@ -44,8 +44,15 @@ class PdfService {
   static final Map<String, _RasterizedText> _indicRasterCache = {};
   static const int _maxRasterCacheEntries = 150;
 
-  static final RegExp _indicScriptRegex =
-      RegExp(r'[\u0900-\u097F\u0D00-\u0D7F]');
+  static final RegExp _indicScriptRegex = RegExp(
+    r'[\u0900-\u097F' // Devanagari (Hindi, Marathi)
+    r'\u0980-\u09FF' // Bengali
+    r'\u0B80-\u0BFF' // Tamil
+    r'\u0C00-\u0C7F' // Telugu
+    r'\u0D00-\u0D7F' // Malayalam
+    r'\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF' // Arabic & Urdu
+    r']',
+  );
 
   /// Checks whether [text] contains Indic (Devanagari or Malayalam) script.
   static bool _containsIndicScript(String text) =>
@@ -92,9 +99,10 @@ class PdfService {
         ),
       );
 
+      final isRtlText = RegExp(r'[\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF]').hasMatch(clean);
       final painter = TextPainter(
         text: textSpan,
-        textDirection: ui.TextDirection.ltr,
+        textDirection: isRtlText ? ui.TextDirection.rtl : ui.TextDirection.ltr,
         maxLines: 4,
       );
 

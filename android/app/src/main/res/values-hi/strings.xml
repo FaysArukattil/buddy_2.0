@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy आँकड़े</string>
+    <string name="widget_description">एक नज़र में शेष राशि, आय, व्यय और हाल के लेनदेन।</string>
+    <string name="widget_quick_add_description">एक टैप में तुरंत नया लेनदेन जोड़ें।</string>
+    <string name="widget_stats_description">आज, माह, डोनट और हीटमैप विश्लेषण के साथ 3×3 अवलोकन।</string>
+    <string name="widget_full_description">सभी आँकड़ों और चार्टों के साथ 4×4 पूर्ण वित्तीय डैशबोर्ड।</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">आज</string>
+    <string name="widget_month">माह</string>
+    <string name="widget_donut">डोनट</string>
+    <string name="widget_heatmap">हीटमैप</string>
+    <string name="widget_add_transaction">लेनदेन जोड़ें</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">आज का खर्च</string>
+    <string name="widget_earned_today">आज की कमाई</string>
+    <string name="widget_spent">खर्च</string>
+    <string name="widget_earned">कमाई</string>
+    <string name="widget_balance">शेष राशि</string>
+    <string name="widget_deficit">घाटा</string>
+    <string name="widget_spending">खर्च</string>
+    <string name="widget_earning">कमाई</string>
+    <string name="widget_month_balance">माह · शेष</string>
+    <string name="widget_month_spent">माह · खर्च</string>
+    <string name="widget_month_earned">माह · कमाई</string>
+    <string name="widget_no_transactions_today">आज कोई लेनदेन नहीं</string>
+    <string name="widget_tap_add_hint">खर्च दर्ज करने के लिए नीचे + जोड़ें पर टैप करें</string>
+    <string name="widget_no_spending_today">आज कोई खर्च नहीं</string>
+    <string name="widget_more_txns_hint">+%1$d और · Buddy खोलने के लिए टैप करें</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ लेनदेन जोड़ा गया</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ आज समान राशि पाई गई: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — स्वचालित रूप से नहीं जोड़ा गया। यदि नया है तो जोड़ें पर टैप करें।</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nयह राशि आज पहले ही दर्ज की जा चुकी है। डुप्लिकेट से बचने के लिए इसे स्वचालित रूप से नहीं जोड़ा गया।\n\nयदि यह एक अलग लेनदेन है, तो नीचे \"जोड़ें\" पर टैप करें।</string>
+    <string name="notif_action_add">➕ जोड़ें</string>
+    <string name="notif_action_ignore">✕ अनदेखा करें</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">क्या यह डुप्लिकेट लेनदेन है?</string>
+    <string name="dialog_duplicate_yes">✅ हाँ, इसे जोड़ें</string>
+    <string name="dialog_duplicate_no">❌ नहीं, अनदेखा करें</string>
+    <string name="dialog_duplicate_header">⚠️ संभावित डुप्लिकेट लेनदेन</string>
+    <string name="dialog_duplicate_amount">%1$s राशि: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 श्रेणी: %1$s</string>
+    <string name="dialog_duplicate_type">📊 प्रकार: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 पिछले 24 घंटों में %1$d समान लेनदेन मिले</string>
+    <string name="dialog_duplicate_prompt">क्या यह नया लेनदेन है?</string>
+    <string name="type_expense_label">व्यय</string>
+    <string name="type_income_label">आय</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">खर्च</string>
+    <string name="chart_earned">कमाई</string>
+    <string name="chart_categories_count">%1$d श्रेणियाँ</string>
+</resources>

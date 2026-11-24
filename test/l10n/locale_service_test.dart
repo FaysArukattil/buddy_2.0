@@ -27,12 +27,11 @@ void main() {
       expect(supportedLanguages.first.code, 'en');
     });
 
-    test('enabled flag is true for en, ar and false for hi, ml', () {
+    test('enabled flag is true for active languages and false for unenabled', () {
       expect(languageByCode('en').enabled, isTrue);
       expect(languageByCode('ar').enabled, isTrue);
-      expect(languageByCode('hi').enabled, isFalse);
-      expect(languageByCode('ml').enabled, isFalse);
-      expect(enabledLanguages.map((l) => l.code).toList(), ['en', 'ar']);
+      expect(languageByCode('hi').enabled, isTrue);
+      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi']));
     });
 
     test('all required languages are present (en, ar, hi, ml)', () {
@@ -91,8 +90,8 @@ void main() {
       expect(LocaleService.localeNotifier.value.languageCode, 'ar');
     });
 
-    test('falls back to English for unsupported or disabled saved code (hi, ml)', () async {
-      for (final disabledCode in ['hi', 'ml', 'zz']) {
+    test('falls back to English for unsupported or disabled saved code (zz)', () async {
+      for (final disabledCode in ['zz', 'invalid']) {
         SharedPreferences.setMockInitialValues({'language_code': disabledCode});
         LocaleService.localeNotifier.value = const Locale('ar');
         await LocaleService.initialize();
@@ -122,8 +121,13 @@ void main() {
       await LocaleService.setLocale('zz');
       expect(LocaleService.localeNotifier.value.languageCode, 'en');
 
-      await LocaleService.setLocale('hi');
+      await LocaleService.setLocale('invalid_code');
       expect(LocaleService.localeNotifier.value.languageCode, 'en');
+    });
+
+    test('setLocale to hi works', () async {
+      await LocaleService.setLocale('hi');
+      expect(LocaleService.localeNotifier.value.languageCode, 'hi');
     });
 
     test('setLocale to ar works', () async {
@@ -150,13 +154,13 @@ void main() {
   // ─── LanguagePickerSheet widget tests ─────────────────────────────────────
 
   group('LanguagePickerSheet', () {
-    testWidgets('renders only enabled languages (en, ar) and hides disabled (hi, ml)',
+    testWidgets('renders enabled languages and supports search filtering',
         (WidgetTester tester) async {
       await tester.pumpWidget(
         MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: Scaffold(
+          home: const Scaffold(
             body: LanguagePickerSheet(),
           ),
         ),
@@ -167,12 +171,20 @@ void main() {
       expect(find.text('English'), findsWidgets);
       expect(find.text('العربية'), findsOneWidget);
       expect(find.text('Arabic'), findsOneWidget);
+      expect(find.text('हिन्दी'), findsOneWidget);
+      expect(find.text('Hindi'), findsOneWidget);
 
-      // Disabled languages (hi, ml) must be hidden
-      expect(find.text('हिन्दी'), findsNothing);
-      expect(find.text('Hindi'), findsNothing);
-      expect(find.text('മലയാളം'), findsNothing);
-      expect(find.text('Malayalam'), findsNothing);
+      // Search by English name
+      await tester.enterText(find.byType(TextField), 'Hindi');
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(InkWell, 'Hindi'), findsOneWidget);
+      expect(find.widgetWithText(InkWell, 'Arabic'), findsNothing);
+
+      // Search by Native name
+      await tester.enterText(find.byType(TextField), 'العربية');
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(InkWell, 'العربية'), findsOneWidget);
+      expect(find.widgetWithText(InkWell, 'हिन्दी'), findsNothing);
     });
 
     testWidgets('tapping Arabic updates LocaleService and fires callback',

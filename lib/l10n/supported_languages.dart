@@ -73,7 +73,7 @@ const List<SupportedLanguage> supportedLanguages = [
     nativeName: 'हिन्दी',
     isRtl: false,
     flagEmoji: '🇮🇳',
-    enabled: false,
+    enabled: true,
   ),
   SupportedLanguage(
     code: 'ml',
