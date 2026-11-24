@@ -120,6 +120,9 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success("ERROR: ${e.message}")
                     }
                 }
+                "getSdkVersion" -> {
+                    result.success(Build.VERSION.SDK_INT)
+                }
                 "saveToDownloads" -> {
                     val fileName = call.argument<String>("fileName") ?: "export.csv"
                     val bytes = call.argument<ByteArray>("bytes")
@@ -145,11 +148,10 @@ class MainActivity : FlutterFragmentActivity() {
                                 result.error("INSERT_FAILED", "Failed to create MediaStore entry", null)
                             }
                         } else {
-                            val downloadsDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
-                            if (!downloadsDir.exists()) downloadsDir.mkdirs()
-                            val file = java.io.File(downloadsDir, fileName)
-                            file.writeBytes(bytes)
-                            result.success(mapOf("success" to true, "path" to file.absolutePath, "fileName" to fileName))
+                            // On API < 29, MediaStore.Downloads is unavailable and public external storage
+                            // requires WRITE_EXTERNAL_STORAGE which is not declared. Return UNSUPPORTED
+                            // so Dart delegates to Storage Access Framework (file_picker saveFile).
+                            result.error("UNSUPPORTED_API", "API < 29 not supported via MediaStore.Downloads", null)
                         }
                     } catch (e: Exception) {
                         result.error("SAVE_FAILED", e.message, null)

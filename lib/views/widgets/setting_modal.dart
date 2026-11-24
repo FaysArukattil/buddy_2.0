@@ -395,63 +395,75 @@ class _SettingsModalState extends State<SettingsModal> {
       }
 
       final isDark = Theme.of(context).brightness == Brightness.dark;
-      await showDialog<void>(
-        context: context,
-        builder: (dialogCtx) => AlertDialog(
-          backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-          title: Text(
-            l10n.csv_export_saved_title,
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-              color: isDark ? Colors.white : AppColors.textPrimary,
-            ),
-          ),
-          content: Text(
-            l10n.csv_export_saved_message(result.fileName),
-            style: TextStyle(
-              fontSize: 13,
-              color: isDark ? Colors.white70 : AppColors.textSecondary,
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogCtx),
-              child: Text(
-                l10n.common_done,
-                style: TextStyle(
-                  color: isDark ? Colors.white70 : AppColors.textSecondary,
-                  fontWeight: FontWeight.w600,
-                ),
+      if (result.savedToDownloads) {
+        await showDialog<void>(
+          context: context,
+          builder: (dialogCtx) => AlertDialog(
+            backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+            title: Text(
+              l10n.csv_export_saved_title,
+              style: TextStyle(
+                fontSize: 17,
+                fontWeight: FontWeight.w700,
+                color: isDark ? Colors.white : AppColors.textPrimary,
               ),
             ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(dialogCtx);
-                SharePlus.instance.share(
-                  ShareParams(
-                    files: [XFile(result.localFilePath)],
-                    subject: l10n.csv_export_share_subject,
-                    text: l10n.csv_export_share_text(result.count),
+            content: Text(
+              l10n.csv_export_saved_message(result.fileName),
+              style: TextStyle(
+                fontSize: 13,
+                color: isDark ? Colors.white70 : AppColors.textSecondary,
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogCtx),
+                child: Text(
+                  l10n.common_done,
+                  style: TextStyle(
+                    color: isDark ? Colors.white70 : AppColors.textSecondary,
+                    fontWeight: FontWeight.w600,
                   ),
-                );
-              },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.primary,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              child: Text(
-                l10n.common_share,
-                style: const TextStyle(fontWeight: FontWeight.w700),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(dialogCtx);
+                  SharePlus.instance.share(
+                    ShareParams(
+                      files: [XFile(result.localFilePath)],
+                      subject: l10n.csv_export_share_subject,
+                      text: l10n.csv_export_share_text(result.count),
+                    ),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                child: Text(
+                  l10n.common_share,
+                  style: const TextStyle(fontWeight: FontWeight.w700),
+                ),
               ),
-            ),
-          ],
-        ),
-      );
+            ],
+          ),
+        );
+      } else {
+        // Fallback when user cancelled SAF save or direct download write failed:
+        // Offer Share directly so user doesn't lose the export
+        SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(result.localFilePath)],
+            subject: l10n.csv_export_share_subject,
+            text: l10n.csv_export_share_text(result.count),
+          ),
+        );
+      }
     } catch (e) {
       if (!mounted) return;
       AppSnackbar.showError(context, l10n.csv_export_err_prefix(e.toString()));

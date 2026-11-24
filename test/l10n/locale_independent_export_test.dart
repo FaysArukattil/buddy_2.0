@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -151,6 +152,69 @@ void main() {
         expect(imported.date?.hour, orig.date.hour);
         expect(imported.date?.minute, orig.date.minute);
       }
+    });
+
+    test('DownloadsSaver: API >= 29 uses MediaStore, API < 29 uses FilePicker saveFile', () async {
+      final saver = MethodChannelDownloadsSaver();
+      final dummyBytes = [1, 2, 3];
+
+      // 1. Fake API >= 29 (Android 10+)
+      MethodChannelDownloadsSaver.testSdkInt = 29;
+      // Mock MethodChannel 'notification_channel' for saveToDownloads
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+        const MethodChannel('notification_channel'),
+        (call) async {
+          if (call.method == 'saveToDownloads') {
+            return {'success': true};
+          }
+          return null;
+        },
+      );
+
+      final result29 = await saver.saveToDownloads(
+        fileName: 'test_29.csv',
+        bytes: dummyBytes,
+      );
+      expect(result29, isTrue, reason: 'API 29+ should call MediaStore via method channel');
+
+      // 2. Fake API < 29 (Android 9 / Pie and lower) with FilePicker success
+      MethodChannelDownloadsSaver.testSdkInt = 28;
+      bool filePickerCalled = false;
+      MethodChannelDownloadsSaver.testFilePickerSaver = ({
+        required String fileName,
+        required bytes,
+        required String mimeType,
+      }) async {
+        filePickerCalled = true;
+        return Uri.parse('content://com.android.providers.downloads.documents/document/123');
+      };
+
+      final result28 = await saver.saveToDownloads(
+        fileName: 'test_28.csv',
+        bytes: dummyBytes,
+      );
+      expect(filePickerCalled, isTrue, reason: 'API < 29 must use FilePicker.saveFile (SAF)');
+      expect(result28, isTrue);
+
+      // 3. Fake API < 29 where user cancels FilePicker (returns null)
+      MethodChannelDownloadsSaver.testFilePickerSaver = ({
+        required String fileName,
+        required bytes,
+        required String mimeType,
+      }) async {
+        return null; // user cancelled
+      };
+
+      final resultCancel = await saver.saveToDownloads(
+        fileName: 'test_cancel.csv',
+        bytes: dummyBytes,
+      );
+      expect(resultCancel, isFalse, reason: 'Cancellation should report false so caller can offer Share');
+
+      // Reset test overrides
+      MethodChannelDownloadsSaver.testSdkInt = null;
+      MethodChannelDownloadsSaver.testFilePickerSaver = null;
     });
   });
 }

@@ -1118,17 +1118,36 @@ What's new in v17.6.0:
 
 8. **APK & Bundle Size Analysis Breakdown (Fix 5)**:
    - Measured via `flutter build apk --analyze-size --target-platform android-arm64`:
-     - Embedded fonts in `assets/fonts/`: **+501.0 KB** (compressed).
-     - ARB strings & compiled Dart AOT string pool: **+202.5 KB**.
-     - `intl` date/number symbols & `flutter_localizations` delegates: **+100.4 KB**.
-     - New packages (`csv`, `file_picker`): **+55.0 KB**.
+     - `(RO) String` pool in `libapp.so`: **+217.3 KB** (21-language localized string tables).
+     - `NotoSansArabic` fonts: **+209.6 KB** (Bold + Regular).
+     - `NotoSansDevanagari` fonts: **+184.8 KB** (Bold + Regular).
+     - `@shared <String>` and `<Array>`: **+194.7 KB**.
+     - `NotoSansMalayalam` fonts: **+106.6 KB** (Bold + Regular).
+     - `@unknown <ObjectPool>` & `<DispatchTable>`: **+149.2 KB**.
+     - `package:intl/date_symbol_data_local.dart`: **+28.3 KB**.
+     - `package:flutter_localizations/init:dateSymbols`: **+23.2 KB**.
+     - `package:buddy/<String>`: **+23.1 KB**.
+     - `package:flutter_localizations/getMaterialTranslation & getCupertinoTranslation`: **+37.1 KB**.
+   - **Hiding vs Deleting Languages (`enabled: false`)**:
+     - Hiding a language with `enabled: false` in `lib/l10n/supported_languages.dart` removes it from user-facing language pickers but does **NOT** reduce APK or AAB binary size, because compiled Dart AOT localizations and Android `values-<lang>/strings.xml` remain bundled.
+     - **To permanently delete a language and reduce binary size:**
+       1. Delete the ARB file: `lib/l10n/app_<lang>.arb`.
+       2. Delete the native Android string directory: `android/app/src/main/res/values-<lang>/`.
+       3. Remove the language entry from `lib/l10n/supported_languages.dart`.
+       4. Run `flutter gen-l10n` to recompile Dart localization delegates.
+
+9. **Android MinSdk & Pre-Android 10 Export Architecture**:
+   - Application `minSdk` is **24** (Android 7.0 Nougat), determined by `FlutterExtension.minSdkVersion`. APIs 21–23 cannot run the application.
+   - **API 29–36 (Android 10 to 15)**: Uses `MediaStore.Downloads` via platform MethodChannel to write CSV files directly to the public Downloads folder with zero runtime permissions.
+   - **API 24–28 (Android 7.0 to 9.0)**: Does **NOT** use `Environment.getExternalStoragePublicDirectory` (which would require undeclared `WRITE_EXTERNAL_STORAGE`). Instead uses `FilePicker.saveFile(bytes)` via Storage Access Framework (SAF) with zero permissions. If the user cancels the file picker or writing fails, the app automatically falls back to invoking `SharePlus.instance.share`, ensuring user export data is never lost and never leaving a 0-byte file.
+   - **Device Verification Disclosure**: Both API paths (API 24–28 SAF and API 29–36 MediaStore) are unit-tested using fake `SDK_INT` platform channel mocks and saver callbacks. **Neither path was tested on a physical pre-Android-10 device.**
 
 ### K. Current State & Approval Boundary
 - **Phase 6 & Phase 7 Approved and Final Follow-ups Completed**.
 - **All Quality Gates Passing**:
   - `flutter analyze`: **0 issues**.
-  - `flutter test`: **611 / 611 passed** (100%).
-  - Zero-tolerance goldens: **39 / 39 passed** (0.0% diff).
+  - `flutter test`: **657 / 657 passed** (100%).
+  - Zero-tolerance goldens: **43 / 43 passed** (0.0% diff).
   - `./gradlew :app:testDebugUnitTest`: **71 / 71 passed** (100%).
 - **STOPPED**: Awaiting user confirmation to proceed with merge into `main`.
 

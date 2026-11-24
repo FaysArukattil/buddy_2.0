@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:csv/csv.dart';
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
@@ -16,9 +17,23 @@ abstract class DownloadsSaver {
   });
 }
 
-/// Android MediaStore Downloads saver (API 29+) or legacy public folder fallback.
+/// Android MediaStore Downloads saver (API 29+) or Storage Access Framework (SAF)
+/// fallback via `FilePicker.saveFile` (API < 29). Never writes to public storage directly
+/// without scoped storage on pre-Android 10.
 class MethodChannelDownloadsSaver implements DownloadsSaver {
   static const MethodChannel _channel = MethodChannel('notification_channel');
+
+  /// Optional test override for the Android SDK_INT.
+  @visibleForTesting
+  static int? testSdkInt;
+
+  /// Optional test override for file_picker saveFile.
+  @visibleForTesting
+  static Future<Uri?> Function({
+    required String fileName,
+    required Uint8List bytes,
+    required String mimeType,
+  })? testFilePickerSaver;
 
   @override
   Future<bool> saveToDownloads({
@@ -27,15 +42,45 @@ class MethodChannelDownloadsSaver implements DownloadsSaver {
     String mimeType = 'text/csv',
   }) async {
     try {
-      if (!Platform.isAndroid) return false;
-      final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('saveToDownloads', {
-        'fileName': fileName,
-        'bytes': Uint8List.fromList(bytes),
-        'mimeType': mimeType,
-      });
-      return res?['success'] == true;
+      if (!Platform.isAndroid && testSdkInt == null) return false;
+
+      final sdkInt = testSdkInt ?? await _getAndroidSdkInt();
+
+      // On Android 10+ (API 29+), use MediaStore.Downloads
+      if (sdkInt >= 29) {
+        final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('saveToDownloads', {
+          'fileName': fileName,
+          'bytes': Uint8List.fromList(bytes),
+          'mimeType': mimeType,
+        });
+        return res?['success'] == true;
+      }
+
+      // On Android < 29, MediaStore.Downloads does not exist and public directories
+      // require WRITE_EXTERNAL_STORAGE. Use Storage Access Framework (SAF) via FilePicker.
+      final byteList = Uint8List.fromList(bytes);
+      final saver = testFilePickerSaver;
+      final uri = saver != null
+          ? await saver(fileName: fileName, bytes: byteList, mimeType: mimeType)
+          : await FilePicker.saveFile(
+              fileName: fileName,
+              bytes: byteList,
+              mimeType: mimeType,
+            );
+
+      // User cancelled or file creation failed (returns null or empty URI)
+      return uri != null && uri.toString().isNotEmpty;
     } catch (_) {
       return false;
+    }
+  }
+
+  static Future<int> _getAndroidSdkInt() async {
+    try {
+      final int? version = await _channel.invokeMethod<int>('getSdkVersion');
+      return version ?? 30;
+    } catch (_) {
+      return 30; // Default safe fallback
     }
   }
 }
