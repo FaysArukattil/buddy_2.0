@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy İstatistikleri</string>
+    <string name="widget_description">Bakiye, gelir, giderler ve son işlemler bir bakışta.</string>
+    <string name="widget_quick_add_description">Tek dokunuşla yeni bir işlemi hızla kaydedin ve ekleyin.</string>
+    <string name="widget_stats_description">Bugün, Ay, Halka ve Isı Haritası analizleriyle 3×3 genel bakış.</string>
+    <string name="widget_full_description">Tüm istatistikler ve grafiklerle 4×4 eksiksiz finansal kontrol paneli.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">Bugün</string>
+    <string name="widget_month">Ay</string>
+    <string name="widget_donut">Halka</string>
+    <string name="widget_heatmap">Isı Haritası</string>
+    <string name="widget_add_transaction">İşlem Ekle</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">BUGÜN HARCANAN</string>
+    <string name="widget_earned_today">BUGÜN KAZANILAN</string>
+    <string name="widget_spent">HARCANAN</string>
+    <string name="widget_earned">KAZANILAN</string>
+    <string name="widget_balance">BAKİYE</string>
+    <string name="widget_deficit">AÇIK</string>
+    <string name="widget_spending">Harcama</string>
+    <string name="widget_earning">Kazanç</string>
+    <string name="widget_month_balance">AY · BAKİYE</string>
+    <string name="widget_month_spent">AY · HARCANAN</string>
+    <string name="widget_month_earned">AY · KAZANILAN</string>
+    <string name="widget_no_transactions_today">Bugün işlem yok</string>
+    <string name="widget_tap_add_hint">Harcama kaydetmek için aşağıdaki + Ekle\'ye dokunun</string>
+    <string name="widget_no_spending_today">Bugün harcama yok</string>
+    <string name="widget_more_txns_hint">+%1$d daha · Buddy\'yi açmak için dokunun</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ İşlem Eklendi</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ Bugün aynı tutar tespit edildi: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — Otomatik eklenmedi. Yeniyse Ekle\'ye dokunun.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nBu tutar bugün zaten kaydedildi. Çift kayıtları önlemek için otomatik olarak EKLENMEDİ.\n\nAyrı bir işlemse aşağıdaki \"Ekle\" seçeneğine dokunun.</string>
+    <string name="notif_action_add">➕ Ekle</string>
+    <string name="notif_action_ignore">✕ Yoksay</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">Yinelenen İşlem?</string>
+    <string name="dialog_duplicate_yes">✅ Evet, Ekle</string>
+    <string name="dialog_duplicate_no">❌ Hayır, Yoksay</string>
+    <string name="dialog_duplicate_header">⚠️ Olası Yinelenen İşlem</string>
+    <string name="dialog_duplicate_amount">%1$s Tutar: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 Kategori: %1$s</string>
+    <string name="dialog_duplicate_type">📊 Tür: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 Son 24 saatte %1$d benzer işlem bulundu</string>
+    <string name="dialog_duplicate_prompt">Bu YENİ bir işlem mi?</string>
+    <string name="type_expense_label">Gider</string>
+    <string name="type_income_label">Gelir</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">Harcanan</string>
+    <string name="chart_earned">Kazanılan</string>
+    <string name="chart_categories_count">%1$d kategori</string>
+</resources>

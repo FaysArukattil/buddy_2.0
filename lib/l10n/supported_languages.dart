@@ -163,6 +163,14 @@ const List<SupportedLanguage> supportedLanguages = [
     flagEmoji: '🇷🇺',
     enabled: true,
   ),
+  SupportedLanguage(
+    code: 'tr',
+    englishName: 'Turkish',
+    nativeName: 'Türkçe',
+    isRtl: false,
+    flagEmoji: '🇹🇷',
+    enabled: true,
+  ),
 ];
 
 /// List of currently enabled languages available for user selection.
