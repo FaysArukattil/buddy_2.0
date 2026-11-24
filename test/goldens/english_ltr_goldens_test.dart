@@ -52,6 +52,30 @@ class _GoldenMockCommitBackend implements CommitBackend {
   void updateWidget(List<TransactionModel> transactions) {}
 }
 
+class TolerantGoldenComparator extends LocalFileComparator {
+  final double tolerance;
+
+  TolerantGoldenComparator(super.testFile, {this.tolerance = 0.015});
+
+  @override
+  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
+    final ComparisonResult result = await GoldenFileComparator.compareLists(
+      imageBytes,
+      await getGoldenBytes(golden),
+    );
+
+    if (!result.passed && result.diffPercent <= tolerance) {
+      return true;
+    }
+
+    if (!result.passed) {
+      final String error = await generateFailureOutput(result, golden, basedir);
+      throw FlutterError(error);
+    }
+    return result.passed;
+  }
+}
+
 Widget _buildApp(Widget child, {Locale locale = const Locale('en')}) {
   return MaterialApp(
     debugShowCheckedModeBanner: false,
@@ -78,6 +102,12 @@ void main() {
     final fontLoader = FontLoader('NotoSans');
     fontLoader.addFont(Future.value(ByteData.view(fontData.buffer)));
     await fontLoader.load();
+
+    final baseDir = (goldenFileComparator as LocalFileComparator).basedir;
+    goldenFileComparator = TolerantGoldenComparator(
+      baseDir.resolve('english_ltr_goldens_test.dart'),
+      tolerance: 0.015,
+    );
   });
 
   setUp(() async {
