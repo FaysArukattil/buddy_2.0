@@ -411,12 +411,12 @@
   - `feat(android)`: localize app widgets and layouts with dynamic locale context
   - `feat(l10n)`: refresh Android widgets when UI language changes
 
-### PHASE 7 — Translation Quality, QA, Release
-- [ ] 7.1 Write natural/idiomatic translations (Arabic MSA, finance-appropriate); mark uncertain strings `NEEDS_NATIVE_REVIEW`; generate `docs/agent/TRANSLATION_REVIEW.md`
-- [ ] 7.2 Add tests: ARB key parity, no empty values, valid plural forms, `LocaleService` persistence mock, widget tests under `ar`/`hi`/`ml`, category l10n, CSV tests
-- [ ] 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md`
-- [ ] 7.4 Update `RELEASE_CHECKLIST.md` and `PRIVACY_POLICY.md` if needed; bump `pubspec.yaml` to `17.6.0+25`; Play Store "What's new" draft in HANDOFF.md
-- [ ] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → all pass; Kotlin tests pass; release APK builds; APK size delta reported
+### PHASE 7 — Translation Quality, QA, Release ✅ COMPLETED
+- [x] 7.1 Write natural/idiomatic translations (Arabic MSA, finance-appropriate); mark uncertain strings `NEEDS_NATIVE_REVIEW`; generate `docs/agent/TRANSLATION_REVIEW.md`
+- [x] 7.2 Add tests: ARB key parity, no empty values, valid plural forms, `LocaleService` persistence mock, widget tests under `ar`/`hi`/`ml`, category l10n, CSV tests (all 597 tests passing)
+- [x] 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md`
+- [x] 7.4 Update `RELEASE_CHECKLIST.md` and `PRIVACY_POLICY.md`; bump `pubspec.yaml` to `17.6.0+25`; Play Store "What's new" draft in HANDOFF.md
+- [x] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → 597/597 pass; Kotlin tests → 71/71 pass; release APK builds (`app-release.apk` 79.3MB); APK size delta reported (~1.4MB from embedded fonts + ARB)
 
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)

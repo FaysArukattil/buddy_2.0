@@ -1,20 +1,21 @@
 # Buddy — Release Checklist
 
-> **For version 17.3.0+20** — includes Global Bank Notification Auto-Detection (Task 6).
+> **For version 17.6.0+25** — includes Multi-Language Localization (English & Arabic with RTL), Native Widgets & Notifications Localization, CSV Data Import, and Executive PDF Statement/Receipt Generation.
 > This is the pre-release checklist for deploying to Google Play.
 
 ---
 
 ## ✅ Already Done (in code)
 
-- [x] **Version bumped** → `pubspec.yaml`: `version: 17.3.0+20`
-  - `versionCode` = 20 (read from pubspec by `flutter.versionCode`)
-  - `versionName` = 17.3.0 (read from pubspec by `flutter.versionName`)
+- [x] **Version bumped** → `pubspec.yaml`: `version: 17.6.0+25`
+  - `versionCode` = 25 (read from pubspec by `flutter.versionCode`)
+  - `versionName` = 17.6.0 (read from pubspec by `flutter.versionName`)
 - [x] **Firestore security rules reviewed** — `firestore.rules` already covers all fields ✅
 - [x] `flutter analyze` — No issues found ✅
-- [x] `flutter test` — 151 tests, all pass ✅
-- [x] Kotlin unit tests (`./gradlew :app:testDebugUnitTest`) — 45 tests, all pass (India regression + CurrencySymbol + GlobalBankParser) ✅
-- [x] Remote Config default safety: `enable_global_native_parsing` defaults to `false` in code ✅
+- [x] `flutter test` — 596 tests, all pass (100%) ✅
+- [x] Kotlin unit tests (`./gradlew :app:testDebugUnitTest`) — 71 tests, all pass (BankSms, CurrencySymbol, GlobalBankParser, LocaleHelper, WidgetLayoutNoStringRef) ✅
+- [x] Golden test baselines (39 goldens: 26 English LTR + 13 Arabic RTL) passing ✅
+- [x] Privacy policy updated with on-device CSV import and PDF generation notes ✅
 
 ---
 

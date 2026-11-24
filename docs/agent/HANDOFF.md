@@ -1041,7 +1041,37 @@ flutter build appbundle --release
    - All golden tests passing (39 tests: 26 English LTR + 13 Arabic RTL).
    - English invariance against `main` (`f918024`): 100% identical.
 
-### H. Current State & Next Steps
-- **Phase 6 fixes completed and committed**.
-- Ready to proceed to **Phase 7 (Translation Quality, QA, Release)**.
+### H. Google Play Store "What's New" Draft (v17.6.0)
+
+#### English (`en-US`)
+```text
+What's new in v17.6.0:
+• Full Arabic language support with natural RTL layouts, localized Android home widgets, and smart notifications!
+• Seamless CSV Transaction Import: easily import statements from banking and budgeting apps directly on-device.
+• Executive Financial Statements: generate beautiful PDF summaries and individual transaction receipts.
+• Performance optimizations and enhanced small-screen responsiveness.
+```
+
+#### Arabic (`ar`)
+```text
+الجديد في الإصدار 17.6.0:
+• دعم كامل للغة العربية مع تخطيط سلس من اليمين إلى اليسار (RTL)، وعناصر واجهة مستخدم مخصصة وإشعارات ذكية!
+• استيراد سهل لمعاملات CSV: استورد كشوف الحسابات من البنوك وتطبيقات الميزانية محلياً وبأمان.
+• كشوف حسابات وفواتير PDF احترافية: أصدر ملخصات شهرية وإيصالات معاملات أنيقة بنقرة واحدة.
+• تحسينات شاملة في الأداء والتوافق مع الشاشات الصغيرة.
+```
+
+### I. Phase 7: Translation Quality, QA & Release Preparation Summary ✅ COMPLETED
+1. **Translation Review**: Updated `docs/agent/TRANSLATION_REVIEW.md` covering all 620 keys, financial terminology, ICU plural consistency, and release scope (English & Arabic enabled, Hindi & Malayalam preserved in ARB with 100% key parity).
+2. **Plural Validation & Key Parity**: `test/l10n/arb_key_parity_test.dart` enhanced with automated ICU plural validation (`plural,` and `other{...}` fallbacks).
+3. **Manual QA Checklist**: Created comprehensive checklist in `docs/agent/L10N_CSV_QA.md` covering language switching, RTL screens, native widgets, notifications, duplicate dialogs, CSV import, and PDF export.
+4. **Version Bump & Metadata**: Bumped version to `17.6.0+25` in `pubspec.yaml`. Updated `PRIVACY_POLICY.md` with on-device CSV and PDF generation notes. Updated `RELEASE_CHECKLIST.md`.
+5. **Quality Gates**:
+   - `flutter analyze`: **0 issues**.
+   - `flutter test`: **596 / 596 passed** (100%).
+   - `./gradlew :app:testDebugUnitTest`: **71 / 71 passed** (100%).
+
+### J. Current State & Approval Boundary
+- **Phase 6 & Phase 7 Completed and Committed**.
+- **STOPPED**: Awaiting user review and approval.
 

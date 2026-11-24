@@ -29,9 +29,12 @@
 | Checkpoint | Scope | Screens / Files | Status | Verification |
 |---|---|---|---|---|
 | **CP1** | Onboarding, Auth, Home, Add Txn | `onboarding_screen.dart`, `login_screen.dart`, `signup_screen.dart`, `auth_shell.dart`, `home_screen.dart`, `add_transaction_screen.dart` | ✅ **DONE & COMMITTED** | 412/412 tests green, 0 analyzer issues |
-| **CP2** | Details, Filtered, Statistics | `transaction_detail_screen.dart`, `filtered_transactions_screen.dart`, `statistics_screen.dart` | ⏳ **In Progress** | Next upon approval |
-| **CP3** | Debt & Borrow/Lend | `borrow_lend_screen.dart` (3 commits) | ⏸️ **Pending** | Awaits CP2 completion |
-| **CP4** | Profile, Settings, Widgets, Services | `profile_screen.dart`, `setting_modal.dart`, `lib/views/widgets/`, `app_snackbar.dart`, `pdf_service.dart`, support | ⏸️ **Pending** | Awaits CP3 completion |
+| **CP2** | Details, Filtered, Statistics | `transaction_detail_screen.dart`, `filtered_transactions_screen.dart`, `statistics_screen.dart` | ✅ **DONE & COMMITTED** | 431/431 tests green, 0 analyzer issues |
+| **CP3** | Debt & Borrow/Lend | `borrow_lend_screen.dart` | ✅ **DONE & COMMITTED** | 435/435 tests green, 0 analyzer issues |
+| **CP4** | Profile, Settings, Widgets, Services | `profile_screen.dart`, `setting_modal.dart`, `lib/views/widgets/`, `app_snackbar.dart`, `pdf_service.dart`, support | ✅ **DONE & COMMITTED** | 450/450 tests green, 0 analyzer issues |
+| **Phase 5** | RTL, Fonts, Digits, PDF | `ThemeData`, `AppDateFormat`, RTL layout audit, `PdfService` (Option B) | ✅ **DONE & COMMITTED** | 592/592 tests green, 39 goldens |
+| **Phase 6** | Native Android Text & Widgets | `strings.xml`, `values-ar/strings.xml`, `LocaleHelper.kt`, widgets, notifications | ✅ **DONE & COMMITTED** | 71/71 Kotlin tests, 0 XML strings |
+| **Phase 7** | Quality, QA, Release | QA checklist, plural validation, `pubspec.yaml` bump to 17.6.0+25, release notes | ✅ **DONE & COMMITTED** | 596/596 Flutter tests, release prep |
 
 ---
 

@@ -20,6 +20,9 @@ To automatically record your expenses without requiring manual input, Buddy uses
 ### C. Financial & Spending Records
 - Categories, transaction notes, budget limits, and expense amounts you log (either automatically or manually) are stored securely in **Google Cloud Firestore** under your private authenticated user profile.
 
+### D. CSV Data Import & PDF Statement Generation
+- When you import transactions from CSV files or export financial receipts and statements in PDF format, all file reading, parsing, and PDF rendering operations happen **100% on-device**. We do not upload your CSV files or generated PDF documents to external third-party servers.
+
 ---
 
 ## 2. How We Use Your Information
