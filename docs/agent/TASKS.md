@@ -529,9 +529,11 @@
 - [x] **G. Language Reset Bug Fix (Bottom Navbar & Firestore Sync)**:
   - [x] Fixed root cause in `LocaleService.syncFromFirestore`: Remote documents containing legacy/implicit `'en'` without `hasExplicitlySelectedLanguage: true` no longer clobber user's local explicit selection when moving bottom navbar or on app entry.
   - [x] Protected local explicit language selection and added Firestore healing (`syncToFirestore(localCode)`).
-  - [x] Synced onboarding explicit language selection to Firestore in `OnboardingScreen._finish()`.
+  - [x] Fixed secondary case where remote doc had `hasExplicitlySelectedLanguage: true` with `'en'`: local selection on device always takes absolute precedence and can never be clobbered by remote English.
+  - [x] Ensured `OnboardingScreen` Step 0 "Continue" explicitly marks and persists the chosen language.
+  - [x] Synced onboarding explicit language selection to Firestore in `OnboardingScreen._finish()` and in `AuthService` user document creation.
   - [x] Added `localeNotifier` listener to `BottomNavbarScreenState` to invalidate cached tab instances on locale change.
-  - [x] Added unit tests in `test/l10n/locale_service_test.dart` (23/23 pass).
+  - [x] Added comprehensive unit tests in `test/l10n/locale_service_test.dart` (25/25 pass).
   - [x] Verified zero regressions: 43 English LTR goldens (0.0% diff), 22 Arabic RTL goldens, 12 direction-aware gesture tests pass.
 
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]

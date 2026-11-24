@@ -178,16 +178,23 @@ class LocaleService {
               ? remoteCodeRaw
               : null;
 
-      // 1. If user explicitly selected language locally on this device,
-      // and remote doc does NOT have an explicit selection (e.g. legacy 'en' default or missing field),
-      // local selection always wins. Push local selection to Firestore to heal the doc.
-      if (localHasExplicit && (!remoteHasExplicit || remoteCode == null)) {
-        await syncToFirestore(localCode);
+      // 1. If user explicitly selected a language on this device, OR if the current
+      // local language is anything other than English:
+      // Local selection ALWAYS wins on this device. Remote Firestore data must NEVER
+      // clobber this phone's language (even if remote doc has legacy 'en' with explicit flag).
+      // Push local selection to Firestore to heal the doc.
+      if (localHasExplicit || localCode != 'en') {
+        _hasExplicitlySelectedLanguage = true;
+        await prefs.setBool(_keyHasExplicitlySelectedLanguage, true);
+        if (remoteCode != localCode || !remoteHasExplicit) {
+          await syncToFirestore(localCode);
+        }
         return;
       }
 
-      // 2. Only overwrite local if remote has an explicit selection
-      if (remoteHasExplicit && remoteCode != null) {
+      // 2. Only adopt remote language if this device is untouched default English
+      // (localHasExplicit is false AND localCode == 'en') AND remote has an explicit non-English selection.
+      if (remoteHasExplicit && remoteCode != null && remoteCode != 'en') {
         final resolved = _resolveCode(remoteCode);
         _hasExplicitlySelectedLanguage = true;
         if (localeNotifier.value.languageCode != resolved) {
@@ -209,10 +216,12 @@ class LocaleService {
     final targetCode = _resolveCode(code ?? currentCode);
 
     try {
+      final isExplicit =
+          _hasExplicitlySelectedLanguage || targetCode != 'en';
       if (firestoreWriterForTesting != null) {
         await firestoreWriterForTesting!(uid, {
           'languageCode': targetCode,
-          'hasExplicitlySelectedLanguage': _hasExplicitlySelectedLanguage,
+          'hasExplicitlySelectedLanguage': isExplicit,
         });
       } else {
         await FirebaseFirestore.instance
@@ -220,7 +229,7 @@ class LocaleService {
             .doc(uid)
             .set({
               'languageCode': targetCode,
-              'hasExplicitlySelectedLanguage': _hasExplicitlySelectedLanguage,
+              'hasExplicitlySelectedLanguage': isExplicit,
             }, SetOptions(merge: true));
       }
       debugPrint('☁️ LocaleService: synced "$targetCode" to Firestore');

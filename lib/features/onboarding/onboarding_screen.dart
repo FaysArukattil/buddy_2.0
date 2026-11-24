@@ -3253,7 +3253,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                           ? Icons.arrow_back_rounded
                           : Icons.arrow_forward_rounded,
                       height: 56,
-                      onTap: _next,
+                      onTap: () async {
+                        await LocaleService.setLocale(LocaleService.currentCode);
+                        _next();
+                      },
                     ),
                     const SizedBox(height: 10),
                   ],

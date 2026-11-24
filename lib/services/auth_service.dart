@@ -5,6 +5,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 import 'package:buddy/services/app_init_helper.dart';
+import 'package:buddy/services/locale_service.dart';
 
 class AccountExistsException implements Exception {
   final String email;
@@ -68,6 +69,10 @@ class AuthService {
           'email': email,
           'createdAt': FieldValue.serverTimestamp(),
           'isGuest': false,
+          'languageCode': LocaleService.currentCode,
+          'hasExplicitlySelectedLanguage':
+              LocaleService.hasExplicitlySelectedLanguage ||
+                  LocaleService.currentCode != 'en',
         });
         debugPrint('✅ User data saved to Firestore');
       } catch (firestoreError) {
@@ -212,6 +217,10 @@ class AuthService {
                 'createdAt': FieldValue.serverTimestamp(),
                 'isGuest': false,
                 'signInMethod': 'google',
+                'languageCode': LocaleService.currentCode,
+                'hasExplicitlySelectedLanguage':
+                    LocaleService.hasExplicitlySelectedLanguage ||
+                        LocaleService.currentCode != 'en',
               });
           debugPrint('✅ New Google user created in Firestore');
         } else {
@@ -288,6 +297,10 @@ class AuthService {
           'name': 'Guest User',
           'isGuest': true,
           'createdAt': FieldValue.serverTimestamp(),
+          'languageCode': LocaleService.currentCode,
+          'hasExplicitlySelectedLanguage':
+              LocaleService.hasExplicitlySelectedLanguage ||
+                  LocaleService.currentCode != 'en',
         });
         debugPrint('✅ Guest user data saved to Firestore');
       } catch (firestoreError) {

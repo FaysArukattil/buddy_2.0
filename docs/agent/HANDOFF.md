@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T19:05:00+05:30  
-**Status:** Round 4 COMPLETE ✅ — Language Auto-Switch Bug Fixed, Zero Truncation, All Tests Passing
+**Last updated:** 2026-11-24T19:40:00+05:30  
+**Status:** Round 4 COMPLETE ✅ — Language Auto-Switch Bug (Home Screen & Auto-Tracking Prompt) Fully Fixed
 **Version:** `17.6.0+27` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -10,12 +10,14 @@
 ## ⚠️ CURRENT ACTION REQUIRED
 
 **ROUND 4 COMPLETE & LANGUAGE AUTO-SWITCH BUG FIXED. DO NOT MERGE OR PUSH TO MAIN.**
-- **Bug Fix**: Fixed issue where moving bottom navbar or entering app automatically reverted selected language to English:
-  - Root cause: `AppInitHelper.initialize()` triggered `LocaleService.syncFromFirestore()` asynchronously. Legacy user documents in Firestore had implicit `'languageCode': 'en'` without `hasExplicitlySelectedLanguage: true`. `syncFromFirestore()` previously clobbered local selection with this remote default.
-  - Fix: Updated `LocaleService.syncFromFirestore()` with explicit local-precedence guard. If user explicitly selected a language locally, remote documents without `hasExplicitlySelectedLanguage: true` are ignored and healed by pushing local explicit selection to Firestore.
-  - Added explicit language sync in `OnboardingScreen._finish()`.
-  - Added `LocaleService.localeNotifier` listener in `BottomNavbarScreenState` so cached tabs refresh cleanly on locale change.
-  - Unit tests added in `test/l10n/locale_service_test.dart` (all 23 passed).
+- **Bug Fix (Language Auto-Switch to English on Home Screen / Auto-Tracking Prompt)**:
+  - Root cause: On the main homescreen ~650 ms after onboarding, `_showAutoTrackingPromptSheet()` is asked. Concurrently, `AppInitHelper.initialize()` triggered `LocaleService.syncFromFirestore()`. In Firestore, existing/prior user documents had `languageCode: 'en'` (with `hasExplicitlySelectedLanguage: true` from older test sessions). Previously, `syncFromFirestore()` treated remote explicit `en` as authoritative and clobbered the device's selected language.
+  - Fix:
+    1. In `LocaleService.syncFromFirestore()`: Local explicit selection or any non-English local code on the active device takes absolute precedence. Remote data can NEVER overwrite an active device selection. Local selection heals Firestore by calling `syncToFirestore(localCode)`.
+    2. Only untouched fresh devices (`localHasExplicit == false` and `localCode == 'en'`) will adopt a remote language if remote has an explicit non-English selection.
+    3. In `OnboardingScreen`: Explicitly persists `LocaleService.setLocale(LocaleService.currentCode)` on tapping "Continue" in Step 0 and in `_finish()`.
+    4. In `AuthService`: `signInAsGuest`, `signInWithGoogle`, and email sign-up write `languageCode` and `hasExplicitlySelectedLanguage` directly to the new user document in Firestore.
+    5. Unit tests added in `test/l10n/locale_service_test.dart` (all 25 passed).
 - Every UI string from l10n is fully readable across all 21 enabled languages: never ellipsized, never clipped, never shrunk below floor (`floor = max(11sp, 0.8 * design_size)`).
 - Onboarding showcase animations (Step 4 Pro Hub: Heatmap, Debt, Categories) resolved across all 21 languages (0 overflow exceptions).
 - Primary CTA button (`_GradientButton`) eliminates `...` in all languages via bounded scale-down (`BoxFit.scaleDown`), keeping English 100% pixel-identical at 16.5sp.

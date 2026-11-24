@@ -317,5 +317,60 @@ void main() {
       expect(prefs.getString('language_code'), 'fr');
       expect(prefs.getBool('has_explicitly_selected_language'), isTrue);
     });
+
+    test('syncFromFirestore does NOT overwrite explicit local language even when remote HAS hasExplicitlySelectedLanguage: true with en', () async {
+      // User explicitly picked Malayalam on this phone (e.g. during onboarding or settings)
+      SharedPreferences.setMockInitialValues({
+        'language_code': 'ml',
+        'has_explicitly_selected_language': true,
+      });
+      await LocaleService.initialize();
+      expect(LocaleService.currentCode, 'ml');
+
+      // Remote Firestore document has 'en' marked as explicit (e.g. from prior session or historical data)
+      Map<String, dynamic>? writtenData;
+      LocaleService.firestoreReaderForTesting = (uid) async => {
+        'languageCode': 'en',
+        'hasExplicitlySelectedLanguage': true,
+      };
+      LocaleService.firestoreWriterForTesting = (uid, data) async {
+        writtenData = data;
+      };
+
+      await LocaleService.syncFromFirestore();
+
+      // CRITICAL: Local MUST stay Malayalam — must NEVER convert to English when entering home screen or auto tracking prompt
+      expect(LocaleService.currentCode, 'ml');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
+
+      // And it must heal Firestore by pushing the device's actual selection
+      expect(writtenData, isNotNull);
+      expect(writtenData!['languageCode'], 'ml');
+      expect(writtenData!['hasExplicitlySelectedLanguage'], isTrue);
+    });
+
+    test('syncFromFirestore preserves non-English local code even if explicit flag was missing', () async {
+      SharedPreferences.setMockInitialValues({
+        'language_code': 'ar',
+      });
+      await LocaleService.initialize();
+      expect(LocaleService.currentCode, 'ar');
+
+      Map<String, dynamic>? writtenData;
+      LocaleService.firestoreReaderForTesting = (uid) async => {
+        'languageCode': 'en',
+        'hasExplicitlySelectedLanguage': true,
+      };
+      LocaleService.firestoreWriterForTesting = (uid, data) async {
+        writtenData = data;
+      };
+
+      await LocaleService.syncFromFirestore();
+
+      // Must stay in Arabic
+      expect(LocaleService.currentCode, 'ar');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
+      expect(writtenData!['languageCode'], 'ar');
+    });
   });
 }
