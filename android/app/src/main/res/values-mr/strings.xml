@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy आकडेवारी</string>
+    <string name="widget_description">शिल्लक, उत्पन्न, खर्च आणि अलीकडील व्यवहार एका दृष्टीक्षेपात.</string>
+    <string name="widget_quick_add_description">एका टॅपमध्ये त्वरित नवीन व्यवहार जोडा.</string>
+    <string name="widget_stats_description">आज, महिना, डोनट आणि हीटमॅप विश्लेषणासह 3×3 विहंगावलोकन.</string>
+    <string name="widget_full_description">सर्व आकडेवारी आणि चार्टसह 4×4 संपूर्ण आर्थिक डॅशबोर्ड.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">आज</string>
+    <string name="widget_month">महिना</string>
+    <string name="widget_donut">डोनट</string>
+    <string name="widget_heatmap">हीटमॅप</string>
+    <string name="widget_add_transaction">व्यवहार जोडा</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">आजचा खर्च</string>
+    <string name="widget_earned_today">आजची कमाई</string>
+    <string name="widget_spent">खर्च</string>
+    <string name="widget_earned">कमाई</string>
+    <string name="widget_balance">शिल्लक</string>
+    <string name="widget_deficit">तूट</string>
+    <string name="widget_spending">खर्च</string>
+    <string name="widget_earning">कमाई</string>
+    <string name="widget_month_balance">महिना · शिल्लक</string>
+    <string name="widget_month_spent">महिना · खर्च</string>
+    <string name="widget_month_earned">महिना · कमाई</string>
+    <string name="widget_no_transactions_today">आज कोणतेही व्यवहार नाहीत</string>
+    <string name="widget_tap_add_hint">खर्च नोंदवण्यासाठी खाली + जोडा वर टॅप करा</string>
+    <string name="widget_no_spending_today">आज कोणताही खर्च नाही</string>
+    <string name="widget_more_txns_hint">+%1$d अधिक · Buddy उघडण्यासाठी टॅप करा</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ व्यवहार जोडला</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ आज अशीच रक्कम आढळली: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — आपोआप जोडले नाही. नवीन असल्यास जोडा वर टॅप करा.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nही रक्कम आज आधीच नोंदवली गेली आहे. डुप्लिकेट टाळण्यासाठी ही आपोआप जोडली गेली नाही.\n\nहा वेगळा व्यवहार असल्यास, खाली \"जोडा\" वर टॅप करा.</string>
+    <string name="notif_action_add">➕ जोडा</string>
+    <string name="notif_action_ignore">✕ दुर्लक्ष करा</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">हा डुप्लिकेट व्यवहार आहे का?</string>
+    <string name="dialog_duplicate_yes">✅ होय, जोडा</string>
+    <string name="dialog_duplicate_no">❌ नाही, दुर्लक्ष करा</string>
+    <string name="dialog_duplicate_header">⚠️ संभाव्य डुप्लिकेट व्यवहार</string>
+    <string name="dialog_duplicate_amount">%1$s रक्कम: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 वर्गवारी: %1$s</string>
+    <string name="dialog_duplicate_type">📊 प्रकार: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 मागील 24 तासांत %1$d समान व्यवहार आढळले</string>
+    <string name="dialog_duplicate_prompt">हा नवीन व्यवहार आहे का?</string>
+    <string name="type_expense_label">खर्च</string>
+    <string name="type_income_label">उत्पन्न</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">खर्च</string>
+    <string name="chart_earned">कमाई</string>
+    <string name="chart_categories_count">%1$d वर्गवाऱ्या</string>
+</resources>

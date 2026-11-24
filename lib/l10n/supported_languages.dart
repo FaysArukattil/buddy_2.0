@@ -107,6 +107,14 @@ const List<SupportedLanguage> supportedLanguages = [
     flagEmoji: '🇮🇳',
     enabled: true,
   ),
+  SupportedLanguage(
+    code: 'mr',
+    englishName: 'Marathi',
+    nativeName: 'मराठी',
+    isRtl: false,
+    flagEmoji: '🇮🇳',
+    enabled: true,
+  ),
 ];
 
 /// List of currently enabled languages available for user selection.
