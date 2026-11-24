@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy గణాంకాలు</string>
+    <string name="widget_description">బ్యాలెన్స్, ఆదాయం, ఖర్చులు మరియు ఇటీవలి లావాదేవీలు ఒక్క చూపులో.</string>
+    <string name="widget_quick_add_description">ఒకే ట్యాప్‌తో కొత్త లావాదేవీని వేగంగా జోడించండి.</string>
+    <string name="widget_stats_description">ఈరోజు, ఈ నెల, డోనట్ మరియు హీట్‌మ్యాప్ విశ్లేషణతో 3×3 స్థూలదృష్టి.</string>
+    <string name="widget_full_description">అన్ని గణాంకాలు మరియు చార్ట్‌లతో కూడిన 4×4 పూర్తి ఆర్థిక డాష్‌బోర్డ్.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">ఈరోజు</string>
+    <string name="widget_month">నెల</string>
+    <string name="widget_donut">డోనట్</string>
+    <string name="widget_heatmap">హీట్‌మ్యాప్</string>
+    <string name="widget_add_transaction">లావాదేవీని జోడించండి</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">ఈరోజు ఖర్చు</string>
+    <string name="widget_earned_today">ఈరోజు ఆదాయం</string>
+    <string name="widget_spent">ఖర్చు</string>
+    <string name="widget_earned">ఆదాయం</string>
+    <string name="widget_balance">బ్యాలెన్స్</string>
+    <string name="widget_deficit">లోటు</string>
+    <string name="widget_spending">ఖర్చు</string>
+    <string name="widget_earning">ఆదాయం</string>
+    <string name="widget_month_balance">నెల · బ్యాలెన్స్</string>
+    <string name="widget_month_spent">నెల · ఖర్చు</string>
+    <string name="widget_month_earned">నెల · ఆదాయం</string>
+    <string name="widget_no_transactions_today">ఈరోజు ఎలాంటి లావాదేవీలు లేవు</string>
+    <string name="widget_tap_add_hint">ఖర్చును నమోదు చేయడానికి క్రింద + జోడించు పై ట్యాప్ చేయండి</string>
+    <string name="widget_no_spending_today">ఈరోజు ఖర్చులు ఏవీ లేవు</string>
+    <string name="widget_more_txns_hint">+%1$d మరిన్ని · Buddyని తెరవడానికి ట్యాప్ చేయండి</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ లావాదేవీ జోడించబడింది</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ ఈరోజు ఇదే మొత్తం కనుగొనబడింది: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — ఆటోమేటిక్‌గా జోడించబడలేదు. కొత్తది అయితే జోడించు పై ట్యాప్ చేయండి.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nఈ మొత్తం ఈరోజు ఇప్పటికే నమోదు చేయబడింది. డూప్లికేట్‌లను నివారించడానికి ఇది ఆటోమేటిక్‌గా జోడించబడలేదు.\n\nఇది వేరే లావాదేవీ అయితే, క్రింద \"జోడించు\" పై ట్యాప్ చేయండి.</string>
+    <string name="notif_action_add">➕ జోడించు</string>
+    <string name="notif_action_ignore">✕ విస్మరించు</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">ఇది డూప్లికేట్ లావాదేవీయా?</string>
+    <string name="dialog_duplicate_yes">✅ అవును, జోడించు</string>
+    <string name="dialog_duplicate_no">❌ కాదు, విస్మరించు</string>
+    <string name="dialog_duplicate_header">⚠️ డూప్లికేట్ అయ్యే అవకాశం ఉన్న లావాదేవీ</string>
+    <string name="dialog_duplicate_amount">%1$s మొత్తం: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 వర్గం: %1$s</string>
+    <string name="dialog_duplicate_type">📊 రకం: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 గత 24 గంటల్లో %1$d సారూప్య లావాదేవీలు కనుగొనబడ్డాయి</string>
+    <string name="dialog_duplicate_prompt">ఇది కొత్త లావాదేవీయా?</string>
+    <string name="type_expense_label">ఖర్చు</string>
+    <string name="type_income_label">ఆదాయం</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">ఖర్చు</string>
+    <string name="chart_earned">ఆదాయం</string>
+    <string name="chart_categories_count">%1$d వర్గాలు</string>
+</resources>

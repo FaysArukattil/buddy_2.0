@@ -91,6 +91,14 @@ const List<SupportedLanguage> supportedLanguages = [
     flagEmoji: '🇮🇳',
     enabled: true,
   ),
+  SupportedLanguage(
+    code: 'te',
+    englishName: 'Telugu',
+    nativeName: 'తెలుగు',
+    isRtl: false,
+    flagEmoji: '🇮🇳',
+    enabled: true,
+  ),
 ];
 
 /// List of currently enabled languages available for user selection.
