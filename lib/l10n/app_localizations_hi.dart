@@ -3312,4 +3312,100 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => 'कुछ अनुवाद मशीन-सहायता प्राप्त हैं।';
+
+  @override
+  String get nav_home_short => 'होम';
+
+  @override
+  String get nav_stats_short => 'आंकड़े';
+
+  @override
+  String get nav_debts_short => 'उधार';
+
+  @override
+  String get nav_profile_short => 'प्रोफाइल';
+
+  @override
+  String get home_tab_balance_short => 'बैलेंस';
+
+  @override
+  String get home_tab_income_short => 'आय';
+
+  @override
+  String get home_tab_expense_short => 'व्यय';
+
+  @override
+  String get type_income_short => 'आय';
+
+  @override
+  String get type_expense_short => 'व्यय';
+
+  @override
+  String get debt_tab_to_receive_short => 'पाना है';
+
+  @override
+  String get debt_tab_to_pay_short => 'देना है';
+
+  @override
+  String get debt_tab_lent_short => 'दिया';
+
+  @override
+  String get debt_tab_borrowed_short => 'लिया';
+
+  @override
+  String get debt_status_all_short => 'सभी';
+
+  @override
+  String get debt_status_pending_short => 'लंबित';
+
+  @override
+  String get debt_status_settled_short => 'पूर्ण';
+
+  @override
+  String get debt_urgency_flexible_short => 'लचीला';
+
+  @override
+  String get debt_urgency_normal_short => 'सामान्य';
+
+  @override
+  String get debt_urgency_strict_short => 'सख्त';
+
+  @override
+  String get common_save_short => 'सहेजें';
+
+  @override
+  String get common_cancel_short => 'रद्द करें';
+
+  @override
+  String get common_done_short => 'पूर्ण';
+
+  @override
+  String get txn_save_expense_short => 'व्यय सहेजें';
+
+  @override
+  String get txn_save_income_short => 'आय सहेजें';
+
+  @override
+  String get cat_save_button_short => 'सहेजें';
+
+  @override
+  String get debt_btn_save_lent_short => 'उधार सहेजें';
+
+  @override
+  String get debt_btn_save_borrow_short => 'ऋण सहेजें';
+
+  @override
+  String get debt_btn_record_settlement_short => 'निपटान सहेजें';
+
+  @override
+  String get guest_modal_google_save_short => 'Google से सहेजें';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'खाता सहेजें';
+
+  @override
+  String get filtered_toggle_today_short => 'आज';
+
+  @override
+  String get filtered_toggle_this_month_short => 'यह माह';
 }

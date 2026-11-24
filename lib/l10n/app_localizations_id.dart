@@ -3325,4 +3325,100 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'Beberapa terjemahan dibantu oleh mesin.';
+
+  @override
+  String get nav_home_short => 'Beranda';
+
+  @override
+  String get nav_stats_short => 'Statistik';
+
+  @override
+  String get nav_debts_short => 'Utang Piutang';
+
+  @override
+  String get nav_profile_short => 'Profil';
+
+  @override
+  String get home_tab_balance_short => 'Saldo';
+
+  @override
+  String get home_tab_income_short => 'Pemasukan';
+
+  @override
+  String get home_tab_expense_short => 'Pengeluaran';
+
+  @override
+  String get type_income_short => 'Pemasukan';
+
+  @override
+  String get type_expense_short => 'Pengeluaran';
+
+  @override
+  String get debt_tab_to_receive_short => 'Piutang';
+
+  @override
+  String get debt_tab_to_pay_short => 'Utang';
+
+  @override
+  String get debt_tab_lent_short => 'Dipinjamkan';
+
+  @override
+  String get debt_tab_borrowed_short => 'Dipinjam';
+
+  @override
+  String get debt_status_all_short => 'Semua';
+
+  @override
+  String get debt_status_pending_short => 'Tertunda';
+
+  @override
+  String get debt_status_settled_short => 'Lunas';
+
+  @override
+  String get debt_urgency_flexible_short => 'Fleksibel';
+
+  @override
+  String get debt_urgency_normal_short => 'Normal';
+
+  @override
+  String get debt_urgency_strict_short => 'Ketat';
+
+  @override
+  String get common_save_short => 'Simpan';
+
+  @override
+  String get common_cancel_short => 'Batal';
+
+  @override
+  String get common_done_short => 'Selesai';
+
+  @override
+  String get txn_save_expense_short => 'Simpan Pengeluaran';
+
+  @override
+  String get txn_save_income_short => 'Simpan Pemasukan';
+
+  @override
+  String get cat_save_button_short => 'Simpan Kategori';
+
+  @override
+  String get debt_btn_save_lent_short => 'Simpan Catatan Piutang';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Simpan Catatan Utang';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Catat Pelunasan';
+
+  @override
+  String get guest_modal_google_save_short => 'Simpan dengan Google';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Simpan Akun';
+
+  @override
+  String get filtered_toggle_today_short => 'Hari Ini';
+
+  @override
+  String get filtered_toggle_this_month_short => 'Bulan Ini';
 }

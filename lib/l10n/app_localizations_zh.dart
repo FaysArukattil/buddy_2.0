@@ -3176,4 +3176,100 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => '部分翻译由机器辅助生成。';
+
+  @override
+  String get nav_home_short => '首页';
+
+  @override
+  String get nav_stats_short => '统计';
+
+  @override
+  String get nav_debts_short => '借贷';
+
+  @override
+  String get nav_profile_short => '我的';
+
+  @override
+  String get home_tab_balance_short => '结余';
+
+  @override
+  String get home_tab_income_short => '收入';
+
+  @override
+  String get home_tab_expense_short => '支出';
+
+  @override
+  String get type_income_short => '收入';
+
+  @override
+  String get type_expense_short => '支出';
+
+  @override
+  String get debt_tab_to_receive_short => '待收款';
+
+  @override
+  String get debt_tab_to_pay_short => '待还款';
+
+  @override
+  String get debt_tab_lent_short => '借出';
+
+  @override
+  String get debt_tab_borrowed_short => '借入';
+
+  @override
+  String get debt_status_all_short => '全部';
+
+  @override
+  String get debt_status_pending_short => '待结清';
+
+  @override
+  String get debt_status_settled_short => '已结清';
+
+  @override
+  String get debt_urgency_flexible_short => '宽松';
+
+  @override
+  String get debt_urgency_normal_short => '正常';
+
+  @override
+  String get debt_urgency_strict_short => '严格';
+
+  @override
+  String get common_save_short => '保存';
+
+  @override
+  String get common_cancel_short => '取消';
+
+  @override
+  String get common_done_short => '完成';
+
+  @override
+  String get txn_save_expense_short => '保存支出';
+
+  @override
+  String get txn_save_income_short => '保存收入';
+
+  @override
+  String get cat_save_button_short => '保存分类';
+
+  @override
+  String get debt_btn_save_lent_short => '保存借出记录';
+
+  @override
+  String get debt_btn_save_borrow_short => '保存借入记录';
+
+  @override
+  String get debt_btn_record_settlement_short => '记录结清';
+
+  @override
+  String get guest_modal_google_save_short => '通过 Google 保存';
+
+  @override
+  String get guest_modal_btn_save_account_short => '保存账户';
+
+  @override
+  String get filtered_toggle_today_short => '今天';
+
+  @override
+  String get filtered_toggle_this_month_short => '本月';
 }

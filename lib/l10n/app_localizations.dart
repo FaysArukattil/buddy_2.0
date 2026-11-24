@@ -5617,6 +5617,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some translations are machine-assisted.'**
   String get lang_picker_footer_note;
+
+  /// Short variant or UI label for nav_home_short
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get nav_home_short;
+
+  /// Short variant or UI label for nav_stats_short
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get nav_stats_short;
+
+  /// Short variant or UI label for nav_debts_short
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get nav_debts_short;
+
+  /// Short variant or UI label for nav_profile_short
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get nav_profile_short;
+
+  /// Short variant or UI label for home_tab_balance_short
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get home_tab_balance_short;
+
+  /// Short variant or UI label for home_tab_income_short
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get home_tab_income_short;
+
+  /// Short variant or UI label for home_tab_expense_short
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get home_tab_expense_short;
+
+  /// Short variant or UI label for type_income_short
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get type_income_short;
+
+  /// Short variant or UI label for type_expense_short
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get type_expense_short;
+
+  /// Short variant or UI label for debt_tab_to_receive_short
+  ///
+  /// In en, this message translates to:
+  /// **'To Receive'**
+  String get debt_tab_to_receive_short;
+
+  /// Short variant or UI label for debt_tab_to_pay_short
+  ///
+  /// In en, this message translates to:
+  /// **'To Pay'**
+  String get debt_tab_to_pay_short;
+
+  /// Short variant or UI label for debt_tab_lent_short
+  ///
+  /// In en, this message translates to:
+  /// **'Lent'**
+  String get debt_tab_lent_short;
+
+  /// Short variant or UI label for debt_tab_borrowed_short
+  ///
+  /// In en, this message translates to:
+  /// **'Borrowed'**
+  String get debt_tab_borrowed_short;
+
+  /// Short variant or UI label for debt_status_all_short
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get debt_status_all_short;
+
+  /// Short variant or UI label for debt_status_pending_short
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get debt_status_pending_short;
+
+  /// Short variant or UI label for debt_status_settled_short
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debt_status_settled_short;
+
+  /// Short variant or UI label for debt_urgency_flexible_short
+  ///
+  /// In en, this message translates to:
+  /// **'Flexible'**
+  String get debt_urgency_flexible_short;
+
+  /// Short variant or UI label for debt_urgency_normal_short
+  ///
+  /// In en, this message translates to:
+  /// **'Normal'**
+  String get debt_urgency_normal_short;
+
+  /// Short variant or UI label for debt_urgency_strict_short
+  ///
+  /// In en, this message translates to:
+  /// **'Strict'**
+  String get debt_urgency_strict_short;
+
+  /// Short variant or UI label for common_save_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get common_save_short;
+
+  /// Short variant or UI label for common_cancel_short
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get common_cancel_short;
+
+  /// Short variant or UI label for common_done_short
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get common_done_short;
+
+  /// Short variant or UI label for txn_save_expense_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save Expense'**
+  String get txn_save_expense_short;
+
+  /// Short variant or UI label for txn_save_income_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save Income'**
+  String get txn_save_income_short;
+
+  /// Short variant or UI label for cat_save_button_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save Category'**
+  String get cat_save_button_short;
+
+  /// Short variant or UI label for debt_btn_save_lent_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save Lent Record'**
+  String get debt_btn_save_lent_short;
+
+  /// Short variant or UI label for debt_btn_save_borrow_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save Borrow Record'**
+  String get debt_btn_save_borrow_short;
+
+  /// Short variant or UI label for debt_btn_record_settlement_short
+  ///
+  /// In en, this message translates to:
+  /// **'Record Settlement'**
+  String get debt_btn_record_settlement_short;
+
+  /// Short variant or UI label for guest_modal_google_save_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save with Google'**
+  String get guest_modal_google_save_short;
+
+  /// Short variant or UI label for guest_modal_btn_save_account_short
+  ///
+  /// In en, this message translates to:
+  /// **'Save Account'**
+  String get guest_modal_btn_save_account_short;
+
+  /// Short variant or UI label for filtered_toggle_today_short
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get filtered_toggle_today_short;
+
+  /// Short variant or UI label for filtered_toggle_this_month_short
+  ///
+  /// In en, this message translates to:
+  /// **'This Month'**
+  String get filtered_toggle_this_month_short;
 }
 
 class _AppLocalizationsDelegate

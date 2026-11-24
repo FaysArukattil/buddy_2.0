@@ -3336,4 +3336,100 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'Algumas traduções são assistidas por máquina.';
+
+  @override
+  String get nav_home_short => 'Início';
+
+  @override
+  String get nav_stats_short => 'Estatísticas';
+
+  @override
+  String get nav_debts_short => 'Dívidas';
+
+  @override
+  String get nav_profile_short => 'Perfil';
+
+  @override
+  String get home_tab_balance_short => 'Saldo';
+
+  @override
+  String get home_tab_income_short => 'Receitas';
+
+  @override
+  String get home_tab_expense_short => 'Despesas';
+
+  @override
+  String get type_income_short => 'Receita';
+
+  @override
+  String get type_expense_short => 'Despesa';
+
+  @override
+  String get debt_tab_to_receive_short => 'A Receber';
+
+  @override
+  String get debt_tab_to_pay_short => 'A Pagar';
+
+  @override
+  String get debt_tab_lent_short => 'Emprestado';
+
+  @override
+  String get debt_tab_borrowed_short => 'Tomado Emprestado';
+
+  @override
+  String get debt_status_all_short => 'Todos';
+
+  @override
+  String get debt_status_pending_short => 'Pendentes';
+
+  @override
+  String get debt_status_settled_short => 'Quitados';
+
+  @override
+  String get debt_urgency_flexible_short => 'Flexível';
+
+  @override
+  String get debt_urgency_normal_short => 'Normal';
+
+  @override
+  String get debt_urgency_strict_short => 'Rigoroso';
+
+  @override
+  String get common_save_short => 'Salvar';
+
+  @override
+  String get common_cancel_short => 'Cancelar';
+
+  @override
+  String get common_done_short => 'Concluído';
+
+  @override
+  String get txn_save_expense_short => 'Salvar despesa';
+
+  @override
+  String get txn_save_income_short => 'Salvar receita';
+
+  @override
+  String get cat_save_button_short => 'Salvar categoria';
+
+  @override
+  String get debt_btn_save_lent_short => 'Salvar Registro de Empréstimo';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Salvar Registro de Dívida';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Registrar Quitação';
+
+  @override
+  String get guest_modal_google_save_short => 'Salvar com o Google';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Salvar conta';
+
+  @override
+  String get filtered_toggle_today_short => 'Hoje';
+
+  @override
+  String get filtered_toggle_this_month_short => 'Este mês';
 }

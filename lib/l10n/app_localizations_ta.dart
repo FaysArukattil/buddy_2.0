@@ -3391,4 +3391,100 @@ class AppLocalizationsTa extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'சில மொழிபெயர்ப்புகள் இயந்திர உதவியுடன் செய்யப்பட்டுள்ளன.';
+
+  @override
+  String get nav_home_short => 'முகப்பு';
+
+  @override
+  String get nav_stats_short => 'புள்ளிவிவரங்கள்';
+
+  @override
+  String get nav_debts_short => 'கடன்கள்';
+
+  @override
+  String get nav_profile_short => 'சுயவிவரம்';
+
+  @override
+  String get home_tab_balance_short => 'இருப்பு';
+
+  @override
+  String get home_tab_income_short => 'வருமானம்';
+
+  @override
+  String get home_tab_expense_short => 'செலவு';
+
+  @override
+  String get type_income_short => 'வருமானம்';
+
+  @override
+  String get type_expense_short => 'செலவு';
+
+  @override
+  String get debt_tab_to_receive_short => 'பெற வேண்டியவை';
+
+  @override
+  String get debt_tab_to_pay_short => 'செலுத்த வேண்டியவை';
+
+  @override
+  String get debt_tab_lent_short => 'கொடுத்த கடன்';
+
+  @override
+  String get debt_tab_borrowed_short => 'வாங்கிய கடன்';
+
+  @override
+  String get debt_status_all_short => 'அனைத்தும்';
+
+  @override
+  String get debt_status_pending_short => 'நிலுவையில்';
+
+  @override
+  String get debt_status_settled_short => 'தீர்க்கப்பட்டது';
+
+  @override
+  String get debt_urgency_flexible_short => 'நெகிழ்வானது';
+
+  @override
+  String get debt_urgency_normal_short => 'சாதாரணமானது';
+
+  @override
+  String get debt_urgency_strict_short => 'கண்டிப்பானது';
+
+  @override
+  String get common_save_short => 'சேமி';
+
+  @override
+  String get common_cancel_short => 'ரத்து';
+
+  @override
+  String get common_done_short => 'முடிந்தது';
+
+  @override
+  String get txn_save_expense_short => 'செலவைச் சேமி';
+
+  @override
+  String get txn_save_income_short => 'வருமானத்தைச் சேமி';
+
+  @override
+  String get cat_save_button_short => 'வகையைச் சேமி';
+
+  @override
+  String get debt_btn_save_lent_short => 'கொடுத்த கடன் பதிவைச் சேமி';
+
+  @override
+  String get debt_btn_save_borrow_short => 'வாங்கிய கடன் பதிவைச் சேமி';
+
+  @override
+  String get debt_btn_record_settlement_short => 'தீர்வைப் பதிவுசெய்க';
+
+  @override
+  String get guest_modal_google_save_short => 'Google மூலம் சேமிக்கவும்';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'கணக்கைச் சேமி';
+
+  @override
+  String get filtered_toggle_today_short => 'இன்று';
+
+  @override
+  String get filtered_toggle_this_month_short => 'இந்த மாதம்';
 }

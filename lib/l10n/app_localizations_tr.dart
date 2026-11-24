@@ -3321,4 +3321,100 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => 'Bazı çeviriler makine desteklidir.';
+
+  @override
+  String get nav_home_short => 'Ana Sayfa';
+
+  @override
+  String get nav_stats_short => 'İstatistikler';
+
+  @override
+  String get nav_debts_short => 'Borçlar';
+
+  @override
+  String get nav_profile_short => 'Profil';
+
+  @override
+  String get home_tab_balance_short => 'Bakiye';
+
+  @override
+  String get home_tab_income_short => 'Gelir';
+
+  @override
+  String get home_tab_expense_short => 'Gider';
+
+  @override
+  String get type_income_short => 'Gelir';
+
+  @override
+  String get type_expense_short => 'Gider';
+
+  @override
+  String get debt_tab_to_receive_short => 'Alınacak';
+
+  @override
+  String get debt_tab_to_pay_short => 'Ödenecek';
+
+  @override
+  String get debt_tab_lent_short => 'Verilen Borç';
+
+  @override
+  String get debt_tab_borrowed_short => 'Alınan Borç';
+
+  @override
+  String get debt_status_all_short => 'Tümü';
+
+  @override
+  String get debt_status_pending_short => 'Bekleyen';
+
+  @override
+  String get debt_status_settled_short => 'Kapatıldı';
+
+  @override
+  String get debt_urgency_flexible_short => 'Esnek';
+
+  @override
+  String get debt_urgency_normal_short => 'Normal';
+
+  @override
+  String get debt_urgency_strict_short => 'Katı';
+
+  @override
+  String get common_save_short => 'Kaydet';
+
+  @override
+  String get common_cancel_short => 'İptal';
+
+  @override
+  String get common_done_short => 'Bitti';
+
+  @override
+  String get txn_save_expense_short => 'Gideri Kaydet';
+
+  @override
+  String get txn_save_income_short => 'Geliri Kaydet';
+
+  @override
+  String get cat_save_button_short => 'Kategoriyi Kaydet';
+
+  @override
+  String get debt_btn_save_lent_short => 'Verilen Borç Kaydını Kaydet';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Alınan Borç Kaydını Kaydet';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Hesap Kapatmayı Kaydet';
+
+  @override
+  String get guest_modal_google_save_short => 'Google ile Kaydet';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Hesabı Kaydet';
+
+  @override
+  String get filtered_toggle_today_short => 'Bugün';
+
+  @override
+  String get filtered_toggle_this_month_short => 'Bu Ay';
 }

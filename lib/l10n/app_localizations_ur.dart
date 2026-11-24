@@ -3326,4 +3326,100 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'کچھ تراجم مشینی معاونت سے کیے گئے ہیں۔';
+
+  @override
+  String get nav_home_short => 'ہوم';
+
+  @override
+  String get nav_stats_short => 'اعدادوشمار';
+
+  @override
+  String get nav_debts_short => 'قرضے';
+
+  @override
+  String get nav_profile_short => 'پروفائل';
+
+  @override
+  String get home_tab_balance_short => 'بیلنس';
+
+  @override
+  String get home_tab_income_short => 'آمدنی';
+
+  @override
+  String get home_tab_expense_short => 'خرچ';
+
+  @override
+  String get type_income_short => 'آمدنی';
+
+  @override
+  String get type_expense_short => 'خرچ';
+
+  @override
+  String get debt_tab_to_receive_short => 'وصول کرنا ہے';
+
+  @override
+  String get debt_tab_to_pay_short => 'ادائیگی کرنی ہے';
+
+  @override
+  String get debt_tab_lent_short => 'قرض دیا';
+
+  @override
+  String get debt_tab_borrowed_short => 'قرض لیا';
+
+  @override
+  String get debt_status_all_short => 'سب';
+
+  @override
+  String get debt_status_pending_short => 'زیر التواء';
+
+  @override
+  String get debt_status_settled_short => 'بے باق';
+
+  @override
+  String get debt_urgency_flexible_short => 'لچکدار';
+
+  @override
+  String get debt_urgency_normal_short => 'عام';
+
+  @override
+  String get debt_urgency_strict_short => 'سخت';
+
+  @override
+  String get common_save_short => 'محفوظ کریں';
+
+  @override
+  String get common_cancel_short => 'منسوخ کریں';
+
+  @override
+  String get common_done_short => 'مکمل';
+
+  @override
+  String get txn_save_expense_short => 'خرچ محفوظ کریں';
+
+  @override
+  String get txn_save_income_short => 'آمدنی محفوظ کریں';
+
+  @override
+  String get cat_save_button_short => 'زمرہ محفوظ کریں';
+
+  @override
+  String get debt_btn_save_lent_short => 'قرض دیا ریکارڈ محفوظ کریں';
+
+  @override
+  String get debt_btn_save_borrow_short => 'قرض لیا ریکارڈ محفوظ کریں';
+
+  @override
+  String get debt_btn_record_settlement_short => 'تصفیہ درج کریں';
+
+  @override
+  String get guest_modal_google_save_short => 'Google کے ساتھ محفوظ کریں';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'اکاؤنٹ محفوظ کریں';
+
+  @override
+  String get filtered_toggle_today_short => 'آج';
+
+  @override
+  String get filtered_toggle_this_month_short => 'اس مہینے';
 }

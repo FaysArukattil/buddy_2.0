@@ -3292,4 +3292,100 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'Some translations are machine-assisted.';
+
+  @override
+  String get nav_home_short => 'Home';
+
+  @override
+  String get nav_stats_short => 'Stats';
+
+  @override
+  String get nav_debts_short => 'Debts';
+
+  @override
+  String get nav_profile_short => 'Profile';
+
+  @override
+  String get home_tab_balance_short => 'Balance';
+
+  @override
+  String get home_tab_income_short => 'Income';
+
+  @override
+  String get home_tab_expense_short => 'Expense';
+
+  @override
+  String get type_income_short => 'Income';
+
+  @override
+  String get type_expense_short => 'Expense';
+
+  @override
+  String get debt_tab_to_receive_short => 'To Receive';
+
+  @override
+  String get debt_tab_to_pay_short => 'To Pay';
+
+  @override
+  String get debt_tab_lent_short => 'Lent';
+
+  @override
+  String get debt_tab_borrowed_short => 'Borrowed';
+
+  @override
+  String get debt_status_all_short => 'All';
+
+  @override
+  String get debt_status_pending_short => 'Pending';
+
+  @override
+  String get debt_status_settled_short => 'Settled';
+
+  @override
+  String get debt_urgency_flexible_short => 'Flexible';
+
+  @override
+  String get debt_urgency_normal_short => 'Normal';
+
+  @override
+  String get debt_urgency_strict_short => 'Strict';
+
+  @override
+  String get common_save_short => 'Save';
+
+  @override
+  String get common_cancel_short => 'Cancel';
+
+  @override
+  String get common_done_short => 'Done';
+
+  @override
+  String get txn_save_expense_short => 'Save Expense';
+
+  @override
+  String get txn_save_income_short => 'Save Income';
+
+  @override
+  String get cat_save_button_short => 'Save Category';
+
+  @override
+  String get debt_btn_save_lent_short => 'Save Lent Record';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Save Borrow Record';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Record Settlement';
+
+  @override
+  String get guest_modal_google_save_short => 'Save with Google';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Save Account';
+
+  @override
+  String get filtered_toggle_today_short => 'Today';
+
+  @override
+  String get filtered_toggle_this_month_short => 'This Month';
 }

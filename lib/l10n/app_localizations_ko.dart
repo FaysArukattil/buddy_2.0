@@ -3218,4 +3218,100 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => '일부 번역은 기계 번역의 도움을 받았습니다.';
+
+  @override
+  String get nav_home_short => '홈';
+
+  @override
+  String get nav_stats_short => '통계';
+
+  @override
+  String get nav_debts_short => '부채';
+
+  @override
+  String get nav_profile_short => '프로필';
+
+  @override
+  String get home_tab_balance_short => '잔액';
+
+  @override
+  String get home_tab_income_short => '수입';
+
+  @override
+  String get home_tab_expense_short => '지출';
+
+  @override
+  String get type_income_short => '수입';
+
+  @override
+  String get type_expense_short => '지출';
+
+  @override
+  String get debt_tab_to_receive_short => '받을 금액';
+
+  @override
+  String get debt_tab_to_pay_short => '보낼 금액';
+
+  @override
+  String get debt_tab_lent_short => '빌려줌';
+
+  @override
+  String get debt_tab_borrowed_short => '빌림';
+
+  @override
+  String get debt_status_all_short => '전체';
+
+  @override
+  String get debt_status_pending_short => '대기 중';
+
+  @override
+  String get debt_status_settled_short => '정산 완료';
+
+  @override
+  String get debt_urgency_flexible_short => '여유있게';
+
+  @override
+  String get debt_urgency_normal_short => '보통';
+
+  @override
+  String get debt_urgency_strict_short => '엄격하게';
+
+  @override
+  String get common_save_short => '저장';
+
+  @override
+  String get common_cancel_short => '취소';
+
+  @override
+  String get common_done_short => '완료';
+
+  @override
+  String get txn_save_expense_short => '지출 저장';
+
+  @override
+  String get txn_save_income_short => '수입 저장';
+
+  @override
+  String get cat_save_button_short => '카테고리 저장';
+
+  @override
+  String get debt_btn_save_lent_short => '빌려줌 내역 저장';
+
+  @override
+  String get debt_btn_save_borrow_short => '빌림 내역 저장';
+
+  @override
+  String get debt_btn_record_settlement_short => '정산 기록';
+
+  @override
+  String get guest_modal_google_save_short => 'Google로 계정 저장';
+
+  @override
+  String get guest_modal_btn_save_account_short => '계정 저장';
+
+  @override
+  String get filtered_toggle_today_short => '오늘';
+
+  @override
+  String get filtered_toggle_this_month_short => '이번 달';
 }

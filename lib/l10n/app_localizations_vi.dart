@@ -3315,4 +3315,100 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => 'Một số bản dịch được hỗ trợ bởi máy.';
+
+  @override
+  String get nav_home_short => 'Trang chủ';
+
+  @override
+  String get nav_stats_short => 'Thống kê';
+
+  @override
+  String get nav_debts_short => 'Sổ nợ';
+
+  @override
+  String get nav_profile_short => 'Hồ sơ';
+
+  @override
+  String get home_tab_balance_short => 'Số dư';
+
+  @override
+  String get home_tab_income_short => 'Thu nhập';
+
+  @override
+  String get home_tab_expense_short => 'Chi tiêu';
+
+  @override
+  String get type_income_short => 'Thu nhập';
+
+  @override
+  String get type_expense_short => 'Chi tiêu';
+
+  @override
+  String get debt_tab_to_receive_short => 'Cần thu';
+
+  @override
+  String get debt_tab_to_pay_short => 'Cần trả';
+
+  @override
+  String get debt_tab_lent_short => 'Cho vay';
+
+  @override
+  String get debt_tab_borrowed_short => 'Đi vay';
+
+  @override
+  String get debt_status_all_short => 'Tất cả';
+
+  @override
+  String get debt_status_pending_short => 'Đang chờ';
+
+  @override
+  String get debt_status_settled_short => 'Đã thanh toán';
+
+  @override
+  String get debt_urgency_flexible_short => 'Linh hoạt';
+
+  @override
+  String get debt_urgency_normal_short => 'Bình thường';
+
+  @override
+  String get debt_urgency_strict_short => 'Nghiêm ngặt';
+
+  @override
+  String get common_save_short => 'Lưu';
+
+  @override
+  String get common_cancel_short => 'Hủy';
+
+  @override
+  String get common_done_short => 'Xong';
+
+  @override
+  String get txn_save_expense_short => 'Lưu chi tiêu';
+
+  @override
+  String get txn_save_income_short => 'Lưu thu nhập';
+
+  @override
+  String get cat_save_button_short => 'Lưu danh mục';
+
+  @override
+  String get debt_btn_save_lent_short => 'Lưu bản ghi cho vay';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Lưu bản ghi đi vay';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Ghi nhận thanh toán';
+
+  @override
+  String get guest_modal_google_save_short => 'Lưu bằng Google';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Lưu tài khoản';
+
+  @override
+  String get filtered_toggle_today_short => 'Hôm nay';
+
+  @override
+  String get filtered_toggle_this_month_short => 'Tháng này';
 }

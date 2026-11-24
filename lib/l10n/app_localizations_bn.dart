@@ -3322,4 +3322,100 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => 'কিছু অনুবাদ মেশিন-সহায়তাপ্রাপ্ত।';
+
+  @override
+  String get nav_home_short => 'হোম';
+
+  @override
+  String get nav_stats_short => 'পরিসংখ্যান';
+
+  @override
+  String get nav_debts_short => 'ঋণ';
+
+  @override
+  String get nav_profile_short => 'প্রোফাইল';
+
+  @override
+  String get home_tab_balance_short => 'ব্যালেন্স';
+
+  @override
+  String get home_tab_income_short => 'আয়';
+
+  @override
+  String get home_tab_expense_short => 'ব্যয়';
+
+  @override
+  String get type_income_short => 'আয়';
+
+  @override
+  String get type_expense_short => 'ব্যয়';
+
+  @override
+  String get debt_tab_to_receive_short => 'পাওনা';
+
+  @override
+  String get debt_tab_to_pay_short => 'দেনা';
+
+  @override
+  String get debt_tab_lent_short => 'দেওয়া ঋণ';
+
+  @override
+  String get debt_tab_borrowed_short => 'নেওয়া ঋণ';
+
+  @override
+  String get debt_status_all_short => 'সব';
+
+  @override
+  String get debt_status_pending_short => 'বকেয়া';
+
+  @override
+  String get debt_status_settled_short => 'পরিশোধিত';
+
+  @override
+  String get debt_urgency_flexible_short => 'নমনীয়';
+
+  @override
+  String get debt_urgency_normal_short => 'সাধারণ';
+
+  @override
+  String get debt_urgency_strict_short => 'কঠোর';
+
+  @override
+  String get common_save_short => 'সংরক্ষণ করুন';
+
+  @override
+  String get common_cancel_short => 'বাতিল করুন';
+
+  @override
+  String get common_done_short => 'সম্পন্ন';
+
+  @override
+  String get txn_save_expense_short => 'ব্যয় সংরক্ষণ করুন';
+
+  @override
+  String get txn_save_income_short => 'আয় সংরক্ষণ করুন';
+
+  @override
+  String get cat_save_button_short => 'বিভাগ সংরক্ষণ করুন';
+
+  @override
+  String get debt_btn_save_lent_short => 'দেওয়া ঋণের রেকর্ড সংরক্ষণ';
+
+  @override
+  String get debt_btn_save_borrow_short => 'নেওয়া ঋণের রেকর্ড সংরক্ষণ';
+
+  @override
+  String get debt_btn_record_settlement_short => 'নিষ্পত্তি রেকর্ড করুন';
+
+  @override
+  String get guest_modal_google_save_short => 'Google দিয়ে সংরক্ষণ করুন';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'অ্যাকাউন্ট সংরক্ষণ করুন';
+
+  @override
+  String get filtered_toggle_today_short => 'আজ';
+
+  @override
+  String get filtered_toggle_this_month_short => 'এই মাস';
 }

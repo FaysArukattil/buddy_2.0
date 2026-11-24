@@ -3355,4 +3355,100 @@ class AppLocalizationsTe extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'కొన్ని అనువాదాలు మెషిన్-సహాయంతో చేయబడ్డాయి.';
+
+  @override
+  String get nav_home_short => 'హోమ్';
+
+  @override
+  String get nav_stats_short => 'గణాంకాలు';
+
+  @override
+  String get nav_debts_short => 'అప్పులు';
+
+  @override
+  String get nav_profile_short => 'ప్రొఫైల్';
+
+  @override
+  String get home_tab_balance_short => 'బ్యాలెన్స్';
+
+  @override
+  String get home_tab_income_short => 'ఆదాయం';
+
+  @override
+  String get home_tab_expense_short => 'ఖర్చు';
+
+  @override
+  String get type_income_short => 'ఆదాయం';
+
+  @override
+  String get type_expense_short => 'ఖర్చు';
+
+  @override
+  String get debt_tab_to_receive_short => 'రావలసినవి';
+
+  @override
+  String get debt_tab_to_pay_short => 'చెల్లించాల్సినవి';
+
+  @override
+  String get debt_tab_lent_short => 'ఇచ్చినవి';
+
+  @override
+  String get debt_tab_borrowed_short => 'తీసుకున్నవి';
+
+  @override
+  String get debt_status_all_short => 'అన్నీ';
+
+  @override
+  String get debt_status_pending_short => 'పెండింగ్‌లో ఉన్నవి';
+
+  @override
+  String get debt_status_settled_short => 'పరిష్కరించబడినవి';
+
+  @override
+  String get debt_urgency_flexible_short => 'ఫ్లెక్సిబుల్';
+
+  @override
+  String get debt_urgency_normal_short => 'సాధారణ';
+
+  @override
+  String get debt_urgency_strict_short => 'ఖచ్చితమైనది';
+
+  @override
+  String get common_save_short => 'సేవ్ చేయండి';
+
+  @override
+  String get common_cancel_short => 'రద్దు చేయండి';
+
+  @override
+  String get common_done_short => 'పూర్తయింది';
+
+  @override
+  String get txn_save_expense_short => 'ఖర్చును సేవ్ చేయండి';
+
+  @override
+  String get txn_save_income_short => 'ఆదాయాన్ని సేవ్ చేయండి';
+
+  @override
+  String get cat_save_button_short => 'వర్గాన్ని సేవ్ చేయండి';
+
+  @override
+  String get debt_btn_save_lent_short => 'ఇచ్చిన అప్పును సేవ్ చేయండి';
+
+  @override
+  String get debt_btn_save_borrow_short => 'తీసుకున్న అప్పును సేవ్ చేయండి';
+
+  @override
+  String get debt_btn_record_settlement_short => 'పరిష్కారాన్ని నమోదు చేయండి';
+
+  @override
+  String get guest_modal_google_save_short => 'Googleతో సేవ్ చేయండి';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'ఖాతాను సేవ్ చేయండి';
+
+  @override
+  String get filtered_toggle_today_short => 'ఈరోజు';
+
+  @override
+  String get filtered_toggle_this_month_short => 'ఈ నెల';
 }

@@ -8,13 +8,13 @@ import 'dart:io';
 
 const Map<String, String> kTestFonts = {
   'NotoSansTamil-Regular.ttf':
-      'https://github.com/google/fonts/raw/main/ofl/notosanstamil/NotoSansTamil-Regular.ttf',
+      'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstamil/NotoSansTamil%5Bwdth%2Cwght%5D.ttf',
   'NotoSansTelugu-Regular.ttf':
-      'https://github.com/google/fonts/raw/main/ofl/notosanstelugu/NotoSansTelugu-Regular.ttf',
+      'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanstelugu/NotoSansTelugu%5Bwdth%2Cwght%5D.ttf',
   'NotoSansBengali-Regular.ttf':
-      'https://github.com/google/fonts/raw/main/ofl/notosansbengali/NotoSansBengali-Regular.ttf',
+      'https://raw.githubusercontent.com/google/fonts/main/ofl/notosansbengali/NotoSansBengali%5Bwdth%2Cwght%5D.ttf',
   'NotoSansSC-Regular.ttf':
-      'https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf',
+      'https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf',
 };
 
 Future<void> main() async {

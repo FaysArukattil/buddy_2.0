@@ -3371,4 +3371,100 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'ചില വിവർത്തനങ്ങൾ മെഷീൻ സഹായത്തോടെ തയ്യാറാക്കിയതാണ്.';
+
+  @override
+  String get nav_home_short => 'ഹോം';
+
+  @override
+  String get nav_stats_short => 'വിവരങ്ങൾ';
+
+  @override
+  String get nav_debts_short => 'കടങ്ങൾ';
+
+  @override
+  String get nav_profile_short => 'പ്രൊഫൈൽ';
+
+  @override
+  String get home_tab_balance_short => 'ബാക്കി';
+
+  @override
+  String get home_tab_income_short => 'വരവ്';
+
+  @override
+  String get home_tab_expense_short => 'ചെലവ്';
+
+  @override
+  String get type_income_short => 'വരവ്';
+
+  @override
+  String get type_expense_short => 'ചെലവ്';
+
+  @override
+  String get debt_tab_to_receive_short => 'കിട്ടാനുള്ളത്';
+
+  @override
+  String get debt_tab_to_pay_short => 'നൽകാനുള്ളത്';
+
+  @override
+  String get debt_tab_lent_short => 'നൽകിയത്';
+
+  @override
+  String get debt_tab_borrowed_short => 'വാങ്ങിയത്';
+
+  @override
+  String get debt_status_all_short => 'എല്ലാം';
+
+  @override
+  String get debt_status_pending_short => 'ബാക്കി';
+
+  @override
+  String get debt_status_settled_short => 'തീർത്തു';
+
+  @override
+  String get debt_urgency_flexible_short => 'ലളിതം';
+
+  @override
+  String get debt_urgency_normal_short => 'സാധാരണ';
+
+  @override
+  String get debt_urgency_strict_short => 'കർക്കശം';
+
+  @override
+  String get common_save_short => 'സേവ്';
+
+  @override
+  String get common_cancel_short => 'വേണ്ട';
+
+  @override
+  String get common_done_short => 'കഴിഞ്ഞു';
+
+  @override
+  String get txn_save_expense_short => 'ചെലവ് സേവ് ചെയ്യുക';
+
+  @override
+  String get txn_save_income_short => 'വരവ് സേവ് ചെയ്യുക';
+
+  @override
+  String get cat_save_button_short => 'സേവ് ചെയ്യുക';
+
+  @override
+  String get debt_btn_save_lent_short => 'നൽകിയത് സേവ്';
+
+  @override
+  String get debt_btn_save_borrow_short => 'വാങ്ങിയത് സേവ്';
+
+  @override
+  String get debt_btn_record_settlement_short => 'തീർപ്പാക്കൽ സേവ്';
+
+  @override
+  String get guest_modal_google_save_short => 'Google വഴി സേവ്';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'അക്കൗണ്ട് സേവ്';
+
+  @override
+  String get filtered_toggle_today_short => 'ഇന്ന്';
+
+  @override
+  String get filtered_toggle_this_month_short => 'ഈ മാസം';
 }

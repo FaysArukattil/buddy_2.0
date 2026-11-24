@@ -3359,4 +3359,100 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'بعض الترجمات تمت بمساعدة الترجمة الآلية.';
+
+  @override
+  String get nav_home_short => 'الرئيسية';
+
+  @override
+  String get nav_stats_short => 'إحصائيات';
+
+  @override
+  String get nav_debts_short => 'ديون';
+
+  @override
+  String get nav_profile_short => 'الملف';
+
+  @override
+  String get home_tab_balance_short => 'الرصيد';
+
+  @override
+  String get home_tab_income_short => 'دخل';
+
+  @override
+  String get home_tab_expense_short => 'مصروف';
+
+  @override
+  String get type_income_short => 'دخل';
+
+  @override
+  String get type_expense_short => 'مصروف';
+
+  @override
+  String get debt_tab_to_receive_short => 'للقبض';
+
+  @override
+  String get debt_tab_to_pay_short => 'للدفع';
+
+  @override
+  String get debt_tab_lent_short => 'مُعار';
+
+  @override
+  String get debt_tab_borrowed_short => 'مُستدان';
+
+  @override
+  String get debt_status_all_short => 'الكل';
+
+  @override
+  String get debt_status_pending_short => 'معلق';
+
+  @override
+  String get debt_status_settled_short => 'مُسدد';
+
+  @override
+  String get debt_urgency_flexible_short => 'مرن';
+
+  @override
+  String get debt_urgency_normal_short => 'عادي';
+
+  @override
+  String get debt_urgency_strict_short => 'صارم';
+
+  @override
+  String get common_save_short => 'حفظ';
+
+  @override
+  String get common_cancel_short => 'إلغاء';
+
+  @override
+  String get common_done_short => 'تم';
+
+  @override
+  String get txn_save_expense_short => 'حفظ المصروف';
+
+  @override
+  String get txn_save_income_short => 'حفظ الدخل';
+
+  @override
+  String get cat_save_button_short => 'حفظ الفئة';
+
+  @override
+  String get debt_btn_save_lent_short => 'حفظ السلفة';
+
+  @override
+  String get debt_btn_save_borrow_short => 'حفظ الدين';
+
+  @override
+  String get debt_btn_record_settlement_short => 'تسجيل التسوية';
+
+  @override
+  String get guest_modal_google_save_short => 'حفظ بـ Google';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'حفظ الحساب';
+
+  @override
+  String get filtered_toggle_today_short => 'اليوم';
+
+  @override
+  String get filtered_toggle_this_month_short => 'هذا الشهر';
 }

@@ -3331,4 +3331,100 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'Einige Übersetzungen sind maschinell unterstützt.';
+
+  @override
+  String get nav_home_short => 'Home';
+
+  @override
+  String get nav_stats_short => 'Statistik';
+
+  @override
+  String get nav_debts_short => 'Schulden';
+
+  @override
+  String get nav_profile_short => 'Profil';
+
+  @override
+  String get home_tab_balance_short => 'Saldo';
+
+  @override
+  String get home_tab_income_short => 'Einnahmen';
+
+  @override
+  String get home_tab_expense_short => 'Ausgaben';
+
+  @override
+  String get type_income_short => 'Einnahmen';
+
+  @override
+  String get type_expense_short => 'Ausgaben';
+
+  @override
+  String get debt_tab_to_receive_short => 'Forderungen';
+
+  @override
+  String get debt_tab_to_pay_short => 'Verbindlichk.';
+
+  @override
+  String get debt_tab_lent_short => 'Verliehen';
+
+  @override
+  String get debt_tab_borrowed_short => 'Geliehen';
+
+  @override
+  String get debt_status_all_short => 'Alle';
+
+  @override
+  String get debt_status_pending_short => 'Offen';
+
+  @override
+  String get debt_status_settled_short => 'Erledigt';
+
+  @override
+  String get debt_urgency_flexible_short => 'Flexibel';
+
+  @override
+  String get debt_urgency_normal_short => 'Normal';
+
+  @override
+  String get debt_urgency_strict_short => 'Dringend';
+
+  @override
+  String get common_save_short => 'Speichern';
+
+  @override
+  String get common_cancel_short => 'Abbrechen';
+
+  @override
+  String get common_done_short => 'Fertig';
+
+  @override
+  String get txn_save_expense_short => 'Ausgabe sparen';
+
+  @override
+  String get txn_save_income_short => 'Einnahme sparen';
+
+  @override
+  String get cat_save_button_short => 'Kategorie sp.';
+
+  @override
+  String get debt_btn_save_lent_short => 'Verliehen sp.';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Geliehen sp.';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Abgleich sp.';
+
+  @override
+  String get guest_modal_google_save_short => 'Mit Google sp.';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Konto sichern';
+
+  @override
+  String get filtered_toggle_today_short => 'Heute';
+
+  @override
+  String get filtered_toggle_this_month_short => 'Dieser Monat';
 }

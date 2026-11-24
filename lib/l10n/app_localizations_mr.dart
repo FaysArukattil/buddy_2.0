@@ -3300,4 +3300,100 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => 'काही भाषांतरे मशीन-सहाय्यित आहेत.';
+
+  @override
+  String get nav_home_short => 'होम';
+
+  @override
+  String get nav_stats_short => 'आकडेवारी';
+
+  @override
+  String get nav_debts_short => 'कर्जे';
+
+  @override
+  String get nav_profile_short => 'प्रोफाईल';
+
+  @override
+  String get home_tab_balance_short => 'शिल्लक';
+
+  @override
+  String get home_tab_income_short => 'उत्पन्न';
+
+  @override
+  String get home_tab_expense_short => 'खर्च';
+
+  @override
+  String get type_income_short => 'उत्पन्न';
+
+  @override
+  String get type_expense_short => 'खर्च';
+
+  @override
+  String get debt_tab_to_receive_short => 'येणे बाकी';
+
+  @override
+  String get debt_tab_to_pay_short => 'देणे बाकी';
+
+  @override
+  String get debt_tab_lent_short => 'उसने दिले';
+
+  @override
+  String get debt_tab_borrowed_short => 'उसने घेतले';
+
+  @override
+  String get debt_status_all_short => 'सर्व';
+
+  @override
+  String get debt_status_pending_short => 'प्रलंबित';
+
+  @override
+  String get debt_status_settled_short => 'चुकता';
+
+  @override
+  String get debt_urgency_flexible_short => 'लवचिक';
+
+  @override
+  String get debt_urgency_normal_short => 'सामान्य';
+
+  @override
+  String get debt_urgency_strict_short => 'कडक';
+
+  @override
+  String get common_save_short => 'सेव्ह करा';
+
+  @override
+  String get common_cancel_short => 'रद्द करा';
+
+  @override
+  String get common_done_short => 'झाले';
+
+  @override
+  String get txn_save_expense_short => 'खर्च सेव्ह करा';
+
+  @override
+  String get txn_save_income_short => 'उत्पन्न सेव्ह करा';
+
+  @override
+  String get cat_save_button_short => 'वर्गवारी सेव्ह करा';
+
+  @override
+  String get debt_btn_save_lent_short => 'उसने दिले नोंद सेव्ह करा';
+
+  @override
+  String get debt_btn_save_borrow_short => 'उसने घेतले नोंद सेव्ह करा';
+
+  @override
+  String get debt_btn_record_settlement_short => 'निपटारा नोंदवा';
+
+  @override
+  String get guest_modal_google_save_short => 'Google सह सेव्ह करा';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'खाते सेव्ह करा';
+
+  @override
+  String get filtered_toggle_today_short => 'आज';
+
+  @override
+  String get filtered_toggle_this_month_short => 'या महिन्यात';
 }

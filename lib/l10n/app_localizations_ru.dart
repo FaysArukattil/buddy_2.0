@@ -3357,4 +3357,100 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get lang_picker_footer_note =>
       'Некоторые переводы выполнены с помощью машинного перевода.';
+
+  @override
+  String get nav_home_short => 'Главная';
+
+  @override
+  String get nav_stats_short => 'Статистика';
+
+  @override
+  String get nav_debts_short => 'Долги';
+
+  @override
+  String get nav_profile_short => 'Профиль';
+
+  @override
+  String get home_tab_balance_short => 'Баланс';
+
+  @override
+  String get home_tab_income_short => 'Доход';
+
+  @override
+  String get home_tab_expense_short => 'Расход';
+
+  @override
+  String get type_income_short => 'Доход';
+
+  @override
+  String get type_expense_short => 'Расход';
+
+  @override
+  String get debt_tab_to_receive_short => 'Мне должны';
+
+  @override
+  String get debt_tab_to_pay_short => 'Я должен';
+
+  @override
+  String get debt_tab_lent_short => 'Дал';
+
+  @override
+  String get debt_tab_borrowed_short => 'Взял';
+
+  @override
+  String get debt_status_all_short => 'Все';
+
+  @override
+  String get debt_status_pending_short => 'Ожидает';
+
+  @override
+  String get debt_status_settled_short => 'Закрыто';
+
+  @override
+  String get debt_urgency_flexible_short => 'Гибко';
+
+  @override
+  String get debt_urgency_normal_short => 'Обычно';
+
+  @override
+  String get debt_urgency_strict_short => 'Строго';
+
+  @override
+  String get common_save_short => 'Сохранить';
+
+  @override
+  String get common_cancel_short => 'Отмена';
+
+  @override
+  String get common_done_short => 'Готово';
+
+  @override
+  String get txn_save_expense_short => 'Сохр. расход';
+
+  @override
+  String get txn_save_income_short => 'Сохр. доход';
+
+  @override
+  String get cat_save_button_short => 'Сохр. категорию';
+
+  @override
+  String get debt_btn_save_lent_short => 'Сохранить долг';
+
+  @override
+  String get debt_btn_save_borrow_short => 'Сохранить займ';
+
+  @override
+  String get debt_btn_record_settlement_short => 'Записать расчет';
+
+  @override
+  String get guest_modal_google_save_short => 'Через Google';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'Сохр. аккаунт';
+
+  @override
+  String get filtered_toggle_today_short => 'Сегодня';
+
+  @override
+  String get filtered_toggle_this_month_short => 'Этот месяц';
 }

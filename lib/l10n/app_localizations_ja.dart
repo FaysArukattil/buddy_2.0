@@ -3196,4 +3196,100 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get lang_picker_footer_note => '一部の翻訳は機械翻訳を使用しています。';
+
+  @override
+  String get nav_home_short => 'ホーム';
+
+  @override
+  String get nav_stats_short => '統計';
+
+  @override
+  String get nav_debts_short => '借入・貸付';
+
+  @override
+  String get nav_profile_short => 'プロフィール';
+
+  @override
+  String get home_tab_balance_short => '残高';
+
+  @override
+  String get home_tab_income_short => '収入';
+
+  @override
+  String get home_tab_expense_short => '支出';
+
+  @override
+  String get type_income_short => '収入';
+
+  @override
+  String get type_expense_short => '支出';
+
+  @override
+  String get debt_tab_to_receive_short => '受取待ち';
+
+  @override
+  String get debt_tab_to_pay_short => '支払待ち';
+
+  @override
+  String get debt_tab_lent_short => '貸付';
+
+  @override
+  String get debt_tab_borrowed_short => '借入';
+
+  @override
+  String get debt_status_all_short => 'すべて';
+
+  @override
+  String get debt_status_pending_short => '未精算';
+
+  @override
+  String get debt_status_settled_short => '精算済み';
+
+  @override
+  String get debt_urgency_flexible_short => '柔軟';
+
+  @override
+  String get debt_urgency_normal_short => '標準';
+
+  @override
+  String get debt_urgency_strict_short => '厳格';
+
+  @override
+  String get common_save_short => '保存';
+
+  @override
+  String get common_cancel_short => 'キャンセル';
+
+  @override
+  String get common_done_short => '完了';
+
+  @override
+  String get txn_save_expense_short => '支出を保存';
+
+  @override
+  String get txn_save_income_short => '収入を保存';
+
+  @override
+  String get cat_save_button_short => 'カテゴリを保存';
+
+  @override
+  String get debt_btn_save_lent_short => '貸付記録を保存';
+
+  @override
+  String get debt_btn_save_borrow_short => '借入記録を保存';
+
+  @override
+  String get debt_btn_record_settlement_short => '精算を記録';
+
+  @override
+  String get guest_modal_google_save_short => 'Googleで保存';
+
+  @override
+  String get guest_modal_btn_save_account_short => 'アカウントを保存';
+
+  @override
+  String get filtered_toggle_today_short => '今日';
+
+  @override
+  String get filtered_toggle_this_month_short => '今月';
 }
