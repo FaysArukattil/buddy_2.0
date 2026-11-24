@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy 통계</string>
+    <string name="widget_description">잔액, 수입, 지출 및 최근 거래를 한눈에 확인하세요.</string>
+    <string name="widget_quick_add_description">한 번의 탭으로 새 거래를 빠르게 기록하고 추가하세요.</string>
+    <string name="widget_stats_description">오늘, 이번 달, 도넛 및 히트맵 분석을 포함한 3×3 개요입니다.</string>
+    <string name="widget_full_description">모든 통계와 차트를 제공하는 4×4 종합 금융 대시보드입니다.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">오늘</string>
+    <string name="widget_month">이번 달</string>
+    <string name="widget_donut">도넛</string>
+    <string name="widget_heatmap">히트맵</string>
+    <string name="widget_add_transaction">거래 추가</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">오늘 지출</string>
+    <string name="widget_earned_today">오늘 수입</string>
+    <string name="widget_spent">지출</string>
+    <string name="widget_earned">수입</string>
+    <string name="widget_balance">잔액</string>
+    <string name="widget_deficit">적자</string>
+    <string name="widget_spending">지출</string>
+    <string name="widget_earning">수입</string>
+    <string name="widget_month_balance">이번 달 · 잔액</string>
+    <string name="widget_month_spent">이번 달 · 지출</string>
+    <string name="widget_month_earned">이번 달 · 수입</string>
+    <string name="widget_no_transactions_today">오늘 거래 내역 없음</string>
+    <string name="widget_tap_add_hint">지출을 기록하려면 아래 + 추가를 탭하세요</string>
+    <string name="widget_no_spending_today">오늘 지출 내역 없음</string>
+    <string name="widget_more_txns_hint">+%1$d개 더보기 · 탭하여 Buddy 열기</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ 거래 추가됨</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ 오늘 동일한 금액 감지됨: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — 자동으로 추가되지 않았습니다. 새 거래라면 추가를 탭하세요.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\n이 금액은 오늘 이미 기록되었습니다. 중복을 방지하기 위해 자동으로 추가되지 않았습니다.\n\n별도의 거래인 경우 아래 \"추가\"를 탭하세요.</string>
+    <string name="notif_action_add">➕ 추가</string>
+    <string name="notif_action_ignore">✕ 무시</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">중복 거래인가요?</string>
+    <string name="dialog_duplicate_yes">✅ 예, 추가합니다</string>
+    <string name="dialog_duplicate_no">❌ 아니요, 무시합니다</string>
+    <string name="dialog_duplicate_header">⚠️ 중복 가능성이 있는 거래</string>
+    <string name="dialog_duplicate_amount">%1$s 금액: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 카테고리: %1$s</string>
+    <string name="dialog_duplicate_type">📊 유형: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 최근 24시간 동안 유사한 거래 %1$d건 발견</string>
+    <string name="dialog_duplicate_prompt">새로운 거래인가요?</string>
+    <string name="type_expense_label">지출</string>
+    <string name="type_income_label">수입</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">지출</string>
+    <string name="chart_earned">수입</string>
+    <string name="chart_categories_count">%1$d개 카테고리</string>
+</resources>
