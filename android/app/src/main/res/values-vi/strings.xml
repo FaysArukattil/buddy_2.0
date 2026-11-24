@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Thống kê Buddy</string>
+    <string name="widget_description">Xem nhanh số dư, thu nhập, chi tiêu và giao dịch gần đây.</string>
+    <string name="widget_quick_add_description">Ghi lại và thêm giao dịch mới nhanh chóng chỉ với một lần chạm.</string>
+    <string name="widget_stats_description">Tổng quan 3×3 với phân tích Hôm nay, Tháng, Biểu đồ tròn và Bản đồ nhiệt.</string>
+    <string name="widget_full_description">Bảng điều khiển tài chính hoàn chỉnh 4×4 với đầy đủ số liệu thống kê và biểu đồ.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">Hôm nay</string>
+    <string name="widget_month">Tháng</string>
+    <string name="widget_donut">Biểu đồ tròn</string>
+    <string name="widget_heatmap">Bản đồ nhiệt</string>
+    <string name="widget_add_transaction">Thêm giao dịch</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">CHI TIÊU HÔM NAY</string>
+    <string name="widget_earned_today">THU NHẬP HÔM NAY</string>
+    <string name="widget_spent">CHI TIÊU</string>
+    <string name="widget_earned">THU NHẬP</string>
+    <string name="widget_balance">SỐ DƯ</string>
+    <string name="widget_deficit">THÂM HỤT</string>
+    <string name="widget_spending">Chi tiêu</string>
+    <string name="widget_earning">Thu nhập</string>
+    <string name="widget_month_balance">THÁNG · SỐ DƯ</string>
+    <string name="widget_month_spent">THÁNG · CHI TIÊU</string>
+    <string name="widget_month_earned">THÁNG · THU NHẬP</string>
+    <string name="widget_no_transactions_today">Không có giao dịch nào hôm nay</string>
+    <string name="widget_tap_add_hint">Chạm vào + Thêm bên dưới để ghi chi tiêu</string>
+    <string name="widget_no_spending_today">Không có chi tiêu nào hôm nay</string>
+    <string name="widget_more_txns_hint">+%1$d giao dịch khác · chạm để mở Buddy</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ Đã thêm giao dịch</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ Phát hiện số tiền trùng lặp hôm nay: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — Không được thêm tự động. Chạm vào Thêm nếu là giao dịch mới.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nSố tiền này đã được ghi nhận hôm nay. Để tránh trùng lặp, giao dịch KHÔNG được thêm tự động.\n\nNếu đây là một giao dịch riêng biệt, hãy chạm vào \"Thêm\" bên dưới.</string>
+    <string name="notif_action_add">➕ Thêm</string>
+    <string name="notif_action_ignore">✕ Bỏ qua</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">Giao dịch trùng lặp?</string>
+    <string name="dialog_duplicate_yes">✅ Có, thêm giao dịch</string>
+    <string name="dialog_duplicate_no">❌ Không, bỏ qua</string>
+    <string name="dialog_duplicate_header">⚠️ Có thể là giao dịch trùng lặp</string>
+    <string name="dialog_duplicate_amount">%1$s Số tiền: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 Danh mục: %1$s</string>
+    <string name="dialog_duplicate_type">📊 Loại: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 Tìm thấy %1$d giao dịch tương tự trong 24 giờ qua</string>
+    <string name="dialog_duplicate_prompt">Đây có phải là giao dịch MỚI không?</string>
+    <string name="type_expense_label">Chi tiêu</string>
+    <string name="type_income_label">Thu nhập</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">Chi tiêu</string>
+    <string name="chart_earned">Thu nhập</string>
+    <string name="chart_categories_count">%1$d danh mục</string>
+</resources>
