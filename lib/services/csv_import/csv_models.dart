@@ -2,9 +2,9 @@
 
 /// Detected CSV format.
 enum ImportFormat {
+  autoDetect,
   buddy,
-  moneyLover,
-  generic,
+  other,
 }
 
 /// Encoding of CSV file.
@@ -181,11 +181,35 @@ class ImportPreviewData {
   int get validRowsCount =>
       rows.where((r) => r.isValid && !r.isDuplicate && !r.isTransfer).length;
 
+  int get readyToImportCount => validRowsCount;
+
   int get duplicateRowsCount => rows.where((r) => r.isDuplicate).length;
+
+  int get duplicateCount => duplicateRowsCount;
 
   int get errorRowsCount => rows.where((r) => !r.isValid).length;
 
+  int get errorCount => errorRowsCount;
+
   int get transfersSkippedCount => rows.where((r) => r.isTransfer).length;
+
+  double get totalIncome => rows
+      .where((r) =>
+          r.isValid &&
+          !r.isDuplicate &&
+          !r.isTransfer &&
+          r.type == 'income' &&
+          r.amount != null)
+      .fold(0.0, (sum, r) => sum + r.amount!);
+
+  double get totalExpense => rows
+      .where((r) =>
+          r.isValid &&
+          !r.isDuplicate &&
+          !r.isTransfer &&
+          r.type == 'expense' &&
+          r.amount != null)
+      .fold(0.0, (sum, r) => sum + r.amount!);
 
   bool get hasMultipleWallets => detectedWallets.length > 1;
 

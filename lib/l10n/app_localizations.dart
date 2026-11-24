@@ -852,16 +852,34 @@ abstract class AppLocalizations {
   /// **'Exported {count} transactions from Buddy'**
   String csv_export_share_text(int count);
 
+  /// Title when CSV is saved to Downloads directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Downloads'**
+  String get csv_export_saved_title;
+
+  /// Message indicating the CSV file name saved to Downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to Downloads as {fileName}'**
+  String csv_export_saved_message(String fileName);
+
+  /// Generic action label to share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get common_share;
+
   /// Settings tile title to import transactions from CSV.
   ///
   /// In en, this message translates to:
-  /// **'Import CSV'**
+  /// **'Import CSV file'**
   String get settings_import_csv;
 
   /// Settings tile subtitle describing CSV import.
   ///
   /// In en, this message translates to:
-  /// **'Import from Buddy, Money Lover, or generic CSV'**
+  /// **'Import transactions from a CSV file'**
   String get settings_import_csv_subtitle;
 
   /// Screen title for CSV import preview.
@@ -912,22 +930,34 @@ abstract class AppLocalizations {
   /// **'Date format'**
   String get csv_import_date_format;
 
+  /// Auto-detect CSV format option.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-detect'**
+  String get csv_import_format_autodetect;
+
   /// Buddy CSV format option.
   ///
   /// In en, this message translates to:
-  /// **'Buddy'**
+  /// **'Buddy export'**
   String get csv_import_format_buddy;
 
-  /// Money Lover CSV format option.
+  /// Other CSV format option.
   ///
   /// In en, this message translates to:
-  /// **'Money Lover'**
+  /// **'Other CSV file'**
+  String get csv_import_format_other;
+
+  /// Deprecated: Other CSV format option.
+  ///
+  /// In en, this message translates to:
+  /// **'Other CSV file'**
   String get csv_import_format_money_lover;
 
-  /// Generic CSV format option.
+  /// Other CSV format option.
   ///
   /// In en, this message translates to:
-  /// **'Generic'**
+  /// **'Other CSV file'**
   String get csv_import_format_generic;
 
   /// Comma delimiter option.

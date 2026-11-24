@@ -449,11 +449,22 @@ class AppLocalizationsMl extends AppLocalizations {
   }
 
   @override
-  String get settings_import_csv => 'CSV ഇമ്പോർട്ട് ചെയ്യുക';
+  String get csv_export_saved_title => 'ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു';
+
+  @override
+  String csv_export_saved_message(String fileName) {
+    return '$fileName എന്ന പേരിൽ ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു';
+  }
+
+  @override
+  String get common_share => 'പങ്കിടുക';
+
+  @override
+  String get settings_import_csv => 'CSV ഫയൽ ഇമ്പോർട്ട് ചെയ്യുക';
 
   @override
   String get settings_import_csv_subtitle =>
-      'Buddy, Money Lover അല്ലെങ്കിൽ സാധാരണ CSV-യിൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുക';
+      'ഒരു CSV ഫയലിൽ നിന്ന് ഇടപാടുകൾ ഇമ്പോർട്ട് ചെയ്യുക';
 
   @override
   String get csv_import_title => 'CSV ഇമ്പോർട്ട് ചെയ്യുക';
@@ -483,13 +494,19 @@ class AppLocalizationsMl extends AppLocalizations {
   String get csv_import_date_format => 'തീയതി ഫോർമാറ്റ്';
 
   @override
-  String get csv_import_format_buddy => 'Buddy';
+  String get csv_import_format_autodetect => 'സ്വയം കണ്ടെത്തുക';
 
   @override
-  String get csv_import_format_money_lover => 'Money Lover';
+  String get csv_import_format_buddy => 'Buddy എക്സ്പോർട്ട്';
 
   @override
-  String get csv_import_format_generic => 'ജനറിക്';
+  String get csv_import_format_other => 'മറ്റ് CSV ഫയൽ';
+
+  @override
+  String get csv_import_format_money_lover => 'മറ്റ് CSV ഫയൽ';
+
+  @override
+  String get csv_import_format_generic => 'മറ്റ് CSV ഫയൽ';
 
   @override
   String get csv_import_delimiter_comma => 'കോമ (,)';

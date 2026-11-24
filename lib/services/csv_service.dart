@@ -1,14 +1,65 @@
+import 'dart:convert';
 import 'dart:io';
 import 'package:csv/csv.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import '../models/transaction.dart';
 import 'firestore_service.dart';
+
+/// Contract for saving files directly to public Downloads directory.
+abstract class DownloadsSaver {
+  Future<bool> saveToDownloads({
+    required String fileName,
+    required List<int> bytes,
+    String mimeType = 'text/csv',
+  });
+}
+
+/// Android MediaStore Downloads saver (API 29+) or legacy public folder fallback.
+class MethodChannelDownloadsSaver implements DownloadsSaver {
+  static const MethodChannel _channel = MethodChannel('notification_channel');
+
+  @override
+  Future<bool> saveToDownloads({
+    required String fileName,
+    required List<int> bytes,
+    String mimeType = 'text/csv',
+  }) async {
+    try {
+      if (!Platform.isAndroid) return false;
+      final res = await _channel.invokeMethod<Map<dynamic, dynamic>>('saveToDownloads', {
+        'fileName': fileName,
+        'bytes': Uint8List.fromList(bytes),
+        'mimeType': mimeType,
+      });
+      return res?['success'] == true;
+    } catch (_) {
+      return false;
+    }
+  }
+}
+
+/// Result of CSV export operation.
+class CsvExportResult {
+  final int count;
+  final String fileName;
+  final String localFilePath;
+  final bool savedToDownloads;
+
+  const CsvExportResult({
+    required this.count,
+    required this.fileName,
+    required this.localFilePath,
+    this.savedToDownloads = false,
+  });
+}
 
 /// Pure CSV generation and export service for Buddy.
 class CsvService {
   CsvService._();
+
+  static DownloadsSaver downloadsSaver = MethodChannelDownloadsSaver();
 
   /// Builds an RFC-4180 compliant CSV string with UTF-8 BOM from [transactions].
   ///
@@ -80,16 +131,17 @@ class CsvService {
   }
 
   /// Fetches transactions from Firestore (optionally filtered by [dateRange]),
-  /// generates the CSV file, and invokes the platform share sheet.
-  ///
-  /// Returns the number of transactions exported, or 0 if none found.
-  static Future<int> exportTransactions({
+  /// generates the CSV file, saves to public Downloads directory first, and returns [CsvExportResult].
+  static Future<CsvExportResult> exportTransactions({
     DateTimeRange? dateRange,
     String? shareSubject,
     String Function(int count)? shareTextBuilder,
+    DownloadsSaver? customSaver,
   }) async {
     final allTransactions = await FirestoreService.instance.getAllTransactions();
-    if (allTransactions.isEmpty) return 0;
+    if (allTransactions.isEmpty) {
+      return const CsvExportResult(count: 0, fileName: '', localFilePath: '');
+    }
 
     final filtered = dateRange == null
         ? allTransactions
@@ -113,7 +165,9 @@ class CsvService {
                 (txDate.isBefore(end) || txDate.isAtSameMomentAs(end));
           }).toList();
 
-    if (filtered.isEmpty) return 0;
+    if (filtered.isEmpty) {
+      return const CsvExportResult(count: 0, fileName: '', localFilePath: '');
+    }
 
     // Sort descending by date
     filtered.sort((a, b) => b.date.compareTo(a.date));
@@ -127,16 +181,18 @@ class CsvService {
     final file = File('${directory.path}/$fileName');
     await file.writeAsString(csvContent, flush: true);
 
-    await SharePlus.instance.share(
-      ShareParams(
-        files: [XFile(file.path)],
-        subject: shareSubject ?? 'Buddy Transactions Export',
-        text: shareTextBuilder != null
-            ? shareTextBuilder(filtered.length)
-            : 'Exported ${filtered.length} transactions from Buddy',
-      ),
+    final saver = customSaver ?? downloadsSaver;
+    final saved = await saver.saveToDownloads(
+      fileName: fileName,
+      bytes: utf8.encode(csvContent),
+      mimeType: 'text/csv',
     );
 
-    return filtered.length;
+    return CsvExportResult(
+      count: filtered.length,
+      fileName: fileName,
+      localFilePath: file.path,
+      savedToDownloads: saved,
+    );
   }
 }

@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:buddy/services/notification_service.dart';
 import 'package:buddy/services/notification_helper.dart';
 import 'package:buddy/services/firestore_service.dart';
@@ -59,6 +60,7 @@ class _SettingsModalState extends State<SettingsModal> {
   bool _isLoading = true;
   bool _isToggling = false; // Prevents rapid-fire toggle spam
   bool _isAccountActionLoading = false;
+  bool _isUndoingImport = false;
   // Non-India auto-detection status (loaded asynchronously)
   bool _globalParsingEnabled = false;
   String? _accountActionMessage;
@@ -381,17 +383,75 @@ class _SettingsModalState extends State<SettingsModal> {
     final l10n = context.l10n;
     try {
       HapticFeedback.lightImpact();
-      final count = await CsvService.exportTransactions(
+      final result = await CsvService.exportTransactions(
         dateRange: range,
         shareSubject: l10n.csv_export_share_subject,
         shareTextBuilder: (c) => l10n.csv_export_share_text(c),
       );
       if (!mounted) return;
-      if (count == 0) {
+      if (result.count == 0) {
         AppSnackbar.showInfo(context, l10n.csv_export_empty);
-      } else {
-        AppSnackbar.showSuccess(context, l10n.csv_export_success(count));
+        return;
       }
+
+      final isDark = Theme.of(context).brightness == Brightness.dark;
+      await showDialog<void>(
+        context: context,
+        builder: (dialogCtx) => AlertDialog(
+          backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          title: Text(
+            l10n.csv_export_saved_title,
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: isDark ? Colors.white : AppColors.textPrimary,
+            ),
+          ),
+          content: Text(
+            l10n.csv_export_saved_message(result.fileName),
+            style: TextStyle(
+              fontSize: 13,
+              color: isDark ? Colors.white70 : AppColors.textSecondary,
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogCtx),
+              child: Text(
+                l10n.common_done,
+                style: TextStyle(
+                  color: isDark ? Colors.white70 : AppColors.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(dialogCtx);
+                SharePlus.instance.share(
+                  ShareParams(
+                    files: [XFile(result.localFilePath)],
+                    subject: l10n.csv_export_share_subject,
+                    text: l10n.csv_export_share_text(result.count),
+                  ),
+                );
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              child: Text(
+                l10n.common_share,
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+          ],
+        ),
+      );
     } catch (e) {
       if (!mounted) return;
       AppSnackbar.showError(context, l10n.csv_export_err_prefix(e.toString()));
@@ -657,6 +717,8 @@ class _SettingsModalState extends State<SettingsModal> {
     );
 
     if (confirmed != true) return;
+    if (_isUndoingImport) return;
+    _isUndoingImport = true;
 
     try {
       final res = await CommitService.undoBatch(
@@ -679,6 +741,8 @@ class _SettingsModalState extends State<SettingsModal> {
         context,
         context.l10n.settings_undo_import_failed(e.toString()),
       );
+    } finally {
+      if (mounted) _isUndoingImport = false;
     }
   }
 

@@ -18,7 +18,7 @@ class DetectionAnalysis {
   int get skippedPreambleRows => headerRowIndex > 0 ? headerRowIndex : 0;
 }
 
-/// Detects whether a CSV matches Buddy, Money Lover, or a Generic format,
+/// Detects whether a CSV matches Buddy or Other CSV formats,
 /// resolving column indices with multilingual aliases and handling preambles.
 class FormatDetector {
   FormatDetector._();
@@ -319,7 +319,7 @@ class FormatDetector {
     if (rows.isEmpty) {
       return DetectionAnalysis(
         result: FormatDetectionResult(
-          format: ImportFormat.generic,
+          format: ImportFormat.other,
           confidence: 0.0,
           delimiter: delimiter,
           rawHeaders: const [],
@@ -408,7 +408,7 @@ class FormatDetector {
           final rawHeaders = firstRow.map((e) => e?.toString().trim() ?? '').toList();
           final detected = detect(firstRow, delimiter: delimiter);
           final unknownHeaderResult = FormatDetectionResult(
-            format: ImportFormat.generic,
+            format: ImportFormat.other,
             confidence: 0.3, // Low confidence triggers interactive column mapping sheet
             delimiter: delimiter,
             rawHeaders: rawHeaders,
@@ -517,16 +517,16 @@ class FormatDetector {
       );
     }
 
-    // 2. Check Money Lover format
-    final isMoneyLoverCandidate =
+    // 2. Check Other candidate format (e.g. has wallet or currency)
+    final isOtherCandidate =
         columnMap.containsKey('date') &&
         columnMap.containsKey('amount') &&
         columnMap.containsKey('category') &&
         (columnMap.containsKey('wallet') || columnMap.containsKey('currency'));
 
-    if (isMoneyLoverCandidate) {
+    if (isOtherCandidate) {
       return FormatDetectionResult(
-        format: ImportFormat.moneyLover,
+        format: ImportFormat.other,
         confidence: 0.85,
         delimiter: delimiter,
         rawHeaders: rawHeaders,
@@ -535,7 +535,7 @@ class FormatDetector {
       );
     }
 
-    // 3. Generic fallback
+    // 3. Fallback
     double confidence = 0.2;
     if (isBuddyExact) {
       confidence = 0.80;
@@ -549,7 +549,7 @@ class FormatDetector {
     }
 
     return FormatDetectionResult(
-      format: ImportFormat.generic,
+      format: ImportFormat.other,
       confidence: confidence,
       delimiter: delimiter,
       rawHeaders: rawHeaders,
@@ -565,7 +565,7 @@ class FormatDetector {
     final sampleRows = rows.take(5).toList();
     if (sampleRows.isEmpty) {
       return FormatDetectionResult(
-        format: ImportFormat.generic,
+        format: ImportFormat.other,
         confidence: 0.0,
         delimiter: delimiter,
         rawHeaders: const [],
@@ -632,7 +632,7 @@ class FormatDetector {
             : 0.20;
 
     return FormatDetectionResult(
-      format: ImportFormat.generic,
+      format: ImportFormat.other,
       confidence: confidence,
       delimiter: delimiter,
       rawHeaders: dummyHeaders,

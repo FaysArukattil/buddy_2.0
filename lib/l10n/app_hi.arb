@@ -222,11 +222,28 @@
       }
     }
   },
-  "settings_import_csv": "CSV आयात करें",
+  "csv_export_saved_title": "डाउनलोड्स में सहेजा गया",
+  "@csv_export_saved_title": {
+    "description": "Title when CSV is saved to Downloads directory."
+  },
+  "csv_export_saved_message": "डाउनलोड्स में {fileName} के रूप में सहेजा गया",
+  "@csv_export_saved_message": {
+    "description": "Message indicating the CSV file name saved to Downloads.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "common_share": "साझा करें",
+  "@common_share": {
+    "description": "Generic action label to share."
+  },
+  "settings_import_csv": "CSV फ़ाइल आयात करें",
   "@settings_import_csv": {
     "description": "Settings tile title to import transactions from CSV."
   },
-  "settings_import_csv_subtitle": "Buddy, Money Lover या सामान्य CSV से आयात करें",
+  "settings_import_csv_subtitle": "CSV फ़ाइल से लेन-देन आयात करें",
   "@settings_import_csv_subtitle": {
     "description": "Settings tile subtitle describing CSV import."
   },
@@ -272,15 +289,23 @@
   "@csv_import_date_format": {
     "description": "Label for date format selector."
   },
-  "csv_import_format_buddy": "Buddy",
+  "csv_import_format_autodetect": "स्वतः पहचान",
+  "@csv_import_format_autodetect": {
+    "description": "Auto-detect CSV format option."
+  },
+  "csv_import_format_buddy": "Buddy निर्यात",
   "@csv_import_format_buddy": {
     "description": "Buddy CSV format option."
   },
-  "csv_import_format_money_lover": "Money Lover",
-  "@csv_import_format_money_lover": {
-    "description": "Money Lover CSV format option."
+  "csv_import_format_other": "अन्य CSV फ़ाइल",
+  "@csv_import_format_other": {
+    "description": "Other CSV format option."
   },
-  "csv_import_format_generic": "सामान्य",
+  "csv_import_format_money_lover": "अन्य CSV फ़ाइल",
+  "@csv_import_format_money_lover": {
+    "description": "Deprecated: Other CSV format option."
+  },
+  "csv_import_format_generic": "अन्य CSV फ़ाइल",
   "@csv_import_format_generic": {
     "description": "Generic CSV format option."
   },

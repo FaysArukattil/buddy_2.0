@@ -435,11 +435,22 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settings_import_csv => 'Import CSV';
+  String get csv_export_saved_title => 'Saved to Downloads';
+
+  @override
+  String csv_export_saved_message(String fileName) {
+    return 'Saved to Downloads as $fileName';
+  }
+
+  @override
+  String get common_share => 'Share';
+
+  @override
+  String get settings_import_csv => 'Import CSV file';
 
   @override
   String get settings_import_csv_subtitle =>
-      'Import from Buddy, Money Lover, or generic CSV';
+      'Import transactions from a CSV file';
 
   @override
   String get csv_import_title => 'Import CSV';
@@ -469,13 +480,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csv_import_date_format => 'Date format';
 
   @override
-  String get csv_import_format_buddy => 'Buddy';
+  String get csv_import_format_autodetect => 'Auto-detect';
 
   @override
-  String get csv_import_format_money_lover => 'Money Lover';
+  String get csv_import_format_buddy => 'Buddy export';
 
   @override
-  String get csv_import_format_generic => 'Generic';
+  String get csv_import_format_other => 'Other CSV file';
+
+  @override
+  String get csv_import_format_money_lover => 'Other CSV file';
+
+  @override
+  String get csv_import_format_generic => 'Other CSV file';
 
   @override
   String get csv_import_delimiter_comma => 'Comma (,)';

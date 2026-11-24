@@ -15,6 +15,7 @@ import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/icon_helper.dart';
 import 'commit_models.dart';
 import 'csv_models.dart';
+import 'category_mapper.dart';
 
 /// Pluggable backend for commit operations, allowing deterministic unit testing
 /// without external Firestore emulator dependencies.
@@ -316,20 +317,39 @@ class CommitService {
     _isImportInProgress = true;
     FirestoreService.isBatchImportActive = true;
     try {
-      // 1. Process custom category creations (reusing existing if present)
-      for (final catName in newCategoriesToCreate) {
+      // 1. Process custom category creations (reusing existing if present).
+      // Automatically detect any custom categories in rows (e.g. from Buddy-format exports)
+      final allCatsToCreate = <String>{...newCategoriesToCreate};
+      for (final row in rows) {
+        final rawCat = row.rawCategory ?? row.category;
+        final mappedCat = categoryMappings[rawCat] ?? row.category ?? 'Other';
+        final clean = mappedCat.trim();
+        if (clean.isNotEmpty &&
+            !CategoryMapper.canonicalExpenseCategories.contains(clean) &&
+            !CategoryMapper.canonicalIncomeCategories.contains(clean)) {
+          allCatsToCreate.add(clean);
+        }
+      }
+
+      for (final catName in allCatsToCreate) {
         final clean = catName.trim();
         if (clean.isEmpty) continue;
 
-        // Infer type: default to expense if not specified
-        final existingId = await backend.findExistingCategory(clean, 'expense');
+        // Infer type: check if any row using this category is income
+        final isIncome = rows.any((r) {
+          final mapped = categoryMappings[r.rawCategory ?? r.category] ?? r.category;
+          return mapped?.trim().toLowerCase() == clean.toLowerCase() && r.type == 'income';
+        });
+        final catType = isIncome ? 'income' : 'expense';
+
+        final existingId = await backend.findExistingCategory(clean, catType);
         if (existingId == null) {
           final newCat = cat.Category(
             id: '',
             name: clean,
             icon: IconHelper.getIcon(null),
             color: AppColors.getCategoryColor(clean),
-            type: 'expense',
+            type: catType,
             isDefault: false,
           );
           final createdId = await backend.createCategory(newCat);

@@ -120,6 +120,41 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success("ERROR: ${e.message}")
                     }
                 }
+                "saveToDownloads" -> {
+                    val fileName = call.argument<String>("fileName") ?: "export.csv"
+                    val bytes = call.argument<ByteArray>("bytes")
+                    val mimeType = call.argument<String>("mimeType") ?: "text/csv"
+                    if (bytes == null) {
+                        result.error("INVALID_ARGS", "bytes cannot be null", null)
+                        return@setMethodCallHandler
+                    }
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            val contentValues = android.content.ContentValues().apply {
+                                put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, fileName)
+                                put(android.provider.MediaStore.MediaColumns.MIME_TYPE, mimeType)
+                                put(android.provider.MediaStore.MediaColumns.RELATIVE_PATH, android.os.Environment.DIRECTORY_DOWNLOADS)
+                            }
+                            val uri = contentResolver.insert(android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI, contentValues)
+                            if (uri != null) {
+                                contentResolver.openOutputStream(uri)?.use { os ->
+                                    os.write(bytes)
+                                }
+                                result.success(mapOf("success" to true, "uri" to uri.toString(), "fileName" to fileName))
+                            } else {
+                                result.error("INSERT_FAILED", "Failed to create MediaStore entry", null)
+                            }
+                        } else {
+                            val downloadsDir = android.os.Environment.getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
+                            if (!downloadsDir.exists()) downloadsDir.mkdirs()
+                            val file = java.io.File(downloadsDir, fileName)
+                            file.writeBytes(bytes)
+                            result.success(mapOf("success" to true, "path" to file.absolutePath, "fileName" to fileName))
+                        }
+                    } catch (e: Exception) {
+                        result.error("SAVE_FAILED", e.message, null)
+                    }
+                }
                 else -> result.notImplemented()
             }
         }

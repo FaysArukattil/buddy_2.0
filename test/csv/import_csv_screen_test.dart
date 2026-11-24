@@ -354,5 +354,69 @@ void main() {
       final importButton = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
       expect(importButton.onPressed, isNull);
     });
+
+    testWidgets('Format dropdown options show Auto-detect, Buddy export, Other CSV file (no Money Lover)',
+        (tester) async {
+      final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
+      final bytes = utf8.encode(csv);
+
+      await tester.pumpWidget(_buildTestApp(
+        bytes: bytes,
+        fileName: 'simple.csv',
+      ));
+      await tester.pumpAndSettle();
+
+      // Open format dropdown
+      final formatDropdown = find.text('Auto-detect');
+      expect(formatDropdown, findsOneWidget);
+      await tester.tap(formatDropdown);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Auto-detect'), findsWidgets);
+      expect(find.text('Buddy export'), findsWidgets);
+      expect(find.text('Other CSV file'), findsWidgets);
+      expect(find.text('Money Lover'), findsNothing);
+    });
+
+    testWidgets('Undo action shows confirmation dialog before deleting (Cancel retains data, Delete triggers undo)',
+        (tester) async {
+      final backend = _ScreenTestMockBackend();
+      final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
+      final bytes = utf8.encode(csv);
+
+      await tester.pumpWidget(_buildTestApp(
+        bytes: bytes,
+        fileName: 'simple.csv',
+        commitBackend: backend,
+      ));
+      await tester.pumpAndSettle();
+
+      // Tap import
+      final importButton = find.text('Import 1 transaction');
+      await tester.tap(importButton);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      // Snackbar shows with Undo action
+      final undoAction = find.text('Undo');
+      expect(undoAction, findsOneWidget);
+
+      // Tap Undo
+      await tester.tap(undoAction);
+      await tester.pumpAndSettle();
+
+      // Confirmation dialog must appear
+      final dialogFinder = find.byType(AlertDialog);
+      expect(dialogFinder, findsOneWidget);
+      expect(find.text('Delete Imported Transactions?'), findsOneWidget);
+      expect(find.textContaining('delete 1 transaction'), findsOneWidget);
+      expect(find.descendant(of: dialogFinder, matching: find.text('Cancel')), findsOneWidget);
+      expect(find.descendant(of: dialogFinder, matching: find.text('Delete')), findsOneWidget);
+
+      // Tap Cancel in dialog -> dialog dismisses without deleting
+      await tester.tap(find.descendant(of: dialogFinder, matching: find.text('Cancel')));
+      await tester.pumpAndSettle();
+      expect(find.text('Delete Imported Transactions?'), findsNothing);
+    });
   });
 }

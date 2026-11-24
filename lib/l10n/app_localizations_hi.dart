@@ -440,11 +440,21 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get settings_import_csv => 'CSV आयात करें';
+  String get csv_export_saved_title => 'डाउनलोड्स में सहेजा गया';
 
   @override
-  String get settings_import_csv_subtitle =>
-      'Buddy, Money Lover या सामान्य CSV से आयात करें';
+  String csv_export_saved_message(String fileName) {
+    return 'डाउनलोड्स में $fileName के रूप में सहेजा गया';
+  }
+
+  @override
+  String get common_share => 'साझा करें';
+
+  @override
+  String get settings_import_csv => 'CSV फ़ाइल आयात करें';
+
+  @override
+  String get settings_import_csv_subtitle => 'CSV फ़ाइल से लेन-देन आयात करें';
 
   @override
   String get csv_import_title => 'CSV आयात करें';
@@ -474,13 +484,19 @@ class AppLocalizationsHi extends AppLocalizations {
   String get csv_import_date_format => 'तारीख प्रारूप';
 
   @override
-  String get csv_import_format_buddy => 'Buddy';
+  String get csv_import_format_autodetect => 'स्वतः पहचान';
 
   @override
-  String get csv_import_format_money_lover => 'Money Lover';
+  String get csv_import_format_buddy => 'Buddy निर्यात';
 
   @override
-  String get csv_import_format_generic => 'सामान्य';
+  String get csv_import_format_other => 'अन्य CSV फ़ाइल';
+
+  @override
+  String get csv_import_format_money_lover => 'अन्य CSV फ़ाइल';
+
+  @override
+  String get csv_import_format_generic => 'अन्य CSV फ़ाइल';
 
   @override
   String get csv_import_delimiter_comma => 'अल्पविराम (,)';

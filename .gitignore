@@ -49,3 +49,6 @@ app.*.map.json
 *.keystore
 **/key.properties
 
+# Release test directory
+release_test/
+

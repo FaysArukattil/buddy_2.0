@@ -222,11 +222,28 @@
       }
     }
   },
-  "settings_import_csv": "CSV ഇമ്പോർട്ട് ചെയ്യുക",
+  "csv_export_saved_title": "ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു",
+  "@csv_export_saved_title": {
+    "description": "Title when CSV is saved to Downloads directory."
+  },
+  "csv_export_saved_message": "{fileName} എന്ന പേരിൽ ഡൗൺലോഡ്സിൽ സേവ് ചെയ്തു",
+  "@csv_export_saved_message": {
+    "description": "Message indicating the CSV file name saved to Downloads.",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "common_share": "പങ്കിടുക",
+  "@common_share": {
+    "description": "Generic action label to share."
+  },
+  "settings_import_csv": "CSV ഫയൽ ഇമ്പോർട്ട് ചെയ്യുക",
   "@settings_import_csv": {
     "description": "Settings tile title to import transactions from CSV."
   },
-  "settings_import_csv_subtitle": "Buddy, Money Lover അല്ലെങ്കിൽ സാധാരണ CSV-യിൽ നിന്ന് ഇമ്പോർട്ട് ചെയ്യുക",
+  "settings_import_csv_subtitle": "ഒരു CSV ഫയലിൽ നിന്ന് ഇടപാടുകൾ ഇമ്പോർട്ട് ചെയ്യുക",
   "@settings_import_csv_subtitle": {
     "description": "Settings tile subtitle describing CSV import."
   },
@@ -272,15 +289,23 @@
   "@csv_import_date_format": {
     "description": "Label for date format selector."
   },
-  "csv_import_format_buddy": "Buddy",
+  "csv_import_format_autodetect": "സ്വയം കണ്ടെത്തുക",
+  "@csv_import_format_autodetect": {
+    "description": "Auto-detect CSV format option."
+  },
+  "csv_import_format_buddy": "Buddy എക്സ്പോർട്ട്",
   "@csv_import_format_buddy": {
     "description": "Buddy CSV format option."
   },
-  "csv_import_format_money_lover": "Money Lover",
-  "@csv_import_format_money_lover": {
-    "description": "Money Lover CSV format option."
+  "csv_import_format_other": "മറ്റ് CSV ഫയൽ",
+  "@csv_import_format_other": {
+    "description": "Other CSV format option."
   },
-  "csv_import_format_generic": "ജനറിക്",
+  "csv_import_format_money_lover": "മറ്റ് CSV ഫയൽ",
+  "@csv_import_format_money_lover": {
+    "description": "Deprecated: Other CSV format option."
+  },
+  "csv_import_format_generic": "മറ്റ് CSV ഫയൽ",
   "@csv_import_format_generic": {
     "description": "Generic CSV format option."
   },

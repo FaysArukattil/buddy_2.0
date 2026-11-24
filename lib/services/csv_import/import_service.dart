@@ -75,6 +75,31 @@ class CsvImportService {
     );
   }
 
+  /// Convenience wrapper to generate an [ImportPreviewData] directly from bytes.
+  static ImportPreviewData generatePreview(
+    List<int> bytes, {
+    String? fileName,
+    List<TransactionModel> existingTransactions = const [],
+    DateFormatPreference? forcedDatePreference,
+    ImportFormat? forcedFormat,
+    String? forcedDelimiter,
+    CsvEncoding? forcedEncoding,
+    Map<String, String>? customCategoryMappings,
+    Map<String, int>? forcedColumnMap,
+  }) {
+    return processBytes(
+      bytes,
+      fileName: fileName,
+      existingTransactions: existingTransactions,
+      forcedDatePreference: forcedDatePreference,
+      forcedFormat: forcedFormat,
+      forcedDelimiter: forcedDelimiter,
+      forcedEncoding: forcedEncoding,
+      customCategoryMappings: customCategoryMappings,
+      forcedColumnMap: forcedColumnMap,
+    );
+  }
+
   /// Core mapping and deduplication pipeline.
   static ImportPreviewData _processParsedRows({
     required List<List<dynamic>> rawRows,
@@ -87,7 +112,7 @@ class CsvImportService {
   }) {
     if (rawRows.isEmpty) {
       return ImportPreviewData(
-        format: forcedFormat ?? ImportFormat.generic,
+        format: forcedFormat ?? ImportFormat.other,
         delimiter: delimiter,
         dateFormatPreference: forcedDatePreference ?? DateFormatPreference.auto,
         rows: const [],

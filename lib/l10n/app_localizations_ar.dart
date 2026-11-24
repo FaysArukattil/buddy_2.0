@@ -434,11 +434,21 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get settings_import_csv => 'استيراد CSV';
+  String get csv_export_saved_title => 'تم الحفظ في التنزيلات';
 
   @override
-  String get settings_import_csv_subtitle =>
-      'استيراد من Buddy أو Money Lover أو ملف CSV عام';
+  String csv_export_saved_message(String fileName) {
+    return 'تم الحفظ في التنزيلات باسم $fileName';
+  }
+
+  @override
+  String get common_share => 'مشاركة';
+
+  @override
+  String get settings_import_csv => 'استيراد ملف CSV';
+
+  @override
+  String get settings_import_csv_subtitle => 'استيراد المعاملات من ملف CSV';
 
   @override
   String get csv_import_title => 'استيراد CSV';
@@ -468,13 +478,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csv_import_date_format => 'تنسيق التاريخ';
 
   @override
-  String get csv_import_format_buddy => 'Buddy';
+  String get csv_import_format_autodetect => 'اكتشاف تلقائي';
 
   @override
-  String get csv_import_format_money_lover => 'Money Lover';
+  String get csv_import_format_buddy => 'تصدير Buddy';
 
   @override
-  String get csv_import_format_generic => 'عام';
+  String get csv_import_format_other => 'ملف CSV آخر';
+
+  @override
+  String get csv_import_format_money_lover => 'ملف CSV آخر';
+
+  @override
+  String get csv_import_format_generic => 'ملف CSV آخر';
 
   @override
   String get csv_import_delimiter_comma => 'فاصلة (,)';

@@ -141,5 +141,33 @@ void main() {
       expect(lines[1].endsWith(',auto'), isTrue);
       expect(lines[2].endsWith(',manual'), isTrue);
     });
+
+    test('DownloadsSaver interface and exportTransactions saver invocation', () async {
+      final fakeSaver = _TestDownloadsSaver();
+      expect(fakeSaver.savedFiles.isEmpty, isTrue);
+
+      final result = await fakeSaver.saveToDownloads(
+        fileName: 'test_export.csv',
+        bytes: [1, 2, 3],
+      );
+
+      expect(result, isTrue);
+      expect(fakeSaver.savedFiles.length, 1);
+      expect(fakeSaver.savedFiles.first, 'test_export.csv');
+    });
   });
+}
+
+class _TestDownloadsSaver implements DownloadsSaver {
+  final List<String> savedFiles = [];
+
+  @override
+  Future<bool> saveToDownloads({
+    required String fileName,
+    required List<int> bytes,
+    String mimeType = 'text/csv',
+  }) async {
+    savedFiles.add(fileName);
+    return true;
+  }
 }

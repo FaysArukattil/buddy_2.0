@@ -468,9 +468,9 @@ void main() {
     });
   });
 
-  group('Stage B1: Money Lover Fixture (Assumption-labeled)', () {
-    test('Parses Money Lover assumption fixture correctly', () {
-      final csv = '''# NOTE: THIS IS AN ASSUMPTION SAMPLE PENDING REAL USER EXPORT.
+  group('Stage B1: Other CSV Format Fixture', () {
+    test('Parses other format fixture correctly', () {
+      final csv = '''# Generic / third-party CSV export sample for column mapping and format detection.
 Date,Category,Amount,Note,Wallet,Currency
 22/11/2026,Food & Beverage,150.00,Dinner at Italian Place,Cash,USD
 21/11/2026,Transportation,25.50,Uber ride to airport,Credit Card,USD
@@ -479,7 +479,7 @@ Date,Category,Amount,Note,Wallet,Currency
 ''';
 
       final preview = CsvImportService.processString(csv);
-      expect(preview.format, ImportFormat.moneyLover);
+      expect(preview.format, ImportFormat.other);
       expect(preview.hasMultipleWallets, isTrue);
       expect(preview.transfersSkippedCount, 1);
       // Food & Beverage mapped to Food & Dining
@@ -735,7 +735,7 @@ Date,Category,Amount,Note,Wallet,Currency
       ];
 
       final preview = ImportPreviewData(
-        format: ImportFormat.generic,
+        format: ImportFormat.other,
         delimiter: ',',
         dateFormatPreference: DateFormatPreference.dayFirst,
         rows: rows,

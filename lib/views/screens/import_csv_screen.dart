@@ -12,6 +12,8 @@ import '../../services/currency_service.dart';
 import '../../services/firestore_service.dart';
 import '../../services/locale_service.dart';
 import '../../utils/app_snackbar.dart';
+import '../../utils/app_date_format.dart';
+import '../../utils/app_clock.dart';
 import '../../utils/colors.dart';
 import '../widgets/column_mapping_sheet.dart';
 
@@ -73,13 +75,13 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     } on CsvExcelFileException catch (e) {
       _excelErrorMessage = e.message;
       _preview = const ImportPreviewData(
-        format: ImportFormat.generic,
+        format: ImportFormat.other,
         delimiter: ',',
         dateFormatPreference: DateFormatPreference.auto,
         rows: [],
       );
     }
-    _selectedFormat = _preview.format;
+    _selectedFormat = ImportFormat.autoDetect;
     _selectedEncoding = _preview.encoding;
     _selectedDelimiter = _preview.delimiter;
     _selectedDateFormat = _preview.dateFormatPreference;
@@ -116,7 +118,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
         widget.rawBytes,
         fileName: widget.fileName,
         existingTransactions: widget.existingTransactions,
-        forcedFormat: newFormat,
+        forcedFormat: newFormat == ImportFormat.autoDetect ? null : newFormat,
         forcedEncoding: newEncoding,
         forcedDelimiter: newDelimiter,
         forcedDatePreference: newDateFormat,
@@ -217,21 +219,30 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
           context,
           l10n.csv_import_cancelled_message(result.rowsCommitted),
           actionLabel: l10n.csv_import_undo_action,
-          onAction: () => _undoBatch(result.batchId),
+          onAction: () => _confirmAndUndoBatch(
+            result.batchId,
+            rowCount: result.rowsCommitted,
+          ),
         );
       } else if (result.isOfflinePending) {
         AppSnackbar.showWarning(
           context,
           l10n.csv_import_success_offline_message(result.rowsCommitted),
           actionLabel: l10n.csv_import_undo_action,
-          onAction: () => _undoBatch(result.batchId),
+          onAction: () => _confirmAndUndoBatch(
+            result.batchId,
+            rowCount: result.rowsCommitted,
+          ),
         );
       } else {
         AppSnackbar.showSuccess(
           context,
           l10n.csv_import_success_message(result.rowsCommitted),
           actionLabel: l10n.csv_import_undo_action,
-          onAction: () => _undoBatch(result.batchId),
+          onAction: () => _confirmAndUndoBatch(
+            result.batchId,
+            rowCount: result.rowsCommitted,
+          ),
         );
       }
 
@@ -482,8 +493,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
             ElevatedButton(
               onPressed: () {
                 Navigator.pop(ctx);
-                _undoBatch(e.batchId);
-                Navigator.pop(context);
+                _confirmAndUndoBatch(e.batchId, rowCount: e.savedCount);
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Colors.redAccent,
@@ -497,6 +507,74 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
         ],
       ),
     );
+  }
+
+  bool _isUndoing = false;
+
+  Future<void> _confirmAndUndoBatch(String batchId, {int? rowCount}) async {
+    if (_isUndoing) return;
+    final l10n = context.l10n;
+    final count = rowCount ?? 0;
+    final dateStr = AppDateFormat.formatDate(AppClock.now(), pattern: 'MMM d, yyyy');
+
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        backgroundColor: isDark ? const Color(0xFF1E2832) : Colors.white,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+        title: Text(
+          l10n.csv_import_undo_confirm_title,
+          style: TextStyle(
+            fontSize: 17,
+            fontWeight: FontWeight.w700,
+            color: isDark ? Colors.white : AppColors.textPrimary,
+          ),
+        ),
+        content: Text(
+          l10n.csv_import_undo_confirm_message(count, dateStr),
+          style: TextStyle(
+            fontSize: 13,
+            color: isDark ? Colors.white70 : AppColors.textSecondary,
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogCtx, false),
+            child: Text(
+              l10n.common_cancel,
+              style: TextStyle(
+                color: isDark ? Colors.white70 : AppColors.textSecondary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogCtx, true),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
+            ),
+            child: Text(
+              l10n.common_delete,
+              style: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed != true) return;
+    if (_isUndoing) return;
+    _isUndoing = true;
+    try {
+      await _undoBatch(batchId);
+    } finally {
+      if (mounted) _isUndoing = false;
+    }
   }
 
   Future<void> _undoBatch(String batchId) async {
@@ -889,16 +967,16 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
                   value: _selectedFormat,
                   items: [
                     DropdownMenuItem(
+                      value: ImportFormat.autoDetect,
+                      child: Text(l10n.csv_import_format_autodetect),
+                    ),
+                    DropdownMenuItem(
                       value: ImportFormat.buddy,
                       child: Text(l10n.csv_import_format_buddy),
                     ),
                     DropdownMenuItem(
-                      value: ImportFormat.moneyLover,
-                      child: Text(l10n.csv_import_format_money_lover),
-                    ),
-                    DropdownMenuItem(
-                      value: ImportFormat.generic,
-                      child: Text(l10n.csv_import_format_generic),
+                      value: ImportFormat.other,
+                      child: Text(l10n.csv_import_format_other),
                     ),
                   ],
                   onChanged: (val) {
@@ -997,7 +1075,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               ),
             ],
           ),
-          if (_selectedFormat == ImportFormat.generic || _preview.isLowConfidence) ...[
+          if (_selectedFormat == ImportFormat.other || _preview.format == ImportFormat.other || _preview.isLowConfidence) ...[
             const SizedBox(height: 14),
             OutlinedButton.icon(
               key: const ValueKey('change_columns_button'),

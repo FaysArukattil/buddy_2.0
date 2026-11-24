@@ -1,0 +1,27 @@
+﻿Date,Time,Type,Category,Amount,Note,Source
+2026-11-22,07:30,expense,Other,8.50,Paid to Service Provider,com.samsung.android.spay
+2026-11-21,23:12,expense,Other,525.00,Paid to Restaurant A,com.google.android.apps.messaging
+2026-11-21,16:52,expense,Bills & Utilities,110.00,Bill payment processed Your payment to Fastag for ₹110 is successful.,com.google.android.apps.nbu.paisa.user
+2026-11-21,16:43,expense,Other,453.00,Paid to user54,com.google.android.apps.messaging
+2026-11-20,19:29,expense,Other,200.00,Paid to Digital Services,com.google.android.apps.messaging
+2026-11-19,13:06,expense,Local Food,280.00,Paid to Tea Shop,com.google.android.apps.messaging
+2026-11-18,16:56,expense,Other,400.00,Paid to Person A,com.google.android.apps.messaging
+2026-11-18,15:04,expense,Other,2.12,JD-FEDBNK-T Debited Rs 2.12 from a/c XX0000 on 18NOV2026 15:04:42.Bal Rs 10000.00.Not you?Call 18004,com.google.android.apps.messaging
+2026-11-18,07:27,expense,Other,8.50,Paid to Service Provider,com.samsung.android.spay
+2026-11-17,18:56,expense,Service,5159.00,Paid to Vehicle Service,com.google.android.apps.messaging
+2026-11-16,18:00,expense,Other,283.00,Paid to Fruit Shop,com.google.android.apps.messaging
+2026-11-14,11:05,income,Other,2.00,Received from Digital Services,com.google.android.apps.messaging
+2026-11-13,23:12,income,Other,300.00,Received from Person B,com.google.android.apps.messaging
+2026-11-13,16:21,income,Other,155.00,"JX-FEDBNK-S Dear Customer, Rs.155 credited to your A/c XX0000 on 13NOV2026 16:21:00. BAL-Rs.10000.00",com.google.android.apps.messaging
+2026-11-13,16:17,expense,Other,767.00,Paid to Merchant B,com.google.android.apps.messaging
+2026-11-09,13:02,income,Other,1.00,Received from Digital Services,com.google.android.apps.messaging
+2026-11-09,13:01,expense,Recharge,899.00,Paid to Telecom Prepaid,com.google.android.apps.messaging
+2026-11-09,12:56,expense,Recharge,706.82,Paid to Telecom App,com.google.android.apps.messaging
+2026-11-09,10:58,income,Freelance,23.46,"JX-FEDBNK-S Hi,Rs 23.46 is reversed to your A/c XX0000 on 09NOV2026 10:58:34 for transaction using y",com.google.android.apps.messaging
+2026-11-09,10:57,expense,Other,27.00,JM-FEDBNK-T Debited Rs .27 from a/c XX0000 on 09NOV2026 10:56:57.Bal Rs 10000.00.Not you?Call 180042,com.google.android.apps.messaging
+2026-11-09,10:57,expense,Subscriptions,23.46,Paid to Freelance Portal,com.google.android.apps.messaging
+2026-11-08,21:01,expense,Local Food,100.00,Paid to Bakery Shop,com.google.android.apps.messaging
+2026-11-08,20:41,expense,Other,85.00,Paid to Fuel Station,com.google.android.apps.messaging
+2026-11-07,16:56,expense,Ola,168.70,Paid to Toll Plaza,com.google.android.apps.messaging
+2026-11-04,23:28,expense,Other,1000.00,Paid to Person C,com.google.android.apps.messaging
+2026-11-01,16:28,expense,Other,116.82,Paid to Web Hosting,com.google.android.apps.messaging

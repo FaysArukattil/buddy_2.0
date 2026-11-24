@@ -10,8 +10,8 @@ class ExportManager {
   
   /// Delegates to [CsvService.exportTransactions] using pure RFC-4180 CSV generation with UTF-8 BOM.
   static Future<void> exportToCSV() async {
-    final count = await CsvService.exportTransactions();
-    if (count == 0) {
+    final res = await CsvService.exportTransactions();
+    if (res.count == 0) {
       throw Exception('No transactions to export');
     }
   }
