@@ -1,6 +1,7 @@
 // lib/models/debt.dart
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
+import '../utils/app_clock.dart';
 
 /// A single partial payment event stored inside a debt record
 class DebtSettlement {
@@ -110,14 +111,14 @@ class DebtModel {
 
   bool get isOverdue {
     if (isRepaid) return false;
-    final now = DateTime.now();
+    final now = AppClock.now();
     final todayMidnight = DateTime(now.year, now.month, now.day);
     final dueMidnight = DateTime(dueDate.year, dueDate.month, dueDate.day);
     return dueMidnight.isBefore(todayMidnight);
   }
 
   int get daysDifference {
-    final now = DateTime.now();
+    final now = AppClock.now();
     final todayMidnight = DateTime(now.year, now.month, now.day);
     final dueMidnight = DateTime(dueDate.year, dueDate.month, dueDate.day);
     return dueMidnight.difference(todayMidnight).inDays;

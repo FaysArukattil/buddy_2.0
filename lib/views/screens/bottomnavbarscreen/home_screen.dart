@@ -27,6 +27,7 @@ import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/services/widget_service.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/views/widgets/currency_picker_sheet.dart';
+import 'package:buddy/utils/app_clock.dart';
 
 class HomeScreen extends StatefulWidget {
   final Stream<List<TransactionModel>>? transactionsStreamForTesting;
@@ -264,7 +265,7 @@ class HomeScreenState extends State<HomeScreen>
   }
 
   void _recalculateTotals(List<TransactionModel> transactions) {
-    final now = DateTime.now();
+    final now = AppClock.now();
     double monthIncome = 0;
     double monthExpense = 0;
 
@@ -379,7 +380,7 @@ class HomeScreenState extends State<HomeScreen>
   }
 
   String _greeting(BuildContext context) {
-    final hour = DateTime.now().hour;
+    final hour = AppClock.now().hour;
     if (hour < 12) return context.l10n.home_greeting_morning;
     if (hour < 17) return context.l10n.home_greeting_afternoon;
     return context.l10n.home_greeting_evening;
@@ -392,7 +393,7 @@ class HomeScreenState extends State<HomeScreen>
   }
 
   String _getDateHeader(DateTime date, BuildContext context) {
-    final now = DateTime.now();
+    final now = AppClock.now();
     final today = DateTime(now.year, now.month, now.day);
     final txnDay = DateTime(date.year, date.month, date.day);
     final diff = today.difference(txnDay).inDays;

@@ -30,6 +30,7 @@ import 'package:buddy/views/screens/bottomnavbarscreen/profile_screen.dart';
 import 'package:buddy/views/widgets/setting_modal.dart';
 import 'package:buddy/views/widgets/language_picker_sheet.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
+import 'package:buddy/utils/app_clock.dart';
 
 class _GoldenMockCommitBackend implements CommitBackend {
   @override
@@ -50,30 +51,6 @@ class _GoldenMockCommitBackend implements CommitBackend {
   Future<List<TransactionModel>> refreshCache() async => [];
   @override
   void updateWidget(List<TransactionModel> transactions) {}
-}
-
-class TolerantGoldenComparator extends LocalFileComparator {
-  final double tolerance;
-
-  TolerantGoldenComparator(super.testFile, {this.tolerance = 0.015});
-
-  @override
-  Future<bool> compare(Uint8List imageBytes, Uri golden) async {
-    final ComparisonResult result = await GoldenFileComparator.compareLists(
-      imageBytes,
-      await getGoldenBytes(golden),
-    );
-
-    if (!result.passed && result.diffPercent <= tolerance) {
-      return true;
-    }
-
-    if (!result.passed) {
-      final String error = await generateFailureOutput(result, golden, basedir);
-      throw FlutterError(error);
-    }
-    return result.passed;
-  }
 }
 
 Widget _buildArabicApp(Widget child) {
@@ -102,12 +79,6 @@ void main() {
     final fontLoader = FontLoader('NotoSans');
     fontLoader.addFont(Future.value(ByteData.view(fontData.buffer)));
     await fontLoader.load();
-
-    final baseDir = (goldenFileComparator as LocalFileComparator).basedir;
-    goldenFileComparator = TolerantGoldenComparator(
-      baseDir.resolve('arabic_rtl_goldens_test.dart'),
-      tolerance: 0.015,
-    );
   });
 
   setUp(() async {
@@ -146,6 +117,11 @@ void main() {
     LocaleService.resetForTesting();
     CurrencyService.resetForTesting();
     await PreferenceService.init();
+    AppClock.setMockNow(DateTime(2026, 11, 23, 17, 25, 24));
+  });
+
+  tearDownAll(() {
+    AppClock.reset();
   });
 
   const targetSize = Size(360, 800);

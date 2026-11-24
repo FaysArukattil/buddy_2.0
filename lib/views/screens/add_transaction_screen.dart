@@ -14,6 +14,7 @@ import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/currency_service.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
+import 'package:buddy/utils/app_clock.dart';
 
 class AddTransactionScreen extends StatefulWidget {
   final Map<String, dynamic>? existingTransaction;
@@ -32,7 +33,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
   final FocusNode _amountFocus = FocusNode();
   String? _selectedCategoryName;
   IconData? _selectedCategoryIcon;
-  DateTime _selectedDate = DateTime.now();
+  DateTime _selectedDate = AppClock.now();
   bool _isSaving = false;
 
   static List<cat.Category>? _persistedSortedExpense;
@@ -1884,7 +1885,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
   }
 
   Widget _buildDateSelector(Color themeAccent) {
-    final now = DateTime.now();
+    final now = AppClock.now();
     final isToday = _selectedDate.year == now.year &&
         _selectedDate.month == now.month &&
         _selectedDate.day == now.day;
@@ -2092,7 +2093,7 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
         : _noteController.text.trim();
     final iconCodePoint = _selectedCategoryIcon?.codePoint ?? Icons.category_rounded.codePoint;
 
-    final now = DateTime.now();
+    final now = AppClock.now();
     final dateWithTime = DateTime(
       _selectedDate.year,
       _selectedDate.month,

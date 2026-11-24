@@ -23,6 +23,7 @@ import '../../../services/locale_service.dart';
 import '../../../utils/app_date_format.dart';
 import '../../widgets/buddy_loading_indicator.dart';
 import '../../widgets/buddy_refresh_control.dart';
+import '../../../utils/app_clock.dart';
 
 class BorrowLendScreen extends StatefulWidget {
   final Stream<List<DebtModel>>? debtsStreamForTesting;
@@ -5370,10 +5371,10 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
-                                  _dueDate.isBefore(DateTime.now())
+                                  _dueDate.isBefore(AppClock.now())
                                       ? context.l10n.debt_timeline_overdue
                                       : context.l10n.debt_timeline_days_remaining(
-                                          _dueDate.difference(DateTime.now()).inDays + 1,
+                                          _dueDate.difference(AppClock.now()).inDays + 1,
                                         ),
                                   style: TextStyle(
                                     fontSize: 10.5,
@@ -5490,7 +5491,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                         ),
                                         Text(
                                           context.l10n.debt_timeline_in_days(
-                                            _dueDate.difference(DateTime.now()).inDays + 1,
+                                            _dueDate.difference(AppClock.now()).inDays + 1,
                                           ),
                                           style: TextStyle(
                                             fontSize: 10,
