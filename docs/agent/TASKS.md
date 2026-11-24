@@ -418,6 +418,54 @@
 - [x] 7.4 Update `RELEASE_CHECKLIST.md` and `PRIVACY_POLICY.md`; bump `pubspec.yaml` to `17.6.0+25`; Play Store "What's new" draft in HANDOFF.md
 - [x] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → 611/611 pass; Kotlin tests → 71/71 pass; zero-tolerance goldens → 39/39 pass; release APK & bundle built and size delta analyzed via `flutter build apk --analyze-size`
 
+### ROUND 2: v17.6.0 Refinements & 21-Language Rollout ✅ COMPLETED
+#### Section A: Bottom Navigation Bar RTL & Layout Fixes ✅ (commit `3d99172`)
+- [x] Fix active pill offset mirroring in RTL (`left` vs `right` / `activeStartOffset`)
+- [x] Fix horizontal drag gesture mapping in RTL (`dx` to tab index mirrored)
+- [x] Fix PageController / PageView scroll direction and haptic feedback
+- [x] Fix tab label clipping (`AlignmentDirectional.centerStart` and padding)
+- [x] Fix FAB positioning and layout overflow on small screens
+
+#### Section B: CSV Enhancements & Scoped Storage Export ✅ (commit `77b0fe8`)
+- [x] Rename format options to neutral descriptive labels ("Standard format", "Money Lover")
+- [x] Deprecate Money Lover option in UI with deprecation note
+- [x] Add undo confirmation dialog across all 4 entry points with double-tap guard
+- [x] Export CSV to Downloads directory via Android MediaStore scoped storage (zero new permissions)
+- [x] Real CSV export sanitized fixture created and tested (26 txns, duplicates, custom categories)
+
+#### Section C: 21-Language Full Localization Rollout ✅
+- [x] **Batch 1 (Indic & RTL)**:
+  - Hindi (`hi`) — commit `8713714`
+  - Malayalam (`ml`) — commit `dae5da8`
+  - Tamil (`ta`) — commit `ba25331`
+  - Telugu (`te`) — commit `e2aad13`
+  - Bengali (`bn`) — commit `ad61742`
+  - Marathi (`mr`) — commit `084157f`
+  - Urdu (`ur` - RTL) — commit `da536b4`
+- [x] **Batch 2 (European & Global)**:
+  - Spanish (`es`) — commit `e69666a`
+  - French (`fr`) — commit `e1c85ef`
+  - Portuguese (`pt`) — commit `d3a021b`
+  - German (`de`) — commit `eba1819`
+  - Russian (`ru`) — commit `a5436fb`
+  - Turkish (`tr`) — commit `d9ef727`
+  - Indonesian (`id`) — commit `e6ba4c1`
+- [x] **Batch 3 (East Asian & Global)**:
+  - Italian (`it`) — commit `8c172c9`
+  - Vietnamese (`vi`) — commit `e034fcb`
+  - Japanese (`ja`) — commit `d55652a`
+  - Korean (`ko`) — commit `d8eb171`
+  - Simplified Chinese (`zh`) — commit `e68dd8b`
+  - Multi-language registry & quality report — commit `c4e5272`
+- [x] Zero-tolerance Golden Baselines updated for 21 languages (Step 0 & Picker) — commit `640423e`
+
+#### Section D: Quality Gates & Verification ✅
+- [x] `flutter analyze` → 0 issues
+- [x] Flutter unit & widget tests → 100% pass (648+ tests)
+- [x] Golden tests → 43/43 pass with zero tolerance
+- [x] Android unit tests → 72/72 pass (`./gradlew :app:testDebugUnitTest`)
+- [x] Release App Bundle built and size delta verified (< 1.5MB per batch)
+
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
 - [ ] 8.2 Local-first writes: Store imported/added transactions in local device storage (SQLite/offline buffer) when daily quota or network is constrained

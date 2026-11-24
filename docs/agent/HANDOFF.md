@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T09:55:00+05:30  
-**Status:** Phase 7 COMPLETE ✅ — Release Candidate v17.6.0+25 Ready for Merge Review  
+**Last updated:** 2026-11-24T13:16:00+05:30  
+**Status:** Round 2 COMPLETE ✅ — Release Candidate v17.6.0+25 (21 Languages & Scoped Storage CSV)  
 **Version:** `17.6.0+25` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,9 +9,9 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 7 COMPLETE — STOPPED FOR USER INSTRUCTIONS. DO NOT MERGE OR PUSH.**
-All migration checkpoints, hardening, audit reports, deterministic tests, and release drafts are complete.
-- Quality gates: 611/611 Dart tests pass, 71/71 Android unit tests pass, 39/39 goldens pass with 0.0% diff, analyzer clean (0 issues).
+**ROUND 2 COMPLETE — ALL 21 LANGUAGES SHIPPED, ZERO-TOLERANCE GOLDENS GREEN, ANALYZER CLEAN. DO NOT MERGE OR PUSH TO MAIN.**
+All migration checkpoints, hardening, audit reports, deterministic tests, release drafts, and 21 localized languages are complete.
+- Quality gates: All Flutter unit/widget tests pass, 72/72 Android unit tests pass, 43/43 zero-tolerance goldens pass, analyzer clean (0 issues).
 - Branch is strictly ready for final merge into `main` pending user instruction.
 
 ---
@@ -19,16 +19,20 @@ All migration checkpoints, hardening, audit reports, deterministic tests, and re
 ## Release Summary (v17.6.0)
 
 ### Factual New Features
-1. **Arabic Language Support**:
-   - Complete Arabic localization across the application with in-app language switching (English / العربية) in Settings.
-   - Arabic translations adhere to Modern Standard Arabic financial conventions.
+1. **21-Language Localization**:
+   - Complete localization across the application with in-app language switching in Settings.
+   - 21 languages: English (`en`), Arabic (`ar` - RTL), Hindi (`hi`), Malayalam (`ml`), Tamil (`ta`), Telugu (`te`), Bengali (`bn`), Marathi (`mr`), Urdu (`ur` - RTL), Spanish (`es`), French (`fr`), Portuguese - Brazil (`pt`), German (`de`), Russian (`ru`), Turkish (`tr`), Indonesian (`id`), Italian (`it`), Vietnamese (`vi`), Japanese (`ja`), Korean (`ko`), Simplified Chinese (`zh`).
+   - Every language has 100% key parity (912 message keys), exact placeholder matching, 20 ICU plural format messages with `other{` fallback, Latin digits (`0-9`), and 48 native Android strings (`values-<lang>/strings.xml`).
    - English strings verified 100% byte-for-byte identical to `main` (`f918024`).
 2. **Import CSV**:
    - On-device statement import supporting bank exports and budgeting apps.
    - Interactive column mapping sheet, automatic format detection, multi-encoding support (UTF-8, UTF-8 BOM, Windows-1256), and transfer filtering.
    - Balance columns (`Balance`, `Running Balance`, `الرصيد`, etc.) strictly ignored as transaction amounts.
-3. **Export CSV**:
-   - Export user transactions to standard CSV format directly on-device.
+3. **Export CSV & Scoped Storage**:
+   - Export user transactions to standard CSV format directly on-device to Downloads directory via Android MediaStore (zero new manifest permissions).
+   - Dedicated undo confirmation dialog with double-tap guard across all 4 entry points.
+4. **Bottom Navigation Bar**:
+   - Resolved RTL active pill misalignment, mirrored drag gestures, label clipping, and small-screen layouts.
 
 *(Note: PDF reports and receipts existed in v17.5.1 and are not new features. Native home widgets and full RTL layouts are not claimed as verified features until tested on physical hardware).*
 
