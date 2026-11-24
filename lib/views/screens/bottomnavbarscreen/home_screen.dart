@@ -22,6 +22,7 @@ import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/screens/add_transaction_screen.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart';
 import 'package:buddy/utils/app_snackbar.dart';
+import 'package:buddy/utils/rtl_gesture_helper.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/services/widget_service.dart';
@@ -826,7 +827,7 @@ class HomeScreenState extends State<HomeScreen>
       body: Stack(
         children: [
           // Dynamic overscroll header backdrop: ONLY visible when pulling down past top
-          Positioned(
+          Positioned( // rtl-ok: symmetric full-width
             top: 0,
             left: 0,
             right: 0,
@@ -883,7 +884,13 @@ class HomeScreenState extends State<HomeScreen>
                     HapticFeedback.lightImpact();
                   },
                   onHorizontalDragUpdate: (details) {
-                    _headerDragAccumX += details.delta.dx;
+                    final direction = Directionality.of(context);
+                    final double logicalDx =
+                        RtlGestureHelper.contentSwipeDeltaToPageDelta(
+                      details.delta.dx,
+                      direction,
+                    );
+                    _headerDragAccumX += logicalDx;
                     final double w = (_balancePageController.hasClients &&
                             _balancePageController.positions.length == 1 &&
                             _balancePageController.position.haveDimensions)
@@ -904,19 +911,23 @@ class HomeScreenState extends State<HomeScreen>
                     }
                   },
                   onHorizontalDragEnd: (details) {
-                    final double velocity = details.primaryVelocity ?? 0;
+                    final direction = Directionality.of(context);
+                    final double rawV = details.primaryVelocity ?? 0;
+                    final double velocity =
+                        RtlGestureHelper.contentSwipeVelocity(
+                      rawV,
+                      direction,
+                    );
                     final double currentP = (_balancePageController.hasClients &&
                             _balancePageController.positions.length == 1 &&
                             _balancePageController.position.haveDimensions)
                         ? (_balancePageController.page ??
                             (_kBalanceLoopBase + _balanceViewMode).toDouble())
                         : (_kBalanceLoopBase + _balanceViewMode).toDouble();
-                    int target = currentP.round();
-                    if (velocity > 250) {
-                      target = currentP.floor() + 1;
-                    } else if (velocity < -250) {
-                      target = currentP.ceil() - 1;
-                    }
+                    final int target = RtlGestureHelper.resolveTargetPage(
+                      currentPage: currentP,
+                      velocity: velocity,
+                    );
                     _onToggleModeIndex(target);
                   },
                   onHorizontalDragCancel: () {
@@ -1271,33 +1282,38 @@ class HomeScreenState extends State<HomeScreen>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 320),
-                        transitionBuilder: (child, anim) => FadeTransition(
-                          opacity: anim,
-                          child: SlideTransition(
-                            position: Tween<Offset>(
-                              begin: const Offset(0, 0.25),
-                              end: Offset.zero,
-                            ).animate(CurvedAnimation(
-                              parent: anim,
-                              curve: Curves.easeOutCubic,
-                            )),
-                            child: child,
+                      Flexible(
+                        fit: FlexFit.loose,
+                        child: AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 320),
+                          transitionBuilder: (child, anim) => FadeTransition(
+                            opacity: anim,
+                            child: SlideTransition(
+                              position: Tween<Offset>(
+                                begin: const Offset(0, 0.25),
+                                end: Offset.zero,
+                              ).animate(CurvedAnimation(
+                                parent: anim,
+                                curve: Curves.easeOutCubic,
+                              )),
+                              child: child,
+                            ),
                           ),
-                        ),
-                        child: Text(
-                          _balanceViewMode == 1
-                              ? context.l10n.home_header_recent_income
-                              : (_balanceViewMode == 2
-                                  ? context.l10n.home_header_recent_expenses
-                                  : context.l10n.home_header_recent_transactions),
-                          key: ValueKey<int>(_balanceViewMode),
-                          style: TextStyle(
-                            fontSize: (17 * s).clamp(15.0, 19.0),
-                            fontWeight: FontWeight.w800,
-                            color: AppColors.textPrimaryOf(context),
-                            letterSpacing: -0.3,
+                          child: Text(
+                            _balanceViewMode == 1
+                                ? context.l10n.home_header_recent_income
+                                : (_balanceViewMode == 2
+                                    ? context.l10n.home_header_recent_expenses
+                                    : context.l10n.home_header_recent_transactions),
+                            key: ValueKey<int>(_balanceViewMode),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: (17 * s).clamp(15.0, 19.0),
+                              fontWeight: FontWeight.w800,
+                              color: AppColors.textPrimaryOf(context),
+                              letterSpacing: -0.3,
+                            ),
                           ),
                         ),
                       ),
@@ -1582,7 +1598,13 @@ class HomeScreenState extends State<HomeScreen>
                   HapticFeedback.lightImpact();
                 },
                 onHorizontalDragUpdate: (details) {
-                  _segDragAccumX += details.delta.dx;
+                  final direction = Directionality.of(context);
+                  final double logicalDx =
+                      RtlGestureHelper.pillDragDeltaToPageDelta(
+                    details.delta.dx,
+                    direction,
+                  );
+                  _segDragAccumX += logicalDx;
                   final double deltaPages = _segDragAccumX / segWidth;
                   final double newPage = _segDragStartPage + deltaPages;
                   if (_balancePageController.hasClients &&
@@ -1599,18 +1621,21 @@ class HomeScreenState extends State<HomeScreen>
                   }
                 },
                 onHorizontalDragEnd: (details) {
-                  final double velocity = details.primaryVelocity ?? 0;
+                  final direction = Directionality.of(context);
+                  final double rawV = details.primaryVelocity ?? 0;
+                  final double velocity = RtlGestureHelper.pillDragVelocity(
+                    rawV,
+                    direction,
+                  );
                   final double currentP = (_balancePageController.hasClients &&
                           _balancePageController.positions.length == 1 &&
                           _balancePageController.position.haveDimensions)
                       ? (_balancePageController.page ?? currentPage)
                       : currentPage;
-                  int target = currentP.round();
-                  if (velocity > 250) {
-                    target = currentP.floor() + 1;
-                  } else if (velocity < -250) {
-                    target = currentP.ceil() - 1;
-                  }
+                  final int target = RtlGestureHelper.resolveTargetPage(
+                    currentPage: currentP,
+                    velocity: velocity,
+                  );
                   _onToggleModeIndex(target);
                 },
                 onHorizontalDragCancel: () {
@@ -1625,8 +1650,8 @@ class HomeScreenState extends State<HomeScreen>
                   height: barHeight,
                   child: Stack(
                     children: [
-                      Positioned(
-                        left: leftOffset,
+                      PositionedDirectional(
+                        start: leftOffset,
                         width: pillWidth,
                         top: 1,
                         bottom: 1,

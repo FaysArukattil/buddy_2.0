@@ -1,3 +1,4 @@
+import 'package:buddy/utils/rtl_gesture_helper.dart';
 // lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart'
@@ -310,7 +311,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
           return Stack(
             children: [
               // Dynamic overscroll header backdrop: ONLY visible when pulling down past top
-              Positioned(
+              Positioned( // rtl-ok: symmetric full-width
                 top: 0,
                 left: 0,
                 right: 0,
@@ -440,7 +441,12 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
         HapticFeedback.lightImpact();
       },
       onHorizontalDragUpdate: (details) {
-        _headerDragAccumX += details.delta.dx;
+        final direction = Directionality.of(context);
+        final double logicalDx = RtlGestureHelper.contentSwipeDeltaToPageDelta(
+          details.delta.dx,
+          direction,
+        );
+        _headerDragAccumX += logicalDx;
         final double w = (_typeFilterPageController.hasClients &&
                 _typeFilterPageController.positions.length == 1 &&
                 _typeFilterPageController.position.haveDimensions)
@@ -461,19 +467,22 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
         }
       },
       onHorizontalDragEnd: (details) {
-        final double velocity = details.primaryVelocity ?? 0;
+        final direction = Directionality.of(context);
+        final double rawV = details.primaryVelocity ?? 0;
+        final double velocity = RtlGestureHelper.contentSwipeVelocity(
+          rawV,
+          direction,
+        );
         final double currentP = (_typeFilterPageController.hasClients &&
                 _typeFilterPageController.positions.length == 1 &&
                 _typeFilterPageController.position.haveDimensions)
             ? (_typeFilterPageController.page ??
                 (_kDebtTypeLoopBase + _typeFilter).toDouble())
             : (_kDebtTypeLoopBase + _typeFilter).toDouble();
-        int target = currentP.round();
-        if (velocity > 250) {
-          target = currentP.floor() + 1;
-        } else if (velocity < -250) {
-          target = currentP.ceil() - 1;
-        }
+        final int target = RtlGestureHelper.resolveTargetPage(
+          currentPage: currentP,
+          velocity: velocity,
+        );
         _onToggleTypeIndex(target);
       },
       onHorizontalDragCancel: () {
@@ -1040,7 +1049,12 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   HapticFeedback.lightImpact();
                 },
                 onHorizontalDragUpdate: (details) {
-                  _segDragAccumX += details.delta.dx;
+                  final direction = Directionality.of(context);
+                  final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+                    details.delta.dx,
+                    direction,
+                  );
+                  _segDragAccumX += logicalDx;
                   final double deltaPages = _segDragAccumX / segWidth;
                   final double newPage = _segDragStartPage + deltaPages;
                   if (_typeFilterPageController.hasClients &&
@@ -1057,18 +1071,21 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   }
                 },
                 onHorizontalDragEnd: (details) {
-                  final double velocity = details.primaryVelocity ?? 0;
+                  final direction = Directionality.of(context);
+                  final double rawV = details.primaryVelocity ?? 0;
+                  final double velocity = RtlGestureHelper.pillDragVelocity(
+                    rawV,
+                    direction,
+                  );
                   final double currentP = (_typeFilterPageController.hasClients &&
                           _typeFilterPageController.positions.length == 1 &&
                           _typeFilterPageController.position.haveDimensions)
                       ? (_typeFilterPageController.page ?? currentPage)
                       : currentPage;
-                  int target = currentP.round();
-                  if (velocity > 250) {
-                    target = currentP.floor() + 1;
-                  } else if (velocity < -250) {
-                    target = currentP.ceil() - 1;
-                  }
+                  final int target = RtlGestureHelper.resolveTargetPage(
+                    currentPage: currentP,
+                    velocity: velocity,
+                  );
                   _onToggleTypeIndex(target);
                 },
                 onHorizontalDragCancel: () {
@@ -1083,8 +1100,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   height: height,
                   child: Stack(
                     children: [
-                      Positioned(
-                        left: leftOffset,
+                      PositionedDirectional(
+                        start: leftOffset,
                         width: pillWidth,
                         top: 1,
                         bottom: 1,
@@ -1689,7 +1706,12 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   HapticFeedback.lightImpact();
                 },
                 onHorizontalDragUpdate: (details) {
-                  _statusSegDragAccumX += details.delta.dx;
+                  final direction = Directionality.of(context);
+                  final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+                    details.delta.dx,
+                    direction,
+                  );
+                  _statusSegDragAccumX += logicalDx;
                   final double deltaPages = _statusSegDragAccumX / segWidth;
                   final double newVal =
                       (_statusSegDragStartVal + deltaPages).clamp(0.0, 2.0);
@@ -1702,15 +1724,19 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   }
                 },
                 onHorizontalDragEnd: (details) {
-                  final double velocity = details.primaryVelocity ?? 0;
+                  final direction = Directionality.of(context);
+                  final double rawV = details.primaryVelocity ?? 0;
+                  final double velocity = RtlGestureHelper.pillDragVelocity(
+                    rawV,
+                    direction,
+                  );
                   final double cur = _statusFilterAnimController.value;
-                  int target = cur.round();
-                  if (velocity > 250) {
-                    target = (cur.floor() + 1).clamp(0, 2);
-                  } else if (velocity < -250) {
-                    target = (cur.ceil() - 1).clamp(0, 2);
-                  }
-                  _onToggleStatus(target.clamp(0, 2));
+                  final int target = RtlGestureHelper.resolveTargetPage(
+                    currentPage: cur,
+                    velocity: velocity,
+                    threshold: 250,
+                  ).clamp(0, 2);
+                  _onToggleStatus(target);
                 },
                 onHorizontalDragCancel: () {
                   _onToggleStatus(_statusFilterAnimController.value.round().clamp(0, 2));
@@ -1719,8 +1745,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   height: height,
                   child: Stack(
                     children: [
-                      Positioned(
-                        left: leftOffset,
+                      PositionedDirectional(
+                        start: leftOffset,
                         width: pillWidth,
                         top: 1,
                         bottom: 1,
@@ -1964,8 +1990,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                   ),
                                 ),
                               ),
-                              Positioned(
-                                right: -2,
+                              PositionedDirectional(
+                                end: -2,
                                 bottom: -2,
                                 child: Container(
                                   padding: const EdgeInsets.all(2.5),
@@ -2240,8 +2266,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
               ),
             ),
             // Left accent stripe indicator
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: 0,
               bottom: 0,
               width: 4.5,
@@ -2748,11 +2774,9 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                     const SizedBox(height: 14),
 
                     // Record transaction toggle
-                    Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceOf(context),
-                        borderRadius: BorderRadius.circular(12),
-                      ),
+                    Material(
+                      color: AppColors.surfaceOf(context),
+                      borderRadius: BorderRadius.circular(12),
                       child: CheckboxListTile(
                         value: recordTxn,
                         onChanged: (val) =>
@@ -2874,12 +2898,16 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             border: Border.all(color: accentColor.withValues(alpha: 0.3)),
           ),
           child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: accentColor,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w700,
+                  color: accentColor,
+                ),
+                maxLines: 1,
               ),
             ),
           ),
@@ -2930,6 +2958,18 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
   @visibleForTesting
   void showDebtDetailModalForTesting(BuildContext context, DebtModel debt) =>
       _showDebtDetailModal(context, debt);
+
+  @visibleForTesting
+  void openAddEditSheetForTesting(BuildContext context, {DebtModel? existingDebt}) =>
+      _openAddEditSheet(context, existingDebt: existingDebt);
+
+  @visibleForTesting
+  void showPartialSettleSheetForTesting(BuildContext context, DebtModel debt) =>
+      _showPartialSettleSheet(context, debt);
+
+  @visibleForTesting
+  void confirmDeleteDebtForTesting(BuildContext context, DebtModel debt) =>
+      _confirmDelete(context, debt);
 
   void _showDebtDetailModal(BuildContext context, DebtModel debt) {
     HapticFeedback.lightImpact();
@@ -3313,14 +3353,18 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                     ),
                                   ),
                                   const SizedBox(width: 8),
-                                  Text(
-                                    debt.isRepaid
-                                        ? context.l10n.debt_detail_100_repaid
-                                        : context.l10n.debt_detail_left_amount(_formatAmount(debt.amount)),
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.white.withValues(alpha: 0.75),
+                                  Flexible(
+                                    child: Text(
+                                      debt.isRepaid
+                                          ? context.l10n.debt_detail_100_repaid
+                                          : context.l10n.debt_detail_left_amount(_formatAmount(debt.amount)),
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.white.withValues(alpha: 0.75),
+                                      ),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
                                     ),
                                   ),
                                 ],
@@ -3653,13 +3697,17 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                 _showPartialSettleSheet(context, debt);
                               },
                               icon: const Icon(Icons.check_circle_rounded, size: 20),
-                              label: Text(
-                                isLend
-                                    ? context.l10n.debt_btn_record_settlement
-                                    : context.l10n.debt_btn_record_repayment,
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w700,
-                                  fontSize: 15,
+                              label: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  isLend
+                                      ? context.l10n.debt_btn_record_settlement
+                                      : context.l10n.debt_btn_record_repayment,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 15,
+                                  ),
+                                  maxLines: 1,
                                 ),
                               ),
                               style: ElevatedButton.styleFrom(
@@ -3702,12 +3750,18 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                         color: Color(0xFF25D366),
                                       ),
                                       const SizedBox(width: 6),
-                                      Text(
-                                        context.l10n.debt_btn_send_whatsapp,
-                                        style: TextStyle(
-                                          fontSize: 12.5,
-                                          fontWeight: FontWeight.w600,
-                                          color: isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          child: Text(
+                                            context.l10n.debt_btn_send_whatsapp,
+                                            style: TextStyle(
+                                              fontSize: 12.5,
+                                              fontWeight: FontWeight.w600,
+                                              color: isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
+                                            ),
+                                            maxLines: 1,
+                                          ),
                                         ),
                                       ),
                                     ],
@@ -3792,12 +3846,16 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
         children: [
           Icon(icon, size: 12, color: fg),
           const SizedBox(width: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              color: fg,
+          Flexible(
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+                color: fg,
+              ),
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ],
@@ -3980,11 +4038,9 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                   ),
                   const SizedBox(height: 12),
                   if (debt.transactionId != null)
-                    Container(
-                      decoration: BoxDecoration(
-                        color: AppColors.surfaceOf(context),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+                    Material(
+                      color: AppColors.surfaceOf(context),
+                      borderRadius: BorderRadius.circular(10),
                       child: CheckboxListTile(
                         value: deleteLinked,
                         onChanged: (val) =>
@@ -4646,7 +4702,12 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
               return GestureDetector(
                 behavior: HitTestBehavior.opaque,
                 onHorizontalDragUpdate: (details) {
-                  final double delta = details.delta.dx / pillWidth;
+                  final direction = Directionality.of(context);
+                  final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+                    details.delta.dx,
+                    direction,
+                  );
+                  final double delta = logicalDx / pillWidth;
                   _sliderAnimController.value =
                       (_sliderAnimController.value + delta).clamp(0.0, 1.0);
                   final int nearest = _sliderAnimController.value.round();
@@ -4656,7 +4717,12 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                   }
                 },
                 onHorizontalDragEnd: (details) {
-                  final double v = details.primaryVelocity ?? 0;
+                  final direction = Directionality.of(context);
+                  final double rawV = details.primaryVelocity ?? 0;
+                  final double v = RtlGestureHelper.pillDragVelocity(
+                    rawV,
+                    direction,
+                  );
                   int target = _sliderAnimController.value.round();
                   if (v > 200) target = 1;
                   if (v < -200) target = 0;
@@ -4666,8 +4732,8 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                   height: 42,
                   child: Stack(
                     children: [
-                      Positioned(
-                        left: leftOffset,
+                      PositionedDirectional(
+                        start: leftOffset,
                         width: pillWidth,
                         top: 0,
                         bottom: 0,
@@ -4711,18 +4777,22 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                       ),
                                     ),
                                     const SizedBox(width: 5),
-                                    Text(
-                                      context.l10n.debt_tab_lent,
-                                      style: TextStyle(
-                                        fontSize: 12.5,
-                                        fontWeight: t < 0.5
-                                            ? FontWeight.w800
-                                            : FontWeight.w600,
-                                        color: Color.lerp(
-                                          Colors.white,
-                                          Colors.white.withValues(alpha: 0.65),
-                                          t,
+                                    Flexible(
+                                      child: Text(
+                                        context.l10n.debt_tab_lent,
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: t < 0.5
+                                              ? FontWeight.w800
+                                              : FontWeight.w600,
+                                          color: Color.lerp(
+                                            Colors.white,
+                                            Colors.white.withValues(alpha: 0.65),
+                                            t,
+                                          ),
+                                          overflow: TextOverflow.ellipsis,
                                         ),
+                                        maxLines: 1,
                                       ),
                                     ),
                                   ],
@@ -4749,8 +4819,9 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                       ),
                                     ),
                                     const SizedBox(width: 5),
-                                    Text(
-                                      context.l10n.debt_tab_borrowed,
+                                    Flexible(
+                                      child: Text(
+                                        context.l10n.debt_tab_borrowed,
                                       style: TextStyle(
                                         fontSize: 12.5,
                                         fontWeight: t >= 0.5
@@ -4761,8 +4832,11 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           Colors.white,
                                           t,
                                         ),
+                                        overflow: TextOverflow.ellipsis,
                                       ),
+                                      maxLines: 1,
                                     ),
+                                  ),
                                   ],
                                 ),
                               ),
@@ -4802,8 +4876,13 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
       child: GestureDetector(
         behavior: HitTestBehavior.translucent,
         onHorizontalDragUpdate: (details) {
+          final direction = Directionality.of(context);
+          final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+            details.delta.dx,
+            direction,
+          );
           const double dragSensitivity = 180.0;
-          final double delta = details.delta.dx / dragSensitivity;
+          final double delta = logicalDx / dragSensitivity;
           _sliderAnimController.value =
               (_sliderAnimController.value + delta).clamp(0.0, 1.0);
           final int nearest = _sliderAnimController.value.round();
@@ -4813,7 +4892,12 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
           }
         },
         onHorizontalDragEnd: (details) {
-          final double v = details.primaryVelocity ?? 0;
+          final direction = Directionality.of(context);
+          final double rawV = details.primaryVelocity ?? 0;
+          final double v = RtlGestureHelper.pillDragVelocity(
+            rawV,
+            direction,
+          );
           int target = _sliderAnimController.value.round();
           if (v > 200) target = 1;
           if (v < -200) target = 0;
@@ -5345,24 +5429,32 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.calendar_month_rounded,
-                                    size: 15,
-                                    color: themeAccent,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    context.l10n.debt_timeline_title,
-                                    style: TextStyle(
-                                      fontSize: 12.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: AppColors.textPrimaryOf(context),
+                              Flexible(
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      Icons.calendar_month_rounded,
+                                      size: 15,
+                                      color: themeAccent,
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(width: 6),
+                                    Flexible(
+                                      child: Text(
+                                        context.l10n.debt_timeline_title,
+                                        style: TextStyle(
+                                          fontSize: 12.5,
+                                          fontWeight: FontWeight.w700,
+                                          color: AppColors.textPrimaryOf(context),
+                                        ),
+                                        maxLines: 1,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
+                              const SizedBox(width: 8),
                               Container(
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 7, vertical: 2),
@@ -5381,6 +5473,8 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                     fontWeight: FontWeight.w700,
                                     color: themeAccent,
                                   ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
                                 ),
                               ),
                             ],
@@ -5447,7 +5541,9 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                 padding:
                                     const EdgeInsets.symmetric(horizontal: 6),
                                 child: Icon(
-                                  Icons.arrow_forward_rounded,
+                                  Directionality.of(context) == TextDirection.rtl
+                                      ? Icons.arrow_back_rounded
+                                      : Icons.arrow_forward_rounded,
                                   size: 15,
                                   color: AppColors.textLightOf(context),
                                 ),
@@ -5616,24 +5712,31 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Row(
-                            children: [
-                              Icon(
-                                Icons.notifications_active_rounded,
-                                size: 15,
-                                color: themeAccent,
-                              ),
-                              const SizedBox(width: 8),
-                              Text(
-                                context.l10n.debt_remind_switch_label,
-                                style: TextStyle(
-                                  fontSize: 12.5,
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColors.textPrimaryOf(context),
+                          Expanded(
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.notifications_active_rounded,
+                                  size: 15,
+                                  color: themeAccent,
                                 ),
-                              ),
-                            ],
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    context.l10n.debt_remind_switch_label,
+                                    style: TextStyle(
+                                      fontSize: 12.5,
+                                      fontWeight: FontWeight.w600,
+                                      color: AppColors.textPrimaryOf(context),
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                              ],
+                            ),
                           ),
+                          const SizedBox(width: 8),
                           Transform.scale(
                             scale: 0.82,
                             child: Switch(
@@ -5660,15 +5763,18 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                             : const Icon(Icons.check_circle_rounded, size: 18),
                         label: _isSaving
                             ? const BuddyLoadingIndicator(size: 22)
-                            : Text(
-                                isEditing
-                                    ? context.l10n.debt_btn_update
-                                    : (isLend
-                                        ? context.l10n.debt_btn_save_lent
-                                        : context.l10n.debt_btn_save_borrow),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 14.5,
+                            : FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  isEditing
+                                      ? context.l10n.debt_btn_update
+                                      : (isLend
+                                          ? context.l10n.debt_btn_save_lent
+                                          : context.l10n.debt_btn_save_borrow),
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 14.5,
+                                  ),
                                 ),
                               ),
                         style: ElevatedButton.styleFrom(
@@ -5727,14 +5833,18 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                 : null,
           ),
           child: Center(
-            child: Text(
-              label,
-              style: TextStyle(
-                fontSize: 10.5,
-                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected
-                    ? activeColor
-                    : AppColors.textSecondaryOf(context),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                style: TextStyle(
+                  fontSize: 10.5,
+                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                  color: isSelected
+                      ? activeColor
+                      : AppColors.textSecondaryOf(context),
+                ),
+                maxLines: 1,
               ),
             ),
           ),
@@ -5779,13 +5889,19 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                 size: 14,
                 color: isSelected ? color : AppColors.textSecondaryOf(context),
               ),
-              const SizedBox(width: 5),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? color : AppColors.textPrimaryOf(context),
+              const SizedBox(width: 4),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                      color: isSelected ? color : AppColors.textPrimaryOf(context),
+                    ),
+                    maxLines: 1,
+                  ),
                 ),
               ),
             ],

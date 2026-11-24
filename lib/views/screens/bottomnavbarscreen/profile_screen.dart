@@ -27,6 +27,26 @@ class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
 
   @visibleForTesting
+  @visibleForTesting
+  static Future<bool?> showConfirmDialogForTesting(
+    BuildContext context, {
+    required String title,
+    required String message,
+    String confirmLabel = 'Confirm',
+    bool isDangerous = false,
+  }) {
+    return showDialog<bool>(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) => _ModernConfirmDialog(
+        title: title,
+        message: message,
+        confirmLabel: confirmLabel,
+        isDangerous: isDangerous,
+      ),
+    );
+  }
+
   static Future<bool?> showTypeToConfirmDialogForTesting(BuildContext context) {
     return showDialog<bool>(
       context: context,
@@ -225,7 +245,7 @@ class ProfileScreenState extends State<ProfileScreen>
       body: Stack(
         children: [
           // Fills the area revealed when the user over-scrolls at the top.
-          Positioned(
+          Positioned( // rtl-ok: symmetric full-width
             top: 0,
             left: 0,
             right: 0,
@@ -1074,10 +1094,10 @@ class ProfileScreenState extends State<ProfileScreen>
               return Stack(
                 children: [
                   // Smooth animated sliding pill
-                  AnimatedPositioned(
+                  AnimatedPositionedDirectional(
                     duration: const Duration(milliseconds: 200),
                     curve: Curves.easeOutCubic,
-                    left: selectedIndex * tabWidth,
+                    start: selectedIndex * tabWidth,
                     top: 0,
                     bottom: 0,
                     width: tabWidth,

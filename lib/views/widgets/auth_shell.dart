@@ -249,8 +249,8 @@ class AuthShell extends StatelessWidget {
       child: Stack(
         children: [
           // Soft ambient circular glow
-          Positioned(
-            right: -70,
+          PositionedDirectional(
+            end: -70,
             top: -60,
             child: IgnorePointer(
               child: Container(
@@ -448,10 +448,10 @@ class AuthSegmentedControl extends StatelessWidget {
           final tabWidth = (constraints.maxWidth - 6) / tabs.length;
           return Stack(
             children: [
-              AnimatedPositioned(
+              AnimatedPositionedDirectional(
                 duration: const Duration(milliseconds: 250),
                 curve: Curves.easeOutCubic,
-                left: 3 + selectedIndex * tabWidth,
+                start: 3 + selectedIndex * tabWidth,
                 top: 3,
                 width: tabWidth,
                 height: 38,
@@ -493,7 +493,13 @@ class AuthSegmentedControl extends StatelessWidget {
                                       : const Color(0xFF0F3632))
                                   : AppColors.textSecondaryOf(context),
                             ),
-                            child: Text(tabs[i]),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                tabs[i],
+                                maxLines: 1,
+                              ),
+                            ),
                           ),
                         ),
                       ),
@@ -584,13 +590,19 @@ class AuthPrimaryButton extends StatelessWidget {
                   : Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          label,
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: -0.2,
-                            color: Colors.white,
+                        Flexible(
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              label,
+                              maxLines: 1,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w800,
+                                letterSpacing: -0.2,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -655,13 +667,19 @@ class AuthGoogleButton extends StatelessWidget {
                 const GoogleLogoWidget(size: 20),
                 const SizedBox(width: 12),
               ],
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: -0.2,
-                  color: AppColors.textPrimaryOf(context),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: -0.2,
+                      color: AppColors.textPrimaryOf(context),
+                    ),
+                  ),
                 ),
               ),
             ],
@@ -960,15 +978,21 @@ class AuthOrDivider extends StatelessWidget {
     return Row(
       children: [
         line,
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 14),
-          child: Text(
-            text,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w800,
-              letterSpacing: 0.8,
-              color: AppColors.textLightOf(context),
+        Flexible(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                text,
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.8,
+                  color: AppColors.textLightOf(context),
+                ),
+                maxLines: 1,
+              ),
             ),
           ),
         ),
@@ -1044,12 +1068,17 @@ class AuthTrustBadge extends StatelessWidget {
               color: Color(0xFF4CAF50),
             ),
             const SizedBox(width: 6),
-            Text(
-              context.l10n.auth_trust_encryption,
-              style: TextStyle(
-                fontSize: 11.5,
-                fontWeight: FontWeight.w600,
-                color: AppColors.textLightOf(context),
+            Flexible(
+              child: Text(
+                context.l10n.auth_trust_encryption,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 11.5,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textLightOf(context),
+                ),
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
               ),
             ),
           ],

@@ -1,3 +1,4 @@
+import 'package:buddy/utils/rtl_gesture_helper.dart';
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
@@ -506,11 +507,13 @@ class _OnboardingScreenState extends State<OnboardingScreen>
             onHorizontalDragEnd: (_page == 0 || _page == 1)
                 ? null
                 : (details) {
-                    final v = details.primaryVelocity ?? 0;
-                    if (v < -240) {
+                    final direction = Directionality.of(context);
+                    final rawV = details.primaryVelocity ?? 0;
+                    final v = RtlGestureHelper.contentSwipeVelocity(rawV, direction);
+                    if (v > 240) {
                       // Swipe never triggers signup; only advances to the last page.
                       if (_page < _pageCount - 1) _next();
-                    } else if (v > 240) {
+                    } else if (v < -240) {
                       _prev();
                     }
                   },
@@ -1153,17 +1156,17 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 ],
               ),
             ),
-            Positioned(
-              left: 0,
+            PositionedDirectional(
+              start: 0,
               top: 0,
               bottom: 0,
               width: 4.5,
               child: ColoredBox(color: catColor),
             ),
             if (auto)
-              Positioned(
+              PositionedDirectional(
                 top: 0,
-                left: 0,
+                start: 0,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 7,
@@ -1258,14 +1261,19 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
-                                  context.l10n.onboarding_stage_bank_alert,
-                                  style: TextStyle(
-                                    fontSize: 11.5,
-                                    fontWeight: FontWeight.w800,
-                                    color: Colors.white.withValues(alpha: 0.7),
+                                Flexible(
+                                  child: Text(
+                                    context.l10n.onboarding_stage_bank_alert,
+                                    style: TextStyle(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white.withValues(alpha: 0.7),
+                                    ),
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
+                                const SizedBox(width: 8),
                                 Text(
                                   context.l10n.common_now,
                                   style: TextStyle(
@@ -1701,10 +1709,10 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
               return Stack(
                 children: [
-                  AnimatedPositioned(
+                  AnimatedPositionedDirectional(
                     duration: const Duration(milliseconds: 260),
                     curve: Curves.easeOutCubic,
-                    left: leftOffset,
+                    start: leftOffset,
                     width: pillWidth,
                     top: 1,
                     bottom: 1,
@@ -2056,8 +2064,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                     ),
                                   ),
                                 ),
-                                Positioned(
-                                  right: -1,
+                                PositionedDirectional(
+                                  end: -1,
                                   bottom: -1,
                                   child: Container(
                                     padding: const EdgeInsets.all(2),
@@ -2150,8 +2158,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ],
                     ),
                   ),
-                  const Positioned(
-                    left: 0,
+                  const PositionedDirectional(
+                    start: 0,
                     top: 0,
                     bottom: 0,
                     width: 4.0,
@@ -2206,14 +2214,19 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        name,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.textPrimaryOf(context),
+                      Flexible(
+                        child: Text(
+                          name,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimaryOf(context),
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
                       ),
+                      const SizedBox(width: 8),
                       Text(
                         '${CurrencyService.symbol}${amount.toInt()}',
                         style: TextStyle(
@@ -2386,12 +2399,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       color: _kIncomeOnHero,
                     ),
                     const SizedBox(width: 4),
-                    Text(
-                      context.l10n.onboarding_no_subscriptions,
-                      style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
-                        color: isDark ? Colors.white : _kInk,
+                    Expanded(
+                      child: Text(
+                        context.l10n.onboarding_no_subscriptions,
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w800,
+                          color: isDark ? Colors.white : _kInk,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -2404,6 +2421,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     fontWeight: FontWeight.w500,
                     color: isDark ? Colors.white70 : AppColors.textSecondaryOf(context),
                   ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
               ],
             ),
@@ -3444,13 +3463,17 @@ class _GradientButton extends StatelessWidget {
                       key: labelKey ?? ValueKey(label),
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text(
-                          label,
-                          style: TextStyle(
-                            fontSize: height < 50 ? 15 : 16.5,
-                            fontWeight: FontWeight.w800,
-                            color: Colors.white,
-                            letterSpacing: -0.2,
+                        Flexible(
+                          child: Text(
+                            label,
+                            style: TextStyle(
+                              fontSize: height < 50 ? 15 : 16.5,
+                              fontWeight: FontWeight.w800,
+                              color: Colors.white,
+                              letterSpacing: -0.2,
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                         const SizedBox(width: 8),

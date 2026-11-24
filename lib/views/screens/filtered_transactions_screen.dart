@@ -1,3 +1,4 @@
+import 'package:buddy/utils/rtl_gesture_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
@@ -596,17 +597,17 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                         ),
                       ),
                       // Category-specific brand color vertical stripe on the left edge (zero-cost full height layout)
-                      Positioned(
-                left: 0,
+                      PositionedDirectional(
+                start: 0,
                 top: 0,
                 bottom: 0,
                 width: 4.5,
                 child: ColoredBox(color: catColor),
               ),
               if (isAutoDetected)
-                Positioned(
+                PositionedDirectional(
                   top: 0,
-                  left: 0,
+                  start: 0,
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2.5),
                     decoration: BoxDecoration(
@@ -817,7 +818,12 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                           });
                         },
                         onPanUpdate: (details) {
-                          _toggleAccumX += details.delta.dx;
+                          final direction = Directionality.of(context);
+                          final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+                            details.delta.dx,
+                            direction,
+                          );
+                          _toggleAccumX += logicalDx;
                           final deltaPages = _toggleAccumX / itemWidth;
                           final double newPage =
                               (_toggleDragStartPage + deltaPages).clamp(0.0, 1.0);
@@ -845,8 +851,8 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                           ),
                           child: Stack(
                             children: [
-                              Positioned(
-                                left: animatedLeft,
+                              PositionedDirectional(
+                                start: animatedLeft,
                                 top: 2,
                                 width: indicatorWidth,
                                 height: 36,
@@ -915,53 +921,64 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                     IconButton(
                       onPressed: () => _showingToday ? _changeDate(false) : _changeMonth(false),
                       icon: Icon(
-                        Icons.chevron_left_rounded,
+                        Directionality.of(context) == TextDirection.rtl
+                            ? Icons.chevron_right_rounded
+                            : Icons.chevron_left_rounded,
                         color: AppColors.textPrimaryOf(context),
                         size: 32,
                       ),
                     ),
-                    GestureDetector(
-                      onTap: _showMonthPicker,
-                      child: Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 8,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColors.surfaceOf(context),
-                          borderRadius: BorderRadius.circular(12),
-                          border: Border.all(
-                            color: AppColors.borderOf(context),
-                            width: 1,
+                    Flexible(
+                      child: GestureDetector(
+                        onTap: _showMonthPicker,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
                           ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _showingToday
-                                  ? _formatFullDate(_selectedDate)
-                                  : _formatMonthYear(_currentMonth),
-                              style: TextStyle(
-                                color: AppColors.textPrimaryOf(context),
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
+                          decoration: BoxDecoration(
+                            color: AppColors.surfaceOf(context),
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: AppColors.borderOf(context),
+                              width: 1,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Flexible(
+                                child: Text(
+                                  _showingToday
+                                      ? _formatFullDate(_selectedDate)
+                                      : _formatMonthYear(_currentMonth),
+                                  style: TextStyle(
+                                    color: AppColors.textPrimaryOf(context),
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 8),
-                            Icon(
-                              Icons.calendar_today_rounded,
-                              color: AppColors.textSecondaryOf(context),
-                              size: 14,
-                            ),
-                          ],
+                              const SizedBox(width: 8),
+                              Icon(
+                                Icons.calendar_today_rounded,
+                                color: AppColors.textSecondaryOf(context),
+                                size: 14,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                     IconButton(
                       onPressed: () => _showingToday ? _changeDate(true) : _changeMonth(true),
                       icon: Icon(
-                        Icons.chevron_right_rounded,
+                        Directionality.of(context) == TextDirection.rtl
+                            ? Icons.chevron_left_rounded
+                            : Icons.chevron_right_rounded,
                         color: AppColors.textPrimaryOf(context),
                         size: 32,
                       ),

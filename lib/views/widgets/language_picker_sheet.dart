@@ -165,123 +165,125 @@ class _LanguagePickerSheetState extends State<LanguagePickerSheet> {
                   const SizedBox(height: 14),
 
                   // Languages list (constrained height, scrollable)
-                  ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxHeight: MediaQuery.of(context).size.height * 0.50,
-                    ),
-                    child: filteredLanguages.isEmpty
-                        ? Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 24),
-                            child: Center(
-                              child: Text(
-                                'No languages found',
-                                style: TextStyle(
-                                  fontSize: 14,
-                                  color: textSecondary,
-                                ),
-                              ),
-                            ),
-                          )
-                        : ListView.builder(
-                            shrinkWrap: true,
-                            physics: const BouncingScrollPhysics(),
-                            itemCount: filteredLanguages.length,
-                            itemBuilder: (ctx, index) {
-                              final lang = filteredLanguages[index];
-                              final isSelected =
-                                  lang.code == currentLocale.languageCode;
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
-                                child: InkWell(
-                                  onTap: () async {
-                                    await LocaleService.setLocale(lang.code);
-                                    widget.onLanguageSelected?.call(lang);
-                                    if (context.mounted &&
-                                        Navigator.canPop(context)) {
-                                      Navigator.of(context).pop();
-                                    }
-                                  },
-                                  borderRadius: BorderRadius.circular(14),
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                      vertical: 12,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: isSelected
-                                          ? (isDark
-                                              ? AppColors.primary
-                                                  .withValues(alpha: 0.18)
-                                              : AppColors.primary
-                                                  .withValues(alpha: 0.1))
-                                          : (isDark
-                                              ? const Color(0xFF142E2A)
-                                              : const Color(0xFFF9F9F9)),
-                                      borderRadius: BorderRadius.circular(14),
-                                      border: Border.all(
-                                        color: isSelected
-                                            ? AppColors.primary
-                                            : border,
-                                        width: isSelected ? 1.5 : 1,
-                                      ),
-                                    ),
-                                    child: Row(
-                                      children: [
-                                        if (lang.flagEmoji != null) ...[
-                                          Text(
-                                            lang.flagEmoji!,
-                                            style: const TextStyle(fontSize: 22),
-                                          ),
-                                          const SizedBox(width: 14),
-                                        ],
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                lang.nativeName,
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.w700,
-                                                  color: isSelected
-                                                      ? (isDark
-                                                          ? Colors.white
-                                                          : AppColors.primary)
-                                                      : textPrimary,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 2),
-                                              Text(
-                                                lang.englishName,
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                  color: textSecondary,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        if (isSelected)
-                                          const Icon(
-                                            Icons.check_circle_rounded,
-                                            color: AppColors.primary,
-                                            size: 22,
-                                          )
-                                        else
-                                          Icon(
-                                            Icons.radio_button_unchecked_rounded,
-                                            color: textSecondary.withValues(alpha: 0.4),
-                                            size: 20,
-                                          ),
-                                      ],
-                                    ),
+                  Flexible(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: MediaQuery.of(context).size.height * 0.50,
+                      ),
+                      child: filteredLanguages.isEmpty
+                          ? Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 24),
+                              child: Center(
+                                child: Text(
+                                  'No languages found',
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    color: textSecondary,
                                   ),
                                 ),
-                              );
-                            },
-                          ),
+                              ),
+                            )
+                          : ListView.builder(
+                              shrinkWrap: true,
+                              physics: const BouncingScrollPhysics(),
+                              itemCount: filteredLanguages.length,
+                              itemBuilder: (ctx, index) {
+                                final lang = filteredLanguages[index];
+                                final isSelected =
+                                    lang.code == currentLocale.languageCode;
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: InkWell(
+                                    onTap: () async {
+                                      await LocaleService.setLocale(lang.code);
+                                      widget.onLanguageSelected?.call(lang);
+                                      if (context.mounted &&
+                                          Navigator.canPop(context)) {
+                                        Navigator.of(context).pop();
+                                      }
+                                    },
+                                    borderRadius: BorderRadius.circular(14),
+                                    child: Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 16,
+                                        vertical: 12,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: isSelected
+                                            ? (isDark
+                                                ? AppColors.primary
+                                                    .withValues(alpha: 0.18)
+                                                : AppColors.primary
+                                                    .withValues(alpha: 0.1))
+                                            : (isDark
+                                                ? const Color(0xFF142E2A)
+                                                : const Color(0xFFF9F9F9)),
+                                        borderRadius: BorderRadius.circular(14),
+                                        border: Border.all(
+                                          color: isSelected
+                                              ? AppColors.primary
+                                              : border,
+                                          width: isSelected ? 1.5 : 1,
+                                        ),
+                                      ),
+                                      child: Row(
+                                        children: [
+                                          if (lang.flagEmoji != null) ...[
+                                            Text(
+                                              lang.flagEmoji!,
+                                              style: const TextStyle(fontSize: 22),
+                                            ),
+                                            const SizedBox(width: 14),
+                                          ],
+                                          Expanded(
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                Text(
+                                                  lang.nativeName,
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.w700,
+                                                    color: isSelected
+                                                        ? (isDark
+                                                            ? Colors.white
+                                                            : AppColors.primary)
+                                                        : textPrimary,
+                                                  ),
+                                                ),
+                                                const SizedBox(height: 2),
+                                                Text(
+                                                  lang.englishName,
+                                                  style: TextStyle(
+                                                    fontSize: 12,
+                                                    color: textSecondary,
+                                                    fontWeight: FontWeight.w500,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ),
+                                          if (isSelected)
+                                            const Icon(
+                                              Icons.check_circle_rounded,
+                                              color: AppColors.primary,
+                                              size: 22,
+                                            )
+                                          else
+                                            Icon(
+                                              Icons.radio_button_unchecked_rounded,
+                                              color: textSecondary.withValues(alpha: 0.4),
+                                              size: 20,
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                    ),
                   ),
                 ],
               ),

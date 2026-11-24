@@ -21,10 +21,12 @@ class TransactionDetailScreen extends StatefulWidget {
 
   @override
   State<TransactionDetailScreen> createState() =>
-      _TransactionDetailScreenState();
+      TransactionDetailScreenState();
 }
 
-class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
+class TransactionDetailScreenState extends State<TransactionDetailScreen> {
+  @visibleForTesting
+  Future<void> confirmDeleteForTesting() => _confirmDelete();
   bool _isDownloading = false;
 
   bool get _isIncome =>

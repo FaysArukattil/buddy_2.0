@@ -36,10 +36,15 @@ class ImportCsvScreen extends StatefulWidget {
   });
 
   @override
-  State<ImportCsvScreen> createState() => _ImportCsvScreenState();
+  State<ImportCsvScreen> createState() => ImportCsvScreenState();
 }
 
-class _ImportCsvScreenState extends State<ImportCsvScreen> {
+class ImportCsvScreenState extends State<ImportCsvScreen> {
+  @visibleForTesting
+  void openColumnMappingSheetForTesting() => _openColumnMappingSheet();
+
+  @visibleForTesting
+  void openCategoryMappingSheetForTesting() => _openCategoryMappingSheet();
   late ImportPreviewData _preview;
   late ImportFormat _selectedFormat;
   late CsvEncoding _selectedEncoding;

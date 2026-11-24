@@ -191,7 +191,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
           ),
 
           // Global offline status indicator banner
-          const Positioned(
+          const Positioned( // rtl-ok: symmetric full-width
             top: 0,
             left: 0,
             right: 0,
@@ -199,7 +199,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
           ),
 
           // Glassmorphic bottom bar
-          Positioned(
+          Positioned( // rtl-ok: symmetric full-width
             left: 0,
             right: 0,
             bottom: 0,
@@ -700,8 +700,8 @@ class _LiquidGlassFabState extends State<_LiquidGlassFab> {
                 ),
               ),
               // '+' symbol badge with the signature emerald pill gradient & glow
-              Positioned(
-                right: 0,
+              PositionedDirectional(
+                end: 0,
                 bottom: 0,
                 child: Container(
                   padding: const EdgeInsets.all(4.5),

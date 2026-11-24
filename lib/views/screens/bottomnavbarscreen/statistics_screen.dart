@@ -30,6 +30,7 @@ import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/views/screens/transaction_detail_screen.dart';
+import 'package:buddy/utils/rtl_gesture_helper.dart';
 
 class StatisticsScreen extends StatefulWidget {
   const StatisticsScreen({super.key});
@@ -1018,7 +1019,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
         child: Stack(
           children: [
             // Dynamic overscroll header backdrop: ONLY visible when pulling down past top
-            Positioned(
+            Positioned( // rtl-ok: symmetric full-width
               top: 0,
               left: 0,
               right: 0,
@@ -1207,7 +1208,13 @@ class StatisticsScreenState extends State<StatisticsScreen>
                 HapticFeedback.lightImpact();
               },
               onHorizontalDragUpdate: (details) {
-                _heroDragAccumX += details.delta.dx;
+                final direction = Directionality.of(context);
+                final double logicalDx =
+                    RtlGestureHelper.contentSwipeDeltaToPageDelta(
+                  details.delta.dx,
+                  direction,
+                );
+                _heroDragAccumX += logicalDx;
                 final double w = (_heroVisualPageController.hasClients &&
                         _heroVisualPageController.positions.length == 1 &&
                         _heroVisualPageController.position.haveDimensions)
@@ -1228,19 +1235,23 @@ class StatisticsScreenState extends State<StatisticsScreen>
                 }
               },
               onHorizontalDragEnd: (details) {
-                final double velocity = details.primaryVelocity ?? 0;
+                final direction = Directionality.of(context);
+                final double rawV = details.primaryVelocity ?? 0;
+                final double velocity =
+                    RtlGestureHelper.contentSwipeVelocity(
+                  rawV,
+                  direction,
+                );
                 final double currentP = (_heroVisualPageController.hasClients &&
                         _heroVisualPageController.positions.length == 1 &&
                         _heroVisualPageController.position.haveDimensions)
                     ? (_heroVisualPageController.page ??
                         (_kHeroVisualLoopBase + _heroVisualIndex).toDouble())
                     : (_kHeroVisualLoopBase + _heroVisualIndex).toDouble();
-                int target = currentP.round();
-                if (velocity > 250) {
-                  target = currentP.floor() + 1;
-                } else if (velocity < -250) {
-                  target = currentP.ceil() - 1;
-                }
+                final int target = RtlGestureHelper.resolveTargetPage(
+                  currentPage: currentP,
+                  velocity: velocity,
+                );
                 _onToggleVisualModeIndex(target);
               },
               onHorizontalDragCancel: () {
@@ -1306,14 +1317,14 @@ class StatisticsScreenState extends State<StatisticsScreen>
         builder: (context, constraints) {
           final totalWidth = constraints.maxWidth;
           final segWidth = totalWidth / 2;
-          final double leftOffset = isExpense ? 0 : segWidth;
+          final double startOffset = isExpense ? 0 : segWidth;
 
           return Stack(
             children: [
-              AnimatedPositioned(
+              AnimatedPositionedDirectional(
                 duration: const Duration(milliseconds: 240),
                 curve: Curves.easeOutCubic,
-                left: leftOffset,
+                start: startOffset,
                 top: 0,
                 bottom: 0,
                 width: segWidth,
@@ -1459,14 +1470,14 @@ class StatisticsScreenState extends State<StatisticsScreen>
         builder: (context, constraints) {
           final totalWidth = constraints.maxWidth;
           final segWidth = totalWidth / 4;
-          final double leftOffset = _selectedTab * segWidth;
+          final double startOffset = _selectedTab * segWidth;
 
           return Stack(
             children: [
-              AnimatedPositioned(
+              AnimatedPositionedDirectional(
                 duration: const Duration(milliseconds: 240),
                 curve: Curves.easeOutCubic,
-                left: leftOffset,
+                start: startOffset,
                 top: 0,
                 bottom: 0,
                 width: segWidth,
@@ -2920,7 +2931,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
         child: Container(
           decoration: highlighted
               ? BoxDecoration(
-                  border: Border(left: BorderSide(color: color, width: 4)),
+                  border: BorderDirectional(start: BorderSide(color: color, width: 4)),
                 )
               : null,
           padding: EdgeInsets.symmetric(

@@ -50,6 +50,116 @@ class SettingsModal extends StatefulWidget {
     );
   }
 
+  @visibleForTesting
+  static Future<bool?> showConfirmDialogForTesting(
+    BuildContext context, {
+    required String title,
+    required String message,
+    String? confirmLabel,
+    bool isDangerous = false,
+  }) {
+    return showDialog<bool>(
+      context: context,
+      builder: (context) => _ConfirmDialog(
+        title: title,
+        message: message,
+        confirmLabel: confirmLabel ??
+            (isDangerous
+                ? AppLocalizations.of(context).settings_btn_delete
+                : AppLocalizations.of(context).settings_btn_confirm),
+        isDangerous: isDangerous,
+        icon: isDangerous
+            ? Icons.delete_forever_rounded
+            : Icons.help_outline_rounded,
+      ),
+    );
+  }
+
+  @visibleForTesting
+  static Future<void> showExportBottomSheetForTesting(BuildContext context) {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    return showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: isDark ? const Color(0xFF132228) : Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: const Icon(
+                        Icons.file_download_outlined,
+                        color: AppColors.primary,
+                        size: 22,
+                      ),
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.csv_export_title,
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w700,
+                              color: isDark
+                                  ? Colors.white
+                                  : const Color(0xFF0F172A),
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l10n.csv_export_select_range,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: isDark
+                                  ? Colors.white60
+                                  : const Color(0xFF64748B),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                ListTile(
+                  leading: const Icon(Icons.all_inclusive_rounded),
+                  title: Text(l10n.csv_export_range_all),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.calendar_month_rounded),
+                  title: Text(l10n.csv_export_range_this_month),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.date_range_rounded),
+                  title: Text(l10n.csv_export_range_custom),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   State<SettingsModal> createState() => _SettingsModalState();
 }
@@ -218,7 +328,7 @@ class _SettingsModalState extends State<SettingsModal> {
       ),
       builder: (sheetContext) {
         return SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -1935,7 +2045,7 @@ class _SettingsModalState extends State<SettingsModal> {
 
   Widget _sectionLabel(String text) {
     return Padding(
-      padding: const EdgeInsets.only(left: 4, bottom: 10),
+      padding: const EdgeInsetsDirectional.only(start: 4, bottom: 10),
       child: Text(
         text,
         style: TextStyle(
@@ -2141,10 +2251,10 @@ class _SettingsModalState extends State<SettingsModal> {
               final tabWidth = constraints.maxWidth / 3;
               return Stack(
                 children: [
-                  AnimatedPositioned(
+                  AnimatedPositionedDirectional(
                     duration: const Duration(milliseconds: 220),
                     curve: Curves.easeOutCubic,
-                    left: selectedIndex * tabWidth,
+                    start: selectedIndex * tabWidth,
                     top: 0,
                     bottom: 0,
                     width: tabWidth,

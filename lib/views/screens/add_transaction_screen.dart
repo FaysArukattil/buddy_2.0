@@ -1,3 +1,4 @@
+import 'package:buddy/utils/rtl_gesture_helper.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -22,11 +23,17 @@ class AddTransactionScreen extends StatefulWidget {
   const AddTransactionScreen({super.key, this.existingTransaction});
 
   @override
-  State<AddTransactionScreen> createState() => _AddTransactionScreenState();
+  State<AddTransactionScreen> createState() => AddTransactionScreenState();
 }
 
-class _AddTransactionScreenState extends State<AddTransactionScreen>
+class AddTransactionScreenState extends State<AddTransactionScreen>
     with TickerProviderStateMixin {
+  @visibleForTesting
+  Future<void> showAllCategoriesSheetForTesting(BuildContext context) =>
+      _showAllCategoriesSheet(context);
+
+  @visibleForTesting
+  Future<void> showCreateCategoryForTesting() => _showCreateCategory();
   int _typeIndex = 0; // 0 = expense, 1 = income
   final TextEditingController _noteController = TextEditingController();
   final TextEditingController _amountController = TextEditingController();
@@ -351,8 +358,13 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
             HapticFeedback.lightImpact();
           },
           onHorizontalDragUpdate: (details) {
+            final direction = Directionality.of(context);
+            final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+              details.delta.dx,
+              direction,
+            );
             final screenWidth = MediaQuery.sizeOf(context).width;
-            final delta = details.delta.dx / (screenWidth / 2);
+            final delta = logicalDx / (screenWidth / 2);
             _sliderAnimController.value =
                 (_sliderAnimController.value + delta).clamp(0.0, 1.0);
             final int nearest = _sliderAnimController.value.round();
@@ -365,7 +377,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
             }
           },
           onHorizontalDragEnd: (details) {
-            final double v = details.primaryVelocity ?? 0;
+            final direction = Directionality.of(context);
+            final double rawV = details.primaryVelocity ?? 0;
+            final double v = RtlGestureHelper.pillDragVelocity(
+              rawV,
+              direction,
+            );
             int target = _sliderAnimController.value.round();
             if (v > 200) target = 1;
             if (v < -200) target = 0;
@@ -606,7 +623,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                   HapticFeedback.lightImpact();
                 },
                 onHorizontalDragUpdate: (details) {
-                  final double delta = details.delta.dx / pillWidth;
+                  final direction = Directionality.of(context);
+                  final double logicalDx = RtlGestureHelper.pillDragDeltaToPageDelta(
+                    details.delta.dx,
+                    direction,
+                  );
+                  final double delta = logicalDx / pillWidth;
                   _sliderAnimController.value =
                       (_sliderAnimController.value + delta).clamp(0.0, 1.0);
                   final int nearest = _sliderAnimController.value.round();
@@ -619,7 +641,12 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                   }
                 },
                 onHorizontalDragEnd: (details) {
-                  final double v = details.primaryVelocity ?? 0;
+                  final direction = Directionality.of(context);
+                  final double rawV = details.primaryVelocity ?? 0;
+                  final double v = RtlGestureHelper.pillDragVelocity(
+                    rawV,
+                    direction,
+                  );
                   int target = _sliderAnimController.value.round();
                   if (v > 200) target = 1;
                   if (v < -200) target = 0;
@@ -629,8 +656,8 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                   height: 42,
                   child: Stack(
                     children: [
-                      Positioned(
-                        left: leftOffset,
+                      PositionedDirectional(
+                        start: leftOffset,
                         width: pillWidth,
                         top: 0,
                         bottom: 0,
@@ -2330,13 +2357,17 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                                   color: previewColor.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: Text(
-                                  modalCtx.l10n.cat_preview_badge,
-                                  style: TextStyle(
-                                    fontSize: 10,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 0.6,
-                                    color: previewColor,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    modalCtx.l10n.cat_preview_badge,
+                                    style: TextStyle(
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.w800,
+                                      letterSpacing: 0.6,
+                                      color: previewColor,
+                                    ),
+                                    maxLines: 1,
                                   ),
                                 ),
                               ),
@@ -2563,11 +2594,17 @@ class _AddTransactionScreenState extends State<AddTransactionScreen>
                               children: [
                                 const Icon(Icons.add_rounded, size: 20),
                                 const SizedBox(width: 8),
-                                Text(
-                                  modalCtx.l10n.cat_save_button,
-                                  style: const TextStyle(
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 16,
+                                Flexible(
+                                  child: FittedBox(
+                                    fit: BoxFit.scaleDown,
+                                    child: Text(
+                                      modalCtx.l10n.cat_save_button,
+                                      style: const TextStyle(
+                                        fontWeight: FontWeight.w700,
+                                        fontSize: 16,
+                                      ),
+                                      maxLines: 1,
+                                    ),
                                   ),
                                 ),
                               ],
