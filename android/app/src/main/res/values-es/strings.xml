@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Estadísticas de Buddy</string>
+    <string name="widget_description">Balance, ingresos, gastos y transacciones recientes de un vistazo.</string>
+    <string name="widget_quick_add_description">Registra y añade rápidamente una nueva transacción con un solo toque.</string>
+    <string name="widget_stats_description">Vista general de 3×3 con análisis de Hoy, Mes, Gráfico circular y Mapa de calor.</string>
+    <string name="widget_full_description">Panel financiero completo de 4×4 con todas las estadísticas y gráficos.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">Hoy</string>
+    <string name="widget_month">Mes</string>
+    <string name="widget_donut">Gráfico circular</string>
+    <string name="widget_heatmap">Mapa de calor</string>
+    <string name="widget_add_transaction">Añadir transacción</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">GASTADO HOY</string>
+    <string name="widget_earned_today">INGRESADO HOY</string>
+    <string name="widget_spent">GASTADO</string>
+    <string name="widget_earned">INGRESADO</string>
+    <string name="widget_balance">BALANCE</string>
+    <string name="widget_deficit">DÉFICIT</string>
+    <string name="widget_spending">Gastos</string>
+    <string name="widget_earning">Ingresos</string>
+    <string name="widget_month_balance">MES · BALANCE</string>
+    <string name="widget_month_spent">MES · GASTADO</string>
+    <string name="widget_month_earned">MES · INGRESADO</string>
+    <string name="widget_no_transactions_today">Sin transacciones hoy</string>
+    <string name="widget_tap_add_hint">Toca + Añadir abajo para registrar un gasto</string>
+    <string name="widget_no_spending_today">Sin gastos hoy</string>
+    <string name="widget_more_txns_hint">+%1$d más · toca para abrir Buddy</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ Transacción añadida</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ Mismo monto detectado hoy: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — No añadida automáticamente. Toca Añadir si es nueva.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nEste monto ya fue registrado hoy. Para evitar duplicados, NO se añadió automáticamente.\n\nSi es una transacción diferente, toca \"Añadir\" abajo.</string>
+    <string name="notif_action_add">➕ Añadir</string>
+    <string name="notif_action_ignore">✕ Ignorar</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">¿Transacción duplicada?</string>
+    <string name="dialog_duplicate_yes">✅ Sí, añadirla</string>
+    <string name="dialog_duplicate_no">❌ No, ignorar</string>
+    <string name="dialog_duplicate_header">⚠️ Posible transacción duplicada</string>
+    <string name="dialog_duplicate_amount">%1$s Monto: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 Categoría: %1$s</string>
+    <string name="dialog_duplicate_type">📊 Tipo: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 Se encontraron %1$d transacciones similares en las últimas 24 horas</string>
+    <string name="dialog_duplicate_prompt">¿Es esta una NUEVA transacción?</string>
+    <string name="type_expense_label">Gasto</string>
+    <string name="type_income_label">Ingreso</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">Gastado</string>
+    <string name="chart_earned">Ingresado</string>
+    <string name="chart_categories_count">%1$d categorías</string>
+</resources>
