@@ -1,29 +1,36 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-23T13:12:00+05:30  
-**Status:** Phase 4 Checkpoint 3 (CP3) COMPLETE ✅ — Awaiting user approval before Checkpoint 4 (CP4)  
-**Version:** `17.5.1+24` (branch `feature/l10n-csv-import`; will bump to `17.6.0+25` at Phase 7 end)  
+**Last updated:** 2026-11-24T09:55:00+05:30  
+**Status:** Phase 7 COMPLETE ✅ — Release Candidate v17.6.0+25 Ready for Merge Review  
+**Version:** `17.6.0+25` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 4 CHECKPOINT 3 (CP3) COMPLETE — STOPPED FOR USER APPROVAL.**
-`borrow_lend_screen.dart` has been completely migrated to ARB strings across 3 separate section commits, with 0 analyzer issues, 100% string parity verified against `f918024` on `main`, zero hardcoded text violations, and 435/435 tests passing:
-1. **Section A (Commit `72c39b2`):** Headers, Hero balance cards, type and status tabs, debt item cards, and empty states.
-2. **Section B (Commit `9bf4449`):** `_AddEditDebtSheet` and `_AddEditDebtSheetState` (add/edit debt sheet, contact picker, date pickers, amount/name validators, suggestion chips, urgency selector, timeline preview, note, reminder switch, and save buttons).
-3. **Section C (Commit `77d31b3`):** Debt detail modal, partial/full settlement sheet, WhatsApp reminder message composer, status badges, and delete debt confirmation dialog.
-4. **CP3 Tests & Detector (Commit `9c1f08c`):** Added `borrow_lend_screen_l10n_test.dart` (en, ar RTL, hi, ml) and moved `borrow_lend_screen.dart` to `migratedScreenPaths` in `hardcoded_string_detector_test.dart`.
+**PHASE 7 COMPLETE — STOPPED FOR USER INSTRUCTIONS. DO NOT MERGE OR PUSH.**
+All migration checkpoints, hardening, audit reports, deterministic tests, and release drafts are complete.
+- Quality gates: 611/611 Dart tests pass, 71/71 Android unit tests pass, 39/39 goldens pass with 0.0% diff, analyzer clean (0 issues).
+- Branch is strictly ready for final merge into `main` pending user instruction.
 
-**Next Step upon Approval:** Proceed to Phase 4 Checkpoint 4 (CP4):
-- `profile_screen.dart`
-- `setting_modal.dart`
-- All widgets in `lib/views/widgets/` (`save_guest_account_modal.dart`, `currency_picker_sheet.dart`, `auth_textfield.dart`, `animated_money_text.dart`, `offline_banner.dart`, `custom_button_*.dart`)
-- `app_snackbar.dart`
-- Notification service Dart-side text
-- `pdf_service.dart` PDF report labels
-- Support/feedback user-facing text
+---
+
+## Release Summary (v17.6.0)
+
+### Factual New Features
+1. **Arabic Language Support**:
+   - Complete Arabic localization across the application with in-app language switching (English / العربية) in Settings.
+   - Arabic translations adhere to Modern Standard Arabic financial conventions.
+   - English strings verified 100% byte-for-byte identical to `main` (`f918024`).
+2. **Import CSV**:
+   - On-device statement import supporting bank exports and budgeting apps.
+   - Interactive column mapping sheet, automatic format detection, multi-encoding support (UTF-8, UTF-8 BOM, Windows-1256), and transfer filtering.
+   - Balance columns (`Balance`, `Running Balance`, `الرصيد`, etc.) strictly ignored as transaction amounts.
+3. **Export CSV**:
+   - Export user transactions to standard CSV format directly on-device.
+
+*(Note: PDF reports and receipts existed in v17.5.1 and are not new features. Native home widgets and full RTL layouts are not claimed as verified features until tested on physical hardware).*
 
 ---
 
@@ -1046,19 +1053,17 @@ flutter build appbundle --release
 #### English (`en-US`)
 ```text
 What's new in v17.6.0:
-• Full Arabic language support with natural RTL layouts, localized Android home widgets, and smart notifications! Help us refine our Arabic translation by sharing feedback via Settings > Help & support.
-• Seamless CSV Transaction Import: easily import statements from banking and budgeting exports directly on-device with interactive column mapping.
-• Executive Financial Statements: generate beautiful PDF summaries and individual transaction receipts.
-• Performance optimizations and enhanced small-screen responsiveness.
+• Arabic language support: use Buddy in Arabic (share feedback via Settings > Help & support).
+• Import CSV: import bank and budgeting statements directly on-device with custom column mapping.
+• Export CSV: export your transaction records to CSV anytime.
 ```
 
 #### Arabic (`ar`)
 ```text
 الجديد في الإصدار 17.6.0:
-• دعم كامل للغة العربية مع تخطيط متناسق من اليمين إلى اليسار (RTL)، وعناصر واجهة مستخدم مخصصة وإشعارات ذكية! ساعدنا في تحسين الترجمة العربية بمشاركتنا ملاحظاتك عبر الإعدادات > المساعدة والدعم.
-• استيراد معاملات CSV بسهولة: استيراد كشوف الحسابات المصرفية محلياً وبأمان مع تعيين الأعمدة تفاعلياً.
-• كشوف حسابات وفواتير PDF احترافية: أصدر ملخصات وإيصالات معاملات أنيقة بنقرة واحدة.
-• تحسينات شاملة في الأداء والتوافق مع الشاشات الصغيرة.
+• دعم اللغة العربية: استخدم تطبيق Buddy باللغة العربية (يمكنك مشاركة ملاحظاتك عبر الإعدادات > المساعدة والدعم).
+• استيراد ملفات CSV: استيراد كشوف الحسابات المصرفية مباشرة على جهازك مع تعيين مخصص للأعمدة.
+• تصدير ملفات CSV: تصدير سجل معاملاتك بصيغة CSV في أي وقت.
 ```
 
 ### I. Phase 7: Translation Quality, QA & Release Preparation Summary ✅ COMPLETED
