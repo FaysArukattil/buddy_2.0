@@ -1,15 +1,15 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T19:40:00+05:30  
-**Status:** Round 4 COMPLETE ✅ — Language Auto-Switch Bug (Home Screen & Auto-Tracking Prompt) Fully Fixed
-**Version:** `17.6.0+27` (branch `feature/l10n-csv-import`)  
-**Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
+**Last updated:** 2026-11-24T19:42:00+05:30  
+**Status:** Round 4 COMPLETE ✅ — Merged to Main Branch (Single Branch in Source Control)
+**Version:** `17.6.0+27` (branch `main`)  
+**Git Branch:** `main` (commit `dc67800`)
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**ROUND 4 COMPLETE & LANGUAGE AUTO-SWITCH BUG FIXED. DO NOT MERGE OR PUSH TO MAIN.**
+**MERGED TO MAIN — SINGLE BRANCH IN SOURCE CONTROL. ALL ROUNDS (1-4) VERIFIED & COMPLETE.**
 - **Bug Fix (Language Auto-Switch to English on Home Screen / Auto-Tracking Prompt)**:
   - Root cause: On the main homescreen ~650 ms after onboarding, `_showAutoTrackingPromptSheet()` is asked. Concurrently, `AppInitHelper.initialize()` triggered `LocaleService.syncFromFirestore()`. In Firestore, existing/prior user documents had `languageCode: 'en'` (with `hasExplicitlySelectedLanguage: true` from older test sessions). Previously, `syncFromFirestore()` treated remote explicit `en` as authoritative and clobbered the device's selected language.
   - Fix:
