@@ -572,7 +572,7 @@ class ProfileScreenState extends State<ProfileScreen>
                                       ? context.l10n.profile_guest_user
                                       : (_name.isEmpty ? context.l10n.profile_add_name : _name),
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 19.5,
@@ -643,7 +643,7 @@ class ProfileScreenState extends State<ProfileScreen>
                                 child: Text(
                                   _email,
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                   style: TextStyle(
                                     color: Colors.white.withValues(alpha: 0.82),
                                     fontSize: 12.5,
@@ -682,7 +682,7 @@ class ProfileScreenState extends State<ProfileScreen>
                               child: Text(
                                 context.l10n.profile_member_since(_memberSinceLabel()),
                                 maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
+                                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                 style: const TextStyle(
                                   color: Colors.white,
                                   fontSize: 11,
@@ -722,7 +722,7 @@ class ProfileScreenState extends State<ProfileScreen>
           Text(
             FormatUtils.formatCurrency(balance, compact: false),
             maxLines: 1,
-            overflow: TextOverflow.ellipsis,
+            overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
             style: TextStyle(
               color: positive ? Colors.white : _coral,
               fontSize: 32,
@@ -874,7 +874,7 @@ class ProfileScreenState extends State<ProfileScreen>
                   Text(
                     value,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                     style: TextStyle(
                       color: color,
                       fontSize: 15,
@@ -939,7 +939,7 @@ class ProfileScreenState extends State<ProfileScreen>
         Text(
           value,
           maxLines: 1,
-          overflow: TextOverflow.ellipsis,
+          overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
           style: TextStyle(
             fontSize: 16,
             fontWeight: FontWeight.w800,
@@ -1188,7 +1188,7 @@ class ProfileScreenState extends State<ProfileScreen>
         onTap: onTap,
         behavior: HitTestBehavior.opaque,
         child: Center(
-          child: FittedBox(
+          child: FittedBox( // fit-ok: bounded layout scale
             fit: BoxFit.scaleDown,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -1644,7 +1644,7 @@ class _ModernConfirmDialog extends StatelessWidget {
                           ),
                         ),
                       ),
-                      child: FittedBox(
+                      child: FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Text(
                           context.l10n.profile_btn_cancel,
@@ -1683,7 +1683,7 @@ class _ModernConfirmDialog extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: FittedBox(
+                      child: FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Text(
                           confirmLabel,
@@ -1882,7 +1882,7 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
                           ),
                         ),
                       ),
-                      child: FittedBox(
+                      child: FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Text(
                           context.l10n.profile_btn_cancel,
@@ -1918,7 +1918,7 @@ class _ModernEditNameDialogState extends State<_ModernEditNameDialog> {
                           ),
                         ],
                       ),
-                      child: FittedBox(
+                      child: FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Text(
                           context.l10n.profile_btn_save,
@@ -2126,7 +2126,7 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
                           ),
                         ),
                       ),
-                      child: FittedBox(
+                      child: FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Text(
                           context.l10n.profile_btn_cancel,
@@ -2172,7 +2172,7 @@ class _ModernTypeToConfirmDialogState extends State<_ModernTypeToConfirmDialog> 
                               ]
                             : null,
                       ),
-                      child: FittedBox(
+                      child: FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Text(
                           context.l10n.profile_final_confirm_btn,

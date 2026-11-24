@@ -861,7 +861,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                 color: isDark ? Colors.white : AppColors.textPrimary,
               ),
               maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
             ),
           ),
           Container(
@@ -1290,7 +1290,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
           if (l10n.csv_import_category_mapping_button.length > 15)
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 115),
-              child: FittedBox(
+              child: FittedBox( // fit-ok: bounded layout scale
                 fit: BoxFit.scaleDown,
                 child: TextButton(
                   onPressed: _openCategoryMappingSheet,
@@ -1695,7 +1695,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                   Text(
                     row.note!,
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                     style: TextStyle(
                       fontSize: 12,
                       color: isDark ? Colors.white60 : AppColors.textSecondary,
@@ -1789,7 +1789,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                   child: Text(
                     l10n.csv_import_writes_count(totalWrites),
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                     style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -1947,7 +1947,7 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
                 child: Text(
                   l10n.csv_import_category_mapping_title,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.w700,
@@ -2140,7 +2140,7 @@ class _CategoryMappingSheetState extends State<_CategoryMappingSheet> {
                                           child: Text(
                                             cat,
                                             maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
+                                            overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                           ),
                                         );
                                       }),

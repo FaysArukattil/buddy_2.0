@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:buddy/views/widgets/adaptive_label.dart';
 import 'package:lottie/lottie.dart';
 import 'dart:ui';
 import 'dart:math' as math;
@@ -91,6 +92,21 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
         return context.l10n.nav_debts;
       case 3:
         return context.l10n.nav_profile;
+      default:
+        return '';
+    }
+  }
+
+  String _navShortLabel(BuildContext context, int index) {
+    switch (index) {
+      case 0:
+        return context.l10n.nav_home_short;
+      case 1:
+        return context.l10n.nav_stats_short;
+      case 2:
+        return context.l10n.nav_debts_short;
+      case 3:
+        return context.l10n.nav_profile_short;
       default:
         return '';
     }
@@ -396,6 +412,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
 
                                       // ── Tab items row (positioned over the sliding pill) ──
                                       Row(
+                                        key: const ValueKey('bottom_navbar_tabs_row'),
                                         children: List.generate(itemCount, (i) {
                                           final double dist = (currentPage - i).abs();
                                           final double rawFactor = (1.0 - (dist / 0.70)).clamp(0.0, 1.0);
@@ -419,32 +436,32 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                                         isDark,
                                                       ),
                                                     ),
-                                                    Flexible(
-                                                      fit: FlexFit.loose,
-                                                      child: ClipRect(
-                                                        child: Align(
-                                                          alignment: AlignmentDirectional.centerStart,
-                                                          widthFactor: growFactor,
-                                                          child: Padding(
-                                                            padding: EdgeInsetsDirectional.only(start: 4.5 * s),
-                                                            child: Text(
-                                                              _navLabel(context, i),
-                                                              style: TextStyle(
-                                                                color: Colors.white.withValues(
-                                                                  alpha: growFactor.clamp(0.0, 1.0),
+                                                    if (growFactor > 0.05)
+                                                      Flexible(
+                                                        fit: FlexFit.loose,
+                                                        child: ClipRect(
+                                                          child: Align(
+                                                            alignment: AlignmentDirectional.centerStart,
+                                                            widthFactor: growFactor,
+                                                            child: Padding(
+                                                              padding: EdgeInsetsDirectional.only(start: 4.5 * s),
+                                                              child: AdaptiveLabel(
+                                                                text: _navLabel(context, i),
+                                                                shortText: _navShortLabel(context, i),
+                                                                style: TextStyle(
+                                                                  color: Colors.white.withValues(
+                                                                    alpha: growFactor.clamp(0.0, 1.0),
+                                                                  ),
+                                                                  fontSize: labelSize,
+                                                                  fontWeight: FontWeight.w800,
+                                                                  letterSpacing: -0.2,
                                                                 ),
-                                                                fontSize: labelSize,
-                                                                fontWeight: FontWeight.w800,
-                                                                letterSpacing: -0.2,
+                                                                maxLines: 1,
                                                               ),
-                                                              maxLines: 1,
-                                                              softWrap: false,
-                                                              overflow: TextOverflow.ellipsis,
                                                             ),
                                                           ),
                                                         ),
                                                       ),
-                                                    ),
                                                   ],
                                                 ),
                                               ),

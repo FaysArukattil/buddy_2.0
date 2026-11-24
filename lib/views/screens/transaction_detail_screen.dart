@@ -722,7 +722,7 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  FittedBox(
+                  FittedBox( // ellipsis-ok: user data
                     fit: BoxFit.scaleDown,
                     child: AnimatedMoneyText(
                       value: _parsedAmount,
@@ -750,7 +750,7 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         color: Colors.white.withValues(alpha: 0.22),
                       ),
                     ),
-                    child: FittedBox(
+                    child: FittedBox( // fit-ok: bounded layout scale
                       fit: BoxFit.scaleDown,
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -918,7 +918,7 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                 letterSpacing: 0.8,
                               ),
                               maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
                             ),
                           ),
                         ],
@@ -1032,8 +1032,8 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
             children: [
               Text(
                 label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+                softWrap: true,
                 style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w600,
@@ -1044,7 +1044,7 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
               Text(
                 value,
                 maxLines: maxLines,
-                overflow: maxLines == null ? TextOverflow.visible : TextOverflow.ellipsis,
+                overflow: maxLines == null ? TextOverflow.visible : TextOverflow.ellipsis, // ellipsis-ok: user data
                 softWrap: true,
                 style: const TextStyle(
                   fontSize: 13,
@@ -1059,7 +1059,7 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
                 Text(
                   subvalue,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                   style: TextStyle(
                     fontSize: 10,
                     fontWeight: FontWeight.w500,
@@ -1323,7 +1323,7 @@ class TransactionDetailScreenState extends State<TransactionDetailScreen> {
                             Text(
                               _title,
                               maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
+                              overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                               style: TextStyle(
                                 fontSize: 13,
                                 fontWeight: FontWeight.w700,

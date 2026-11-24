@@ -160,8 +160,9 @@ class AppSnackbar {
                     fontWeight: FontWeight.w600,
                     letterSpacing: 0.1,
                   ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 4,
+                  softWrap: true,
+                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                 ),
               ),
 

@@ -28,6 +28,7 @@ import 'package:buddy/services/global_parsing_service.dart';
 import 'package:buddy/services/legal_service.dart';
 import 'package:buddy/services/csv_service.dart';
 import 'package:buddy/services/csv_import/csv_models.dart';
+import 'package:buddy/views/widgets/adaptive_label.dart';
 import 'package:buddy/services/csv_import/commit_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
@@ -1872,7 +1873,7 @@ class _SettingsModalState extends State<SettingsModal> {
                         Text(
                           displayName,
                           maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 15.5,
@@ -1885,7 +1886,7 @@ class _SettingsModalState extends State<SettingsModal> {
                       Text(
                         email,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                         style: TextStyle(
                           color: Colors.white.withValues(alpha: 0.8),
                           fontSize: 12.5,
@@ -1970,7 +1971,7 @@ class _SettingsModalState extends State<SettingsModal> {
                 Text(
                   label,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: 0.72),
                     fontSize: 11,
@@ -1981,7 +1982,7 @@ class _SettingsModalState extends State<SettingsModal> {
                 Text(
                   value,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  softWrap: true,
                   style: TextStyle(
                     color: color,
                     fontSize: 14,
@@ -2336,7 +2337,7 @@ class _SettingsModalState extends State<SettingsModal> {
           onTap();
         },
         child: Center(
-          child: FittedBox(
+          child: FittedBox( // fit-ok: bounded layout scale
             fit: BoxFit.scaleDown,
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -2493,20 +2494,17 @@ class _DialogButton extends StatelessWidget {
                 ]
               : null,
         ),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            label,
-            maxLines: 1,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: filled ? FontWeight.w700 : FontWeight.w600,
-              color: filled
-                  ? (enabled
-                        ? Colors.white
-                        : Colors.white.withValues(alpha: 0.6))
-                  : AppColors.textPrimaryOf(context),
-            ),
+        child: AdaptiveLabel(
+          text: label,
+          maxLines: 2,
+          style: TextStyle(
+            fontSize: 14,
+            fontWeight: filled ? FontWeight.w700 : FontWeight.w600,
+            color: filled
+                ? (enabled
+                      ? Colors.white
+                      : Colors.white.withValues(alpha: 0.6))
+                : AppColors.textPrimaryOf(context),
           ),
         ),
       ),

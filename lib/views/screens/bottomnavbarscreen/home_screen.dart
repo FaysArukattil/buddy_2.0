@@ -655,7 +655,7 @@ class HomeScreenState extends State<HomeScreen>
                           const Icon(Icons.bolt_rounded, size: 22),
                           const SizedBox(width: 8),
                           Flexible(
-                            child: FittedBox(
+                            child: FittedBox( // fit-ok: bounded layout scale
                               fit: BoxFit.scaleDown,
                               child: Text(
                                 ctx.l10n.home_prompt_btn_turn_on,
@@ -986,45 +986,90 @@ class HomeScreenState extends State<HomeScreen>
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
                           // Left: Avatar + Clean Greeting & Name
-                          Row(
-                            children: [
-                              GestureDetector(
-                                onTap: () => context
-                                    .findAncestorStateOfType<BottomNavbarScreenState>()
-                                    ?.switchTab(3),
-                                child: _buildProfileAvatar(headerBtnSize, s),
-                              ),
-                              SizedBox(width: (12 * s).clamp(8.0, 14.0)),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    _greeting(context),
-                                    style: TextStyle(
-                                      fontSize: (12.5 * s).clamp(11.0, 14.0),
-                                      fontWeight: FontWeight.w500,
-                                      color: Colors.white.withValues(alpha: 0.78),
-                                      letterSpacing: 0.3,
-                                    ),
+                          (MediaQuery.textScalerOf(context).scale(1.0) > 1.05)
+                              ? Expanded(
+                                  child: Row(
+                                    children: [
+                                      GestureDetector(
+                                        onTap: () => context
+                                            .findAncestorStateOfType<BottomNavbarScreenState>()
+                                            ?.switchTab(3),
+                                        child: _buildProfileAvatar(headerBtnSize, s),
+                                      ),
+                                      SizedBox(width: (12 * s).clamp(8.0, 14.0)),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              _greeting(context),
+                                              style: TextStyle(
+                                                fontSize: (12.5 * s).clamp(11.0, 14.0),
+                                                fontWeight: FontWeight.w500,
+                                                color: Colors.white.withValues(alpha: 0.78),
+                                                letterSpacing: 0.3,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              (_displayName.isEmpty || _displayName == 'Guest')
+                                                  ? context.l10n.auth_guest
+                                                  : _displayName,
+                                              style: TextStyle(
+                                                fontSize: (18 * s).clamp(15.0, 22.0),
+                                                fontWeight: FontWeight.w800,
+                                                color: Colors.white,
+                                                letterSpacing: -0.3,
+                                              ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    (_displayName.isEmpty || _displayName == 'Guest')
-                                        ? context.l10n.auth_guest
-                                        : _displayName,
-                                    style: TextStyle(
-                                      fontSize: (18 * s).clamp(15.0, 22.0),
-                                      fontWeight: FontWeight.w800,
-                                      color: Colors.white,
-                                      letterSpacing: -0.3,
+                                )
+                              : Row(
+                                  children: [
+                                    GestureDetector(
+                                      onTap: () => context
+                                          .findAncestorStateOfType<BottomNavbarScreenState>()
+                                          ?.switchTab(3),
+                                      child: _buildProfileAvatar(headerBtnSize, s),
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
+                                    SizedBox(width: (12 * s).clamp(8.0, 14.0)),
+                                    Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          _greeting(context),
+                                          style: TextStyle(
+                                            fontSize: (12.5 * s).clamp(11.0, 14.0),
+                                            fontWeight: FontWeight.w500,
+                                            color: Colors.white.withValues(alpha: 0.78),
+                                            letterSpacing: 0.3,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 2),
+                                        Text(
+                                          (_displayName.isEmpty || _displayName == 'Guest')
+                                              ? context.l10n.auth_guest
+                                              : _displayName,
+                                          style: TextStyle(
+                                            fontSize: (18 * s).clamp(15.0, 22.0),
+                                            fontWeight: FontWeight.w800,
+                                            color: Colors.white,
+                                            letterSpacing: -0.3,
+                                          ),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
 
                           // Right: Symmetric Round Settings Button (Actual Settings Icon)
                           GestureDetector(
@@ -1115,7 +1160,7 @@ class HomeScreenState extends State<HomeScreen>
                                       letterSpacing: -1.0,
                                     ),
                                     maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                                   ),
                                 ),
                               );
@@ -1134,7 +1179,7 @@ class HomeScreenState extends State<HomeScreen>
                                       letterSpacing: -1.0,
                                     ),
                                     maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                                   ),
                                 ),
                               );
@@ -1153,7 +1198,7 @@ class HomeScreenState extends State<HomeScreen>
                                       letterSpacing: -1.0,
                                     ),
                                     maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                                   ),
                                 ),
                               );
@@ -1174,49 +1219,52 @@ class HomeScreenState extends State<HomeScreen>
                               ? (_balancePageController.page ?? _balanceViewMode.toDouble())
                               : _balanceViewMode.toDouble();
 
-                          return Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: (14 * s).clamp(11.0, 18.0),
-                              vertical: (6 * s).clamp(4.5, 7.5),
-                            ),
-                            decoration: BoxDecoration(
-                              color: Colors.white.withValues(alpha: 0.16),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.22),
-                                width: 1.0,
+                          return FittedBox( // fit-ok: bounded layout scale
+                            fit: BoxFit.scaleDown,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: (14 * s).clamp(11.0, 18.0),
+                                vertical: (6 * s).clamp(4.5, 7.5),
                               ),
-                            ),
-                            child: Stack(
-                              alignment: Alignment.center,
-                              children: [
-                                _buildMiniBadge(
-                                  0,
-                                  Icons.north_east_rounded,
-                                  _totalBalance >= 0
-                                      ? context.l10n.home_badge_net_available
-                                      : context.l10n.home_badge_deficit,
-                                  Colors.white,
-                                  currentPage,
-                                  s,
+                              decoration: BoxDecoration(
+                                color: Colors.white.withValues(alpha: 0.16),
+                                borderRadius: BorderRadius.circular(20),
+                                border: Border.all(
+                                  color: Colors.white.withValues(alpha: 0.22),
+                                  width: 1.0,
                                 ),
-                                _buildMiniBadge(
-                                  1,
-                                  Icons.arrow_upward_rounded,
-                                  context.l10n.home_badge_received,
-                                  const Color(0xFF69F0AE),
-                                  currentPage,
-                                  s,
-                                ),
-                                _buildMiniBadge(
-                                  2,
-                                  Icons.arrow_downward_rounded,
-                                  context.l10n.home_badge_spent,
-                                  const Color(0xFFFF8A80),
-                                  currentPage,
-                                  s,
-                                ),
-                              ],
+                              ),
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  _buildMiniBadge(
+                                    0,
+                                    Icons.north_east_rounded,
+                                    _totalBalance >= 0
+                                        ? context.l10n.home_badge_net_available
+                                        : context.l10n.home_badge_deficit,
+                                    Colors.white,
+                                    currentPage,
+                                    s,
+                                  ),
+                                  _buildMiniBadge(
+                                    1,
+                                    Icons.arrow_upward_rounded,
+                                    context.l10n.home_badge_received,
+                                    const Color(0xFF69F0AE),
+                                    currentPage,
+                                    s,
+                                  ),
+                                  _buildMiniBadge(
+                                    2,
+                                    Icons.arrow_downward_rounded,
+                                    context.l10n.home_badge_spent,
+                                    const Color(0xFFFF8A80),
+                                    currentPage,
+                                    s,
+                                  ),
+                                ],
+                              ),
                             ),
                           );
                         },
@@ -1306,8 +1354,6 @@ class HomeScreenState extends State<HomeScreen>
                                     ? context.l10n.home_header_recent_expenses
                                     : context.l10n.home_header_recent_transactions),
                             key: ValueKey<int>(_balanceViewMode),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: (17 * s).clamp(15.0, 19.0),
                               fontWeight: FontWeight.w800,
@@ -1892,7 +1938,6 @@ class HomeScreenState extends State<HomeScreen>
           color: Colors.white.withValues(alpha: (0.85 * opacity).clamp(0.0, 1.0)),
           letterSpacing: 0.3,
         ),
-        maxLines: 1,
       ),
     );
   }
@@ -2138,7 +2183,7 @@ class HomeScreenState extends State<HomeScreen>
                                           letterSpacing: -0.2,
                                         ),
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis, // ellipsis-ok: dense transaction-list row
                                       ),
                                       const SizedBox(height: 4),
                                       Row(
@@ -2158,7 +2203,7 @@ class HomeScreenState extends State<HomeScreen>
                                                   fontWeight: FontWeight.w700,
                                                 ),
                                                 maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                                overflow: TextOverflow.ellipsis, // ellipsis-ok: dense transaction-list row
                                               ),
                                             ),
                                           ),

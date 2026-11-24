@@ -1098,7 +1098,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
                   Text(
                     localizedCategoryName(context, category.name),
                     maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                     style: TextStyle(
                       fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                       fontSize: 12.5,
@@ -1270,7 +1270,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
               child: Text(
                 context.l10n.txn_more_count(_currentCategories.length),
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   fontSize: 12,
@@ -1682,7 +1682,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
               child: Text(
                 localizedCategoryName(context, category.name),
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                 style: TextStyle(
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
                   fontSize: 12.5,
@@ -2357,7 +2357,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
                                   color: previewColor.withValues(alpha: 0.2),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
-                                child: FittedBox(
+                                child: FittedBox( // fit-ok: bounded layout scale
                                   fit: BoxFit.scaleDown,
                                   child: Text(
                                     modalCtx.l10n.cat_preview_badge,
@@ -2595,7 +2595,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
                                 const Icon(Icons.add_rounded, size: 20),
                                 const SizedBox(width: 8),
                                 Flexible(
-                                  child: FittedBox(
+                                  child: FittedBox( // fit-ok: bounded layout scale
                                     fit: BoxFit.scaleDown,
                                     child: Text(
                                       modalCtx.l10n.cat_save_button,

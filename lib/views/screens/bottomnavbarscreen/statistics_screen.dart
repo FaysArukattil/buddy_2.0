@@ -28,6 +28,7 @@ import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/utils/category_l10n.dart';
 import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
+import 'package:buddy/views/widgets/adaptive_label.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/views/screens/transaction_detail_screen.dart';
 import 'package:buddy/utils/rtl_gesture_helper.dart';
@@ -1140,8 +1141,8 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       fontWeight: FontWeight.w800,
                       letterSpacing: -0.6,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: 2,
+                    softWrap: true,
                   ),
                 ),
                 GestureDetector(
@@ -1376,16 +1377,20 @@ class StatisticsScreenState extends State<StatisticsScreen>
                               color: isExpense ? Colors.white : Colors.white70,
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              context.l10n.type_expense,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: isExpense
-                                    ? FontWeight.w800
-                                    : FontWeight.w600,
-                                color: isExpense
-                                    ? Colors.white
-                                    : Colors.white70,
+                            Flexible(
+                              child: AdaptiveLabel(
+                                text: context.l10n.type_expense,
+                                shortText: context.l10n.type_expense_short,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: isExpense
+                                      ? FontWeight.w800
+                                      : FontWeight.w600,
+                                  color: isExpense
+                                      ? Colors.white
+                                      : Colors.white70,
+                                ),
+                                maxLines: 1,
                               ),
                             ),
                           ],
@@ -1413,16 +1418,20 @@ class StatisticsScreenState extends State<StatisticsScreen>
                               color: !isExpense ? Colors.white : Colors.white70,
                             ),
                             const SizedBox(width: 6),
-                            Text(
-                              context.l10n.type_income,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: !isExpense
-                                    ? FontWeight.w800
-                                    : FontWeight.w600,
-                                color: !isExpense
-                                    ? Colors.white
-                                    : Colors.white70,
+                            Flexible(
+                              child: AdaptiveLabel(
+                                text: context.l10n.type_income,
+                                shortText: context.l10n.type_income_short,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: !isExpense
+                                      ? FontWeight.w800
+                                      : FontWeight.w600,
+                                  color: !isExpense
+                                      ? Colors.white
+                                      : Colors.white70,
+                                ),
+                                maxLines: 1,
                               ),
                             ),
                           ],
@@ -1585,7 +1594,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                     child: Text(
                       _getDateRangeLabel(),
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: TextStyle(
                         color: Colors.white,
                         fontSize: (13.0 * s).clamp(11.5, 14.5),
@@ -1691,9 +1700,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _visualTabItem(0, Icons.pie_chart_rounded, context.l10n.stats_mode_chart, s, activeMode == 0),
+              Flexible(child: _visualTabItem(0, Icons.pie_chart_rounded, context.l10n.stats_mode_chart, s, activeMode == 0)),
               const SizedBox(width: 4),
-              _visualTabItem(1, Icons.calendar_month_rounded, context.l10n.stats_mode_calendar, s, activeMode == 1),
+              Flexible(child: _visualTabItem(1, Icons.calendar_month_rounded, context.l10n.stats_mode_calendar, s, activeMode == 1)),
             ],
           ),
         );
@@ -1735,12 +1744,15 @@ class StatisticsScreenState extends State<StatisticsScreen>
               color: isSelected ? Colors.white : Colors.white60,
             ),
             const SizedBox(width: 5),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: (11.5 * s).clamp(10.5, 13.0),
-                fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                color: isSelected ? Colors.white : Colors.white70,
+            Flexible(
+              child: AdaptiveLabel(
+                text: label,
+                style: TextStyle(
+                  fontSize: (11.5 * s).clamp(10.5, 13.0),
+                  fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
+                  color: isSelected ? Colors.white : Colors.white70,
+                ),
+                maxLines: 1,
               ),
             ),
           ],
@@ -1885,7 +1897,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       Text(
                         centerTitle,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                         style: TextStyle(
                           fontSize: 12.0,
                           fontWeight: FontWeight.w600,
@@ -1893,7 +1905,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                         ),
                       ),
                       const SizedBox(height: 2),
-                      FittedBox(
+                      FittedBox( // fit-ok: bounded layout scale
                         fit: BoxFit.scaleDown,
                         child: Directionality(
                           textDirection: TextDirection.ltr,
@@ -1912,7 +1924,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       Text(
                         centerSub,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        softWrap: true,
                         style: TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
@@ -2111,7 +2123,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                   : null,
             ),
             child: Center(
-              child: FittedBox(
+              child: FittedBox( // fit-ok: bounded layout scale
                 fit: BoxFit.scaleDown,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 1.5, vertical: 1.0),
@@ -2321,7 +2333,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                       Text(
                         note.isNotEmpty ? note : cat,
                         maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                         style: const TextStyle(
                           fontSize: 13.5,
                           fontWeight: FontWeight.w700,
@@ -2841,7 +2853,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                     child: Text(
                       label,
                       maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
+                      softWrap: true,
                       style: TextStyle(
                         fontSize: (12.0 * s).clamp(11.0, 13.5),
                         fontWeight: FontWeight.w700,
@@ -2855,7 +2867,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                 ],
               ),
               SizedBox(height: (8 * s).clamp(6.0, 10.0)),
-              FittedBox(
+              FittedBox( // fit-ok: bounded layout scale
                 fit: BoxFit.scaleDown,
                 alignment: AlignmentDirectional.centerStart,
                 child: Text(
@@ -2874,7 +2886,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
               Text(
                 subtitle,
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                 style: TextStyle(
                   fontSize: (11.0 * s).clamp(10.0, 12.0),
                   fontWeight: FontWeight.w600,
@@ -2970,7 +2982,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                           child: Text(
                             localizedCategoryName(context, name),
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                             style: TextStyle(
                               fontSize: (14.5 * s).clamp(13.5, 16.0),
                               fontWeight: FontWeight.w700,
@@ -3181,7 +3193,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                           Text(
                             title,
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                             style: TextStyle(
                               fontSize: 17,
                               fontWeight: FontWeight.w800,
@@ -3195,7 +3207,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                           Text(
                             subtitle,
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w500,
@@ -3310,7 +3322,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                                       Text(
                                         rowTitle,
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                         style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w700,
@@ -3324,7 +3336,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
                                       Text(
                                         rowSub,
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        softWrap: true,
                                         style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w500,

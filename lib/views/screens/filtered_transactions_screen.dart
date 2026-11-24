@@ -525,7 +525,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                           letterSpacing: -0.2,
                                         ),
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis, // ellipsis-ok: dense transaction-list row
                                       ),
                                       const SizedBox(height: 4),
                                       Row(
@@ -959,7 +959,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                     fontWeight: FontWeight.bold,
                                   ),
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                 ),
                               ),
                               const SizedBox(width: 8),
@@ -1023,7 +1023,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                               fontWeight: FontWeight.bold,
                               letterSpacing: -0.5,
                             ),
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                             maxLines: 1,
                           ),
                         ),

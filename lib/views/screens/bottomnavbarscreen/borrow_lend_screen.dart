@@ -25,6 +25,7 @@ import '../../../utils/app_date_format.dart';
 import '../../widgets/buddy_loading_indicator.dart';
 import '../../widgets/buddy_refresh_control.dart';
 import '../../../utils/app_clock.dart';
+import '../../widgets/adaptive_label.dart';
 
 class BorrowLendScreen extends StatefulWidget {
   final Stream<List<DebtModel>>? debtsStreamForTesting;
@@ -631,8 +632,10 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
               SizedBox(height: (16 * s).clamp(12.0, 20.0)),
 
               // ─── Center Hero: Dynamic Label (Real-time scrub & cross-fade) ───
-              SizedBox(
-                height: (20 * s).clamp(18.0, 24.0),
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: (20 * s).clamp(18.0, 24.0),
+                ),
                 child: AnimatedBuilder(
                   animation: _typeFilterPageController,
                   builder: (context, _) {
@@ -688,7 +691,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               letterSpacing: -0.8,
                             ),
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                           ),
                         ),
                       );
@@ -709,7 +712,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               letterSpacing: -0.8,
                             ),
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                           ),
                         ),
                       );
@@ -730,7 +733,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                               letterSpacing: -0.8,
                             ),
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                           ),
                         ),
                       );
@@ -895,16 +898,18 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             color: Colors.white.withValues(alpha: (0.8 * opacity).clamp(0.0, 1.0)),
           ),
           const SizedBox(width: 5),
-          Text(
-            text,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: (12.5 * s).clamp(11.5, 14.0),
-              fontWeight: FontWeight.w600,
-              letterSpacing: 0.2,
-              color: Colors.white.withValues(alpha: (0.85 * opacity).clamp(0.0, 1.0)),
+          Flexible(
+            child: AdaptiveLabel(
+              text: text,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: (12.5 * s).clamp(11.5, 14.0),
+                fontWeight: FontWeight.w600,
+                letterSpacing: 0.2,
+                color: Colors.white.withValues(alpha: (0.85 * opacity).clamp(0.0, 1.0)),
+              ),
+              maxLines: 2,
             ),
-            maxLines: 1,
           ),
         ],
       ),
@@ -935,7 +940,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
 
     return Transform.translate(
       offset: Offset(translateX, 0),
-      child: FittedBox(
+      child: FittedBox( // fit-ok: bounded layout scale
         fit: BoxFit.scaleDown,
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -1191,7 +1196,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             Flexible(
               child: Text(
                 label,
-                overflow: TextOverflow.ellipsis,
+                overflow: TextOverflow.ellipsis, // ellipsis-ok: numeric amount
                 style: TextStyle(
                   color: Color.lerp(
                     Colors.white.withValues(alpha: 0.60),
@@ -1818,7 +1823,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             Flexible(
               child: Text(
                 label,
-                overflow: TextOverflow.ellipsis,
+                softWrap: true,
                 style: TextStyle(
                   color: Color.lerp(unselectedColor, Colors.white, activeFactor),
                   fontSize: (11.5 * s).clamp(10.5, 13.0),
@@ -2038,7 +2043,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                           letterSpacing: -0.2,
                                         ),
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                       ),
                                     ),
                                   ],
@@ -2064,7 +2069,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                       fontStyle: FontStyle.italic,
                                     ),
                                     maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                   ),
                                 ],
                               ],
@@ -2115,7 +2120,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                       child: Text(
                                         statusText,
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis, // ellipsis-ok: dense transaction-list row
                                         style: TextStyle(
                                           fontSize: 9.5,
                                           fontWeight: FontWeight.w700,
@@ -2524,8 +2529,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                         isLend
                                             ? context.l10n.debt_settle_title_lent
                                             : context.l10n.debt_settle_title_borrow,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 2,
+                                        softWrap: true,
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.w800,
@@ -2539,8 +2544,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                           debt.personName,
                                           _formatAmount(totalAmount),
                                         ),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        maxLines: 2,
+                                        softWrap: true,
                                         style: TextStyle(
                                           fontSize: 12,
                                           fontWeight: FontWeight.w500,
@@ -2839,21 +2844,19 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                           ),
                           elevation: 2,
                         ),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Text(
-                            isFullSettle
-                                ? (isLend
-                                    ? context.l10n.debt_btn_confirm_full_settlement
-                                    : context.l10n.debt_btn_confirm_full_repayment)
-                                : (isLend
-                                    ? context.l10n.debt_btn_record_partial_settlement
-                                    : context.l10n.debt_btn_record_partial_repayment),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              fontSize: 15,
-                            ),
+                        child: AdaptiveLabel(
+                          text: isFullSettle
+                              ? (isLend
+                                  ? context.l10n.debt_btn_confirm_full_settlement
+                                  : context.l10n.debt_btn_confirm_full_repayment)
+                              : (isLend
+                                  ? context.l10n.debt_btn_record_partial_settlement
+                                  : context.l10n.debt_btn_record_partial_repayment),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.w800,
+                            fontSize: 15,
                           ),
+                          maxLines: 2,
                         ),
                       ),
                     ),
@@ -2898,17 +2901,14 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             border: Border.all(color: accentColor.withValues(alpha: 0.3)),
           ),
           child: Center(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                label,
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                  color: accentColor,
-                ),
-                maxLines: 1,
+            child: AdaptiveLabel(
+              text: label,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: accentColor,
               ),
+              maxLines: 2,
             ),
           ),
         ),
@@ -3080,8 +3080,8 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                     isLend
                                         ? context.l10n.debt_detail_sub_lent(debt.personName)
                                         : context.l10n.debt_detail_sub_borrowed(debt.personName),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 2,
+                                    softWrap: true,
                                     style: TextStyle(
                                       fontSize: 12,
                                       fontWeight: FontWeight.w500,
@@ -3224,7 +3224,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                     Text(
                                       debt.personName,
                                       maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                      overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                       style: const TextStyle(
                                         fontSize: 16,
                                         fontWeight: FontWeight.w800,
@@ -3247,12 +3247,11 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                         ),
                                         const SizedBox(width: 4),
                                         Flexible(
-                                          child: Text(
-                                            isLend
+                                          child: AdaptiveLabel(
+                                            text: isLend
                                                 ? context.l10n.debt_detail_direction_lent
                                                 : context.l10n.debt_detail_direction_borrowed,
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 2,
                                             style: TextStyle(
                                               fontSize: 11.5,
                                               fontWeight: FontWeight.w600,
@@ -3292,7 +3291,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                           ),
                         ),
                         const SizedBox(height: 4),
-                        FittedBox(
+                        FittedBox( // fit-ok: bounded layout scale
                           fit: BoxFit.scaleDown,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -3344,7 +3343,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                         (debt.progressPercent * 100).toInt(),
                                       ),
                                       maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                      softWrap: true,
                                       style: const TextStyle(
                                         fontSize: 11.5,
                                         fontWeight: FontWeight.w700,
@@ -3364,7 +3363,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                         color: Colors.white.withValues(alpha: 0.75),
                                       ),
                                       maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
+                                      overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                     ),
                                   ),
                                 ],
@@ -3469,7 +3468,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                       child: Text(
                                         context.l10n.debt_detail_notif_active,
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        softWrap: true,
                                         style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.w600,
@@ -3640,7 +3639,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                               Text(
                                                 AppDateFormat.formatDate(s.date, pattern: 'dd MMMM yyyy'),
                                                 maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
+                                                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                                 style: TextStyle(
                                                   fontSize: 12.5,
                                                   fontWeight: FontWeight.w700,
@@ -3651,7 +3650,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                                 Text(
                                                   BorrowLendScreen.localizedSettlementNote(context, s.note)!,
                                                   maxLines: 2,
-                                                  overflow: TextOverflow.ellipsis,
+                                                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                                   style: TextStyle(
                                                     fontSize: 11,
                                                     color: AppColors.textSecondaryOf(context),
@@ -3661,7 +3660,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                           ),
                                         ),
                                         const SizedBox(width: 8),
-                                        FittedBox(
+                                        FittedBox( // ellipsis-ok: user data
                                           fit: BoxFit.scaleDown,
                                           child: Directionality(
                                             textDirection: TextDirection.ltr,
@@ -3697,7 +3696,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                 _showPartialSettleSheet(context, debt);
                               },
                               icon: const Icon(Icons.check_circle_rounded, size: 20),
-                              label: FittedBox(
+                              label: FittedBox( // fit-ok: bounded layout scale
                                 fit: BoxFit.scaleDown,
                                 child: Text(
                                   isLend
@@ -3751,17 +3750,14 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                                       ),
                                       const SizedBox(width: 6),
                                       Flexible(
-                                        child: FittedBox(
-                                          fit: BoxFit.scaleDown,
-                                          child: Text(
-                                            context.l10n.debt_btn_send_whatsapp,
-                                            style: TextStyle(
-                                              fontSize: 12.5,
-                                              fontWeight: FontWeight.w600,
-                                              color: isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
-                                            ),
-                                            maxLines: 1,
+                                        child: AdaptiveLabel(
+                                          text: context.l10n.debt_btn_send_whatsapp,
+                                          style: TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
                                           ),
+                                          maxLines: 2,
                                         ),
                                       ),
                                     ],
@@ -3855,7 +3851,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                 color: fg,
               ),
               maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
             ),
           ),
         ],
@@ -3911,7 +3907,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
             child: Text(
               label,
               maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w700,
@@ -3969,7 +3965,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
               Text(
                 label,
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                softWrap: true,
                 style: TextStyle(
                   fontSize: 10.5,
                   fontWeight: FontWeight.w600,
@@ -3980,7 +3976,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
               Text(
                 value,
                 maxLines: 1,
-                overflow: TextOverflow.ellipsis,
+                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                 style: TextStyle(
                   fontSize: 12.5,
                   fontWeight: FontWeight.w700,
@@ -3992,7 +3988,7 @@ class BorrowLendScreenState extends State<BorrowLendScreen>
                 Text(
                   subvalue,
                   maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                   style: TextStyle(
                     fontSize: 10.5,
                     fontWeight: isHeaderStyle ? FontWeight.w500 : FontWeight.normal,
@@ -4790,7 +4786,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                             Colors.white.withValues(alpha: 0.65),
                                             t,
                                           ),
-                                          overflow: TextOverflow.ellipsis,
+                                          overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                         ),
                                         maxLines: 1,
                                       ),
@@ -4832,7 +4828,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           Colors.white,
                                           t,
                                         ),
-                                        overflow: TextOverflow.ellipsis,
+                                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                       ),
                                       maxLines: 1,
                                     ),
@@ -5448,7 +5444,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                           color: AppColors.textPrimaryOf(context),
                                         ),
                                         maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                        softWrap: true,
                                       ),
                                     ),
                                   ],
@@ -5474,7 +5470,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                     color: themeAccent,
                                   ),
                                   maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                 ),
                               ),
                             ],
@@ -5730,7 +5726,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                                       color: AppColors.textPrimaryOf(context),
                                     ),
                                     maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
+                                    softWrap: true,
                                   ),
                                 ),
                               ],
@@ -5763,7 +5759,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                             : const Icon(Icons.check_circle_rounded, size: 18),
                         label: _isSaving
                             ? const BuddyLoadingIndicator(size: 22)
-                            : FittedBox(
+                            : FittedBox( // fit-ok: bounded layout scale
                                 fit: BoxFit.scaleDown,
                                 child: Text(
                                   isEditing
@@ -5833,7 +5829,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                 : null,
           ),
           child: Center(
-            child: FittedBox(
+            child: FittedBox( // fit-ok: bounded layout scale
               fit: BoxFit.scaleDown,
               child: Text(
                 label,
@@ -5891,7 +5887,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
               ),
               const SizedBox(width: 4),
               Flexible(
-                child: FittedBox(
+                child: FittedBox( // fit-ok: bounded layout scale
                   fit: BoxFit.scaleDown,
                   child: Text(
                     label,

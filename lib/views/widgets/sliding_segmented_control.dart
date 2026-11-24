@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:buddy/utils/rtl_gesture_helper.dart';
+import 'package:buddy/views/widgets/adaptive_label.dart';
 
 /// Item definition for [SlidingSegmentedControl].
 class SlidingSegment {
   final Widget? icon;
   final String label;
+  final String? shortLabel;
   final Color? activeColor;
   final Color? inactiveColor;
   final Color? selectedIconColor;
@@ -16,6 +18,7 @@ class SlidingSegment {
   const SlidingSegment({
     this.icon,
     required this.label,
+    this.shortLabel,
     this.activeColor,
     this.inactiveColor,
     this.selectedIconColor,
@@ -207,7 +210,12 @@ class _SlidingSegmentedControlState extends State<SlidingSegmentedControl> {
         : (item.inactiveTextStyle ?? TextStyle(fontSize: 13, fontWeight: FontWeight.w500, color: inactiveColor));
 
     if (item.icon == null) {
-      return Text(item.label, style: textStyle, maxLines: 1, overflow: TextOverflow.ellipsis);
+      return AdaptiveLabel(
+        text: item.label,
+        shortText: item.shortLabel,
+        style: textStyle,
+        maxLines: 2,
+      );
     }
 
     return Row(
@@ -223,7 +231,12 @@ class _SlidingSegmentedControlState extends State<SlidingSegmentedControl> {
         ),
         const SizedBox(width: 5),
         Flexible(
-          child: Text(item.label, style: textStyle, maxLines: 1, overflow: TextOverflow.ellipsis),
+          child: AdaptiveLabel(
+            text: item.label,
+            shortText: item.shortLabel,
+            style: textStyle,
+            maxLines: 2,
+          ),
         ),
       ],
     );

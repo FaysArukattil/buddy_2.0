@@ -4,6 +4,7 @@ import 'package:buddy/utils/colors.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/views/widgets/adaptive_label.dart';
 
 // Brand tokens matching Onboarding Hero and Home header
 const List<Color> kAuthHeroLight = [
@@ -493,12 +494,18 @@ class AuthSegmentedControl extends StatelessWidget {
                                       : const Color(0xFF0F3632))
                                   : AppColors.textSecondaryOf(context),
                             ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(
-                                tabs[i],
-                                maxLines: 1,
+                            child: AdaptiveLabel(
+                              text: tabs[i],
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w700,
+                                color: selectedIndex == i
+                                    ? (isDark
+                                        ? AppColors.darkTextPrimary
+                                        : const Color(0xFF0F3632))
+                                    : AppColors.textSecondaryOf(context),
                               ),
+                              maxLines: 2,
                             ),
                           ),
                         ),
@@ -591,18 +598,15 @@ class AuthPrimaryButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Flexible(
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(
-                              label,
-                              maxLines: 1,
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w800,
-                                letterSpacing: -0.2,
-                                color: Colors.white,
-                              ),
+                          child: AdaptiveLabel(
+                            text: label,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w800,
+                              letterSpacing: -0.2,
+                              color: Colors.white,
                             ),
+                            maxLines: 2,
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -668,18 +672,15 @@ class AuthGoogleButton extends StatelessWidget {
                 const SizedBox(width: 12),
               ],
               Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: -0.2,
-                      color: AppColors.textPrimaryOf(context),
-                    ),
+                child: AdaptiveLabel(
+                  text: label,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: -0.2,
+                    color: AppColors.textPrimaryOf(context),
                   ),
+                  maxLines: 2,
                 ),
               ),
             ],
@@ -981,7 +982,7 @@ class AuthOrDivider extends StatelessWidget {
         Flexible(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: FittedBox(
+            child: FittedBox( // fit-ok: bounded layout scale
               fit: BoxFit.scaleDown,
               child: Text(
                 text,
@@ -1078,7 +1079,7 @@ class AuthTrustBadge extends StatelessWidget {
                   color: AppColors.textLightOf(context),
                 ),
                 maxLines: 2,
-                overflow: TextOverflow.ellipsis,
+                softWrap: true,
               ),
             ),
           ],

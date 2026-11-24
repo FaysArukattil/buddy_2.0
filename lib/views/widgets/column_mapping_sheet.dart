@@ -109,8 +109,8 @@ class _ColumnMappingSheetState extends State<ColumnMappingSheet> {
                     fontWeight: FontWeight.bold,
                     color: AppColors.textPrimaryOf(context),
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
+                  maxLines: 2,
+                  softWrap: true,
                 ),
               ),
               IconButton(
@@ -150,7 +150,7 @@ class _ColumnMappingSheetState extends State<ColumnMappingSheet> {
                               color: AppColors.textPrimaryOf(context),
                             ),
                             maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                            overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                           ),
                           if (sampleValue.isNotEmpty)
                             Text(
@@ -160,7 +160,7 @@ class _ColumnMappingSheetState extends State<ColumnMappingSheet> {
                                 color: AppColors.textSecondaryOf(context),
                               ),
                               maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
+                              overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                             ),
                         ],
                       ),
@@ -188,7 +188,7 @@ class _ColumnMappingSheetState extends State<ColumnMappingSheet> {
                                 child: Text(
                                   opt.value,
                                   style: const TextStyle(fontSize: 13),
-                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
                                 ),
                               ),
                             )

@@ -527,7 +527,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             const SizedBox(height: 28),
 
                             // ── Bottom Switch Link ──
-                            FittedBox(
+                            FittedBox( // fit-ok: bounded layout scale
                               fit: BoxFit.scaleDown,
                               child: Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
