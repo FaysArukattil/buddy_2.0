@@ -179,6 +179,46 @@ const List<SupportedLanguage> supportedLanguages = [
     flagEmoji: '🇮🇩',
     enabled: true,
   ),
+  SupportedLanguage(
+    code: 'ja',
+    englishName: 'Japanese',
+    nativeName: '日本語',
+    isRtl: false,
+    flagEmoji: '🇯🇵',
+    enabled: true,
+  ),
+  SupportedLanguage(
+    code: 'ko',
+    englishName: 'Korean',
+    nativeName: '한국어',
+    isRtl: false,
+    flagEmoji: '🇰🇷',
+    enabled: true,
+  ),
+  SupportedLanguage(
+    code: 'zh',
+    englishName: 'Chinese (Simplified)',
+    nativeName: '简体中文',
+    isRtl: false,
+    flagEmoji: '🇨🇳',
+    enabled: true,
+  ),
+  SupportedLanguage(
+    code: 'it',
+    englishName: 'Italian',
+    nativeName: 'Italiano',
+    isRtl: false,
+    flagEmoji: '🇮🇹',
+    enabled: true,
+  ),
+  SupportedLanguage(
+    code: 'vi',
+    englishName: 'Vietnamese',
+    nativeName: 'Tiếng Việt',
+    isRtl: false,
+    flagEmoji: '🇻🇳',
+    enabled: true,
+  ),
 ];
 
 /// List of currently enabled languages available for user selection.

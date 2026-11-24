@@ -13,6 +13,9 @@ import 'app_localizations_es.dart';
 import 'app_localizations_fr.dart';
 import 'app_localizations_hi.dart';
 import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
 import 'app_localizations_ml.dart';
 import 'app_localizations_mr.dart';
 import 'app_localizations_pt.dart';
@@ -21,6 +24,8 @@ import 'app_localizations_ta.dart';
 import 'app_localizations_te.dart';
 import 'app_localizations_tr.dart';
 import 'app_localizations_ur.dart';
+import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -116,6 +121,9 @@ abstract class AppLocalizations {
     Locale('fr'),
     Locale('hi'),
     Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
     Locale('ml'),
     Locale('mr'),
     Locale('pt'),
@@ -124,6 +132,8 @@ abstract class AppLocalizations {
     Locale('te'),
     Locale('tr'),
     Locale('ur'),
+    Locale('vi'),
+    Locale('zh'),
   ];
 
   /// Application name — do not translate.
@@ -5628,6 +5638,9 @@ class _AppLocalizationsDelegate
     'fr',
     'hi',
     'id',
+    'it',
+    'ja',
+    'ko',
     'ml',
     'mr',
     'pt',
@@ -5636,6 +5649,8 @@ class _AppLocalizationsDelegate
     'te',
     'tr',
     'ur',
+    'vi',
+    'zh',
   ].contains(locale.languageCode);
 
   @override
@@ -5661,6 +5676,12 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsHi();
     case 'id':
       return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
     case 'ml':
       return AppLocalizationsMl();
     case 'mr':
@@ -5677,6 +5698,10 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
       return AppLocalizationsTr();
     case 'ur':
       return AppLocalizationsUr();
+    case 'vi':
+      return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(
