@@ -464,6 +464,11 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       );
     } catch (_) {}
 
+    // Ensure language selected on onboarding screen is synced to Firestore if authenticated
+    try {
+      await LocaleService.syncToFirestore();
+    } catch (_) {}
+
     if (!mounted) return;
 
     if (widget.onFinishOnboarding != null) {

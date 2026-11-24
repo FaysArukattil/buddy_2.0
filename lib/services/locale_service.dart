@@ -51,15 +51,30 @@ class LocaleService {
   }
 
   @visibleForTesting
+  static String? currentUserIdForTesting;
+
+  @visibleForTesting
+  static Future<Map<String, dynamic>?> Function(String uid)?
+      firestoreReaderForTesting;
+
+  @visibleForTesting
+  static Future<void> Function(String uid, Map<String, dynamic> data)?
+      firestoreWriterForTesting;
+
+  @visibleForTesting
   static void resetForTesting() {
     localeNotifier.value = const Locale('en');
     _hasExplicitlySelectedLanguage = false;
     _initialized = false;
+    currentUserIdForTesting = null;
+    firestoreReaderForTesting = null;
+    firestoreWriterForTesting = null;
   }
 
   static bool _initialized = false;
 
   static String? get _currentUserId {
+    if (currentUserIdForTesting != null) return currentUserIdForTesting;
     try {
       return FirebaseAuth.instance.currentUser?.uid;
     } catch (_) {
@@ -116,7 +131,7 @@ class LocaleService {
       debugPrint('⚠️ LocaleService.setLocale SharedPrefs error: $e');
     }
 
-    _syncToFirestore(code);
+    syncToFirestore(code);
 
     // Refresh home screen widgets when language changes
     try {
@@ -133,61 +148,82 @@ class LocaleService {
     if (uid == null) return;
 
     try {
-      final doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .get(const GetOptions(source: Source.serverAndCache));
-
-      if (!doc.exists || doc.data() == null) return;
-      final data = doc.data()!;
-
-      bool changed = false;
-
-      if (data.containsKey('hasExplicitlySelectedLanguage') &&
-          data['hasExplicitlySelectedLanguage'] is bool) {
-        _hasExplicitlySelectedLanguage =
-            data['hasExplicitlySelectedLanguage'] as bool;
-      } else if (data.containsKey('languageCode') &&
-          data['languageCode'] is String &&
-          (data['languageCode'] as String).isNotEmpty) {
-        _hasExplicitlySelectedLanguage = true;
-      }
-
-      if (data.containsKey('languageCode')) {
-        final remoteCode = data['languageCode'] as String? ?? 'en';
-        final resolved = _resolveCode(remoteCode);
-        if (localeNotifier.value.languageCode != resolved) {
-          localeNotifier.value = Locale(resolved);
-          changed = true;
-          debugPrint('🌐 LocaleService: synced from Firestore → "$resolved"');
+      Map<String, dynamic>? data;
+      if (firestoreReaderForTesting != null) {
+        data = await firestoreReaderForTesting!(uid);
+      } else {
+        final doc = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(uid)
+            .get(const GetOptions(source: Source.serverAndCache));
+        if (doc.exists && doc.data() != null) {
+          data = doc.data();
         }
       }
 
-      if (changed || _hasExplicitlySelectedLanguage) {
-        final prefs = await SharedPreferences.getInstance();
-        await prefs.setString(
-            _keyLanguageCode, localeNotifier.value.languageCode);
-        await prefs.setBool(
-            _keyHasExplicitlySelectedLanguage, _hasExplicitlySelectedLanguage);
+      if (data == null) return;
+
+      final prefs = await SharedPreferences.getInstance();
+      final localHasExplicit =
+          prefs.getBool(_keyHasExplicitlySelectedLanguage) ??
+              _hasExplicitlySelectedLanguage;
+      final localCode =
+          prefs.getString(_keyLanguageCode) ?? localeNotifier.value.languageCode;
+
+      final remoteHasExplicit =
+          (data['hasExplicitlySelectedLanguage'] == true);
+      final remoteCodeRaw = data['languageCode'];
+      final remoteCode =
+          (remoteCodeRaw is String && remoteCodeRaw.isNotEmpty)
+              ? remoteCodeRaw
+              : null;
+
+      // 1. If user explicitly selected language locally on this device,
+      // and remote doc does NOT have an explicit selection (e.g. legacy 'en' default or missing field),
+      // local selection always wins. Push local selection to Firestore to heal the doc.
+      if (localHasExplicit && (!remoteHasExplicit || remoteCode == null)) {
+        await syncToFirestore(localCode);
+        return;
+      }
+
+      // 2. Only overwrite local if remote has an explicit selection
+      if (remoteHasExplicit && remoteCode != null) {
+        final resolved = _resolveCode(remoteCode);
+        _hasExplicitlySelectedLanguage = true;
+        if (localeNotifier.value.languageCode != resolved) {
+          localeNotifier.value = Locale(resolved);
+          await prefs.setString(_keyLanguageCode, resolved);
+          await prefs.setBool(_keyHasExplicitlySelectedLanguage, true);
+          debugPrint('🌐 LocaleService: synced from Firestore → "$resolved"');
+        }
       }
     } catch (e) {
       debugPrint('⚠️ LocaleService.syncFromFirestore error: $e');
     }
   }
 
-  static Future<void> _syncToFirestore(String code) async {
+  /// Push current or specified language preference to Firestore.
+  static Future<void> syncToFirestore([String? code]) async {
     final uid = _currentUserId;
     if (uid == null) return;
+    final targetCode = _resolveCode(code ?? currentCode);
 
     try {
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .set({
-            'languageCode': code,
-            'hasExplicitlySelectedLanguage': true,
-          }, SetOptions(merge: true));
-      debugPrint('☁️ LocaleService: synced "$code" to Firestore');
+      if (firestoreWriterForTesting != null) {
+        await firestoreWriterForTesting!(uid, {
+          'languageCode': targetCode,
+          'hasExplicitlySelectedLanguage': _hasExplicitlySelectedLanguage,
+        });
+      } else {
+        await FirebaseFirestore.instance
+            .collection('users')
+            .doc(uid)
+            .set({
+              'languageCode': targetCode,
+              'hasExplicitlySelectedLanguage': _hasExplicitlySelectedLanguage,
+            }, SetOptions(merge: true));
+      }
+      debugPrint('☁️ LocaleService: synced "$targetCode" to Firestore');
     } catch (e) {
       debugPrint('⚠️ LocaleService Firestore sync error (non-critical): $e');
     }

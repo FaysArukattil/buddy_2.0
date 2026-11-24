@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T18:45:00+05:30  
-**Status:** Round 4 COMPLETE ✅ — Release Candidate v17.6.0+27 (Zero Truncation Everywhere & Onboarding Overflow Fix)  
+**Last updated:** 2026-11-24T19:05:00+05:30  
+**Status:** Round 4 COMPLETE ✅ — Language Auto-Switch Bug Fixed, Zero Truncation, All Tests Passing
 **Version:** `17.6.0+27` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,7 +9,13 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**ROUND 4 COMPLETE — ZERO TRUNCATION EVERYWHERE & ONBOARDING ANIMATIONS GREEN. DO NOT MERGE OR PUSH TO MAIN.**
+**ROUND 4 COMPLETE & LANGUAGE AUTO-SWITCH BUG FIXED. DO NOT MERGE OR PUSH TO MAIN.**
+- **Bug Fix**: Fixed issue where moving bottom navbar or entering app automatically reverted selected language to English:
+  - Root cause: `AppInitHelper.initialize()` triggered `LocaleService.syncFromFirestore()` asynchronously. Legacy user documents in Firestore had implicit `'languageCode': 'en'` without `hasExplicitlySelectedLanguage: true`. `syncFromFirestore()` previously clobbered local selection with this remote default.
+  - Fix: Updated `LocaleService.syncFromFirestore()` with explicit local-precedence guard. If user explicitly selected a language locally, remote documents without `hasExplicitlySelectedLanguage: true` are ignored and healed by pushing local explicit selection to Firestore.
+  - Added explicit language sync in `OnboardingScreen._finish()`.
+  - Added `LocaleService.localeNotifier` listener in `BottomNavbarScreenState` so cached tabs refresh cleanly on locale change.
+  - Unit tests added in `test/l10n/locale_service_test.dart` (all 23 passed).
 - Every UI string from l10n is fully readable across all 21 enabled languages: never ellipsized, never clipped, never shrunk below floor (`floor = max(11sp, 0.8 * design_size)`).
 - Onboarding showcase animations (Step 4 Pro Hub: Heatmap, Debt, Categories) resolved across all 21 languages (0 overflow exceptions).
 - Primary CTA button (`_GradientButton`) eliminates `...` in all languages via bounded scale-down (`BoxFit.scaleDown`), keeping English 100% pixel-identical at 16.5sp.

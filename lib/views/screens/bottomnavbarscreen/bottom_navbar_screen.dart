@@ -135,6 +135,17 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
     });
 
     CurrencyService.currencyNotifier.addListener(_onCurrencyChanged);
+    LocaleService.localeNotifier.addListener(_onLocaleChanged);
+  }
+
+  void _onLocaleChanged() {
+    if (!mounted) return;
+    setState(() {
+      _homePage = null;
+      _statsPage = null;
+      _debtsPage = null;
+      _profilePage = null;
+    });
   }
 
   void _onCurrencyChanged() {
@@ -150,6 +161,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
   @override
   void dispose() {
     CurrencyService.currencyNotifier.removeListener(_onCurrencyChanged);
+    LocaleService.localeNotifier.removeListener(_onLocaleChanged);
     _pageController.dispose();
     _fabController.dispose();
     super.dispose();

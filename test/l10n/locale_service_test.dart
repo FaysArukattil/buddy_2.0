@@ -230,4 +230,92 @@ void main() {
       expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
     });
   });
+
+  // ─── Firestore Sync & Anti-Overwrite Protection ───────────────────────────
+
+  group('LocaleService Firestore Sync & Anti-Overwrite Protection', () {
+    setUp(() {
+      LocaleService.resetForTesting();
+      LocaleService.currentUserIdForTesting = 'test_user_123';
+    });
+
+    tearDown(() {
+      LocaleService.resetForTesting();
+    });
+
+    test('syncFromFirestore does NOT overwrite explicit local language when remote has legacy default without explicit flag', () async {
+      // User explicitly picked Arabic on device (e.g. in onboarding or settings)
+      SharedPreferences.setMockInitialValues({
+        'language_code': 'ar',
+        'has_explicitly_selected_language': true,
+      });
+      await LocaleService.initialize();
+      expect(LocaleService.currentCode, 'ar');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
+
+      // Remote Firestore document has legacy 'en' default without explicit selection
+      Map<String, dynamic>? writtenData;
+      LocaleService.firestoreReaderForTesting = (uid) async => {
+        'languageCode': 'en',
+        // hasExplicitlySelectedLanguage is absent/false
+      };
+      LocaleService.firestoreWriterForTesting = (uid, data) async {
+        writtenData = data;
+      };
+
+      await LocaleService.syncFromFirestore();
+
+      // App MUST stay in Arabic — must NOT be clobbered by remote English
+      expect(LocaleService.currentCode, 'ar');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
+
+      // And it must push local explicit language to Firestore to heal the doc
+      expect(writtenData, isNotNull);
+      expect(writtenData!['languageCode'], 'ar');
+      expect(writtenData!['hasExplicitlySelectedLanguage'], isTrue);
+    });
+
+    test('syncFromFirestore does NOT overwrite explicit local language when remote document is empty/missing language', () async {
+      SharedPreferences.setMockInitialValues({
+        'language_code': 'ml',
+        'has_explicitly_selected_language': true,
+      });
+      await LocaleService.initialize();
+
+      Map<String, dynamic>? writtenData;
+      LocaleService.firestoreReaderForTesting = (uid) async => <String, dynamic>{};
+      LocaleService.firestoreWriterForTesting = (uid, data) async {
+        writtenData = data;
+      };
+
+      await LocaleService.syncFromFirestore();
+
+      expect(LocaleService.currentCode, 'ml');
+      expect(writtenData!['languageCode'], 'ml');
+      expect(writtenData!['hasExplicitlySelectedLanguage'], isTrue);
+    });
+
+    test('syncFromFirestore updates local when remote has explicit selection on fresh device', () async {
+      // Fresh install: user has NOT explicitly selected a language locally
+      SharedPreferences.setMockInitialValues({});
+      await LocaleService.initialize();
+      expect(LocaleService.currentCode, 'en');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isFalse);
+
+      // Remote has explicit selection from user's other device
+      LocaleService.firestoreReaderForTesting = (uid) async => {
+        'languageCode': 'fr',
+        'hasExplicitlySelectedLanguage': true,
+      };
+
+      await LocaleService.syncFromFirestore();
+
+      expect(LocaleService.currentCode, 'fr');
+      expect(LocaleService.hasExplicitlySelectedLanguage, isTrue);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('language_code'), 'fr');
+      expect(prefs.getBool('has_explicitly_selected_language'), isTrue);
+    });
+  });
 }

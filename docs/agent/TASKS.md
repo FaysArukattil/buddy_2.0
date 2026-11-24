@@ -526,6 +526,13 @@
   - [x] Fixed `_miniStat` heatmap preview label to avoid ellipsis using `FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart)`.
   - [x] Added automated 21-language showcase animation test suite `test/onboarding_showcase_overflow_test.dart` asserting all 3 tabs (Heatmap, Debt, Categories) on 360x800 with 0 overflows.
   - [x] All 43 English LTR goldens verified 100% pixel-identical (0.0% diff). All 22 Arabic RTL goldens pass.
+- [x] **G. Language Reset Bug Fix (Bottom Navbar & Firestore Sync)**:
+  - [x] Fixed root cause in `LocaleService.syncFromFirestore`: Remote documents containing legacy/implicit `'en'` without `hasExplicitlySelectedLanguage: true` no longer clobber user's local explicit selection when moving bottom navbar or on app entry.
+  - [x] Protected local explicit language selection and added Firestore healing (`syncToFirestore(localCode)`).
+  - [x] Synced onboarding explicit language selection to Firestore in `OnboardingScreen._finish()`.
+  - [x] Added `localeNotifier` listener to `BottomNavbarScreenState` to invalidate cached tab instances on locale change.
+  - [x] Added unit tests in `test/l10n/locale_service_test.dart` (23/23 pass).
+  - [x] Verified zero regressions: 43 English LTR goldens (0.0% diff), 22 Arabic RTL goldens, 12 direction-aware gesture tests pass.
 
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
