@@ -453,6 +453,7 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
     // 1. ROW 1: BRAND HEADER (App Icon + Name on left, Date on right)
     // ==========================================
     private fun bindHeaderAndBranding(context: Context, views: RemoteViews, data: SharedPreferences) {
+        views.setTextViewText(R.id.tv_app_name, "Buddy")
         val defaultToday = LocaleHelper.getString(context, R.string.widget_today)
         val dateLabel = data.getString("today_date_label", defaultToday) ?: defaultToday
         views.setTextViewText(R.id.tv_today_date, dateLabel)
@@ -680,9 +681,11 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
 
         views.setInt(R.id.btn_donut_spending, "setBackgroundResource", if (isSpending) R.drawable.widget_tab_active else R.drawable.widget_tab_inactive)
         views.setTextColor(R.id.btn_donut_spending, if (isSpending) activeColor else inactiveColor)
+        views.setTextViewText(R.id.btn_donut_spending, LocaleHelper.getString(context, R.string.widget_spending).uppercase())
 
         views.setInt(R.id.btn_donut_earning, "setBackgroundResource", if (!isSpending) R.drawable.widget_tab_active else R.drawable.widget_tab_inactive)
         views.setTextColor(R.id.btn_donut_earning, if (!isSpending) activeColor else inactiveColor)
+        views.setTextViewText(R.id.btn_donut_earning, LocaleHelper.getString(context, R.string.widget_earning).uppercase())
 
         // Exact container dimensions: subtract fixed UI vertical overhead (~178dp) & horizontal padding (32dp)
         val availableChartHeightDp = max(60, heightDp - 178)
@@ -721,9 +724,11 @@ open class BuddyWidgetProvider : AppWidgetProvider() {
 
         views.setInt(R.id.btn_heatmap_expense, "setBackgroundResource", if (isExpense) R.drawable.widget_tab_active else R.drawable.widget_tab_inactive)
         views.setTextColor(R.id.btn_heatmap_expense, if (isExpense) activeColor else inactiveColor)
+        views.setTextViewText(R.id.btn_heatmap_expense, LocaleHelper.getString(context, R.string.type_expense_label))
 
         views.setInt(R.id.btn_heatmap_income, "setBackgroundResource", if (!isExpense) R.drawable.widget_tab_active else R.drawable.widget_tab_inactive)
         views.setTextColor(R.id.btn_heatmap_income, if (!isExpense) activeColor else inactiveColor)
+        views.setTextViewText(R.id.btn_heatmap_income, LocaleHelper.getString(context, R.string.type_income_label))
 
         val availableChartHeightDp = max(60, heightDp - 178)
         val availableChartWidthDp = max(80, widthDp - 32)

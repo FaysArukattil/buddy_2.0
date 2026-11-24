@@ -37,7 +37,7 @@
             android:layout_weight="1"
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="-0.02"
-            android:text="@string/widget_stats_title"
+            android:text=""
             android:textColor="@color/widget_text_primary"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -61,7 +61,7 @@
                 android:gravity="center"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
-                android:text="@string/widget_donut"
+                android:text=""
                 android:textColor="@color/widget_tab_active_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -75,7 +75,7 @@
                 android:gravity="center"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
-                android:text="@string/widget_heatmap"
+                android:text=""
                 android:textColor="@color/widget_tab_inactive_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />

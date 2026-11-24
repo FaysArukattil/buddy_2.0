@@ -45,7 +45,7 @@
                     android:layout_weight="1"
                     android:fontFamily="sans-serif-medium"
                     android:letterSpacing="0.04"
-                    android:text="@string/widget_month_balance"
+                    android:text=""
                     android:textColor="@color/widget_text_muted"
                     android:textSize="9.5sp"
                     android:textStyle="bold" />
@@ -61,7 +61,7 @@
                     android:paddingTop="2dp"
                     android:paddingEnd="6dp"
                     android:paddingBottom="2dp"
-                    android:text="+0.0% vs last mo"
+                    android:text=""
                     android:textColor="@color/widget_accent"
                     android:textSize="9sp"
                     android:textStyle="bold" />
@@ -122,7 +122,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:letterSpacing="0.04"
                         android:maxLines="1"
-                        android:text="@string/widget_month_spent"
+                        android:text=""
                         android:textColor="@color/widget_text_muted"
                         android:textSize="9.5sp"
                         android:textStyle="bold" />
@@ -176,7 +176,7 @@
                         android:fontFamily="sans-serif-medium"
                         android:letterSpacing="0.04"
                         android:maxLines="1"
-                        android:text="@string/widget_month_earned"
+                        android:text=""
                         android:textColor="@color/widget_text_muted"
                         android:textSize="9.5sp"
                         android:textStyle="bold" />
@@ -244,7 +244,7 @@
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
                     android:maxLines="1"
-                    android:text="@string/widget_spent"
+                    android:text=""
                     android:textColor="@color/widget_text_muted"
                     android:textSize="8sp"
                     android:textStyle="bold" />
@@ -297,7 +297,7 @@
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
                     android:maxLines="1"
-                    android:text="@string/widget_earned"
+                    android:text=""
                     android:textColor="@color/widget_text_muted"
                     android:textSize="8sp"
                     android:textStyle="bold" />
@@ -350,7 +350,7 @@
                     android:ellipsize="end"
                     android:fontFamily="sans-serif-medium"
                     android:maxLines="1"
-                    android:text="@string/widget_balance"
+                    android:text=""
                     android:textColor="@color/widget_text_muted"
                     android:textSize="8sp"
                     android:textStyle="bold" />

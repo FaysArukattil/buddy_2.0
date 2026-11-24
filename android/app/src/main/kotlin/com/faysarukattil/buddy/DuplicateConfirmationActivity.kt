@@ -31,6 +31,10 @@ class DuplicateConfirmationActivity : Activity() {
 
     private var transactionHash: String? = null
 
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(LocaleHelper.getLocalizedContext(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 

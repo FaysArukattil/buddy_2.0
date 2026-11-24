@@ -38,7 +38,7 @@
             android:layout_marginStart="4dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="· Today"
+            android:text=""
             android:textColor="@color/widget_text_muted"
             android:textSize="11sp" />
 
@@ -58,7 +58,7 @@
             android:paddingTop="2dp"
             android:paddingEnd="8dp"
             android:paddingBottom="2dp"
-            android:text="0 transactions"
+            android:text=""
             android:textColor="@color/widget_text_secondary"
             android:textSize="10sp" />
     </LinearLayout>
@@ -82,7 +82,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.04"
-                android:text="SPENT TODAY"
+                android:text=""
                 android:textColor="@color/widget_text_muted"
                 android:textSize="10sp"
                 android:textStyle="bold" />
@@ -160,7 +160,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:letterSpacing="0.04"
-                android:text="TODAY'S TRANSACTIONS"
+                android:text=""
                 android:textColor="@color/widget_text_muted"
                 android:textSize="9.5sp"
                 android:textStyle="bold" />
@@ -174,7 +174,7 @@
                 android:id="@+id/tv_auto_manual_split"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⚡ 0 auto · ✍️ 0 manual"
+                android:text=""
                 android:textColor="@color/widget_text_muted"
                 android:textSize="9.5sp" />
         </LinearLayout>
@@ -191,7 +191,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="No spending today"
+                android:text=""
                 android:textColor="@color/widget_text_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -200,7 +200,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
-                android:text="Tap Add below to record your first spend!"
+                android:text=""
                 android:textColor="@color/widget_text_muted"
                 android:textSize="10sp" />
         </LinearLayout>
@@ -264,7 +264,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Swiggy"
+                        android:text=""
                         android:textColor="@color/widget_text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -275,7 +275,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Food • Auto • 1:20 PM"
+                        android:text=""
                         android:textColor="@color/widget_text_muted"
                         android:textSize="9.5sp" />
                 </LinearLayout>
@@ -349,7 +349,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Uber"
+                        android:text=""
                         android:textColor="@color/widget_text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -360,7 +360,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Transport • Auto • 11:30 AM"
+                        android:text=""
                         android:textColor="@color/widget_text_muted"
                         android:textSize="9.5sp" />
                 </LinearLayout>
@@ -434,7 +434,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Groceries"
+                        android:text=""
                         android:textColor="@color/widget_text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -445,7 +445,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Food • Manual • 9:15 AM"
+                        android:text=""
                         android:textColor="@color/widget_text_muted"
                         android:textSize="9.5sp" />
                 </LinearLayout>
@@ -519,7 +519,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Income"
+                        android:text=""
                         android:textColor="@color/widget_text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -530,7 +530,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:text="Salary • 8:00 AM"
+                        android:text=""
                         android:textColor="@color/widget_text_muted"
                         android:textSize="9.5sp" />
                 </LinearLayout>
@@ -570,7 +570,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="sans-serif-medium"
-            android:text="@string/widget_add_transaction"
+            android:text=""
             android:textColor="@color/widget_accent_text"
             android:textSize="13.5sp"
             android:textStyle="bold" />

@@ -46,7 +46,7 @@
                 android:layout_marginStart="4dp"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:text="· Today"
+                android:text=""
                 android:textColor="@color/widget_text_muted"
                 android:textSize="10.5sp" />
         </LinearLayout>
@@ -58,7 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
             android:letterSpacing="0.04"
-            android:text="@string/widget_spent_today"
+            android:text=""
             android:textColor="@color/widget_text_muted"
             android:textSize="9.5sp"
             android:textStyle="bold" />
@@ -127,7 +127,7 @@
                 android:paddingTop="2dp"
                 android:paddingEnd="7dp"
                 android:paddingBottom="2dp"
-                android:text="0 txns"
+                android:text=""
                 android:textColor="@color/widget_text_secondary"
                 android:textSize="10sp" />
         </LinearLayout>
@@ -161,7 +161,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:text="@string/widget_add_transaction"
+                android:text=""
                 android:textColor="@color/widget_accent_text"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -191,7 +191,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/widget_no_spending_today"
+                    android:text=""
                     android:textColor="@color/widget_text_muted"
                     android:textSize="11sp" />
             </LinearLayout>
@@ -256,7 +256,7 @@
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
                             android:maxLines="1"
-                            android:text="Expense"
+                            android:text=""
                             android:textColor="@color/widget_text_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -267,7 +267,7 @@
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
                             android:maxLines="1"
-                            android:text="Category • 12:00 PM"
+                            android:text=""
                             android:textColor="@color/widget_text_muted"
                             android:textSize="8.5sp" />
                     </LinearLayout>
@@ -342,7 +342,7 @@
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
                             android:maxLines="1"
-                            android:text="Expense"
+                            android:text=""
                             android:textColor="@color/widget_text_primary"
                             android:textSize="11sp"
                             android:textStyle="bold" />
@@ -353,7 +353,7 @@
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
                             android:maxLines="1"
-                            android:text="Category • 12:00 PM"
+                            android:text=""
                             android:textColor="@color/widget_text_muted"
                             android:textSize="8.5sp" />
                     </LinearLayout>

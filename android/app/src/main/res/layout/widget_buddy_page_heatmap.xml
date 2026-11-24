@@ -30,7 +30,7 @@
                 android:background="@drawable/widget_tab_active"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:text="@string/type_expense_label"
+                android:text=""
                 android:textColor="@color/widget_tab_active_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
@@ -44,7 +44,7 @@
                 android:background="@drawable/widget_tab_inactive"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:text="@string/type_income_label"
+                android:text=""
                 android:textColor="@color/widget_tab_inactive_text"
                 android:textSize="11sp"
                 android:textStyle="bold" />
