@@ -238,6 +238,10 @@
   "@csv_import_empty_file": {
     "description": "Error message when selected CSV is empty."
   },
+  "csv_excel_file_unsupported": "यह एक Excel फ़ाइल है। इसे खोलें और Save As > CSV का उपयोग करें, फिर CSV आयात करें।",
+  "@csv_excel_file_unsupported": {
+    "description": "Error message when user attempts to import an Excel .xlsx/.xls file."
+  },
   "csv_import_row_limit_exceeded": "फ़ाइल में {count} पंक्तियाँ हैं, जो {max} पंक्तियों की सुरक्षित सीमा से अधिक है।",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
@@ -427,6 +431,66 @@
   "csv_import_category_mapping_subtitle": "स्रोत श्रेणियों को Buddy श्रेणियों से मिलाएं",
   "@csv_import_category_mapping_subtitle": {
     "description": "Subtitle explaining category mapping."
+  },
+  "csv_import_column_mapping_title": "कॉलम मैपिंग",
+  "@csv_import_column_mapping_title": {
+    "description": "Title for column mapping sheet."
+  },
+  "csv_import_change_columns_button": "कॉलम बदलें",
+  "@csv_import_change_columns_button": {
+    "description": "Button to change CSV column assignments."
+  },
+  "csv_import_column_col_date": "दिनांक",
+  "@csv_import_column_col_date": {
+    "description": "Date column option."
+  },
+  "csv_import_column_col_time": "समय",
+  "@csv_import_column_col_time": {
+    "description": "Time column option."
+  },
+  "csv_import_column_col_amount": "राशि",
+  "@csv_import_column_col_amount": {
+    "description": "Single signed or unsigned amount column."
+  },
+  "csv_import_column_col_income": "आय राशि",
+  "@csv_import_column_col_income": {
+    "description": "Separate income amount column."
+  },
+  "csv_import_column_col_expense": "खर्च राशि",
+  "@csv_import_column_col_expense": {
+    "description": "Separate expense amount column."
+  },
+  "csv_import_column_col_type": "प्रकार",
+  "@csv_import_column_col_type": {
+    "description": "Transaction type column."
+  },
+  "csv_import_column_col_category": "श्रेणी",
+  "@csv_import_column_col_category": {
+    "description": "Category column."
+  },
+  "csv_import_column_col_note": "विवरण",
+  "@csv_import_column_col_note": {
+    "description": "Note or description column."
+  },
+  "csv_import_column_col_wallet": "खाता / बटुआ (अनदेखा)",
+  "@csv_import_column_col_wallet": {
+    "description": "Wallet or account column (ignored during import)."
+  },
+  "csv_import_column_col_currency": "मुद्रा (अनदेखा)",
+  "@csv_import_column_col_currency": {
+    "description": "Currency column (ignored during import)."
+  },
+  "csv_import_column_col_ignore": "अनदेखा करें",
+  "@csv_import_column_col_ignore": {
+    "description": "Ignore this column."
+  },
+  "csv_import_column_apply": "कॉलम मैपिंग लागू करें",
+  "@csv_import_column_apply": {
+    "description": "Button to apply customized column mapping."
+  },
+  "csv_import_column_required_error": "कृपया दिनांक और राशि (या अलग आय/खर्च) कॉलम चुनें",
+  "@csv_import_column_required_error": {
+    "description": "Error when essential columns are not assigned."
   },
   "csv_import_writes_count": "किए जाने वाले राइट्स: {count}",
   "@csv_import_writes_count": {

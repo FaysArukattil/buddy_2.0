@@ -15,11 +15,26 @@ enum CsvEncoding {
   utf16,
 }
 
-/// Date parsing strategy for ambiguous formats (e.g. 05/06/2026).
+/// Strategy for ambiguous formats (e.g. 05/06/2026).
 enum DateFormatPreference {
   auto,
   dayFirst,   // dd/MM/yyyy
   monthFirst, // MM/dd/yyyy
+}
+
+/// Standard column assignments for CSV mapping.
+enum CsvColumnType {
+  date,
+  time,
+  amount,
+  incomeAmount,
+  expenseAmount,
+  type,
+  category,
+  note,
+  wallet,
+  currency,
+  ignore,
 }
 
 /// Result of automatic format and header detection.
@@ -132,6 +147,10 @@ class ImportPreviewData {
   final Set<String> detectedWallets;
   final Set<String> detectedCurrencies;
   final Map<String, String> categoryMappings; // sourceCat -> buddyCat
+  final Map<String, int> columnMap;
+  final List<String> rawHeaders;
+  final double confidence;
+  final int skippedPreambleRows;
 
   const ImportPreviewData({
     required this.format,
@@ -143,7 +162,19 @@ class ImportPreviewData {
     this.detectedWallets = const {},
     this.detectedCurrencies = const {},
     this.categoryMappings = const {},
+    this.columnMap = const {},
+    this.rawHeaders = const [],
+    this.confidence = 1.0,
+    this.skippedPreambleRows = 0,
   });
+
+  /// True if essential columns are missing or detection confidence is low (< 0.70).
+  bool get isLowConfidence =>
+      confidence < 0.70 ||
+      !columnMap.containsKey('date') ||
+      (!columnMap.containsKey('amount') &&
+          !columnMap.containsKey('incomeAmount') &&
+          !columnMap.containsKey('expenseAmount'));
 
   int get totalRows => rows.length;
 
@@ -199,6 +230,10 @@ class ImportPreviewData {
     Set<String>? detectedWallets,
     Set<String>? detectedCurrencies,
     Map<String, String>? categoryMappings,
+    Map<String, int>? columnMap,
+    List<String>? rawHeaders,
+    double? confidence,
+    int? skippedPreambleRows,
   }) {
     return ImportPreviewData(
       format: format ?? this.format,
@@ -210,8 +245,24 @@ class ImportPreviewData {
       detectedWallets: detectedWallets ?? this.detectedWallets,
       detectedCurrencies: detectedCurrencies ?? this.detectedCurrencies,
       categoryMappings: categoryMappings ?? this.categoryMappings,
+      columnMap: columnMap ?? this.columnMap,
+      rawHeaders: rawHeaders ?? this.rawHeaders,
+      confidence: confidence ?? this.confidence,
+      skippedPreambleRows: skippedPreambleRows ?? this.skippedPreambleRows,
     );
   }
+}
+
+/// Thrown when user supplies an Excel .xlsx or .xls file instead of CSV.
+class CsvExcelFileException implements Exception {
+  final String message;
+  const CsvExcelFileException([
+    this.message =
+        'This is an Excel file. Open it and use Save As > CSV, then import the CSV.',
+  ]);
+
+  @override
+  String toString() => message;
 }
 
 /// General CSV import exception.

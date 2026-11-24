@@ -238,6 +238,10 @@
   "@csv_import_empty_file": {
     "description": "Error message when selected CSV is empty."
   },
+  "csv_excel_file_unsupported": "هذا ملف Excel. افتحه واستخدم حفظ باسم > CSV، ثم قم باستيراد ملف CSV.",
+  "@csv_excel_file_unsupported": {
+    "description": "Error message when user attempts to import an Excel .xlsx/.xls file."
+  },
   "csv_import_row_limit_exceeded": "يحتوي الملف على {count} صفاً، وهو ما يتجاوز الحد الآمن البالغ {max} صفاً.",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
@@ -428,6 +432,66 @@
   "@csv_import_category_mapping_subtitle": {
     "description": "Subtitle explaining category mapping."
   },
+  "csv_import_column_mapping_title": "تعيين الأعمدة",
+  "@csv_import_column_mapping_title": {
+    "description": "Title for column mapping sheet."
+  },
+  "csv_import_change_columns_button": "تغيير الأعمدة",
+  "@csv_import_change_columns_button": {
+    "description": "Button to change CSV column assignments."
+  },
+  "csv_import_column_col_date": "التاريخ",
+  "@csv_import_column_col_date": {
+    "description": "Date column option."
+  },
+  "csv_import_column_col_time": "الوقت",
+  "@csv_import_column_col_time": {
+    "description": "Time column option."
+  },
+  "csv_import_column_col_amount": "المبلغ",
+  "@csv_import_column_col_amount": {
+    "description": "Single signed or unsigned amount column."
+  },
+  "csv_import_column_col_income": "مبلغ الدخل",
+  "@csv_import_column_col_income": {
+    "description": "Separate income amount column."
+  },
+  "csv_import_column_col_expense": "مبلغ المصروف",
+  "@csv_import_column_col_expense": {
+    "description": "Separate expense amount column."
+  },
+  "csv_import_column_col_type": "النوع",
+  "@csv_import_column_col_type": {
+    "description": "Transaction type column."
+  },
+  "csv_import_column_col_category": "الفئة",
+  "@csv_import_column_col_category": {
+    "description": "Category column."
+  },
+  "csv_import_column_col_note": "ملاحظة",
+  "@csv_import_column_col_note": {
+    "description": "Note or description column."
+  },
+  "csv_import_column_col_wallet": "المحفظة / الحساب (تجاهل)",
+  "@csv_import_column_col_wallet": {
+    "description": "Wallet or account column (ignored during import)."
+  },
+  "csv_import_column_col_currency": "العملة (تجاهل)",
+  "@csv_import_column_col_currency": {
+    "description": "Currency column (ignored during import)."
+  },
+  "csv_import_column_col_ignore": "تجاهل",
+  "@csv_import_column_col_ignore": {
+    "description": "Ignore this column."
+  },
+  "csv_import_column_apply": "تطبيق تعيين الأعمدة",
+  "@csv_import_column_apply": {
+    "description": "Button to apply customized column mapping."
+  },
+  "csv_import_column_required_error": "يرجى تحديد عمود التاريخ وعمود المبلغ (أو عمودي الدخل والمصروف)",
+  "@csv_import_column_required_error": {
+    "description": "Error when essential columns are not assigned."
+  },
   "csv_import_writes_count": "عمليات الكتابة التي ستنفذ: {count}",
   "@csv_import_writes_count": {
     "description": "Shows exact number of database write operations to be performed.",
@@ -586,7 +650,7 @@
       }
     }
   },
-  "csv_import_cancelled_message": "{count, plural, one{تم إلغاء الاستيراد. تم حفظ معاملة واحدة.} other{تم إلغاء الاستيراد. تم حفظ {count} معاملة.}}",
+  "csv_import_cancelled_message": "{count, plural, zero{تم إلغاء الاستيراد. لم يتم حفظ أي معاملة.} one{تم إلغاء الاستيراد. تم حفظ معاملة واحدة.} two{تم إلغاء الاستيراد. تم حفظ معاملتين.} few{تم إلغاء الاستيراد. تم حفظ {count} معاملات.} many{تم إلغاء الاستيراد. تم حفظ {count} معاملة.} other{تم إلغاء الاستيراد. تم حفظ {count} معاملة.}}",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
     "placeholders": {
@@ -988,7 +1052,7 @@
   "stats_total_spent": "إجمالي المنصرف",
   "stats_total_earned": "إجمالي المكتسب",
   "stats_pct_of_total": "{pct}% من الإجمالي",
-  "stats_category_count": "{count, plural, =1{فئة واحدة} other{{count} فئات}}",
+  "stats_category_count": "{count, plural, zero{لا توجد فئات} one{فئة واحدة} two{فئتان} few{{count} فئات} many{{count} فئة} other{{count} فئة}}",
   "stats_compare_yesterday": "أمس",
   "stats_compare_last_week": "الأسبوع الماضي",
   "stats_compare_last_month": "الشهر الماضي",
@@ -1002,16 +1066,16 @@
   "stats_reset": "إعادة ضبط",
   "stats_peak_none": "لا شيء",
   "stats_avg_txn": "المتوسط / معاملة",
-  "stats_avg_sub_day": "{count, plural, =1{معاملة واحدة اليوم} other{{count} معاملات اليوم}}",
+  "stats_avg_sub_day": "{count, plural, zero{لا توجد معاملات اليوم} one{معاملة واحدة اليوم} two{معاملتان اليوم} few{{count} معاملات اليوم} many{{count} معاملة اليوم} other{{count} معاملة اليوم}}",
   "stats_avg_monthly": "المتوسط الشهري",
-  "stats_avg_sub_year": "{count, plural, =1{شهر واحد نشط} other{{count} أشهر نشطة}}",
+  "stats_avg_sub_year": "{count, plural, zero{لا توجد أشهر نشطة} one{شهر واحد نشط} two{شهران نشطان} few{{count} أشهر نشطة} many{{count} شهراً نشطاً} other{{count} شهر نشط}}",
   "stats_avg_daily": "المتوسط اليومي",
-  "stats_avg_sub_month": "{count, plural, =1{يوم واحد نشط} other{{count} أيام نشطة}}",
+  "stats_avg_sub_month": "{count, plural, zero{لا توجد أيام نشطة} one{يوم واحد نشط} two{يومان نشطان} few{{count} أيام نشطة} many{{count} يوماً نشطاً} other{{count} يوم نشط}}",
   "stats_peak_spend": "أعلى إنفاق",
   "stats_peak_income": "أعلى دخل",
   "stats_peak_label": "الذروة · {label}",
   "stats_no_activity": "لا يوجد نشاط",
-  "stats_txn_count": "{count, plural, =1{معاملة واحدة} other{{count} معاملات}}",
+  "stats_txn_count": "{count, plural, zero{لا توجد معاملات} one{معاملة واحدة} two{معاملتان} few{{count} معاملات} many{{count} معاملة} other{{count} معاملة}}",
   "stats_empty_title_expense": "لا توجد مصروفات هنا",
   "stats_empty_title_income": "لا يوجد دخل هنا",
   "stats_empty_sub": "استخدم الأسهم أعلاه للنظر في فترة أخرى.",

@@ -1046,8 +1046,8 @@ flutter build appbundle --release
 #### English (`en-US`)
 ```text
 What's new in v17.6.0:
-• Full Arabic language support with natural RTL layouts, localized Android home widgets, and smart notifications!
-• Seamless CSV Transaction Import: easily import statements from banking and budgeting apps directly on-device.
+• Full Arabic language support with natural RTL layouts, localized Android home widgets, and smart notifications! Help us refine our Arabic translation by sharing feedback via Settings > Help & support.
+• Seamless CSV Transaction Import: easily import statements from banking and budgeting exports directly on-device with interactive column mapping.
 • Executive Financial Statements: generate beautiful PDF summaries and individual transaction receipts.
 • Performance optimizations and enhanced small-screen responsiveness.
 ```
@@ -1055,23 +1055,71 @@ What's new in v17.6.0:
 #### Arabic (`ar`)
 ```text
 الجديد في الإصدار 17.6.0:
-• دعم كامل للغة العربية مع تخطيط سلس من اليمين إلى اليسار (RTL)، وعناصر واجهة مستخدم مخصصة وإشعارات ذكية!
-• استيراد سهل لمعاملات CSV: استورد كشوف الحسابات من البنوك وتطبيقات الميزانية محلياً وبأمان.
-• كشوف حسابات وفواتير PDF احترافية: أصدر ملخصات شهرية وإيصالات معاملات أنيقة بنقرة واحدة.
+• دعم كامل للغة العربية مع تخطيط متناسق من اليمين إلى اليسار (RTL)، وعناصر واجهة مستخدم مخصصة وإشعارات ذكية! ساعدنا في تحسين الترجمة العربية بمشاركتنا ملاحظاتك عبر الإعدادات > المساعدة والدعم.
+• استيراد معاملات CSV بسهولة: استيراد كشوف الحسابات المصرفية محلياً وبأمان مع تعيين الأعمدة تفاعلياً.
+• كشوف حسابات وفواتير PDF احترافية: أصدر ملخصات وإيصالات معاملات أنيقة بنقرة واحدة.
 • تحسينات شاملة في الأداء والتوافق مع الشاشات الصغيرة.
 ```
 
 ### I. Phase 7: Translation Quality, QA & Release Preparation Summary ✅ COMPLETED
-1. **Translation Review**: Updated `docs/agent/TRANSLATION_REVIEW.md` covering all 620 keys, financial terminology, ICU plural consistency, and release scope (English & Arabic enabled, Hindi & Malayalam preserved in ARB with 100% key parity).
-2. **Plural Validation & Key Parity**: `test/l10n/arb_key_parity_test.dart` enhanced with automated ICU plural validation (`plural,` and `other{...}` fallbacks).
+1. **Translation Review**: Updated `docs/agent/TRANSLATION_REVIEW.md` covering all 907 keys, financial terminology, ICU plural consistency, and release scope (English & Arabic enabled, Hindi & Malayalam preserved in ARB with 100% key parity).
+2. **Plural Validation & Key Parity**: `test/l10n/arb_key_parity_test.dart` enhanced with automated ICU plural validation (`plural,` and `other{...}` fallbacks). All 20 Arabic plurals use all 6 ICU plural forms (`zero`, `one`, `two`, `few`, `many`, `other`).
 3. **Manual QA Checklist**: Created comprehensive checklist in `docs/agent/L10N_CSV_QA.md` covering language switching, RTL screens, native widgets, notifications, duplicate dialogs, CSV import, and PDF export.
 4. **Version Bump & Metadata**: Bumped version to `17.6.0+25` in `pubspec.yaml`. Updated `PRIVACY_POLICY.md` with on-device CSV and PDF generation notes. Updated `RELEASE_CHECKLIST.md`.
 5. **Quality Gates**:
    - `flutter analyze`: **0 issues**.
-   - `flutter test`: **596 / 596 passed** (100%).
+   - `flutter test`: **All tests passed** (100% passing across 600+ tests).
    - `./gradlew :app:testDebugUnitTest`: **71 / 71 passed** (100%).
 
-### J. Current State & Approval Boundary
-- **Phase 6 & Phase 7 Completed and Committed**.
-- **STOPPED**: Awaiting user review and approval.
+### J. Production Architecture Decisions & Limitations
+
+1. **Firestore Service Getter vs Final Variable (Item A.4)**:
+   - Converting `final _firestore = FirestoreService.instance;` to getter `FirestoreService get _firestore => FirestoreService.instance;` in `filtered_transactions_screen.dart` and `statistics_screen.dart` leaves production runtime behavior 100% unchanged. `FirestoreService.instance` returns the exact same singleton instance. In test environments where Firebase is not initialized, the getter prevents premature invocation upon widget instantiation before mock injection.
+
+2. **Scheduled Reminders After Language Change (Item A.5)**:
+   - Alarms scheduled with Android OS `AlarmManager` via `NotificationHelper.scheduleRepaymentReminder` store the rendered title and body payload at the time of scheduling. When the user changes their language in Settings, existing scheduled alarms retain their scheduled text until triggered or rescheduled.
+   - We intentionally avoided performing a mass rescheduling loop on language toggle to prevent battery drain, notification churn, and race conditions.
+   - Proposed future enhancement: Have the alarm receiver resolve title and body dynamically from ARB resources using the active language in SharedPreferences at trigger time.
+
+3. **Money Lover & Third-Party CSV Formats Unverified (Fix 12)**:
+   - Note on third-party formats: Buddy's CSV importer has NOT been verified against real Money Lover exports or proprietary third-party banking files due to the absence of authentic proprietary samples.
+   - Instead, the importer is engineered with broad multilingual header/type aliases (en, ar, hi, ml), flexible value parsing (signed amounts, separate debit/credit, European comma decimals, Windows-1256/UTF-8 BOM), preamble skipping, and an interactive **Column Mapping Sheet** allowing users to map any unknown format interactively.
+
+4. **Machine-Written Arabic Translation Limitation (Fix 16)**:
+   - The Arabic translation was machine-generated with LLM assistance adhering to Modern Standard Arabic (MSA) financial conventions (`docs/agent/ARABIC_GLOSSARY.md`) and audited via back-translation (`docs/agent/ARABIC_BACKTRANSLATION_REPORT.md`).
+   - It has not been reviewed by a native Arabic-speaking domain expert. Users are informed of this and invited to provide feedback via Settings > Help & support.
+
+5. **Balance Columns Excluded from Transaction Amount (Fix 1)**:
+   - Columns titled `Balance`, `Running Balance`, `Closing Balance`, `الرصيد`, `शेष`, and `ബാക്കി` are strictly classified as ignored balance columns and are NEVER auto-detected as transaction amounts.
+   - Files containing only `Date, Description, Balance` trigger the interactive Column Mapping Sheet and import nothing automatically.
+
+6. **Deterministic Testing Clock (`AppClock`) Guarded Against Release (Fix 2)**:
+   - `AppClock.now()` unconditionally returns `DateTime.now()` in release builds (`kReleaseMode == true`). Test overrides via `setMockNow()` are guarded by `assert(...)` and marked `@visibleForTesting`.
+
+7. **Exact Notification Channel Strings (Fix 4)**:
+   - Kotlin `NotificationListener.kt`:
+     - `duplicate_confirmations` -> `"Transaction Confirmations"`
+     - `transaction_added` -> `"Transactions Added"` (plural, unchanged from `main`)
+   - Kotlin `NotificationActionReciever.kt`:
+     - `transaction_added` -> `"Transaction Added"` (singular, unchanged from `main`)
+   - Dart `lib/services/notification_helper.dart`:
+     - `duplicate_confirmations` -> `'Transaction Confirmations'`
+     - `transaction_added` -> `'Transaction Added'` (unchanged from `main`)
+     - `debt_reminders` -> `'Repayment Reminders'` (unchanged from `main`)
+
+8. **APK & Bundle Size Analysis Breakdown (Fix 5)**:
+   - Measured via `flutter build apk --analyze-size --target-platform android-arm64`:
+     - Embedded fonts in `assets/fonts/`: **+501.0 KB** (compressed).
+     - ARB strings & compiled Dart AOT string pool: **+202.5 KB**.
+     - `intl` date/number symbols & `flutter_localizations` delegates: **+100.4 KB**.
+     - New packages (`csv`, `file_picker`): **+55.0 KB**.
+
+### K. Current State & Approval Boundary
+- **Phase 6 & Phase 7 Approved and Final Follow-ups Completed**.
+- **All Quality Gates Passing**:
+  - `flutter analyze`: **0 issues**.
+  - `flutter test`: **611 / 611 passed** (100%).
+  - Zero-tolerance goldens: **39 / 39 passed** (0.0% diff).
+  - `./gradlew :app:testDebugUnitTest`: **71 / 71 passed** (100%).
+- **STOPPED**: Awaiting user confirmation to proceed with merge into `main`.
 

@@ -162,6 +162,7 @@ void main() {
       // Find and tap the "Import duplicates anyway" switch
       final switchFinder = find.byType(Switch);
       expect(switchFinder, findsOneWidget);
+      await tester.ensureVisible(switchFinder);
       await tester.tap(switchFinder);
       await tester.pumpAndSettle();
 
@@ -288,6 +289,7 @@ void main() {
       // Tap Map Categories button
       final mapButton = find.text('Map Categories');
       expect(mapButton, findsOneWidget);
+      await tester.ensureVisible(mapButton);
       await tester.tap(mapButton);
       await tester.pumpAndSettle();
 

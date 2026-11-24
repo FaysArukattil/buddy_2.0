@@ -32,6 +32,29 @@ class CsvReader {
     0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf7, 0xf8, 0xf9, 0xfa, 0xfb, 0xfc, 0xfd, 0xfe, 0xff
   ];
 
+  /// Checks whether bytes match Excel file signatures (ZIP PK for .xlsx or OLE2 for .xls).
+  static bool isExcelBytes(List<int> bytes) {
+    if (bytes.length >= 4 &&
+        bytes[0] == 0x50 &&
+        bytes[1] == 0x4B &&
+        bytes[2] == 0x03 &&
+        bytes[3] == 0x04) {
+      return true; // .xlsx (ZIP package)
+    }
+    if (bytes.length >= 8 &&
+        bytes[0] == 0xD0 &&
+        bytes[1] == 0xCF &&
+        bytes[2] == 0x11 &&
+        bytes[3] == 0xE0 &&
+        bytes[4] == 0xA1 &&
+        bytes[5] == 0xB1 &&
+        bytes[6] == 0x1A &&
+        bytes[7] == 0xE1) {
+      return true; // .xls (Compound File Binary)
+    }
+    return false;
+  }
+
   /// Detects the most probable encoding from file bytes.
   static CsvEncoding detectEncoding(List<int> bytes) {
     if (bytes.isEmpty) return CsvEncoding.utf8;

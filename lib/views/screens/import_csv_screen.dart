@@ -13,6 +13,7 @@ import '../../services/firestore_service.dart';
 import '../../services/locale_service.dart';
 import '../../utils/app_snackbar.dart';
 import '../../utils/colors.dart';
+import '../widgets/column_mapping_sheet.dart';
 
 /// Screen displaying pre-import CSV preview, format/encoding selectors,
 /// duplicate inspection, category mapping, and exact write count.
@@ -46,6 +47,8 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   bool _importDuplicatesAnyway = false;
   bool _importTransfersAnyway = false;
   Map<String, String> _customCategoryMappings = {};
+  Map<String, int>? _customColumnMap;
+  String? _excelErrorMessage;
   bool _isDuplicatesExpanded = false;
   bool _isTransfersExpanded = false;
   bool _isErrorsExpanded = false;
@@ -59,12 +62,23 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
   @override
   void initState() {
     super.initState();
-    _preview =
-        widget.initialPreview ??
-        CsvImportService.processBytes(
-          widget.rawBytes,
-          existingTransactions: widget.existingTransactions,
-        );
+    try {
+      _preview =
+          widget.initialPreview ??
+          CsvImportService.processBytes(
+            widget.rawBytes,
+            fileName: widget.fileName,
+            existingTransactions: widget.existingTransactions,
+          );
+    } on CsvExcelFileException catch (e) {
+      _excelErrorMessage = e.message;
+      _preview = const ImportPreviewData(
+        format: ImportFormat.generic,
+        delimiter: ',',
+        dateFormatPreference: DateFormatPreference.auto,
+        rows: [],
+      );
+    }
     _selectedFormat = _preview.format;
     _selectedEncoding = _preview.encoding;
     _selectedDelimiter = _preview.delimiter;
@@ -72,6 +86,7 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     _customCategoryMappings = Map<String, String>.from(
       _preview.categoryMappings,
     );
+    _customColumnMap = Map<String, int>.from(_preview.columnMap);
   }
 
   void _recompute({
@@ -80,12 +95,14 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     String? delimiter,
     DateFormatPreference? dateFormat,
     Map<String, String>? categoryMappings,
+    Map<String, int>? columnMap,
   }) {
     final newFormat = format ?? _selectedFormat;
     final newEncoding = encoding ?? _selectedEncoding;
     final newDelimiter = delimiter ?? _selectedDelimiter;
     final newDateFormat = dateFormat ?? _selectedDateFormat;
     final newMappings = categoryMappings ?? _customCategoryMappings;
+    final newColMap = columnMap ?? _customColumnMap;
 
     setState(() {
       _selectedFormat = newFormat;
@@ -93,17 +110,41 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       _selectedDelimiter = newDelimiter;
       _selectedDateFormat = newDateFormat;
       _customCategoryMappings = newMappings;
+      _customColumnMap = newColMap;
 
       _preview = CsvImportService.processBytes(
         widget.rawBytes,
+        fileName: widget.fileName,
         existingTransactions: widget.existingTransactions,
         forcedFormat: newFormat,
         forcedEncoding: newEncoding,
         forcedDelimiter: newDelimiter,
         forcedDatePreference: newDateFormat,
         customCategoryMappings: newMappings,
+        forcedColumnMap: newColMap,
       );
     });
+  }
+
+  void _openColumnMappingSheet() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => ColumnMappingSheet(
+        rawHeaders: _preview.rawHeaders,
+        currentColumnMap: _customColumnMap ?? _preview.columnMap,
+        sampleRows: _preview.rows.take(3).map((r) => [
+          r.date?.toIso8601String() ?? '',
+          r.amount?.toString() ?? '',
+          r.category ?? '',
+          r.note ?? '',
+        ]).toList(),
+        onApply: (newMap) {
+          _recompute(columnMap: newMap);
+        },
+      ),
+    );
   }
 
   void _onImportPressed() async {
@@ -583,40 +624,93 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
             },
           ),
         ),
-        body: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // ── File Info Banner ──
-              _buildFileInfoCard(isDark),
-              const SizedBox(height: 14),
-
-              // ── Multi-wallet / Multi-currency Warnings ──
-              if (_preview.hasMultipleWallets) ...[
-                _buildWarningBanner(
-                  icon: Icons.account_balance_wallet_outlined,
-                  message: l10n.csv_import_multi_wallet_warning(
-                    _preview.detectedWallets.length,
+        body: _excelErrorMessage != null
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.table_view_rounded,
+                        size: 64,
+                        color: Colors.orange.shade700,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.csv_excel_file_unsupported,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimaryOf(context),
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      ElevatedButton(
+                        key: const ValueKey('excel_unsupported_back_button'),
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: Text(
+                          l10n.common_back,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
                   ),
-                  isDark: isDark,
                 ),
-                const SizedBox(height: 10),
-              ],
-              if (_preview.hasMultipleCurrencies) ...[
-                _buildWarningBanner(
-                  icon: Icons.currency_exchange_rounded,
-                  message: l10n.csv_import_multi_currency_warning(
-                    _preview.detectedCurrencies.length,
-                  ),
-                  isDark: isDark,
-                ),
-                const SizedBox(height: 10),
-              ],
+              )
+            : SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // ── File Info Banner ──
+                    _buildFileInfoCard(isDark),
+                    const SizedBox(height: 14),
 
-              // ── Parsing Selectors Card ──
-              _buildSelectorsCard(isDark),
-              const SizedBox(height: 16),
+                    // ── Low Confidence / Missing Required Columns Warning ──
+                    if (_preview.isLowConfidence) ...[
+                      _buildWarningBanner(
+                        icon: Icons.warning_amber_rounded,
+                        message: l10n.csv_import_column_required_error,
+                        isDark: isDark,
+                        actionLabel: l10n.csv_import_change_columns_button,
+                        onAction: _openColumnMappingSheet,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+
+                    // ── Multi-wallet / Multi-currency Warnings ──
+                    if (_preview.hasMultipleWallets) ...[
+                      _buildWarningBanner(
+                        icon: Icons.account_balance_wallet_outlined,
+                        message: l10n.csv_import_multi_wallet_warning(
+                          _preview.detectedWallets.length,
+                        ),
+                        isDark: isDark,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    if (_preview.hasMultipleCurrencies) ...[
+                      _buildWarningBanner(
+                        icon: Icons.currency_exchange_rounded,
+                        message: l10n.csv_import_multi_currency_warning(
+                          _preview.detectedCurrencies.length,
+                        ),
+                        isDark: isDark,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+
+                    // ── Parsing Selectors Card ──
+                    _buildSelectorsCard(isDark),
+                    const SizedBox(height: 16),
 
               // ── Summary Chips / Metrics ──
               _buildSummaryMetrics(readyCount, isDark),
@@ -712,6 +806,8 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
     required IconData icon,
     required String message,
     required bool isDark,
+    String? actionLabel,
+    VoidCallback? onAction,
   }) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
@@ -726,20 +822,40 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Icon(
-            Icons.warning_amber_rounded,
+          Icon(
+            icon,
             size: 20,
             color: Colors.amber,
           ),
           const SizedBox(width: 10),
           Expanded(
-            child: Text(
-              message,
-              style: TextStyle(
-                fontSize: 13,
-                color: isDark ? Colors.amber.shade200 : Colors.amber.shade900,
-                fontWeight: FontWeight.w500,
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  message,
+                  style: TextStyle(
+                    fontSize: 13,
+                    color: isDark ? Colors.amber.shade200 : Colors.amber.shade900,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                if (actionLabel != null && onAction != null) ...[
+                  const SizedBox(height: 6),
+                  InkWell(
+                    onTap: onAction,
+                    child: Text(
+                      actionLabel,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                        color: isDark ? Colors.amber.shade300 : Colors.amber.shade900,
+                        decoration: TextDecoration.underline,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],
@@ -881,6 +997,21 @@ class _ImportCsvScreenState extends State<ImportCsvScreen> {
               ),
             ],
           ),
+          if (_selectedFormat == ImportFormat.generic || _preview.isLowConfidence) ...[
+            const SizedBox(height: 14),
+            OutlinedButton.icon(
+              key: const ValueKey('change_columns_button'),
+              icon: const Icon(Icons.view_column_outlined, size: 18),
+              label: Text(l10n.csv_import_change_columns_button),
+              style: OutlinedButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              onPressed: _openColumnMappingSheet,
+            ),
+          ],
         ],
       ),
     );

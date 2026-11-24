@@ -569,6 +569,10 @@
   "@csv_import_empty_file": {
     "description": "Error message when selected CSV is empty."
   },
+  "csv_excel_file_unsupported": "This is an Excel file. Open it and use Save As > CSV, then import the CSV.",
+  "@csv_excel_file_unsupported": {
+    "description": "Error message when user attempts to import an Excel .xlsx/.xls file."
+  },
   "csv_import_row_limit_exceeded": "File contains {count} rows, which exceeds the safe limit of {max} rows.",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
@@ -758,6 +762,66 @@
   "csv_import_category_mapping_subtitle": "Map source categories to Buddy categories",
   "@csv_import_category_mapping_subtitle": {
     "description": "Subtitle explaining category mapping."
+  },
+  "csv_import_column_mapping_title": "Column Mapping",
+  "@csv_import_column_mapping_title": {
+    "description": "Title for column mapping sheet."
+  },
+  "csv_import_change_columns_button": "Change columns",
+  "@csv_import_change_columns_button": {
+    "description": "Button to change CSV column assignments."
+  },
+  "csv_import_column_col_date": "Date",
+  "@csv_import_column_col_date": {
+    "description": "Date column option."
+  },
+  "csv_import_column_col_time": "Time",
+  "@csv_import_column_col_time": {
+    "description": "Time column option."
+  },
+  "csv_import_column_col_amount": "Amount",
+  "@csv_import_column_col_amount": {
+    "description": "Single signed or unsigned amount column."
+  },
+  "csv_import_column_col_income": "Income amount",
+  "@csv_import_column_col_income": {
+    "description": "Separate income amount column."
+  },
+  "csv_import_column_col_expense": "Expense amount",
+  "@csv_import_column_col_expense": {
+    "description": "Separate expense amount column."
+  },
+  "csv_import_column_col_type": "Type",
+  "@csv_import_column_col_type": {
+    "description": "Transaction type column."
+  },
+  "csv_import_column_col_category": "Category",
+  "@csv_import_column_col_category": {
+    "description": "Category column."
+  },
+  "csv_import_column_col_note": "Note",
+  "@csv_import_column_col_note": {
+    "description": "Note or description column."
+  },
+  "csv_import_column_col_wallet": "Wallet / Account (ignored)",
+  "@csv_import_column_col_wallet": {
+    "description": "Wallet or account column (ignored during import)."
+  },
+  "csv_import_column_col_currency": "Currency (ignored)",
+  "@csv_import_column_col_currency": {
+    "description": "Currency column (ignored during import)."
+  },
+  "csv_import_column_col_ignore": "Ignore",
+  "@csv_import_column_col_ignore": {
+    "description": "Ignore this column."
+  },
+  "csv_import_column_apply": "Apply column mapping",
+  "@csv_import_column_apply": {
+    "description": "Button to apply customized column mapping."
+  },
+  "csv_import_column_required_error": "Please select Date and Amount (or separate Income/Expense) columns",
+  "@csv_import_column_required_error": {
+    "description": "Error when essential columns are not assigned."
   },
   "csv_import_writes_count": "Writes to perform: {count}",
   "@csv_import_writes_count": {

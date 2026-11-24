@@ -1,0 +1,11 @@
+Date,Category,Amount,Flow,Narration
+2026-11-20,Groceries,45.50,Debit,Supermarket shopping
+2026-11-20,Food & Dining,22.00,Debit,Lunch with team
+2026-11-21,Salary,3500.00,Credit,Monthly payroll
+2026-11-21,Transport,15.20,Debit,Metro ticket
+2026-11-22,Coffee,4.75,Debit,Morning latte
+2026-11-22,Refund,65.00,Credit,Online refund
+2026-11-22,Entertainment,18.50,Debit,Movie streaming
+2026-11-23,Fuel,55.00,Debit,Gas station refill
+2026-11-23,Freelance,450.00,Credit,Design project
+2026-11-23,Medical,35.00,Debit,Dentist visit

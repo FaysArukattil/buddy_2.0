@@ -1,11 +1,29 @@
 // lib/services/csv_import/format_detector.dart
 import 'csv_models.dart';
+import 'date_parser.dart';
+import 'amount_parser.dart';
 
-/// Detects whether a CSV matches Buddy, Money Lover, or a Generic format.
+/// Result of complete file analysis including preamble detection and headerless fallback.
+class DetectionAnalysis {
+  final FormatDetectionResult result;
+  final int headerRowIndex; // 0 if no preamble, >0 if preamble skipped, -1 if headerless
+  final List<List<dynamic>> dataRows;
+
+  const DetectionAnalysis({
+    required this.result,
+    required this.headerRowIndex,
+    required this.dataRows,
+  });
+
+  int get skippedPreambleRows => headerRowIndex > 0 ? headerRowIndex : 0;
+}
+
+/// Detects whether a CSV matches Buddy, Money Lover, or a Generic format,
+/// resolving column indices with multilingual aliases and handling preambles.
 class FormatDetector {
   FormatDetector._();
 
-  // Known header aliases for flexible column resolution
+  // Known header aliases for flexible column resolution across en, ar, hi, ml
   static const Map<String, List<String>> _columnAliases = {
     'date': [
       'date',
@@ -17,6 +35,14 @@ class FormatDetector {
       'fecha',
       'datum',
       'تاريخ',
+      'التاريخ',
+      'تاريخ المعاملة',
+      'تاريخ العملية',
+      'तारीख',
+      'दिनांक',
+      'तिथि',
+      'തീയതി',
+      'തിയ്യതി',
     ],
     'time': [
       'time',
@@ -24,6 +50,9 @@ class FormatDetector {
       'hora',
       'zeit',
       'وقت',
+      'الوقت',
+      'समय',
+      'സമയം',
     ],
     'amount': [
       'amount',
@@ -35,7 +64,56 @@ class FormatDetector {
       'importe',
       'monto',
       'مبلغ',
-      'الرصيد',
+      'المبلغ',
+      'القيمة',
+      'राशि',
+      'रकम',
+      'मूल्य',
+      'തുക',
+      'ആകെ തുക',
+    ],
+    'incomeAmount': [
+      'income',
+      'credit',
+      'cr',
+      'deposit',
+      'received',
+      'دخل',
+      'الدخل',
+      'إيراد',
+      'ايراد',
+      'الإيراد',
+      'وارد',
+      'مقبوضات',
+      'دائن',
+      'आय',
+      'जमा',
+      'आमदनी',
+      'വരവ്',
+      'നിക്ഷേപം',
+    ],
+    'expenseAmount': [
+      'expense',
+      'debit',
+      'dr',
+      'withdrawal',
+      'withdrawn',
+      'paid',
+      'payment',
+      'مصروف',
+      'المصروف',
+      'مصروفات',
+      'المصروفات',
+      'نفقات',
+      'سحب',
+      'صادر',
+      'مدين',
+      'खर्च',
+      'व्यय',
+      'निकासी',
+      'ചിലവ്',
+      'ചെലവ്',
+      'പിൻവലിക്കൽ',
     ],
     'type': [
       'type',
@@ -45,6 +123,12 @@ class FormatDetector {
       'dr/cr',
       'debit/credit',
       'نوع',
+      'النوع',
+      'نوع العملية',
+      'نوع المعاملة',
+      'प्रकार',
+      'തരം',
+      'ഇനം',
     ],
     'category': [
       'category',
@@ -53,7 +137,12 @@ class FormatDetector {
       'kategorie',
       'rubrique',
       'فئة',
+      'الفئة',
+      'تصنيف',
       'التصنيف',
+      'श्रेणी',
+      'वर्ग',
+      'വിഭാഗം',
     ],
     'note': [
       'note',
@@ -64,8 +153,20 @@ class FormatDetector {
       'remark',
       'remarks',
       'details',
+      'ملاحظة',
+      'الملاحظة',
       'ملاحظات',
+      'الملاحظات',
+      'وصف',
+      'الوصف',
       'بيان',
+      'البيان',
+      'تفاصيل',
+      'विवरण',
+      'नोट',
+      'टिप्पणी',
+      'വിവരണം',
+      'കുറിപ്പ്',
     ],
     'source': [
       'source',
@@ -73,6 +174,7 @@ class FormatDetector {
       'channel',
       'payment method',
       'مصدر',
+      'المصدر',
     ],
     'wallet': [
       'wallet',
@@ -81,17 +183,265 @@ class FormatDetector {
       'bank',
       'ledger',
       'محفظة',
+      'المحفظة',
       'حساب',
+      'الحساب',
+      'بنك',
+      'البنك',
+      'खाता',
+      'बटुआ',
+      'बैंक',
+      'അക്കൗണ്ട്',
+      'വാലറ്റ്',
+      'ബാങ്ക്',
     ],
     'currency': [
       'currency',
       'curr',
       'currency code',
       'عملة',
+      'العملة',
+      'मुद्रा',
+      'കറൻസി',
+    ],
+    'ignore': [
+      'balance',
+      'running balance',
+      'closing balance',
+      'account balance',
+      'current balance',
+      'net balance',
+      'avail balance',
+      'available balance',
+      'opening balance',
+      'ledger balance',
+      'bal',
+      'الرصيد',
+      'رصيد',
+      'الرصيد الختامي',
+      'الرصيد المتبقي',
+      'رصيد الحساب',
+      'رصيد الإغلاق',
+      'الرصيد الافتتاحي',
+      'الرصيد الجاري',
+      'शेष',
+      'बकाया',
+      'खाता शेष',
+      'अंतिम शेष',
+      'प्रारंभिक शेष',
+      'ബാക്കി',
+      'ശിഷ്ടം',
+      'അക്കൗണ്ട് ബാലൻസ്',
+      'ബാലൻസ്',
     ],
   };
 
-  /// Inspects [headerRow] to detect format and resolve column indices.
+  static const Set<String> _balanceKeywords = {
+    'balance',
+    'running balance',
+    'closing balance',
+    'account balance',
+    'current balance',
+    'net balance',
+    'avail balance',
+    'available balance',
+    'opening balance',
+    'ledger balance',
+    'bal',
+    'الرصيد',
+    'رصيد',
+    'الرصيد الختامي',
+    'الرصيد المتبقي',
+    'رصيد الحساب',
+    'رصيد الإغلاق',
+    'الرصيد الافتتاحي',
+    'الرصيد الجاري',
+    'शेष',
+    'बकाया',
+    'खाता शेष',
+    'अंतिम शेष',
+    'प्रारंभिक शेष',
+    'ബാക്കി',
+    'ശിഷ്ടം',
+    'അക്കൗണ്ട് ബാലൻസ്',
+    'ബാലൻസ്',
+  };
+
+  /// Checks if a header indicates a balance or running total column.
+  /// Balance columns must NEVER be mapped as the transaction amount.
+  static bool isBalanceHeader(String header) {
+    final norm = _normalizeHeader(header);
+    if (norm.isEmpty) return false;
+    for (final kw in _balanceKeywords) {
+      if (norm == kw || norm.startsWith('$kw ') || norm.contains(kw)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Checks if a row represents a trailing summary or totals row.
+  static bool isTrailingTotalRow(List<dynamic> row) {
+    if (row.isEmpty) return true;
+    final rowText = row
+        .map((e) => e?.toString().toLowerCase().trim() ?? '')
+        .join(' ');
+    if (rowText.isEmpty) return true;
+
+    final totalKeywords = [
+      'total',
+      'totals',
+      'grand total',
+      'subtotal',
+      'summary',
+      'المجموع',
+      'الإجمالي',
+      'الاجمالي',
+      'الرصيد النهائي',
+      'कुल',
+      'ആകെ',
+    ];
+
+    for (final kw in totalKeywords) {
+      if (rowText.contains(kw)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /// Evaluates rows from a CSV to find the true header row (skipping preambles)
+  /// or inferring columns if the CSV is completely headerless.
+  static DetectionAnalysis analyzeRows(
+    List<List<dynamic>> rows, {
+    required String delimiter,
+  }) {
+    if (rows.isEmpty) {
+      return DetectionAnalysis(
+        result: FormatDetectionResult(
+          format: ImportFormat.generic,
+          confidence: 0.0,
+          delimiter: delimiter,
+          rawHeaders: const [],
+          columnMap: const {},
+        ),
+        headerRowIndex: -1,
+        dataRows: const [],
+      );
+    }
+
+    // 1. Scan up to first 10 rows to locate best candidate header row
+    int bestHeaderIndex = -1;
+    FormatDetectionResult? bestResult;
+    int bestScore = -1;
+
+    final maxScan = rows.length < 10 ? rows.length : 10;
+    for (int i = 0; i < maxScan; i++) {
+      final candidateRow = rows[i];
+      if (candidateRow.isEmpty) continue;
+
+      final res = detect(candidateRow, delimiter: delimiter);
+      final colMap = res.columnMap;
+
+      int score = 0;
+      if (colMap.containsKey('date')) score += 3;
+      if (colMap.containsKey('amount')) score += 3;
+      if (colMap.containsKey('incomeAmount') &&
+          colMap.containsKey('expenseAmount')) {
+        score += 4;
+      }
+      if (colMap.containsKey('category')) score += 2;
+      if (colMap.containsKey('type')) score += 1;
+      if (colMap.containsKey('note')) score += 1;
+
+      // Must match at least Date AND (Amount OR Income/Expense) to be a valid header row
+      final hasDate = colMap.containsKey('date');
+      final hasAmount = colMap.containsKey('amount') ||
+          (colMap.containsKey('incomeAmount') &&
+              colMap.containsKey('expenseAmount'));
+
+      if (hasDate && hasAmount && score > bestScore) {
+        bestScore = score;
+        bestHeaderIndex = i;
+        bestResult = res;
+      }
+    }
+
+    // 2. If valid header row found
+    if (bestHeaderIndex >= 0 && bestResult != null) {
+      final rawDataRows = rows.sublist(bestHeaderIndex + 1);
+      final cleanedDataRows = rawDataRows
+          .where((r) => r.isNotEmpty && !isTrailingTotalRow(r))
+          .toList();
+
+      return DetectionAnalysis(
+        result: bestResult,
+        headerRowIndex: bestHeaderIndex,
+        dataRows: cleanedDataRows,
+      );
+    }
+
+    // 2b. Check if row 0 looks like an unmapped/unknown header row:
+    // Row 0 has NO date and NO amount, but subsequent rows (row 1+) DO have date or amount.
+    if (rows.length > 1) {
+      final firstRow = rows.first;
+      final bool firstRowHasDateOrAmount = firstRow.any((cell) {
+        final str = cell?.toString().trim() ?? '';
+        if (str.isEmpty) return false;
+        if (CsvDateParser.parse(rawDate: str) != null) return true;
+        final amt = CsvAmountParser.parse(str);
+        return amt.isValid && amt.value > 0;
+      });
+
+      if (!firstRowHasDateOrAmount) {
+        final subsequentHasDateOrAmount = rows.skip(1).take(3).any((row) {
+          return row.any((cell) {
+            final str = cell?.toString().trim() ?? '';
+            if (str.isEmpty) return false;
+            if (CsvDateParser.parse(rawDate: str) != null) return true;
+            final amt = CsvAmountParser.parse(str);
+            return amt.isValid && amt.value > 0;
+          });
+        });
+
+        if (subsequentHasDateOrAmount) {
+          final rawHeaders = firstRow.map((e) => e?.toString().trim() ?? '').toList();
+          final detected = detect(firstRow, delimiter: delimiter);
+          final unknownHeaderResult = FormatDetectionResult(
+            format: ImportFormat.generic,
+            confidence: 0.3, // Low confidence triggers interactive column mapping sheet
+            delimiter: delimiter,
+            rawHeaders: rawHeaders,
+            columnMap: detected.columnMap,
+            isHeaderAssumed: false,
+          );
+          final cleanedDataRows = rows
+              .sublist(1)
+              .where((r) => r.isNotEmpty && !isTrailingTotalRow(r))
+              .toList();
+
+          return DetectionAnalysis(
+            result: unknownHeaderResult,
+            headerRowIndex: 0,
+            dataRows: cleanedDataRows,
+          );
+        }
+      }
+    }
+
+    // 3. Headerless CSV detection: infer columns from data cells
+    final inferred = _inferHeaderlessColumns(rows, delimiter: delimiter);
+    final cleanedDataRows =
+        rows.where((r) => r.isNotEmpty && !isTrailingTotalRow(r)).toList();
+
+    return DetectionAnalysis(
+      result: inferred,
+      headerRowIndex: -1,
+      dataRows: cleanedDataRows,
+    );
+  }
+
+  /// Inspects a single [headerRow] to detect format and resolve column indices.
   static FormatDetectionResult detect(
     List<dynamic> headerRow, {
     required String delimiter,
@@ -110,14 +460,31 @@ class FormatDetector {
       final norm = normalizedHeaders[colIndex];
       if (norm.isEmpty) continue;
 
+      // Balance columns must NEVER be mapped as transaction amount, income, or expense
+      if (isBalanceHeader(norm)) {
+        if (!columnMap.containsKey('ignore')) {
+          columnMap['ignore'] = colIndex;
+        }
+        continue;
+      }
+
       for (final entry in _columnAliases.entries) {
         final key = entry.key;
         final aliases = entry.value;
 
         if (!columnMap.containsKey(key)) {
-          final isMatch = aliases.any(
-            (alias) => norm == alias || norm.startsWith('$alias ') || norm.contains(alias),
-          );
+          final isMatch = aliases.any((alias) {
+            if (norm == alias) return true;
+            if (alias.length <= 3) {
+              return norm.startsWith('$alias ') ||
+                  norm.endsWith(' $alias') ||
+                  norm.contains(' $alias ');
+            }
+            return norm.startsWith('$alias ') ||
+                norm.endsWith(' $alias') ||
+                norm.contains(' $alias ') ||
+                norm.contains(alias);
+          });
           if (isMatch) {
             columnMap[key] = colIndex;
             break;
@@ -150,8 +517,7 @@ class FormatDetector {
       );
     }
 
-    // 2. Check Money Lover format (ASSUMPTION: tolerant detection)
-    // Money Lover exports commonly feature: Wallet/Account, Category, Amount, Note, Date
+    // 2. Check Money Lover format
     final isMoneyLoverCandidate =
         columnMap.containsKey('date') &&
         columnMap.containsKey('amount') &&
@@ -170,7 +536,17 @@ class FormatDetector {
     }
 
     // 3. Generic fallback
-    final confidence = isBuddyExact ? 0.75 : (columnMap.containsKey('amount') ? 0.5 : 0.2);
+    double confidence = 0.2;
+    if (isBuddyExact) {
+      confidence = 0.80;
+    } else if (columnMap.containsKey('date') &&
+        (columnMap.containsKey('amount') ||
+            (columnMap.containsKey('incomeAmount') &&
+                columnMap.containsKey('expenseAmount')))) {
+      confidence = 0.75;
+    } else if (columnMap.containsKey('amount') || columnMap.containsKey('date')) {
+      confidence = 0.40;
+    }
 
     return FormatDetectionResult(
       format: ImportFormat.generic,
@@ -181,13 +557,95 @@ class FormatDetector {
     );
   }
 
+  /// Infers column mapping for files with NO headers by inspecting cell contents.
+  static FormatDetectionResult _inferHeaderlessColumns(
+    List<List<dynamic>> rows, {
+    required String delimiter,
+  }) {
+    final sampleRows = rows.take(5).toList();
+    if (sampleRows.isEmpty) {
+      return FormatDetectionResult(
+        format: ImportFormat.generic,
+        confidence: 0.0,
+        delimiter: delimiter,
+        rawHeaders: const [],
+        columnMap: const {},
+        isHeaderAssumed: true,
+      );
+    }
+
+    final numCols = sampleRows.first.length;
+    final dummyHeaders = List.generate(numCols, (i) => 'Column ${i + 1}');
+    final columnMap = <String, int>{};
+
+    for (int col = 0; col < numCols; col++) {
+      int dateMatches = 0;
+      int amountMatches = 0;
+      int typeMatches = 0;
+
+      for (final r in sampleRows) {
+        if (col >= r.length) continue;
+        final cell = r[col]?.toString().trim() ?? '';
+        if (cell.isEmpty) continue;
+
+        if (CsvDateParser.parse(rawDate: cell) != null) {
+          dateMatches++;
+        }
+        final parsedAmt = CsvAmountParser.parse(cell);
+        if (parsedAmt.isValid && parsedAmt.value > 0) {
+          amountMatches++;
+        }
+        final lower = cell.toLowerCase();
+        if (lower == 'expense' ||
+            lower == 'income' ||
+            lower == 'debit' ||
+            lower == 'credit' ||
+            lower == 'دخل' ||
+            lower == 'مصروف') {
+          typeMatches++;
+        }
+      }
+
+      if (dateMatches >= 2 && !columnMap.containsKey('date')) {
+        columnMap['date'] = col;
+      } else if (amountMatches >= 2 && !columnMap.containsKey('amount')) {
+        columnMap['amount'] = col;
+      } else if (typeMatches >= 1 && !columnMap.containsKey('type')) {
+        columnMap['type'] = col;
+      }
+    }
+
+    // Assign category or note to unmapped text columns
+    for (int col = 0; col < numCols; col++) {
+      if (!columnMap.values.contains(col)) {
+        if (!columnMap.containsKey('category')) {
+          columnMap['category'] = col;
+        } else if (!columnMap.containsKey('note')) {
+          columnMap['note'] = col;
+        }
+      }
+    }
+
+    final confidence =
+        columnMap.containsKey('date') && columnMap.containsKey('amount')
+            ? 0.65
+            : 0.20;
+
+    return FormatDetectionResult(
+      format: ImportFormat.generic,
+      confidence: confidence,
+      delimiter: delimiter,
+      rawHeaders: dummyHeaders,
+      columnMap: columnMap,
+      isHeaderAssumed: true,
+    );
+  }
+
   static String _normalizeHeader(String header) {
     var h = header.toLowerCase().trim();
-    // Strip BOM if accidentally attached to first header
     if (h.startsWith('\uFEFF')) {
       h = h.substring(1).trim();
     }
-    // Remove punctuation like quotes, parentheses, brackets
     h = h.replaceAll(RegExp(r'["\(\)\[\]\{\}]'), '');
     return h.trim();
   }

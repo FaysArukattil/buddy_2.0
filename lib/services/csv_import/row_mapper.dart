@@ -18,6 +18,7 @@ class RowMapper {
     required FormatDetectionResult formatResult,
     DateFormatPreference datePreference = DateFormatPreference.auto,
     Map<String, String>? customCategoryMappings,
+    bool hasSignedAmounts = false,
   }) {
     final errors = <String>[];
     final colMap = formatResult.columnMap;
@@ -54,15 +55,40 @@ class RowMapper {
           : cleanNote;
     }
 
-    // 3. Amount parsing
-    final parsedAmount = CsvAmountParser.parse(rawAmountStr);
+    // 3. Amount & separate column handling
+    final rawIncomeStr = getCell('incomeAmount');
+    final rawExpenseStr = getCell('expenseAmount');
+
     double? amount;
-    if (!parsedAmount.isValid) {
-      errors.add('Invalid or missing amount: "$rawAmountStr"');
-    } else {
-      amount = parsedAmount.value;
-      if (amount == 0.0) {
+    bool isAmountNegative = false;
+    String? resolvedType = rawTypeStr.isNotEmpty ? rawTypeStr : null;
+
+    if (colMap.containsKey('incomeAmount') || colMap.containsKey('expenseAmount')) {
+      final parsedIncome = CsvAmountParser.parse(rawIncomeStr);
+      final parsedExpense = CsvAmountParser.parse(rawExpenseStr);
+
+      if (parsedIncome.isValid && parsedIncome.value > 0) {
+        amount = parsedIncome.value;
+        resolvedType = 'income';
+      } else if (parsedExpense.isValid && parsedExpense.value > 0) {
+        amount = parsedExpense.value;
+        resolvedType = 'expense';
+      } else if (!parsedIncome.isValid && !parsedExpense.isValid) {
+        errors.add('Invalid or missing amount');
+      } else {
+        amount = 0.0;
         errors.add('Amount is zero');
+      }
+    } else {
+      final parsedAmount = CsvAmountParser.parse(rawAmountStr);
+      isAmountNegative = parsedAmount.isNegative;
+      if (!parsedAmount.isValid) {
+        errors.add('Invalid or missing amount: "$rawAmountStr"');
+      } else {
+        amount = parsedAmount.value;
+        if (amount == 0.0) {
+          errors.add('Amount is zero');
+        }
       }
     }
 
@@ -86,22 +112,23 @@ class RowMapper {
       }
     }
 
-    // 5. Category mapping
+    // 5. Type resolution
+    final type = TypeResolver.resolve(
+      explicitType: resolvedType,
+      categoryName: cleanCategoryStr,
+      isAmountNegative: isAmountNegative,
+      hasSignedAmounts: hasSignedAmounts,
+    );
+
+    // 6. Category mapping
     final initialCategory = cleanCategoryStr.isNotEmpty ? cleanCategoryStr : 'Other';
     final userMappedCategory = customCategoryMappings?[initialCategory];
 
     final mappingResult = CategoryMapper.map(
       userMappedCategory ?? initialCategory,
-      type: rawTypeStr,
+      type: type,
     );
     final category = mappingResult.mappedCategory;
-
-    // 6. Type resolution
-    final type = TypeResolver.resolve(
-      explicitType: rawTypeStr,
-      categoryName: category,
-      isAmountNegative: parsedAmount.isNegative,
-    );
 
     return ImportRow(
       rawRowIndex: rawRowIndex,

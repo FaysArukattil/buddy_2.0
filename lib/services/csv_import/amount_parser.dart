@@ -23,18 +23,12 @@ class ParsedAmount {
 class CsvAmountParser {
   CsvAmountParser._();
 
-  // Arabic-Indic digits conversion map
-  static const Map<String, String> _arabicIndicDigits = {
-    '٠': '0',
-    '١': '1',
-    '٢': '2',
-    '٣': '3',
-    '٤': '4',
-    '٥': '5',
-    '٦': '6',
-    '٧': '7',
-    '٨': '8',
-    '٩': '9',
+  // Arabic-Indic and Persian digits conversion map
+  static const Map<String, String> _digitNormalizationMap = {
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
+    '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+    '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
   };
 
   /// Parses raw amount string into a clean positive [ParsedAmount] with negativity flag.
@@ -54,9 +48,9 @@ class CsvAmountParser {
     var text = rawInput.toString().trim();
     if (text.isEmpty) return const ParsedAmount.invalid();
 
-    // 1. Normalize Arabic-Indic digits
-    _arabicIndicDigits.forEach((ar, lat) {
-      text = text.replaceAll(ar, lat);
+    // 1. Normalize Arabic-Indic and Persian digits
+    _digitNormalizationMap.forEach((nonLat, lat) {
+      text = text.replaceAll(nonLat, lat);
     });
 
     // 2. Normalize Arabic decimal (٫) and thousands (٬) separators

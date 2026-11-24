@@ -53,6 +53,39 @@ class CsvDateParser {
     DateFormat('MM-dd-yyyy'),
   ];
 
+  static const Map<String, String> _digitMap = {
+    '٠': '0', '١': '1', '٢': '2', '٣': '3', '٤': '4',
+    '٥': '5', '٦': '6', '٧': '7', '٨': '8', '٩': '9',
+    '۰': '0', '۱': '1', '۲': '2', '۳': '3', '۴': '4',
+    '۵': '5', '۶': '6', '۷': '7', '۸': '8', '۹': '9',
+  };
+
+  static const Map<String, String> _arabicMonths = {
+    'يناير': 'January',
+    'فبراير': 'February',
+    'مارس': 'March',
+    'إبريل': 'April',
+    'ابريل': 'April',
+    'مايو': 'May',
+    'يونيو': 'June',
+    'يوليو': 'July',
+    'أغسطس': 'August',
+    'اغسطس': 'August',
+    'سبتمبر': 'September',
+    'أكتوبر': 'October',
+    'اكتوبر': 'October',
+    'نوفمبر': 'November',
+    'ديسمبر': 'December',
+  };
+
+  /// Normalizes Arabic-Indic digits, Persian digits, and Arabic month names.
+  static String normalizeDateString(String input) {
+    var s = input.trim();
+    _digitMap.forEach((k, v) => s = s.replaceAll(k, v));
+    _arabicMonths.forEach((k, v) => s = s.replaceAll(k, v));
+    return s;
+  }
+
   /// Scans a list of date string samples from the CSV to detect if any date
   /// proves day-first (token 1 > 12) or month-first (token 2 > 12).
   static DateFormatPreference resolveAmbiguity(List<String> rawDateStrings) {
@@ -62,7 +95,7 @@ class CsvDateParser {
     final slashDashDotPattern = RegExp(r'^(\d{1,2})[/\.-](\d{1,2})[/\.-](\d{2,4})');
 
     for (final raw in rawDateStrings) {
-      final trimmed = raw.trim();
+      final trimmed = normalizeDateString(raw);
       final match = slashDashDotPattern.firstMatch(trimmed);
       if (match != null) {
         final token1 = int.tryParse(match.group(1)!);
@@ -93,10 +126,11 @@ class CsvDateParser {
     String? rawTime,
     DateFormatPreference preference = DateFormatPreference.auto,
   }) {
-    final cleanDate = rawDate.trim();
+    final cleanDate = normalizeDateString(rawDate);
+    final cleanTime = rawTime != null ? normalizeDateString(rawTime) : null;
     if (cleanDate.isEmpty) return null;
 
-    final hasExplicitTime = _hasValidTime(rawTime);
+    final hasExplicitTime = _hasValidTime(cleanTime);
 
     // 1. Try Excel numeric serial date (e.g. 45252 or 45252.5)
     final numVal = double.tryParse(cleanDate);
@@ -111,7 +145,7 @@ class CsvDateParser {
           .add(Duration(milliseconds: millis));
       final hasFractionTime = fraction > 0.0001;
       return ParsedDateResult(
-        date: _applyTime(dt, rawTime),
+        date: _applyTime(dt, cleanTime),
         hasTime: hasFractionTime || hasExplicitTime,
       );
     }
@@ -122,7 +156,7 @@ class CsvDateParser {
       if (isoParsed != null) {
         final dateHasTime = cleanDate.contains('T') || cleanDate.contains(':');
         return ParsedDateResult(
-          date: _applyTime(isoParsed, rawTime),
+          date: _applyTime(isoParsed, cleanTime),
           hasTime: dateHasTime || hasExplicitTime,
         );
       }
@@ -134,7 +168,7 @@ class CsvDateParser {
         final parsed = fmt.parseLoose(cleanDate);
         final patternHasTime = fmt.pattern?.contains('HH') ?? false;
         return ParsedDateResult(
-          date: _applyTime(parsed, rawTime),
+          date: _applyTime(parsed, cleanTime),
           hasTime: patternHasTime || hasExplicitTime,
         );
       } catch (_) {}
@@ -155,7 +189,7 @@ class CsvDateParser {
         final parsed = fmt.parseLoose(cleanDate);
         final patternHasTime = fmt.pattern?.contains('HH') ?? false;
         return ParsedDateResult(
-          date: _applyTime(parsed, rawTime),
+          date: _applyTime(parsed, cleanTime),
           hasTime: patternHasTime || hasExplicitTime,
         );
       } catch (_) {}

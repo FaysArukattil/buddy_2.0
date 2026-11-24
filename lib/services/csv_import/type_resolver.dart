@@ -16,9 +16,18 @@ class TypeResolver {
     'salary',
     'ingreso',
     'دخل',
+    'إيراد',
+    'ايراد',
     'إيداع',
+    'ايداع',
+    'وارد',
+    'مقبوضات',
+    'دائن',
     'आय',
+    'जमा',
+    'आमदनी',
     'വരവ്',
+    'നിക്ഷേപം',
   };
 
   static const Set<String> _expenseKeywords = {
@@ -33,21 +42,30 @@ class TypeResolver {
     'purchase',
     'gasto',
     'مصروف',
+    'مصروفات',
+    'نفقات',
     'سحب',
+    'صادر',
+    'مدين',
     'व्यय',
     'खर्च',
+    'निकासी',
     'ചിലവ്',
+    'ചെലവ്',
+    'പിൻവലിക്കൽ',
   };
 
   /// Resolves transaction type with priority cascade:
   /// 1. Explicit cell value
-  /// 2. Category hint (e.g. Salary -> income)
-  /// 3. Amount negativity flag (negative -> expense)
-  /// 4. Fallback -> 'expense'
+  /// 2. Signed amount flag (if file uses signed amounts)
+  /// 3. Category hint (e.g. Salary -> income)
+  /// 4. Amount negativity flag (negative -> expense)
+  /// 5. Fallback -> 'expense'
   static String resolve({
     String? explicitType,
     String? categoryName,
     bool isAmountNegative = false,
+    bool hasSignedAmounts = false,
   }) {
     // 1. Explicit cell value
     if (explicitType != null && explicitType.trim().isNotEmpty) {
@@ -58,7 +76,12 @@ class TypeResolver {
       if (clean.contains('exp') || clean.contains('deb')) return 'expense';
     }
 
-    // 2. Category hint
+    // 2. If the file uses signed amounts (negative = expense, positive = income)
+    if (hasSignedAmounts) {
+      return isAmountNegative ? 'expense' : 'income';
+    }
+
+    // 3. Category hint
     if (categoryName != null && categoryName.trim().isNotEmpty) {
       final catLower = categoryName.trim().toLowerCase();
       if (catLower.contains('salary') ||
@@ -72,12 +95,12 @@ class TypeResolver {
       }
     }
 
-    // 3. Amount negativity flag
+    // 4. Amount negativity flag
     if (isAmountNegative) {
       return 'expense';
     }
 
-    // 4. Default fallback
+    // 5. Default fallback
     return 'expense';
   }
 }

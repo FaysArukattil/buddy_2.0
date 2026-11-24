@@ -448,6 +448,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csv_import_empty_file => 'The selected file is empty.';
 
   @override
+  String get csv_excel_file_unsupported =>
+      'This is an Excel file. Open it and use Save As > CSV, then import the CSV.';
+
+  @override
   String csv_import_row_limit_exceeded(int count, int max) {
     return 'File contains $count rows, which exceeds the safe limit of $max rows.';
   }
@@ -585,6 +589,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get csv_import_category_mapping_subtitle =>
       'Map source categories to Buddy categories';
+
+  @override
+  String get csv_import_column_mapping_title => 'Column Mapping';
+
+  @override
+  String get csv_import_change_columns_button => 'Change columns';
+
+  @override
+  String get csv_import_column_col_date => 'Date';
+
+  @override
+  String get csv_import_column_col_time => 'Time';
+
+  @override
+  String get csv_import_column_col_amount => 'Amount';
+
+  @override
+  String get csv_import_column_col_income => 'Income amount';
+
+  @override
+  String get csv_import_column_col_expense => 'Expense amount';
+
+  @override
+  String get csv_import_column_col_type => 'Type';
+
+  @override
+  String get csv_import_column_col_category => 'Category';
+
+  @override
+  String get csv_import_column_col_note => 'Note';
+
+  @override
+  String get csv_import_column_col_wallet => 'Wallet / Account (ignored)';
+
+  @override
+  String get csv_import_column_col_currency => 'Currency (ignored)';
+
+  @override
+  String get csv_import_column_col_ignore => 'Ignore';
+
+  @override
+  String get csv_import_column_apply => 'Apply column mapping';
+
+  @override
+  String get csv_import_column_required_error =>
+      'Please select Date and Amount (or separate Income/Expense) columns';
 
   @override
   String csv_import_writes_count(int count) {

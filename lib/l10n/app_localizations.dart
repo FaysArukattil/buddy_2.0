@@ -876,6 +876,12 @@ abstract class AppLocalizations {
   /// **'The selected file is empty.'**
   String get csv_import_empty_file;
 
+  /// Error message when user attempts to import an Excel .xlsx/.xls file.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an Excel file. Open it and use Save As > CSV, then import the CSV.'**
+  String get csv_excel_file_unsupported;
+
   /// Error message when file exceeds maximum allowed rows.
   ///
   /// In en, this message translates to:
@@ -1067,6 +1073,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Map source categories to Buddy categories'**
   String get csv_import_category_mapping_subtitle;
+
+  /// Title for column mapping sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Column Mapping'**
+  String get csv_import_column_mapping_title;
+
+  /// Button to change CSV column assignments.
+  ///
+  /// In en, this message translates to:
+  /// **'Change columns'**
+  String get csv_import_change_columns_button;
+
+  /// Date column option.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get csv_import_column_col_date;
+
+  /// Time column option.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get csv_import_column_col_time;
+
+  /// Single signed or unsigned amount column.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get csv_import_column_col_amount;
+
+  /// Separate income amount column.
+  ///
+  /// In en, this message translates to:
+  /// **'Income amount'**
+  String get csv_import_column_col_income;
+
+  /// Separate expense amount column.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense amount'**
+  String get csv_import_column_col_expense;
+
+  /// Transaction type column.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get csv_import_column_col_type;
+
+  /// Category column.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get csv_import_column_col_category;
+
+  /// Note or description column.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get csv_import_column_col_note;
+
+  /// Wallet or account column (ignored during import).
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet / Account (ignored)'**
+  String get csv_import_column_col_wallet;
+
+  /// Currency column (ignored during import).
+  ///
+  /// In en, this message translates to:
+  /// **'Currency (ignored)'**
+  String get csv_import_column_col_currency;
+
+  /// Ignore this column.
+  ///
+  /// In en, this message translates to:
+  /// **'Ignore'**
+  String get csv_import_column_col_ignore;
+
+  /// Button to apply customized column mapping.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply column mapping'**
+  String get csv_import_column_apply;
+
+  /// Error when essential columns are not assigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select Date and Amount (or separate Income/Expense) columns'**
+  String get csv_import_column_required_error;
 
   /// Shows exact number of database write operations to be performed.
   ///

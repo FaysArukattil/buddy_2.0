@@ -1,0 +1,15 @@
+Buddy Financial Export
+Report Generated on: 2026-11-24
+Account: Primary Checking
+Date,Category,Amount,Type,Note
+2026-11-20,Groceries,45.50,expense,Supermarket shopping
+2026-11-20,Food & Dining,22.00,expense,Lunch with team
+2026-11-21,Salary,3500.00,income,Monthly salary
+2026-11-21,Transport,15.20,expense,Metro ticket
+2026-11-22,Coffee,4.75,expense,Morning latte
+2026-11-22,Shopping,89.99,expense,Winter jacket
+2026-11-22,Entertainment,18.50,expense,Cinema tickets
+2026-11-23,Fuel,55.00,expense,Gas station
+2026-11-23,Freelance,450.00,income,Contract invoice
+2026-11-23,Medical,35.00,expense,Pharmacy prescription
+Grand Total Summary,Transactions: 10,Net: 3664.06,,

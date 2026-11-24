@@ -1,0 +1,11 @@
+Date,Time,Type,Category,Amount,Note,Source
+2026-11-20,10:30,expense,Groceries,45.50,Supermarket shopping,Manual
+2026-11-20,13:15,expense,Food & Dining,22.00,Lunch with team,Manual
+2026-11-21,09:00,income,Salary,3500.00,Monthly direct deposit,Bank
+2026-11-21,16:45,expense,Transport,15.20,Metro ticket,Manual
+2026-11-22,11:10,expense,Coffee,4.75,Morning latte,Manual
+2026-11-22,14:20,expense,Shopping,89.99,Winter jacket,Manual
+2026-11-22,19:00,expense,Entertainment,18.50,Cinema tickets,Manual
+2026-11-23,08:30,expense,Fuel,55.00,Gas station,Manual
+2026-11-23,12:00,income,Freelance,450.00,Client UI audit,Manual
+2026-11-23,15:30,expense,Medical,35.00,Pharmacy prescription,Manual

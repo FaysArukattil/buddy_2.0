@@ -238,6 +238,10 @@
   "@csv_import_empty_file": {
     "description": "Error message when selected CSV is empty."
   },
+  "csv_excel_file_unsupported": "ഇതൊരു Excel ഫയലാണ്. ഇത് തുറന്ന് Save As > CSV നൽകി സേവ് ചെയ്ത ശേഷം CSV ഇമ്പോർട്ട് ചെയ്യുക.",
+  "@csv_excel_file_unsupported": {
+    "description": "Error message when user attempts to import an Excel .xlsx/.xls file."
+  },
   "csv_import_row_limit_exceeded": "ഫയലിൽ {count} വരികൾ അടങ്ങിയിരിക്കുന്നു, ഇത് സുരക്ഷിത പരിധിയായ {max} വരികൾ കവിയുന്നു.",
   "@csv_import_row_limit_exceeded": {
     "description": "Error message when file exceeds maximum allowed rows.",
@@ -427,6 +431,66 @@
   "csv_import_category_mapping_subtitle": "ഫയലിലെ കാറ്റഗറികൾ Buddy കാറ്റഗറികളുമായി ബന്ധിപ്പിക്കുക",
   "@csv_import_category_mapping_subtitle": {
     "description": "Subtitle explaining category mapping."
+  },
+  "csv_import_column_mapping_title": "കോളം മാപ്പിംഗ്",
+  "@csv_import_column_mapping_title": {
+    "description": "Title for column mapping sheet."
+  },
+  "csv_import_change_columns_button": "കോളങ്ങൾ മാറ്റുക",
+  "@csv_import_change_columns_button": {
+    "description": "Button to change CSV column assignments."
+  },
+  "csv_import_column_col_date": "തീയതി",
+  "@csv_import_column_col_date": {
+    "description": "Date column option."
+  },
+  "csv_import_column_col_time": "സമയം",
+  "@csv_import_column_col_time": {
+    "description": "Time column option."
+  },
+  "csv_import_column_col_amount": "തുക",
+  "@csv_import_column_col_amount": {
+    "description": "Single signed or unsigned amount column."
+  },
+  "csv_import_column_col_income": "വരവ് തുക",
+  "@csv_import_column_col_income": {
+    "description": "Separate income amount column."
+  },
+  "csv_import_column_col_expense": "ചെലവ് തുക",
+  "@csv_import_column_col_expense": {
+    "description": "Separate expense amount column."
+  },
+  "csv_import_column_col_type": "തരം",
+  "@csv_import_column_col_type": {
+    "description": "Transaction type column."
+  },
+  "csv_import_column_col_category": "വിഭാഗം",
+  "@csv_import_column_col_category": {
+    "description": "Category column."
+  },
+  "csv_import_column_col_note": "കുറിപ്പ്",
+  "@csv_import_column_col_note": {
+    "description": "Note or description column."
+  },
+  "csv_import_column_col_wallet": "വാലറ്റ് / അക്കൗണ്ട് (ഒഴിവാക്കും)",
+  "@csv_import_column_col_wallet": {
+    "description": "Wallet or account column (ignored during import)."
+  },
+  "csv_import_column_col_currency": "കറൻസി (ഒഴിവാക്കും)",
+  "@csv_import_column_col_currency": {
+    "description": "Currency column (ignored during import)."
+  },
+  "csv_import_column_col_ignore": "ഒഴിവാക്കുക",
+  "@csv_import_column_col_ignore": {
+    "description": "Ignore this column."
+  },
+  "csv_import_column_apply": "കോളം മാപ്പിംഗ് പ്രയോഗിക്കുക",
+  "@csv_import_column_apply": {
+    "description": "Button to apply customized column mapping."
+  },
+  "csv_import_column_required_error": "ദയവായി തീയതിയും തുകയും (അല്ലെങ്കിൽ പ്രത്യേക വരവ്/ചെലവ്) കോളങ്ങൾ തിരഞ്ഞെടുക്കുക",
+  "@csv_import_column_required_error": {
+    "description": "Error when essential columns are not assigned."
   },
   "csv_import_writes_count": "ചെയ്യേണ്ട റൈറ്റുകൾ: {count}",
   "@csv_import_writes_count": {

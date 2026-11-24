@@ -453,6 +453,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get csv_import_empty_file => 'चयनित फ़ाइल खाली है।';
 
   @override
+  String get csv_excel_file_unsupported =>
+      'यह एक Excel फ़ाइल है। इसे खोलें और Save As > CSV का उपयोग करें, फिर CSV आयात करें।';
+
+  @override
   String csv_import_row_limit_exceeded(int count, int max) {
     return 'फ़ाइल में $count पंक्तियाँ हैं, जो $max पंक्तियों की सुरक्षित सीमा से अधिक है।';
   }
@@ -590,6 +594,52 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get csv_import_category_mapping_subtitle =>
       'स्रोत श्रेणियों को Buddy श्रेणियों से मिलाएं';
+
+  @override
+  String get csv_import_column_mapping_title => 'कॉलम मैपिंग';
+
+  @override
+  String get csv_import_change_columns_button => 'कॉलम बदलें';
+
+  @override
+  String get csv_import_column_col_date => 'दिनांक';
+
+  @override
+  String get csv_import_column_col_time => 'समय';
+
+  @override
+  String get csv_import_column_col_amount => 'राशि';
+
+  @override
+  String get csv_import_column_col_income => 'आय राशि';
+
+  @override
+  String get csv_import_column_col_expense => 'खर्च राशि';
+
+  @override
+  String get csv_import_column_col_type => 'प्रकार';
+
+  @override
+  String get csv_import_column_col_category => 'श्रेणी';
+
+  @override
+  String get csv_import_column_col_note => 'विवरण';
+
+  @override
+  String get csv_import_column_col_wallet => 'खाता / बटुआ (अनदेखा)';
+
+  @override
+  String get csv_import_column_col_currency => 'मुद्रा (अनदेखा)';
+
+  @override
+  String get csv_import_column_col_ignore => 'अनदेखा करें';
+
+  @override
+  String get csv_import_column_apply => 'कॉलम मैपिंग लागू करें';
+
+  @override
+  String get csv_import_column_required_error =>
+      'कृपया दिनांक और राशि (या अलग आय/खर्च) कॉलम चुनें';
 
   @override
   String csv_import_writes_count(int count) {

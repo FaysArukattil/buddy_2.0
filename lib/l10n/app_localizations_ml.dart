@@ -462,6 +462,10 @@ class AppLocalizationsMl extends AppLocalizations {
   String get csv_import_empty_file => 'തിരഞ്ഞെടുത്ത ഫയൽ ശൂന്യമാണ്.';
 
   @override
+  String get csv_excel_file_unsupported =>
+      'ഇതൊരു Excel ഫയലാണ്. ഇത് തുറന്ന് Save As > CSV നൽകി സേവ് ചെയ്ത ശേഷം CSV ഇമ്പോർട്ട് ചെയ്യുക.';
+
+  @override
   String csv_import_row_limit_exceeded(int count, int max) {
     return 'ഫയലിൽ $count വരികൾ അടങ്ങിയിരിക്കുന്നു, ഇത് സുരക്ഷിത പരിധിയായ $max വരികൾ കവിയുന്നു.';
   }
@@ -601,6 +605,52 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get csv_import_category_mapping_subtitle =>
       'ഫയലിലെ കാറ്റഗറികൾ Buddy കാറ്റഗറികളുമായി ബന്ധിപ്പിക്കുക';
+
+  @override
+  String get csv_import_column_mapping_title => 'കോളം മാപ്പിംഗ്';
+
+  @override
+  String get csv_import_change_columns_button => 'കോളങ്ങൾ മാറ്റുക';
+
+  @override
+  String get csv_import_column_col_date => 'തീയതി';
+
+  @override
+  String get csv_import_column_col_time => 'സമയം';
+
+  @override
+  String get csv_import_column_col_amount => 'തുക';
+
+  @override
+  String get csv_import_column_col_income => 'വരവ് തുക';
+
+  @override
+  String get csv_import_column_col_expense => 'ചെലവ് തുക';
+
+  @override
+  String get csv_import_column_col_type => 'തരം';
+
+  @override
+  String get csv_import_column_col_category => 'വിഭാഗം';
+
+  @override
+  String get csv_import_column_col_note => 'കുറിപ്പ്';
+
+  @override
+  String get csv_import_column_col_wallet => 'വാലറ്റ് / അക്കൗണ്ട് (ഒഴിവാക്കും)';
+
+  @override
+  String get csv_import_column_col_currency => 'കറൻസി (ഒഴിവാക്കും)';
+
+  @override
+  String get csv_import_column_col_ignore => 'ഒഴിവാക്കുക';
+
+  @override
+  String get csv_import_column_apply => 'കോളം മാപ്പിംഗ് പ്രയോഗിക്കുക';
+
+  @override
+  String get csv_import_column_required_error =>
+      'ദയവായി തീയതിയും തുകയും (അല്ലെങ്കിൽ പ്രത്യേക വരവ്/ചെലവ്) കോളങ്ങൾ തിരഞ്ഞെടുക്കുക';
 
   @override
   String csv_import_writes_count(int count) {

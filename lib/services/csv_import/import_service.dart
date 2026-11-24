@@ -4,6 +4,7 @@ import 'csv_models.dart';
 import 'csv_reader.dart';
 import 'format_detector.dart';
 import 'date_parser.dart';
+import 'amount_parser.dart';
 import 'row_mapper.dart';
 
 /// Orchestrates pure CSV parsing, format detection, row mapping,
@@ -19,6 +20,7 @@ class CsvImportService {
     ImportFormat? forcedFormat,
     String? forcedDelimiter,
     Map<String, String>? customCategoryMappings,
+    Map<String, int>? forcedColumnMap,
   }) {
     final rawRows = CsvReader.parseString(
       content,
@@ -32,19 +34,30 @@ class CsvImportService {
       forcedDatePreference: forcedDatePreference,
       forcedFormat: forcedFormat,
       customCategoryMappings: customCategoryMappings,
+      forcedColumnMap: forcedColumnMap,
     );
   }
 
   /// Parses raw file bytes into an [ImportPreviewData] model.
   static ImportPreviewData processBytes(
     List<int> bytes, {
+    String? fileName,
     List<TransactionModel> existingTransactions = const [],
     DateFormatPreference? forcedDatePreference,
     ImportFormat? forcedFormat,
     String? forcedDelimiter,
     CsvEncoding? forcedEncoding,
     Map<String, String>? customCategoryMappings,
+    Map<String, int>? forcedColumnMap,
   }) {
+    // 1. Check for Excel file rejection
+    if (CsvReader.isExcelBytes(bytes) ||
+        (fileName != null &&
+            (fileName.toLowerCase().endsWith('.xlsx') ||
+                fileName.toLowerCase().endsWith('.xls')))) {
+      throw const CsvExcelFileException();
+    }
+
     final encoding = forcedEncoding ?? CsvReader.detectEncoding(bytes);
     final text = CsvReader.decodeBytes(bytes, encoding: encoding);
     final preview = processString(
@@ -54,6 +67,7 @@ class CsvImportService {
       forcedFormat: forcedFormat,
       forcedDelimiter: forcedDelimiter,
       customCategoryMappings: customCategoryMappings,
+      forcedColumnMap: forcedColumnMap,
     );
     return preview.copyWith(
       encoding: encoding,
@@ -69,6 +83,7 @@ class CsvImportService {
     DateFormatPreference? forcedDatePreference,
     ImportFormat? forcedFormat,
     Map<String, String>? customCategoryMappings,
+    Map<String, int>? forcedColumnMap,
   }) {
     if (rawRows.isEmpty) {
       return ImportPreviewData(
@@ -79,20 +94,29 @@ class CsvImportService {
       );
     }
 
-    // 1. Detect headers and format
-    final headerRow = rawRows.first;
-    var formatResult = FormatDetector.detect(headerRow, delimiter: delimiter);
+    // 1. Analyze rows for headers, preambles, and trailing totals
+    final analysis = FormatDetector.analyzeRows(rawRows, delimiter: delimiter);
+    var formatResult = analysis.result;
+
     if (forcedFormat != null) {
       formatResult = FormatDetectionResult(
         format: forcedFormat,
         confidence: 1.0,
         delimiter: delimiter,
         rawHeaders: formatResult.rawHeaders,
-        columnMap: formatResult.columnMap,
+        columnMap: forcedColumnMap ?? formatResult.columnMap,
+      );
+    } else if (forcedColumnMap != null) {
+      formatResult = FormatDetectionResult(
+        format: formatResult.format,
+        confidence: 1.0,
+        delimiter: delimiter,
+        rawHeaders: formatResult.rawHeaders,
+        columnMap: forcedColumnMap,
       );
     }
 
-    final dataRows = rawRows.skip(1).toList();
+    final dataRows = analysis.dataRows;
 
     // 2. Scan date columns to resolve date ambiguity across the entire file
     DateFormatPreference datePreference =
@@ -130,25 +154,42 @@ class CsvImportService {
       ));
     }
 
+    // Detect if file uses signed amounts (negative = expense, positive = income)
+    bool hasSignedAmounts = false;
+    if (!formatResult.columnMap.containsKey('type') &&
+        !formatResult.columnMap.containsKey('incomeAmount') &&
+        !formatResult.columnMap.containsKey('expenseAmount') &&
+        formatResult.columnMap.containsKey('amount')) {
+      final amtCol = formatResult.columnMap['amount']!;
+      for (final r in dataRows) {
+        if (r.length > amtCol) {
+          final parsed = CsvAmountParser.parse(r[amtCol]?.toString() ?? '');
+          if (parsed.isValid && parsed.isNegative) {
+            hasSignedAmounts = true;
+            break;
+          }
+        }
+      }
+    }
+
     // 4. Map data rows and detect duplicates against existing transactions ONLY.
-    // Rows within the same file are NEVER compared against each other.
     final mappedRows = <ImportRow>[];
     final detectedWallets = <String>{};
     final detectedCurrencies = <String>{};
 
     for (int i = 0; i < dataRows.length; i++) {
       final rawRow = dataRows[i];
-      // Skip completely empty lines
       if (rawRow.every((cell) => cell == null || cell.toString().trim().isEmpty)) {
         continue;
       }
 
       final mapped = RowMapper.mapRow(
         row: rawRow,
-        rawRowIndex: i + 2, // 1-based, accounts for header row
+        rawRowIndex: analysis.skippedPreambleRows + i + 2,
         formatResult: formatResult,
         datePreference: datePreference,
         customCategoryMappings: customCategoryMappings,
+        hasSignedAmounts: hasSignedAmounts,
       );
 
       // Track wallets & currencies
@@ -198,6 +239,10 @@ class CsvImportService {
       detectedWallets: detectedWallets,
       detectedCurrencies: detectedCurrencies,
       categoryMappings: customCategoryMappings ?? const {},
+      columnMap: formatResult.columnMap,
+      rawHeaders: formatResult.rawHeaders,
+      confidence: formatResult.confidence,
+      skippedPreambleRows: analysis.skippedPreambleRows,
     );
   }
 
@@ -220,7 +265,7 @@ class CsvImportService {
     return '${type.toLowerCase().trim()}_${category.toLowerCase().trim()}_${amount.toStringAsFixed(2)}_${clean.toLowerCase()}_$minuteBucket';
   }
 
-  /// For date-only files (no time component): matches within the same calendar day.
+  /// For files without time: matches within the same calendar day.
   static String computeDaySignature({
     required String type,
     required String category,
@@ -236,20 +281,4 @@ class CsvImportService {
     ).millisecondsSinceEpoch;
     return '${type.toLowerCase().trim()}_${category.toLowerCase().trim()}_${amount.toStringAsFixed(2)}_${clean.toLowerCase()}_$dayBucket';
   }
-
-  /// Deprecated alias for backwards compatibility.
-  static String computeSignature({
-    required String type,
-    required String category,
-    required double amount,
-    required String? note,
-    required DateTime date,
-  }) =>
-      computeMinuteSignature(
-        type: type,
-        category: category,
-        amount: amount,
-        note: note,
-        date: date,
-      );
 }

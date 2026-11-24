@@ -447,6 +447,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get csv_import_empty_file => 'الملف المحدد فارغ.';
 
   @override
+  String get csv_excel_file_unsupported =>
+      'هذا ملف Excel. افتحه واستخدم حفظ باسم > CSV، ثم قم باستيراد ملف CSV.';
+
+  @override
   String csv_import_row_limit_exceeded(int count, int max) {
     return 'يحتوي الملف على $count صفاً، وهو ما يتجاوز الحد الآمن البالغ $max صفاً.';
   }
@@ -602,6 +606,52 @@ class AppLocalizationsAr extends AppLocalizations {
       'ربط فئات الملف المصدر بفئات Buddy';
 
   @override
+  String get csv_import_column_mapping_title => 'تعيين الأعمدة';
+
+  @override
+  String get csv_import_change_columns_button => 'تغيير الأعمدة';
+
+  @override
+  String get csv_import_column_col_date => 'التاريخ';
+
+  @override
+  String get csv_import_column_col_time => 'الوقت';
+
+  @override
+  String get csv_import_column_col_amount => 'المبلغ';
+
+  @override
+  String get csv_import_column_col_income => 'مبلغ الدخل';
+
+  @override
+  String get csv_import_column_col_expense => 'مبلغ المصروف';
+
+  @override
+  String get csv_import_column_col_type => 'النوع';
+
+  @override
+  String get csv_import_column_col_category => 'الفئة';
+
+  @override
+  String get csv_import_column_col_note => 'ملاحظة';
+
+  @override
+  String get csv_import_column_col_wallet => 'المحفظة / الحساب (تجاهل)';
+
+  @override
+  String get csv_import_column_col_currency => 'العملة (تجاهل)';
+
+  @override
+  String get csv_import_column_col_ignore => 'تجاهل';
+
+  @override
+  String get csv_import_column_apply => 'تطبيق تعيين الأعمدة';
+
+  @override
+  String get csv_import_column_required_error =>
+      'يرجى تحديد عمود التاريخ وعمود المبلغ (أو عمودي الدخل والمصروف)';
+
+  @override
   String csv_import_writes_count(int count) {
     return 'عمليات الكتابة التي ستنفذ: $count';
   }
@@ -734,7 +784,11 @@ class AppLocalizationsAr extends AppLocalizations {
       count,
       locale: localeName,
       other: 'تم إلغاء الاستيراد. تم حفظ $count معاملة.',
+      many: 'تم إلغاء الاستيراد. تم حفظ $count معاملة.',
+      few: 'تم إلغاء الاستيراد. تم حفظ $count معاملات.',
+      two: 'تم إلغاء الاستيراد. تم حفظ معاملتين.',
       one: 'تم إلغاء الاستيراد. تم حفظ معاملة واحدة.',
+      zero: 'تم إلغاء الاستيراد. لم يتم حفظ أي معاملة.',
     );
     return '$_temp0';
   }
@@ -1878,8 +1932,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString فئات',
+      other: '$countString فئة',
+      many: '$countString فئة',
+      few: '$countString فئات',
+      two: 'فئتان',
       one: 'فئة واحدة',
+      zero: 'لا توجد فئات',
     );
     return '$_temp0';
   }
@@ -1939,8 +1997,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString معاملات اليوم',
+      other: '$countString معاملة اليوم',
+      many: '$countString معاملة اليوم',
+      few: '$countString معاملات اليوم',
+      two: 'معاملتان اليوم',
       one: 'معاملة واحدة اليوم',
+      zero: 'لا توجد معاملات اليوم',
     );
     return '$_temp0';
   }
@@ -1958,8 +2020,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString أشهر نشطة',
+      other: '$countString شهر نشط',
+      many: '$countString شهراً نشطاً',
+      few: '$countString أشهر نشطة',
+      two: 'شهران نشطان',
       one: 'شهر واحد نشط',
+      zero: 'لا توجد أشهر نشطة',
     );
     return '$_temp0';
   }
@@ -1977,8 +2043,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString أيام نشطة',
+      other: '$countString يوم نشط',
+      many: '$countString يوماً نشطاً',
+      few: '$countString أيام نشطة',
+      two: 'يومان نشطان',
       one: 'يوم واحد نشط',
+      zero: 'لا توجد أيام نشطة',
     );
     return '$_temp0';
   }
@@ -2007,8 +2077,12 @@ class AppLocalizationsAr extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$countString معاملات',
+      other: '$countString معاملة',
+      many: '$countString معاملة',
+      few: '$countString معاملات',
+      two: 'معاملتان',
       one: 'معاملة واحدة',
+      zero: 'لا توجد معاملات',
     );
     return '$_temp0';
   }

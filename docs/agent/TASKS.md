@@ -402,7 +402,7 @@
 ### PHASE 6 — Native (Android) Text Only ✅ COMPLETED
 - [x] 6.1 Move native user-visible strings to `res/values/strings.xml`; add `values-ar/strings.xml` (hi/ml skipped per Fix 5); Flutter writes `language_code` to `FlutterSharedPreferences`; native resolves via `LocaleHelper.getLocalizedContext` / `createConfigurationContext`
 - [x] 6.2 Widgets refresh when language changes (wired via `WidgetService.refreshWidgets()`)
-- [x] 6.3 Parser logic, regex, merchant maps, category codes, and notification channel IDs untouched; `./gradlew :app:testDebugUnitTest` — 70 tests pass (exceeding 53 target)
+- [x] 6.3 Parser logic, regex, merchant maps, category codes, and notification channel IDs untouched; `./gradlew :app:testDebugUnitTest` — 71 tests pass (64 original from `main` + 7 new)
 - [x] 6.4 Commits executed per file:
   - `test(l10n)`: update tests and golden baselines for enabled languages (en, ar)
   - `feat(android)`: add English and Arabic strings.xml for native widgets and notifications
@@ -412,11 +412,11 @@
   - `feat(l10n)`: refresh Android widgets when UI language changes
 
 ### PHASE 7 — Translation Quality, QA, Release ✅ COMPLETED
-- [x] 7.1 Write natural/idiomatic translations (Arabic MSA, finance-appropriate); mark uncertain strings `NEEDS_NATIVE_REVIEW`; generate `docs/agent/TRANSLATION_REVIEW.md`
-- [x] 7.2 Add tests: ARB key parity, no empty values, valid plural forms, `LocaleService` persistence mock, widget tests under `ar`/`hi`/`ml`, category l10n, CSV tests (all 597 tests passing)
+- [x] 7.1 Write natural/idiomatic translations (Arabic MSA, finance-appropriate); mark uncertain strings `NEEDS_NATIVE_REVIEW`; generate `docs/agent/TRANSLATION_REVIEW.md`, `docs/agent/ARABIC_GLOSSARY.md`, and `docs/agent/ARABIC_BACKTRANSLATION_REPORT.md`
+- [x] 7.2 Add tests: ARB key parity, no empty values, valid plural forms, `LocaleService` persistence mock, widget tests under `ar`/`hi`/`ml`, category l10n, CSV hardening tests for 10 synthetic fixtures + balance column rejection (all 611 tests passing)
 - [x] 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md`
 - [x] 7.4 Update `RELEASE_CHECKLIST.md` and `PRIVACY_POLICY.md`; bump `pubspec.yaml` to `17.6.0+25`; Play Store "What's new" draft in HANDOFF.md
-- [x] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → 597/597 pass; Kotlin tests → 71/71 pass; release APK builds (`app-release.apk` 79.3MB); APK size delta reported (~1.4MB from embedded fonts + ARB)
+- [x] 7.5 Final: `flutter analyze` → 0 issues; `flutter test` → 611/611 pass; Kotlin tests → 71/71 pass; zero-tolerance goldens → 39/39 pass; release APK & bundle built and size delta analyzed via `flutter build apk --analyze-size`
 
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
