@@ -203,7 +203,7 @@ void main() {
   );
 
   group('RTL Layout & Small Screen (320dp @ 1.3x font) Overflow Tests', () {
-    for (final loc in [const Locale('ar'), const Locale('hi'), const Locale('ml')]) {
+    for (final loc in [const Locale('ar'), const Locale('hi'), const Locale('ml'), const Locale('ur')]) {
       final code = loc.languageCode;
 
       testWidgets('[$code] No overflow on Onboarding Screen', (tester) async {
@@ -216,7 +216,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(OnboardingScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -238,7 +238,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(HomeScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         } else {
           expect(Directionality.of(context), equals(TextDirection.ltr));
@@ -268,7 +268,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(LoginScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -295,7 +295,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(AddTransactionScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -328,7 +328,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(TransactionDetailScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -355,7 +355,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(StatisticsScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -387,7 +387,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(BorrowLendScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -414,7 +414,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(ProfileScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -446,7 +446,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(SettingsModal));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -478,7 +478,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(LanguagePickerSheet));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
@@ -512,7 +512,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 700));
 
         final BuildContext context = tester.element(find.byType(ImportCsvScreen));
-        if (code == 'ar') {
+        if (code == 'ar' || code == 'ur') {
           expect(Directionality.of(context), equals(TextDirection.rtl));
         }
         final exception = tester.takeException();
