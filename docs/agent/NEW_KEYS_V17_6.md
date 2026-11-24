@@ -52,7 +52,7 @@ This document explicitly lists the **99** new message keys introduced in Buddy v
 - `csv_import_delimiter`: "Delimiter"
 - `csv_import_date_format`: "Date format"
 - `csv_import_format_buddy`: "Buddy Backup"
-- `csv_import_format_money_lover`: "Money Lover"
+- `csv_import_format_other_csv`: "Other CSV format"
 - `csv_import_format_generic`: "Generic CSV"
 - `csv_import_delimiter_comma`: "Comma (,)"
 - `csv_import_delimiter_semicolon`: "Semicolon (;)"

@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Rilevamento automatico",
   "csv_import_format_buddy": "Esportazione Buddy",
   "csv_import_format_other": "Altro file CSV",
-  "csv_import_format_money_lover": "Altro file CSV",
   "csv_import_format_generic": "Altro file CSV",
   "csv_import_delimiter_comma": "Virgola (,)",
   "csv_import_delimiter_semicolon": "Punto e virgola (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "SALDO NETTO",
   "pdf_kpi_savings_rate": "TASSO DI RISPARMIO",
   "pdf_itemized_log": "REGISTRO DETTAGLIATO DELLE TRANSAZIONI ({count})",
-  "pdf_footer_page": "Pagina {page} di {total}"
+  "pdf_footer_page": "Pagina {page} di {total}",
+  "lang_picker_footer_note": "Alcune traduzioni sono assistite da macchina."
 }

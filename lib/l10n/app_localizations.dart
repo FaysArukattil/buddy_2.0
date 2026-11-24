@@ -982,12 +982,6 @@ abstract class AppLocalizations {
   /// **'Other CSV file'**
   String get csv_import_format_other;
 
-  /// Deprecated: Other CSV format option.
-  ///
-  /// In en, this message translates to:
-  /// **'Other CSV file'**
-  String get csv_import_format_money_lover;
-
   /// Other CSV format option.
   ///
   /// In en, this message translates to:
@@ -5617,6 +5611,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page {page} of {total}'**
   String pdf_footer_page(int page, int total);
+
+  /// Disclaimer footer note in the language picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Some translations are machine-assisted.'**
+  String get lang_picker_footer_note;
 }
 
 class _AppLocalizationsDelegate

@@ -632,10 +632,6 @@
   "@csv_import_format_other": {
     "description": "Other CSV format option."
   },
-  "csv_import_format_money_lover": "Other CSV file",
-  "@csv_import_format_money_lover": {
-    "description": "Deprecated: Other CSV format option."
-  },
   "csv_import_format_generic": "Other CSV file",
   "@csv_import_format_generic": {
     "description": "Other CSV format option."
@@ -4526,5 +4522,9 @@
         "example": "5"
       }
     }
+  },
+  "lang_picker_footer_note": "Some translations are machine-assisted.",
+  "@lang_picker_footer_note": {
+    "description": "Disclaimer footer note in the language picker."
   }
 }

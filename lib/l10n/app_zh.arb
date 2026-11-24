@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "自动识别",
   "csv_import_format_buddy": "Buddy 导出文件",
   "csv_import_format_other": "其他 CSV 文件",
-  "csv_import_format_money_lover": "其他 CSV 文件",
   "csv_import_format_generic": "其他 CSV 文件",
   "csv_import_delimiter_comma": "逗号 (,)",
   "csv_import_delimiter_semicolon": "分号 (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "净结余",
   "pdf_kpi_savings_rate": "储蓄率",
   "pdf_itemized_log": "逐笔交易记录明细 ({count})",
-  "pdf_footer_page": "第 {page} 页，共 {total} 页"
+  "pdf_footer_page": "第 {page} 页，共 {total} 页",
+  "lang_picker_footer_note": "部分翻译由机器辅助生成。"
 }

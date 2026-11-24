@@ -503,9 +503,6 @@ class AppLocalizationsMl extends AppLocalizations {
   String get csv_import_format_other => 'മറ്റ് CSV ഫയൽ';
 
   @override
-  String get csv_import_format_money_lover => 'മറ്റ് CSV ഫയൽ';
-
-  @override
   String get csv_import_format_generic => 'മറ്റ് CSV ഫയൽ';
 
   @override
@@ -3370,4 +3367,8 @@ class AppLocalizationsMl extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'പേജ് $page / $total';
   }
+
+  @override
+  String get lang_picker_footer_note =>
+      'ചില വിവർത്തനങ്ങൾ മെഷീൻ സഹായത്തോടെ തയ്യാറാക്കിയതാണ്.';
 }

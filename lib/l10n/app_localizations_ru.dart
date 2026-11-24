@@ -497,9 +497,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get csv_import_format_other => 'Другой CSV-файл';
 
   @override
-  String get csv_import_format_money_lover => 'Другой CSV-файл';
-
-  @override
   String get csv_import_format_generic => 'Другой CSV-файл';
 
   @override
@@ -3356,4 +3353,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'Страница $page из $total';
   }
+
+  @override
+  String get lang_picker_footer_note =>
+      'Некоторые переводы выполнены с помощью машинного перевода.';
 }

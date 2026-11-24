@@ -633,7 +633,7 @@
 |  | Debts count toward your balance | تُحسب الديون ضمن رصيدك |
 |  | Include lending & borrowing | تضمين الإقراض والاستدانة |
 |  | Import CSV | استيراد CSV |
-|  | Import from Buddy, Money Lover, or generic CSV | استيراد من Buddy أو Money Lover أو ملف CSV عام |
+|  | Import from Buddy, Other CSV format, or generic CSV | استيراد من Buddy أو Other CSV format أو ملف CSV عام |
 |  | Language | اللغة |
 |  | Select app display language | حدد لغة عرض التطبيق |
 |  | You will need to sign in again to access your data. | ستحتاج إلى تسجيل الدخول مرة أخرى للوصول إلى بياناتك. |
@@ -762,7 +762,7 @@
 |  | Format | التنسيق |
 |  | Buddy | Buddy |
 |  | Generic | عام |
-|  | Money Lover | Money Lover |
+|  | Other CSV format | Other CSV format |
 |  | This file contains {count} currencies. All transactions will be imported into your current currency. | يحتوي هذا الملف على {count} عملات. سيتم استيراد جميع المبالغ بالعملة الحالية. |
 |  | This file contains {count} wallets/accounts. All transactions will be imported into your single Buddy account. | يحتوي هذا الملف على {count} محافظ/حسابات. سيتم استيراد جميع المعاملات في حساب Buddy الوحيد الخاص بك. |
 |  | No recent imports available to undo | لا توجد عمليات استيراد حديثة للتراجع عنها |

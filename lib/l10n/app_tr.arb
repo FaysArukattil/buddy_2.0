@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Otomatik algıla",
   "csv_import_format_buddy": "Buddy dışa aktarımı",
   "csv_import_format_other": "Diğer CSV dosyası",
-  "csv_import_format_money_lover": "Diğer CSV dosyası",
   "csv_import_format_generic": "Diğer CSV dosyası",
   "csv_import_delimiter_comma": "Virgül (,)",
   "csv_import_delimiter_semicolon": "Noktalı virgül (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "NET BAKİYE",
   "pdf_kpi_savings_rate": "TASARRUF ORANI",
   "pdf_itemized_log": "AYRINTILI İŞLEM KAYITLARI ({count})",
-  "pdf_footer_page": "Sayfa {page} / {total}"
+  "pdf_footer_page": "Sayfa {page} / {total}",
+  "lang_picker_footer_note": "Bazı çeviriler makine desteklidir."
 }

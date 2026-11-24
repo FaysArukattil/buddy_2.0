@@ -468,9 +468,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get csv_import_format_other => 'その他のCSVファイル';
 
   @override
-  String get csv_import_format_money_lover => 'その他のCSVファイル';
-
-  @override
   String get csv_import_format_generic => 'その他のCSVファイル';
 
   @override
@@ -3196,4 +3193,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return '$page / $total ページ';
   }
+
+  @override
+  String get lang_picker_footer_note => '一部の翻訳は機械翻訳を使用しています。';
 }

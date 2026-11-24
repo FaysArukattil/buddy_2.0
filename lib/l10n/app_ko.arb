@@ -561,7 +561,6 @@
   "csv_import_format_autodetect": "자동 감지",
   "csv_import_format_buddy": "Buddy 내보내기 파일",
   "csv_import_format_other": "기타 CSV 파일",
-  "csv_import_format_money_lover": "기타 CSV 파일",
   "csv_import_format_generic": "기타 CSV 파일",
   "csv_import_delimiter_comma": "쉼표 (,)",
   "csv_import_delimiter_semicolon": "세미콜론 (;)",
@@ -911,5 +910,6 @@
   "debt_delete_dialog_title": "내역을 삭제하시겠습니까?",
   "debt_delete_dialog_message": "{name} 님의 부채 기록({amount})을 삭제하시겠습니까?",
   "debt_delete_linked_txn": "연결된 지출/수입 거래도 함께 삭제",
-  "debt_snack_deleted": "기록이 삭제되었습니다"
+  "debt_snack_deleted": "기록이 삭제되었습니다",
+  "lang_picker_footer_note": "일부 번역은 기계 번역의 도움을 받았습니다."
 }

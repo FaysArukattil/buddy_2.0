@@ -470,9 +470,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get csv_import_format_other => '기타 CSV 파일';
 
   @override
-  String get csv_import_format_money_lover => '기타 CSV 파일';
-
-  @override
   String get csv_import_format_generic => '기타 CSV 파일';
 
   @override
@@ -3218,4 +3215,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return '$page / $total 페이지';
   }
+
+  @override
+  String get lang_picker_footer_note => '일부 번역은 기계 번역의 도움을 받았습니다.';
 }

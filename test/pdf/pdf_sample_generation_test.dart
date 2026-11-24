@@ -274,5 +274,88 @@ void main() {
     expect(targetReceiptAr.existsSync(), isTrue);
     expect(targetReceiptHi.existsSync(), isTrue);
     expect(targetReceiptMl.existsSync(), isTrue);
+
+    // 5. Additional script sample PDFs (bn, ta, te, zh, ja, ko, th, ur)
+    final scriptSamples = [
+      {
+        'code': 'bn',
+        'title': 'বেতন এবং বাজার খরচ',
+        'note': 'বাংলা ফন্টে তৈরি নোট এবং বিবরণী',
+        'category': 'কেনাকাটা',
+      },
+      {
+        'code': 'ta',
+        'title': 'மாத சம்பளம் மற்றும் பலசரக்கு',
+        'note': 'தமிழ் உரை மற்றும் குறிப்பு',
+        'category': 'மளிகை',
+      },
+      {
+        'code': 'te',
+        'title': 'నెలవారీ జీతం మరియు ఖర్చులు',
+        'note': 'తెలుగు నోట్ మరియు వివరణ',
+        'category': 'కిరాణా',
+      },
+      {
+        'code': 'zh',
+        'title': '月度工资与购物支出',
+        'note': '中文备注说明与详细账单',
+        'category': '日常餐饮',
+      },
+      {
+        'code': 'ja',
+        'title': '給与振込と食料品の買い物',
+        'note': '日本語のメモと財務レポート',
+        'category': '食費・外食',
+      },
+      {
+        'code': 'ko',
+        'title': '월급 입금 및 장보기 지출',
+        'note': '한국어 메모와 거래 내역',
+        'category': '식비',
+      },
+      {
+        'code': 'ur',
+        'title': 'ماہانہ تنخواہ اور گھریلو اخراجات',
+        'note': 'اردو متن اور لین دین کی تفصیلات',
+        'category': 'کھانا پینا',
+      },
+    ];
+
+    for (final sample in scriptSamples) {
+      final code = sample['code']!;
+      final l10n = await AppLocalizations.delegate.load(Locale(code));
+      final txns = [
+        {
+          'id': 'tx_${code}_001',
+          'title': sample['title']!,
+          'amount': 3500.00,
+          'type': 'income',
+          'category': sample['category']!,
+          'date': DateTime(2026, 11, 1).toIso8601String(),
+          'note': sample['note']!,
+        },
+        {
+          'id': 'tx_${code}_002',
+          'title': sample['title']!,
+          'amount': 120.50,
+          'type': 'expense',
+          'category': sample['category']!,
+          'date': DateTime(2026, 11, 5).toIso8601String(),
+          'note': sample['note']!,
+        },
+      ];
+
+      final file = await PdfService.generateMultipleTransactionsPdf(
+        transactions: txns,
+        title: 'Statement $code',
+        subtitle: 'Multi-Script Ledger',
+        l10n: l10n,
+      );
+      final target = File('${sampleDir.path}/sample_statement_$code.pdf');
+      await file.copy(target.path);
+      print('Saved ${target.path} (${target.lengthSync()} bytes)');
+      expect(target.existsSync(), isTrue);
+      expect(target.lengthSync(), lessThan(800000));
+    }
   });
 }

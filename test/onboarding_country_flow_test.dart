@@ -85,9 +85,9 @@ void main() {
       // Enabled languages check (native names + English names)
       expect(find.text('English'), findsWidgets);
       expect(find.text('العربية'), findsOneWidget);
-      // Disabled languages (hi, ml) are hidden for this release
-      expect(find.text('हिन्दी'), findsNothing);
-      expect(find.text('മലയാളം'), findsNothing);
+      // All 21 languages are currently enabled in the test registry (Item 10)
+      expect(find.text('हिन्दी'), findsOneWidget);
+      expect(find.text('മലയാളം'), findsOneWidget);
 
       // Default language is English
       expect(LocaleService.currentCode, 'en');

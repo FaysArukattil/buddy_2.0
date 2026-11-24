@@ -45,16 +45,16 @@ class PdfService {
   static const int _maxRasterCacheEntries = 150;
 
   static final RegExp _indicScriptRegex = RegExp(
-    r'[\u0900-\u097F' // Devanagari (Hindi, Marathi)
-    r'\u0980-\u09FF' // Bengali
-    r'\u0B80-\u0BFF' // Tamil
-    r'\u0C00-\u0C7F' // Telugu
-    r'\u0D00-\u0D7F' // Malayalam
+    r'[\u0900-\u0D7F' // Indic: Devanagari, Bengali, Gurmukhi, Gujarati, Oriya, Tamil, Telugu, Kannada, Malayalam
+    r'\u0E00-\u0E7F' // Thai
+    r'\u3040-\u30FF' // Japanese Hiragana & Katakana
+    r'\u3400-\u4DBF\u4E00-\u9FFF' // CJK Unified Ideographs (Chinese, Japanese Kanji)
+    r'\u1100-\u11FF\u3130-\u318F\uAC00-\uD7AF' // Korean Hangul & Jamo
     r'\u0600-\u06FF\u0750-\u077F\uFB50-\uFDFF\uFE70-\uFEFF' // Arabic & Urdu
     r']',
   );
 
-  /// Checks whether [text] contains Indic (Devanagari or Malayalam) script.
+  /// Checks whether [text] contains non-Latin or complex script requiring Flutter engine rasterization.
   static bool _containsIndicScript(String text) =>
       _indicScriptRegex.hasMatch(text);
 
@@ -894,6 +894,31 @@ class PdfService {
           color: const Color(0xFFFFFFFF),
           isBold: false,
           maxWidth: 120,
+        );
+      }
+    }
+
+    if (maxExpenseTxn != null) {
+      final peakExpenseStr = '${_formatCurrency((maxExpenseTxn['amount'] as num?)?.toDouble() ?? 0.0)} (${_safeText(maxExpenseTxn['category'])})';
+      if (_containsIndicScript(peakExpenseStr)) {
+        await _rasterizeIndicText(
+          peakExpenseStr,
+          fontSize: 9,
+          color: const Color(0xFFFFFFFF),
+          isBold: true,
+          maxWidth: 160,
+        );
+      }
+    }
+    if (maxIncomeTxn != null) {
+      final peakIncomeStr = '${_formatCurrency((maxIncomeTxn['amount'] as num?)?.toDouble() ?? 0.0)} (${_safeText(maxIncomeTxn['category'])})';
+      if (_containsIndicScript(peakIncomeStr)) {
+        await _rasterizeIndicText(
+          peakIncomeStr,
+          fontSize: 9,
+          color: const Color(0xFFFFFFFF),
+          isBold: true,
+          maxWidth: 160,
         );
       }
     }
@@ -1789,6 +1814,11 @@ class PdfService {
 
   /// Helper: Build insight item in dark luxury style
   static pw.Widget _buildDarkInsightItem(String label, String value) {
+    final style = pw.TextStyle(
+      fontSize: 9,
+      fontWeight: pw.FontWeight.bold,
+      color: textWhite,
+    );
     return pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
@@ -1800,14 +1830,7 @@ class PdfService {
           ),
         ),
         pw.SizedBox(height: 2),
-        pw.Text(
-          value,
-          style: pw.TextStyle(
-            fontSize: 9,
-            fontWeight: pw.FontWeight.bold,
-            color: textWhite,
-          ),
-        ),
+        _buildTextOrRaster(value, style: style, isBold: true),
       ],
     );
   }

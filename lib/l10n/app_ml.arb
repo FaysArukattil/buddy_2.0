@@ -301,10 +301,6 @@
   "@csv_import_format_other": {
     "description": "Other CSV format option."
   },
-  "csv_import_format_money_lover": "മറ്റ് CSV ഫയൽ",
-  "@csv_import_format_money_lover": {
-    "description": "Deprecated: Other CSV format option."
-  },
   "csv_import_format_generic": "മറ്റ് CSV ഫയൽ",
   "@csv_import_format_generic": {
     "description": "Generic CSV format option."
@@ -1440,5 +1436,6 @@
   "pdf_kpi_net_balance": "അറ്റ നീക്കിയിരിപ്പ്",
   "pdf_kpi_savings_rate": "സമ്പാദ്യ നിരക്ക്",
   "pdf_itemized_log": "ഇടപാടുകളുടെ വിശദമായ ലോഗ് ({count})",
-  "pdf_footer_page": "പേജ് {page} / {total}"
+  "pdf_footer_page": "പേജ് {page} / {total}",
+  "lang_picker_footer_note": "ചില വിവർത്തനങ്ങൾ മെഷീൻ സഹായത്തോടെ തയ്യാറാക്കിയതാണ്."
 }

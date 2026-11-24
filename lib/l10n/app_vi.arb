@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Tự động phát hiện",
   "csv_import_format_buddy": "Tệp xuất của Buddy",
   "csv_import_format_other": "Tệp CSV khác",
-  "csv_import_format_money_lover": "Tệp CSV khác",
   "csv_import_format_generic": "Tệp CSV khác",
   "csv_import_delimiter_comma": "Dấu phẩy (,)",
   "csv_import_delimiter_semicolon": "Dấu chấm phẩy (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "SỐ DƯ RÒNG",
   "pdf_kpi_savings_rate": "TỶ LỆ TIẾT KIỆM",
   "pdf_itemized_log": "NHẬT KÝ CHI TIẾT GIAO DỊCH ({count})",
-  "pdf_footer_page": "Trang {page} / {total}"
+  "pdf_footer_page": "Trang {page} / {total}",
+  "lang_picker_footer_note": "Một số bản dịch được hỗ trợ bởi máy."
 }

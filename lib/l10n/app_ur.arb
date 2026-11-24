@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "خودکار شناخت",
   "csv_import_format_buddy": "Buddy برآمد",
   "csv_import_format_other": "دیگر CSV فائل",
-  "csv_import_format_money_lover": "دیگر CSV فائل",
   "csv_import_format_generic": "دیگر CSV فائل",
   "csv_import_delimiter_comma": "کوما (,)",
   "csv_import_delimiter_semicolon": "سیمی کولن (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "خالص بیلنس",
   "pdf_kpi_savings_rate": "بچت کی شرح",
   "pdf_itemized_log": "تفصیلی لین دین کا لاگ ({count})",
-  "pdf_footer_page": "صفحہ {page} از {total}"
+  "pdf_footer_page": "صفحہ {page} از {total}",
+  "lang_picker_footer_note": "کچھ تراجم مشینی معاونت سے کیے گئے ہیں۔"
 }

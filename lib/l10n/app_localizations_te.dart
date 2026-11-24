@@ -502,9 +502,6 @@ class AppLocalizationsTe extends AppLocalizations {
   String get csv_import_format_other => 'ఇతర CSV ఫైల్';
 
   @override
-  String get csv_import_format_money_lover => 'ఇతర CSV ఫైల్';
-
-  @override
   String get csv_import_format_generic => 'ఇతర CSV ఫైల్';
 
   @override
@@ -3354,4 +3351,8 @@ class AppLocalizationsTe extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'పేజీ $page / $total';
   }
+
+  @override
+  String get lang_picker_footer_note =>
+      'కొన్ని అనువాదాలు మెషిన్-సహాయంతో చేయబడ్డాయి.';
 }

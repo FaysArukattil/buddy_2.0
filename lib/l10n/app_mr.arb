@@ -142,7 +142,6 @@
   "csv_import_format_autodetect": "ऑटो-डिटेक्ट",
   "csv_import_format_buddy": "Buddy निर्यात",
   "csv_import_format_other": "इतर CSV फाईल",
-  "csv_import_format_money_lover": "इतर CSV फाईल",
   "csv_import_format_generic": "इतर CSV फाईल",
   "csv_import_delimiter_comma": "स्वल्पविराम (,)",
   "csv_import_delimiter_semicolon": "अर्धविराम (;)",
@@ -912,5 +911,6 @@
   "pdf_kpi_net_balance": "निव्वळ शिल्लक",
   "pdf_kpi_savings_rate": "बचत दर",
   "pdf_itemized_log": "तपशीलवार व्यवहार लॉग ({count})",
-  "pdf_footer_page": "{total} पैकी पृष्ठ {page}"
+  "pdf_footer_page": "{total} पैकी पृष्ठ {page}",
+  "lang_picker_footer_note": "काही भाषांतरे मशीन-सहाय्यित आहेत."
 }

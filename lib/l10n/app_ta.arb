@@ -140,7 +140,6 @@
   "csv_import_format_autodetect": "தானாகக் கண்டறிதல்",
   "csv_import_format_buddy": "Buddy ஏற்றுமதி",
   "csv_import_format_other": "மற்றொரு CSV கோப்பு",
-  "csv_import_format_money_lover": "மற்றொரு CSV கோப்பு",
   "csv_import_format_generic": "மற்றொரு CSV கோப்பு",
   "csv_import_delimiter_comma": "காற்புள்ளி (,)",
   "csv_import_delimiter_semicolon": "அரைகாற்புள்ளி (;)",
@@ -910,5 +909,6 @@
   "pdf_kpi_net_balance": "நிகர இருப்பு",
   "pdf_kpi_savings_rate": "சேமிப்பு விகிதம்",
   "pdf_itemized_log": "பரிவர்த்தனைகளின் விரிவான பதிவு ({count})",
-  "pdf_footer_page": "பக்கம் {page} / {total}"
+  "pdf_footer_page": "பக்கம் {page} / {total}",
+  "lang_picker_footer_note": "சில மொழிபெயர்ப்புகள் இயந்திர உதவியுடன் செய்யப்பட்டுள்ளன."
 }

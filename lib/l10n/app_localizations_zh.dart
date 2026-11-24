@@ -463,9 +463,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get csv_import_format_other => '其他 CSV 文件';
 
   @override
-  String get csv_import_format_money_lover => '其他 CSV 文件';
-
-  @override
   String get csv_import_format_generic => '其他 CSV 文件';
 
   @override
@@ -3176,4 +3173,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return '第 $page 页，共 $total 页';
   }
+
+  @override
+  String get lang_picker_footer_note => '部分翻译由机器辅助生成。';
 }

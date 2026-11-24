@@ -491,9 +491,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get csv_import_format_other => 'Tệp CSV khác';
 
   @override
-  String get csv_import_format_money_lover => 'Tệp CSV khác';
-
-  @override
   String get csv_import_format_generic => 'Tệp CSV khác';
 
   @override
@@ -3315,4 +3312,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'Trang $page / $total';
   }
+
+  @override
+  String get lang_picker_footer_note => 'Một số bản dịch được hỗ trợ bởi máy.';
 }

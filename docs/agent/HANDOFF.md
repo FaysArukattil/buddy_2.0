@@ -429,7 +429,7 @@ Here is the complete inventory of side effects:
    - **Handling:** Apply a reasonable timeout (e.g. 5 seconds) to `batch.commit()`. If it times out or throws a network unavailable error while local cache write succeeds, report localized message: *"Saved on this device, will sync when online"*. Do not claim false server sync and do not hang the UI.
 
 User decisions confirmed:
-1. **Money Lover sample file**: User is requesting real export; built header-driven, tolerant detector and labeled fixtures as ASSUMPTIONS. Mapper will be finalized when real export is provided.
+1. **Other CSV format sample file**: User is requesting real export; built header-driven, tolerant detector and labeled fixtures as ASSUMPTIONS. Mapper will be finalized when real export is provided.
 2. **Languages**: Confirmed for this release: English (default), Arabic (RTL), Hindi, Malayalam.
 3. **Arabic PDF (Phase 5.7)**: Try Option A (pre-shaping) first with real sample test. If shaping fails, fall back to Option B.
 4. **Phase 2B stages**:
@@ -450,7 +450,7 @@ User decisions confirmed:
 2. **Preview Screen (`ImportCsvScreen`)**:
    - **File Info**: Shows filename and total row count.
    - **Selectors Card**: Real-time dropdown selectors for:
-     - Format: Buddy / Money Lover / Generic
+     - Format: Buddy / Other CSV format / Generic
      - Encoding: UTF-8 / Windows-1256 (Arabic) / Windows-1252 (Western) / UTF-16
      - Delimiter: Comma (`,`) / Semicolon (`;`) / Tab (`\t`) / Pipe (`|`)
      - Date format: Auto / Day first (`dd/MM/yyyy`) / Month first (`MM/dd/yyyy`)
@@ -491,9 +491,9 @@ User decisions confirmed:
   - Future dates flagged with warning.
   - Transfers skipped (or flagged) as Buddy has no multi-wallet support. Debt/loan flagged as requiring manual debt recording.
 - **ASSUMPTION (Pending Real Export):**
-  - Money Lover format column layout (`Note,Type,Category,Amount,Date`) and category names are based on public export schemas.
-  - Fixture file `test/csv/fixtures/money_lover_assumption_sample.csv` is explicitly marked `# NOTE: ASSUMPTION`.
-  - Finalization of Money Lover mapper is paused pending real user export.
+  - Other CSV format format column layout (`Note,Type,Category,Amount,Date`) and category names are based on public export schemas.
+  - Fixture file `test/csv/fixtures/other_csv_assumption_sample.csv` is explicitly marked `# NOTE: ASSUMPTION`.
+  - Finalization of Other CSV format mapper is paused pending real user export.
 
 ### Files Touched / Created in Stage B1
 | File | Action | Description |
@@ -502,7 +502,7 @@ User decisions confirmed:
 | `pubspec.lock` | Modified | Resolved dependencies |
 | `lib/services/csv_import/csv_models.dart` | Created | `ImportFormat`, `ImportRow`, `ImportPreviewData`, `CsvRowLimitExceededException` |
 | `lib/services/csv_import/csv_reader.dart` | Created | Encoding/delimiter detection, comment stripping, 20k limit guard, async isolate parser |
-| `lib/services/csv_import/format_detector.dart` | Created | Format detector (Buddy, Money Lover assumption candidate, Generic) |
+| `lib/services/csv_import/format_detector.dart` | Created | Format detector (Buddy, Other CSV format assumption candidate, Generic) |
 | `lib/services/csv_import/date_parser.dart` | Created | Multi-format date parsing and ambiguity scanning |
 | `lib/services/csv_import/amount_parser.dart` | Created | Multi-locale amount parser (European, Arabic-Indic, negatives) |
 | `lib/services/csv_import/type_resolver.dart` | Created | Type inference (explicit type, category hint, sign fallback) |
@@ -510,7 +510,7 @@ User decisions confirmed:
 | `lib/services/csv_import/row_mapper.dart` | Created | Row mapper with formula inversion, 500-char note truncation, future date flags |
 | `lib/services/csv_import/import_service.dart` | Created | Orchestrator `CsvImportService.processString/processBytes` with dedup against existing transactions |
 | `test/csv/fixtures/buddy_export_sample.csv` | Created | Buddy CSV test fixture with Arabic notes and formula injection |
-| `test/csv/fixtures/money_lover_assumption_sample.csv` | Created | Money Lover CSV test fixture (marked assumption) |
+| `test/csv/fixtures/other_csv_assumption_sample.csv` | Created | Other CSV format CSV test fixture (marked assumption) |
 | `test/csv/fixtures/generic_semicolon_european.csv` | Created | Semicolon-delimited European CSV test fixture |
 | `test/csv/csv_import_test.dart` | Created | 25 comprehensive unit tests for parsing core |
 
@@ -1090,8 +1090,8 @@ What's new in v17.6.0:
    - We intentionally avoided performing a mass rescheduling loop on language toggle to prevent battery drain, notification churn, and race conditions.
    - Proposed future enhancement: Have the alarm receiver resolve title and body dynamically from ARB resources using the active language in SharedPreferences at trigger time.
 
-3. **Money Lover & Third-Party CSV Formats Unverified (Fix 12)**:
-   - Note on third-party formats: Buddy's CSV importer has NOT been verified against real Money Lover exports or proprietary third-party banking files due to the absence of authentic proprietary samples.
+3. **Other CSV format & Third-Party CSV Formats Unverified (Fix 12)**:
+   - Note on third-party formats: Buddy's CSV importer has NOT been verified against real Other CSV format exports or proprietary third-party banking files due to the absence of authentic proprietary samples.
    - Instead, the importer is engineered with broad multilingual header/type aliases (en, ar, hi, ml), flexible value parsing (signed amounts, separate debit/credit, European comma decimals, Windows-1256/UTF-8 BOM), preamble skipping, and an interactive **Column Mapping Sheet** allowing users to map any unknown format interactively.
 
 4. **Machine-Written Arabic Translation Limitation (Fix 16)**:

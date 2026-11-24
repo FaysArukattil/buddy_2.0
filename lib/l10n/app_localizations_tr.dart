@@ -495,9 +495,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get csv_import_format_other => 'Diğer CSV dosyası';
 
   @override
-  String get csv_import_format_money_lover => 'Diğer CSV dosyası';
-
-  @override
   String get csv_import_format_generic => 'Diğer CSV dosyası';
 
   @override
@@ -3321,4 +3318,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'Sayfa $page / $total';
   }
+
+  @override
+  String get lang_picker_footer_note => 'Bazı çeviriler makine desteklidir.';
 }

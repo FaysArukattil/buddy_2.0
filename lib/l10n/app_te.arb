@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "ఆటో-డిటెక్ట్",
   "csv_import_format_buddy": "Buddy ఎగుమతి",
   "csv_import_format_other": "ఇతర CSV ఫైల్",
-  "csv_import_format_money_lover": "ఇతర CSV ఫైల్",
   "csv_import_format_generic": "ఇతర CSV ఫైల్",
   "csv_import_delimiter_comma": "కామా (,)",
   "csv_import_delimiter_semicolon": "సెమికోలన్ (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "నికర బ్యాలెన్స్",
   "pdf_kpi_savings_rate": "పొదుపు రేటు",
   "pdf_itemized_log": "లావాదేవీల వివరణాత్మక లాగ్ ({count})",
-  "pdf_footer_page": "పేజీ {page} / {total}"
+  "pdf_footer_page": "పేజీ {page} / {total}",
+  "lang_picker_footer_note": "కొన్ని అనువాదాలు మెషిన్-సహాయంతో చేయబడ్డాయి."
 }

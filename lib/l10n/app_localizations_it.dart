@@ -502,9 +502,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get csv_import_format_other => 'Altro file CSV';
 
   @override
-  String get csv_import_format_money_lover => 'Altro file CSV';
-
-  @override
   String get csv_import_format_generic => 'Altro file CSV';
 
   @override
@@ -3344,4 +3341,8 @@ class AppLocalizationsIt extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'Pagina $page di $total';
   }
+
+  @override
+  String get lang_picker_footer_note =>
+      'Alcune traduzioni sono assistite da macchina.';
 }

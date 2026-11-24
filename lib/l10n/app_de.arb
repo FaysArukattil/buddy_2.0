@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Automatisch erkennen",
   "csv_import_format_buddy": "Buddy-Export",
   "csv_import_format_other": "Andere CSV-Datei",
-  "csv_import_format_money_lover": "Andere CSV-Datei",
   "csv_import_format_generic": "Andere CSV-Datei",
   "csv_import_delimiter_comma": "Komma (,)",
   "csv_import_delimiter_semicolon": "Semikolon (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "NETTO-SALDO",
   "pdf_kpi_savings_rate": "SPARQUOTE",
   "pdf_itemized_log": "AUFGESTELLES TRANSAKTIONSPROTOKOLL ({count})",
-  "pdf_footer_page": "Seite {page} von {total}"
+  "pdf_footer_page": "Seite {page} von {total}",
+  "lang_picker_footer_note": "Einige Übersetzungen sind maschinell unterstützt."
 }

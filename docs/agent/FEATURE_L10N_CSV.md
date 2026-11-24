@@ -1,5 +1,5 @@
 # ANTIGRAVITY PROMPT — Buddy v17.5.1+24 → v17.6.0
-## Feature: Multi-language support (Arabic first, RTL) + CSV Import/Export (Money Lover compatible)
+## Feature: Multi-language support (Arabic first, RTL) + CSV Import/Export (Other CSV format compatible)
 
 > Paste everything below into Antigravity. Save a copy as `docs/agent/FEATURE_L10N_CSV.md` as the very first step.
 
@@ -11,7 +11,7 @@ You are a senior Flutter engineer working on **Buddy**, an automated budget trac
 
 Two user requests came in:
 1. "Add Arabic language" (an Arabic-speaking user).
-2. "Import (and export) CSV from other apps like **Money Lover**."
+2. "Import (and export) CSV from other apps like **Other CSV format**."
 
 Interpretation: full app localization with a language picker (English default, many languages supported, architecture open to adding more) and a safe, previewed CSV import/export.
 
@@ -63,7 +63,7 @@ Interpretation: full app localization with a language picker (English default, m
 ### CSV
 - [ ] **Settings → Data → Export CSV** and **Import CSV** (new section, reachable and visible).
 - [ ] Export produces a proper RFC-4180 UTF-8 CSV **with BOM** (so Arabic and Excel work), correct quoting of commas/quotes/newlines in notes, ISO dates, and re-importable by Buddy itself (round-trip safe).
-- [ ] Import supports: Buddy's own CSV, **Money Lover CSV**, and a **generic CSV** via a column-mapping screen.
+- [ ] Import supports: Buddy's own CSV, **Other CSV format CSV**, and a **generic CSV** via a column-mapping screen.
 - [ ] Import is **preview-first and safe**: nothing is written until the user confirms. Shows counts (valid / duplicates / errors) and a sample of rows. Duplicates are skipped. Bad rows are listed with reasons, never crash the import.
 - [ ] After import: balances, statistics, home widget all refresh. User can **undo the last import**.
 
@@ -95,7 +95,7 @@ All strings in this phase go into ARB files from the start (English + Arabic + o
 - 2A.1 Rewrite `ExportManager.exportToCSV()` as a pure, testable function `CsvService.buildCsv(List<TransactionModel>)`:
   - UTF-8 **with BOM**, `\r\n` line endings, proper RFC-4180 quoting (use the `csv` package — approved dependency).
   - Columns: `Date,Time,Type,Category,Amount,Note,Source` where `Date=yyyy-MM-dd`, `Time=HH:mm`, `Type=income|expense` (always English canonical, never translated), `Category` = stored canonical name (never translated), `Amount` = plain decimal with `.` and no thousands separators, no currency symbol, always positive.
-  - Optional second export style **"Money Lover compatible"** (ask me for a real sample file first; see §4).
+  - Optional second export style **"Other CSV format compatible"** (ask me for a real sample file first; see §4).
   - Guard against CSV/formula injection: prefix cells in text columns starting with `=`, `+`, `-`, `@` with `'`.
 - 2A.2 Keep the existing `exportToJSON` untouched.
 - 2A.3 Add UI in Settings → **Data**: "Export CSV" (+ date-range option: all time / this month / custom). Use `share_plus` as today. Show a SnackBar with count. Handle empty state gracefully (no throw to user).
@@ -104,11 +104,11 @@ All strings in this phase go into ARB files from the start (English + Arabic + o
 - 2B.1 Add dependencies: `csv`, `file_picker` (ask before adding anything else). Confirm they work with the pinned `dependency_overrides` (`path_provider_android`, `image`) and don't break the Android build.
 - 2B.2 Create `lib/services/csv_import/`:
   - `csv_reader.dart` — read bytes → detect encoding (UTF-8 w/ or w/o BOM, UTF-16 LE/BE BOM, fallback Windows-1252) → detect delimiter (`,` `;` `\t`) → parse with `csv`. Run the heavy parse/validate in an isolate (`compute`) so a 10k+ row file never freezes the UI.
-  - `format_detector.dart` — inspects the header row (case-insensitive, trims, ignores BOM) and returns `ImportFormat.buddy | moneyLover | generic` with confidence.
+  - `format_detector.dart` — inspects the header row (case-insensitive, trims, ignores BOM) and returns `ImportFormat.buddy | Other CSV | generic` with confidence.
   - `row_mapper.dart` — maps raw rows → `ImportRow{date, amount, type, category, note, errors[]}`.
   - `date_parser.dart` — handles `yyyy-MM-dd`, `dd/MM/yyyy`, `MM/dd/yyyy`, `dd-MM-yyyy`, `d MMM yyyy`, ISO-8601 with time, Excel serial dates. **Ambiguous `dd/MM` vs `MM/dd`**: scan the whole file; if any day>12 is found, that resolves it; otherwise ask the user to choose in the preview screen. Never silently guess.
   - `amount_parser.dart` — handles `1,234.56`, `1.234,56`, `1 234,56`, currency symbols, parentheses negatives `(50.00)`, leading/trailing minus, Arabic-Indic digits `٠١٢٣٤٥٦٧٨٩` and Arabic decimal separators (`٫` `٬`).
-  - `type_resolver.dart` — decide income vs expense by priority: explicit Type/Income-Expense column → category type from the source app's category (Money Lover categories carry type) → sign of amount (negative = expense) → ask user (mapping screen). Amount stored in Buddy is always positive.
+  - `type_resolver.dart` — decide income vs expense by priority: explicit Type/Income-Expense column → category type from the source app's category (Other CSV format categories carry type) → sign of amount (negative = expense) → ask user (mapping screen). Amount stored in Buddy is always positive.
   - `category_mapper.dart` — map source category → Buddy category: exact (case-insensitive, trimmed) match against existing categories of the same type → fuzzy/alias match (e.g. `Food & Beverage`→`Food & Dining`, `Transportation`→`Transport`, `Bills & Utilities`) → else user decides in the **category mapping screen** (map to existing / create new custom category with a default icon / put into `Other`). Remember choices within the session.
   - `import_service.dart` — orchestrates: parse → validate → dedupe → preview model → commit.
 - 2B.3 **Duplicate detection:** reuse the signature logic from `TransactionModel.deduplicate` (type + category + amount.toStringAsFixed(2) + cleanNote + minute bucket); compare against (a) rows already in the file and (b) existing Firestore transactions (`getAllTransactions`). Imported rows that match are marked `duplicate` and skipped by default (user can toggle "import duplicates anyway").
@@ -117,7 +117,7 @@ All strings in this phase go into ARB files from the start (English + Arabic + o
 - 2B.6 **Undo last import:** add optional field `importBatchId` (String, nullable) to `TransactionModel` (update `toFirestore/fromFirestore/toMap/fromMap/copyWith`; old docs without it must keep loading). Keep the last batch id in SharedPreferences; after import show a SnackBar/button "Undo" and a Settings entry "Undo last import" that deletes exactly those docs. Also never let an import touch `deleteAllTransactions`.
 - 2B.7 After commit: refresh whatever the app uses to reload transactions (follow how `transaction_sync_helper.dart`/`AppInitHelper.onTransactionsSynced` refresh) and **update the home-screen widget** through `widget_service.dart`. Imports must **not** trigger notification/SMS parsing or analytics for parsed transactions.
 - 2B.8 Edge cases to handle explicitly (each needs a test): empty file; header only; BOM; quoted fields containing commas/quotes/newlines; Arabic text in notes/categories; `;`-delimited European files; mixed date formats; zero or negative or non-numeric amounts; future dates (allow but flag); huge notes (truncate to a sane max, e.g. 500 chars); 20k rows; file with multiple wallets/currencies (Buddy has a single wallet and one currency — ignore the wallet/currency column but **warn once** in the preview: "This file contains N wallets / currencies; all will be imported into your single Buddy account in <currency>"); transfers between wallets (skip them by default and show how many were skipped, since importing them as income+expense would distort balances); rows that are debts/loans (import as normal income/expense in the closest category, e.g. `Lending`/`Borrowing`, and do not create `Debt` records).
-- 2B.9 Tests (in `test/csv/`): unit tests for every parser above, a round-trip test (export → import → identical transactions), and fixture files for Buddy, Money Lover (see §4) and generic CSVs, including a fixture with Arabic content.
+- 2B.9 Tests (in `test/csv/`): unit tests for every parser above, a round-trip test (export → import → identical transactions), and fixture files for Buddy, Other CSV format (see §4) and generic CSVs, including a fixture with Arabic content.
 - 2B.10 Commit after each sub-task.
 
 ### PHASE 3 — Language picker (onboarding + settings)
@@ -169,18 +169,18 @@ Rules for extraction:
   - widget tests that pump key screens under `ar` (RTL) and `hi`/`ml` without overflow exceptions;
   - category localization returns input unchanged for custom categories;
   - CSV tests from Phase 2.
-- 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md` (I will run it on a real device): fresh install → onboarding in Arabic → add/edit/delete transaction → stats → filters → borrow/lend → settings → PDF export → CSV export → CSV import (Buddy, Money Lover, generic, with duplicates and errors) → undo import → switch languages back and forth → kill/reopen → widget → notification text → offline mode → existing user upgrade path (install 17.5.1 build, add data, upgrade to this build, verify nothing changed, language = English, no onboarding).
+- 7.3 Manual QA checklist in `docs/agent/L10N_CSV_QA.md` (I will run it on a real device): fresh install → onboarding in Arabic → add/edit/delete transaction → stats → filters → borrow/lend → settings → PDF export → CSV export → CSV import (Buddy, Other CSV format, generic, with duplicates and errors) → undo import → switch languages back and forth → kill/reopen → widget → notification text → offline mode → existing user upgrade path (install 17.5.1 build, add data, upgrade to this build, verify nothing changed, language = English, no onboarding).
 - 7.4 Update `RELEASE_CHECKLIST.md`, `PRIVACY_POLICY.md` only if needed (CSV import reads files the user picks locally; nothing leaves the device except Firestore writes already used). Bump `pubspec.yaml` to **`17.6.0+25`** as the very last commit. Update the Play Store "What's new" draft in HANDOFF.md.
 - 7.5 Final: `flutter analyze` (0 issues), `flutter test` (all green), `flutter build apk --release` succeeds, Kotlin tests pass, APK size delta reported.
 
 ---
 
-## 4. MONEY LOVER FORMAT — DO NOT GUESS
+## 4. Other CSV FORMAT — DO NOT GUESS
 
-I have **not** verified the exact column layout of a Money Lover export, and it varies by app version/language/export type. Do this:
+I have **not** verified the exact column layout of a Other CSV format export, and it varies by app version/language/export type. Do this:
 1. Build the detector/mapper to be **header-driven and tolerant** (case-insensitive aliases such as `Date|Transaction Date`, `Category|Category Name`, `Amount|Amount (…)`, `Note|Notes|Description|Memo`, `Wallet|Account`, `Currency`, `Type|Income/Expense`, `Time`), not position-driven.
 2. Put realistic sample fixtures under `test/csv/fixtures/` and **tell me clearly** that these fixtures are assumptions, and ask me to provide a **real exported file** from the user (I will request one from them). Once I give it, add it as a fixture (strip personal data) and adjust the mapper.
-3. Money Lover's Arabic-language exports may contain Arabic category names — the category mapper must handle them (unknown → mapping screen, never crash).
+3. Other CSV format's Arabic-language exports may contain Arabic category names — the category mapper must handle them (unknown → mapping screen, never crash).
 
 ---
 
@@ -201,7 +201,7 @@ Do not mark the feature complete unless **all** are true:
 2. `flutter analyze` → 0 issues; `flutter test` → all pass (baseline + new); Kotlin tests pass; release APK builds.
 3. Existing-user upgrade path verified: no forced onboarding, English by default, all old data renders identically, category colors/icons/stats unchanged.
 4. Switching to Arabic leaves **no visible English** on any screen I list in `L10N_CSV_QA.md` (apart from brand names), and no layout overflow or mirrored-wrong UI.
-5. CSV round-trip passes; importing the Money Lover fixture produces correct income/expense totals; duplicates are skipped; undo works.
+5. CSV round-trip passes; importing the Other CSV format fixture produces correct income/expense totals; duplicates are skipped; undo works.
 6. If at any point something would require changing frozen parser code, changing stored Firestore data, or removing existing behavior — **stop and ask me**.
 
 ## 7. FIRST ACTIONS (start now)

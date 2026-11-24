@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Автоопределение",
   "csv_import_format_buddy": "Экспорт Buddy",
   "csv_import_format_other": "Другой CSV-файл",
-  "csv_import_format_money_lover": "Другой CSV-файл",
   "csv_import_format_generic": "Другой CSV-файл",
   "csv_import_delimiter_comma": "Запятая (,)",
   "csv_import_delimiter_semicolon": "Точка с запятой (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "ЧИСТЫЙ БАЛАНС",
   "pdf_kpi_savings_rate": "НОРМА СБЕРЕЖЕНИЙ",
   "pdf_itemized_log": "СПИСОК ТРАНЗАКЦИЙ ({count})",
-  "pdf_footer_page": "Страница {page} из {total}"
+  "pdf_footer_page": "Страница {page} из {total}",
+  "lang_picker_footer_note": "Некоторые переводы выполнены с помощью машинного перевода."
 }

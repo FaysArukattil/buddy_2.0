@@ -20,7 +20,7 @@ class CategoryMappingResult {
   });
 }
 
-/// Maps external source categories (e.g. from Money Lover or generic CSVs)
+/// Maps external source categories (e.g. from third-party or generic CSVs)
 /// to Buddy canonical categories or flags transfers/debts.
 class CategoryMapper {
   CategoryMapper._();

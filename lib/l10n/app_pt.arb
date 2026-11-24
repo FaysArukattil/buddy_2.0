@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Detectar automaticamente",
   "csv_import_format_buddy": "Exportação do Buddy",
   "csv_import_format_other": "Outro arquivo CSV",
-  "csv_import_format_money_lover": "Outro arquivo CSV",
   "csv_import_format_generic": "Outro arquivo CSV",
   "csv_import_delimiter_comma": "Vírgula (,)",
   "csv_import_delimiter_semicolon": "Ponto e vírgula (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "SALDO LÍQUIDO",
   "pdf_kpi_savings_rate": "TAXA DE POUPANÇA",
   "pdf_itemized_log": "REGISTRO DETALHADO DE TRANSAÇÕES ({count})",
-  "pdf_footer_page": "Página {page} de {total}"
+  "pdf_footer_page": "Página {page} de {total}",
+  "lang_picker_footer_note": "Algumas traduções são assistidas por máquina."
 }

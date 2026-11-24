@@ -142,7 +142,6 @@
   "csv_import_format_autodetect": "Detección automática",
   "csv_import_format_buddy": "Exportación de Buddy",
   "csv_import_format_other": "Otro archivo CSV",
-  "csv_import_format_money_lover": "Otro archivo CSV",
   "csv_import_format_generic": "Otro archivo CSV",
   "csv_import_delimiter_comma": "Coma (,)",
   "csv_import_delimiter_semicolon": "Punto y coma (;)",
@@ -912,5 +911,6 @@
   "pdf_kpi_net_balance": "BALANCE NETO",
   "pdf_kpi_savings_rate": "TASA DE AHORRO",
   "pdf_itemized_log": "REGISTRO DETALLADO DE TRANSACCIONES ({count})",
-  "pdf_footer_page": "Página {page} de {total}"
+  "pdf_footer_page": "Página {page} de {total}",
+  "lang_picker_footer_note": "Algunas traducciones son asistidas por máquina."
 }

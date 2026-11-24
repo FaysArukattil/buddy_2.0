@@ -496,9 +496,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get csv_import_format_other => 'دیگر CSV فائل';
 
   @override
-  String get csv_import_format_money_lover => 'دیگر CSV فائل';
-
-  @override
   String get csv_import_format_generic => 'دیگر CSV فائل';
 
   @override
@@ -3325,4 +3322,8 @@ class AppLocalizationsUr extends AppLocalizations {
   String pdf_footer_page(int page, int total) {
     return 'صفحہ $page از $total';
   }
+
+  @override
+  String get lang_picker_footer_note =>
+      'کچھ تراجم مشینی معاونت سے کیے گئے ہیں۔';
 }

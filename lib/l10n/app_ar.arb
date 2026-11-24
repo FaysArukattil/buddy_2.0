@@ -301,10 +301,6 @@
   "@csv_import_format_other": {
     "description": "Other CSV format option."
   },
-  "csv_import_format_money_lover": "ملف CSV آخر",
-  "@csv_import_format_money_lover": {
-    "description": "Deprecated: Other CSV format option."
-  },
   "csv_import_format_generic": "ملف CSV آخر",
   "@csv_import_format_generic": {
     "description": "Generic CSV format option."
@@ -1440,5 +1436,6 @@
   "pdf_kpi_net_balance": "صافي الرصيد",
   "pdf_kpi_savings_rate": "معدل الادخار",
   "pdf_itemized_log": "سجل المعاملات المفصل ({count})",
-  "pdf_footer_page": "صفحة {page} من {total}"
+  "pdf_footer_page": "صفحة {page} من {total}",
+  "lang_picker_footer_note": "بعض الترجمات تمت بمساعدة الترجمة الآلية."
 }

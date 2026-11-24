@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "自動検出",
   "csv_import_format_buddy": "Buddyエクスポート",
   "csv_import_format_other": "その他のCSVファイル",
-  "csv_import_format_money_lover": "その他のCSVファイル",
   "csv_import_format_generic": "その他のCSVファイル",
   "csv_import_delimiter_comma": "カンマ (,)",
   "csv_import_delimiter_semicolon": "セミコロン (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "差引残高",
   "pdf_kpi_savings_rate": "貯蓄率",
   "pdf_itemized_log": "取引明細ログ ({count})",
-  "pdf_footer_page": "{page} / {total} ページ"
+  "pdf_footer_page": "{page} / {total} ページ",
+  "lang_picker_footer_note": "一部の翻訳は機械翻訳を使用しています。"
 }

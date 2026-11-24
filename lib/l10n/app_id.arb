@@ -141,7 +141,6 @@
   "csv_import_format_autodetect": "Deteksi otomatis",
   "csv_import_format_buddy": "Ekspor Buddy",
   "csv_import_format_other": "File CSV lainnya",
-  "csv_import_format_money_lover": "File CSV lainnya",
   "csv_import_format_generic": "File CSV lainnya",
   "csv_import_delimiter_comma": "Koma (,)",
   "csv_import_delimiter_semicolon": "Titik koma (;)",
@@ -911,5 +910,6 @@
   "pdf_kpi_net_balance": "SALDO BERSIH",
   "pdf_kpi_savings_rate": "TINGKAT TABUNGAN",
   "pdf_itemized_log": "LOG TRANSAKSI TERPERINCI ({count})",
-  "pdf_footer_page": "Halaman {page} dari {total}"
+  "pdf_footer_page": "Halaman {page} dari {total}",
+  "lang_picker_footer_note": "Beberapa terjemahan dibantu oleh mesin."
 }

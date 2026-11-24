@@ -198,5 +198,105 @@ void main() {
       // Must be capped and not exceed 150
       expect(PdfService.indicRasterCacheSize, lessThanOrEqualTo(150));
     });
+
+    test('7. Multi-script rasterization across Bengali, Tamil, Telugu, Chinese, Japanese, Korean, Thai, Urdu', () async {
+      PdfService.clearIndicRasterCache();
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+
+      final multiScriptTxns = [
+        {
+          'id': 'tx_bn_01',
+          'title': 'Bengali Test',
+          'amount': 450.0,
+          'type': 'expense',
+          'category': 'মুদি বাজার', // Bengali
+          'date': DateTime(2026, 11, 20).toIso8601String(),
+          'note': 'অনলাইন কেনাকাটা সম্পন্ন হয়েছে',
+        },
+        {
+          'id': 'tx_ta_01',
+          'title': 'Tamil Test',
+          'amount': 320.0,
+          'type': 'expense',
+          'category': 'மளிகை பொருட்கள்', // Tamil
+          'date': DateTime(2026, 11, 21).toIso8601String(),
+          'note': 'வாராந்திர வீட்டு மளிகை வாங்கியது',
+        },
+        {
+          'id': 'tx_te_01',
+          'title': 'Telugu Test',
+          'amount': 890.0,
+          'type': 'expense',
+          'category': 'కిరాణా సామాన్లు', // Telugu
+          'date': DateTime(2026, 11, 22).toIso8601String(),
+          'note': 'నెలాఖరు ఇంటి ఖర్చులు',
+        },
+        {
+          'id': 'tx_zh_01',
+          'title': 'Chinese Test',
+          'amount': 1250.0,
+          'type': 'expense',
+          'category': '超市日用', // Chinese
+          'date': DateTime(2026, 11, 23).toIso8601String(),
+          'note': '周日全家超市日常采购账单',
+        },
+        {
+          'id': 'tx_ja_01',
+          'title': 'Japanese Test',
+          'amount': 2100.0,
+          'type': 'expense',
+          'category': '日用品・雑貨', // Japanese
+          'date': DateTime(2026, 11, 24).toIso8601String(),
+          'note': 'スーパーマーケットでの週次買い出し',
+        },
+        {
+          'id': 'tx_ko_01',
+          'title': 'Korean Test',
+          'amount': 35000.0,
+          'type': 'expense',
+          'category': '식료품 및 마트', // Korean
+          'date': DateTime(2026, 11, 25).toIso8601String(),
+          'note': '주간 가족 장보기 및 생필품 구매',
+        },
+        {
+          'id': 'tx_th_01',
+          'title': 'Thai Test',
+          'amount': 750.0,
+          'type': 'expense',
+          'category': 'ของใช้ในบ้าน', // Thai
+          'date': DateTime(2026, 11, 26).toIso8601String(),
+          'note': 'ซื้อของใช้ในบ้านและอาหารประจำสัปดาห์',
+        },
+        {
+          'id': 'tx_ur_01',
+          'title': 'Urdu Test',
+          'amount': 1500.0,
+          'type': 'expense',
+          'category': 'گھریلو راشن', // Urdu
+          'date': DateTime(2026, 11, 27).toIso8601String(),
+          'note': 'ہفتہ وار گھریلو سودا سلف کی خریداری',
+        },
+      ];
+
+      for (final txn in multiScriptTxns) {
+        final receipt = await PdfService.generateSingleTransactionPdf(txn, l10n: l10n);
+        expect(receipt.existsSync(), isTrue, reason: 'Failed receipt for ${txn['id']}');
+        expect(receipt.lengthSync(), greaterThan(1000));
+        expect(receipt.lengthSync(), lessThan(700000), reason: 'Receipt size exceeded 700KB for ${txn['id']}');
+      }
+
+      // Generate full multi-script ledger
+      final statement = await PdfService.generateMultipleTransactionsPdf(
+        transactions: multiScriptTxns,
+        title: 'Multi-Script Global Statement',
+        l10n: l10n,
+      );
+      expect(statement.existsSync(), isTrue);
+      expect(statement.lengthSync(), greaterThan(5000));
+      expect(statement.lengthSync(), lessThan(800000), reason: 'Statement size exceeded 800KB');
+
+      // Cache should contain rasterized images for all categories and notes
+      expect(PdfService.indicRasterCacheSize, greaterThanOrEqualTo(multiScriptTxns.length));
+    });
   });
 }

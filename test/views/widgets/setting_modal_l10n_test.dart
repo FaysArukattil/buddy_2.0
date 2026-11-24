@@ -82,7 +82,7 @@ void main() {
       expect(find.text('Include lending & borrowing'), findsOneWidget);
       expect(find.text('Track bank notifications'), findsOneWidget);
       expect(find.text('Export CSV'), findsOneWidget);
-      expect(find.text('Import CSV'), findsOneWidget);
+      expect(find.text('Import CSV file'), findsOneWidget);
       expect(find.text('Clear today\'s data'), findsOneWidget);
 
       // Section 3 items

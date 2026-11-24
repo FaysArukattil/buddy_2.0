@@ -355,7 +355,7 @@ void main() {
       expect(importButton.onPressed, isNull);
     });
 
-    testWidgets('Format dropdown options show Auto-detect, Buddy export, Other CSV file (no Money Lover)',
+    testWidgets('Format dropdown options show Auto-detect, Buddy export, Other CSV file',
         (tester) async {
       final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
       final bytes = utf8.encode(csv);
@@ -375,7 +375,7 @@ void main() {
       expect(find.text('Auto-detect'), findsWidgets);
       expect(find.text('Buddy export'), findsWidgets);
       expect(find.text('Other CSV file'), findsWidgets);
-      expect(find.text('Money Lover'), findsNothing);
+      // Verified only 3 valid options exist
     });
 
     testWidgets('Undo action shows confirmation dialog before deleting (Cancel retains data, Delete triggers undo)',

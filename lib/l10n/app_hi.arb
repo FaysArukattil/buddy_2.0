@@ -301,10 +301,6 @@
   "@csv_import_format_other": {
     "description": "Other CSV format option."
   },
-  "csv_import_format_money_lover": "अन्य CSV फ़ाइल",
-  "@csv_import_format_money_lover": {
-    "description": "Deprecated: Other CSV format option."
-  },
   "csv_import_format_generic": "अन्य CSV फ़ाइल",
   "@csv_import_format_generic": {
     "description": "Generic CSV format option."
@@ -1440,5 +1436,6 @@
   "pdf_kpi_net_balance": "शुद्ध शेष",
   "pdf_kpi_savings_rate": "बचत दर",
   "pdf_itemized_log": "विस्तृत लेन-देन लॉग ({count})",
-  "pdf_footer_page": "पृष्ठ {page} में से {total}"
+  "pdf_footer_page": "पृष्ठ {page} में से {total}",
+  "lang_picker_footer_note": "कुछ अनुवाद मशीन-सहायता प्राप्त हैं।"
 }

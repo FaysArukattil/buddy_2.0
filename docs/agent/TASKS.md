@@ -349,7 +349,7 @@
 - [x] 2B.6 Undo last import: `importBatchId` optional field on `TransactionModel`; SnackBar + Settings entry; up to 5 batches history; confirmation dialog with unused categories option; never touches `deleteAllTransactions` (Stage B3) ← `lib/services/csv_import/commit_service.dart`, `lib/views/widgets/setting_modal.dart`
 - [x] 2B.7 After commit: refresh transaction sync + home widget; no SMS/analytics triggering; stream throttle during import (Stage B3) ← `lib/services/firestore_service.dart`
 - [x] 2B.8 Edge cases: empty file, header-only, BOM, quoted fields with commas/quotes/newlines, Arabic text, `;`-delimited, mixed dates, zero/negative/non-numeric amounts, future dates, huge notes (truncate 500 chars), 20k rows, multi-wallet warning, transfer skip, debt/loan handling ← `lib/services/csv_import/`
-- [x] 2B.9 Tests in `test/csv/`: unit tests per parser, round-trip test, fixtures for Buddy/Money Lover/generic/Arabic content, preview UI tests, commit/undo tests ← `test/csv/csv_import_test.dart`, `test/csv/import_csv_screen_test.dart`, `test/csv/commit_service_test.dart`
+- [x] 2B.9 Tests in `test/csv/`: unit tests per parser, round-trip test, fixtures for Buddy/Other CSV format/generic/Arabic content, preview UI tests, commit/undo tests ← `test/csv/csv_import_test.dart`, `test/csv/import_csv_screen_test.dart`, `test/csv/commit_service_test.dart`
 - [x] 2B.10 Commit after each sub-task (Stage B3)
 
 ### PHASE 3 — Language Picker (Onboarding + Settings) ✅ DONE
@@ -427,8 +427,8 @@
 - [x] Fix FAB positioning and layout overflow on small screens
 
 #### Section B: CSV Enhancements & Scoped Storage Export ✅ (commit `77b0fe8`)
-- [x] Rename format options to neutral descriptive labels ("Standard format", "Money Lover")
-- [x] Deprecate Money Lover option in UI with deprecation note
+- [x] Rename format options to neutral descriptive labels ("Standard format", "Other CSV format")
+- [x] Deprecate Other CSV format option in UI with deprecation note
 - [x] Add undo confirmation dialog across all 4 entry points with double-tap guard
 - [x] Export CSV to Downloads directory via Android MediaStore scoped storage (zero new permissions)
 - [x] Real CSV export sanitized fixture created and tested (26 txns, duplicates, custom categories)
