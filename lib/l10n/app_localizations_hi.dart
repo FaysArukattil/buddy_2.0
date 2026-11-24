@@ -708,7 +708,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String csv_import_cancelled_message(int count) {
-    return 'आयात रद्द किया गया। $count लेनदेन सहेजे गए।';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'आयात रद्द किया गया। $count लेनदेन सहेजे गए।',
+      one: 'आयात रद्द किया गया। 1 लेनदेन सहेजा गया।',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -732,7 +738,13 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String csv_import_undo_success(int count) {
-    return 'सफलतापूर्वक $count आयातित लेनदेन हटा दिए गए';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आयातित लेनदेन हटा दिए गए',
+      one: '1 आयातित लेनदेन हटाया गया',
+    );
+    return 'सफलतापूर्वक $_temp0';
   }
 
   @override

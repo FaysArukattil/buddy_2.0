@@ -586,7 +586,7 @@
       }
     }
   },
-  "csv_import_cancelled_message": "आयात रद्द किया गया। {count} लेनदेन सहेजे गए।",
+  "csv_import_cancelled_message": "{count, plural, =1{आयात रद्द किया गया। 1 लेनदेन सहेजा गया।} other{आयात रद्द किया गया। {count} लेनदेन सहेजे गए।}}",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
     "placeholders": {
@@ -632,7 +632,7 @@
       }
     }
   },
-  "csv_import_undo_success": "सफलतापूर्वक {count} आयातित लेनदेन हटा दिए गए",
+  "csv_import_undo_success": "सफलतापूर्वक {count, plural, =1{1 आयातित लेनदेन हटाया गया} other{{count} आयातित लेनदेन हटा दिए गए}}",
   "@csv_import_undo_success": {
     "description": "Message after successfully undoing import.",
     "placeholders": {

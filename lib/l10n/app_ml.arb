@@ -586,7 +586,7 @@
       }
     }
   },
-  "csv_import_cancelled_message": "ഇമ്പോർട്ട് റദ്ദാക്കി. {count} ഇടപാടുകൾ സൂക്ഷിച്ചു.",
+  "csv_import_cancelled_message": "{count, plural, =1{ഇമ്പോർട്ട് റദ്ദാക്കി. 1 ഇടപാട് സൂക്ഷിച്ചു.} other{ഇമ്പോർട്ട് റദ്ദാക്കി. {count} ഇടപാടുകൾ സൂക്ഷിച്ചു.}}",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
     "placeholders": {

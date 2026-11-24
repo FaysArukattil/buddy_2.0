@@ -116,5 +116,28 @@ void main() {
             reason: 'Placeholders mismatch for key "$key" in Malayalam');
       }
     });
+
+    test('All plural messages contain valid ICU plural forms and "other" fallback', () {
+      final enKeys = getMessageKeys(en);
+      final pluralKeys = enKeys.where((k) => (en[k] as String).contains('plural,')).toList();
+
+      expect(pluralKeys, isNotEmpty);
+
+      for (final key in pluralKeys) {
+        for (final entry in [
+          MapEntry('ar', ar[key] as String),
+          MapEntry('hi', hi[key] as String),
+          MapEntry('ml', ml[key] as String),
+        ]) {
+          final lang = entry.key;
+          final val = entry.value;
+
+          expect(val.contains('plural,'), isTrue,
+              reason: 'Key "$key" in $lang must be an ICU plural expression');
+          expect(val.contains('other{'), isTrue,
+              reason: 'Key "$key" in $lang must contain an "other{...}" fallback branch');
+        }
+      }
+    });
   });
 }

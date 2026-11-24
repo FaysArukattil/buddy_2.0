@@ -586,7 +586,7 @@
       }
     }
   },
-  "csv_import_cancelled_message": "تم إلغاء الاستيراد. تم حفظ {count} معاملة.",
+  "csv_import_cancelled_message": "{count, plural, one{تم إلغاء الاستيراد. تم حفظ معاملة واحدة.} other{تم إلغاء الاستيراد. تم حفظ {count} معاملة.}}",
   "@csv_import_cancelled_message": {
     "description": "Notice after user cancels import.",
     "placeholders": {

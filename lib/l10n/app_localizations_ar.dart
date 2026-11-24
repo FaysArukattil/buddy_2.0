@@ -730,7 +730,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String csv_import_cancelled_message(int count) {
-    return 'تم إلغاء الاستيراد. تم حفظ $count معاملة.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم إلغاء الاستيراد. تم حفظ $count معاملة.',
+      one: 'تم إلغاء الاستيراد. تم حفظ معاملة واحدة.',
+    );
+    return '$_temp0';
   }
 
   @override

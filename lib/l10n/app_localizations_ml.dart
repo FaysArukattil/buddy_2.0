@@ -719,7 +719,13 @@ class AppLocalizationsMl extends AppLocalizations {
 
   @override
   String csv_import_cancelled_message(int count) {
-    return 'ഇമ്പോർട്ട് റദ്ദാക്കി. $count ഇടപാടുകൾ സൂക്ഷിച്ചു.';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'ഇമ്പോർട്ട് റദ്ദാക്കി. $count ഇടപാടുകൾ സൂക്ഷിച്ചു.',
+      one: 'ഇമ്പോർട്ട് റദ്ദാക്കി. 1 ഇടപാട് സൂക്ഷിച്ചു.',
+    );
+    return '$_temp0';
   }
 
   @override
