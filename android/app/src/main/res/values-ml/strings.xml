@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy സ്ഥിതിവിവരക്കണക്കുകൾ</string>
+    <string name="widget_description">ബാലൻസ്, വരുമാനം, ചെലവുകൾ, സമീപകാല ഇടപാടുകൾ ഒറ്റനോട്ടത്തിൽ.</string>
+    <string name="widget_quick_add_description">ഒരൊറ്റ ടാപ്പിൽ പുതിയ ഇടപാട് വേഗത്തിൽ ചേർക്കുക.</string>
+    <string name="widget_stats_description">ഇന്ന്, മാസം, ഡോനട്ട്, ഹീറ്റ്മാപ്പ് വിശകലനത്തോടുകൂടിയ 3×3 അവലോകനം.</string>
+    <string name="widget_full_description">എല്ലാ സ്ഥിതിവിവരക്കണക്കുകളും ചാർട്ടുകളുമുള്ള 4×4 സമ്പൂർണ്ണ സാമ്പത്തിക ഡാഷ്‌ബോർഡ്.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">ഇന്ന്</string>
+    <string name="widget_month">മാസം</string>
+    <string name="widget_donut">ഡോനട്ട്</string>
+    <string name="widget_heatmap">ഹീറ്റ്മാപ്പ്</string>
+    <string name="widget_add_transaction">ഇടപാട് ചേർക്കുക</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">ഇന്നത്തെ ചെലവ്</string>
+    <string name="widget_earned_today">ഇന്നത്തെ വരുമാനം</string>
+    <string name="widget_spent">ചെലവ്</string>
+    <string name="widget_earned">വരുമാനം</string>
+    <string name="widget_balance">ബാലൻസ്</string>
+    <string name="widget_deficit">കമ്മി</string>
+    <string name="widget_spending">ചെലവ്</string>
+    <string name="widget_earning">വരുമാനം</string>
+    <string name="widget_month_balance">മാസം · ബാലൻസ്</string>
+    <string name="widget_month_spent">മാസം · ചെലവ്</string>
+    <string name="widget_month_earned">മാസം · വരുമാനം</string>
+    <string name="widget_no_transactions_today">ഇന്ന് ഇടപാടുകളൊന്നുമില്ല</string>
+    <string name="widget_tap_add_hint">ചെലവ് രേഖപ്പെടുത്താൻ താഴെ + ചേർക്കുക ടാപ്പ് ചെയ്യുക</string>
+    <string name="widget_no_spending_today">ഇന്ന് ചെലവുകളൊന്നുമില്ല</string>
+    <string name="widget_more_txns_hint">+%1$d കൂടുതൽ · Buddy തുറക്കാൻ ടാപ്പ് ചെയ്യുക</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ ഇടപാട് ചേർത്തു</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ ഇന്ന് ഇതേ തുക കണ്ടെത്തി: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — സ്വയമേവ ചേർത്തിട്ടില്ല. പുതിയതാണെങ്കിൽ ചേർക്കുക ടാപ്പ് ചെയ്യുക.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nഈ തുക ഇന്ന് ഇതിനകം രേഖപ്പെടുത്തിയിട്ടുണ്ട്. ഡ്യൂപ്ലിക്കേഷൻ ഒഴിവാക്കാൻ ഇത് സ്വയമേവ ചേർത്തിട്ടില്ല.\n\nഇതൊരു പ്രത്യേക ഇടപാടാണെങ്കിൽ, താഴെയുള്ള \"ചേർക്കുക\" ടാപ്പ് ചെയ്യുക.</string>
+    <string name="notif_action_add">➕ ചേർക്കുക</string>
+    <string name="notif_action_ignore">✕ അവഗണിക്കുക</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">ഡ്യൂപ്ലിക്കേറ്റ് ഇടപാടാണോ?</string>
+    <string name="dialog_duplicate_yes">✅ അതെ, ചേർക്കുക</string>
+    <string name="dialog_duplicate_no">❌ അല്ല, അവഗണിക്കുക</string>
+    <string name="dialog_duplicate_header">⚠️ സാധ്യതയുള്ള ഡ്യൂപ്ലിക്കേറ്റ് ഇടപാട്</string>
+    <string name="dialog_duplicate_amount">%1$s തുക: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 വിഭാഗം: %1$s</string>
+    <string name="dialog_duplicate_type">📊 തരം: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 കഴിഞ്ഞ 24 മണിക്കൂറിനുള്ളിൽ %1$d സമാന ഇടപാടുകൾ കണ്ടെത്തി</string>
+    <string name="dialog_duplicate_prompt">ഇതൊരു പുതിയ ഇടപാടാണോ?</string>
+    <string name="type_expense_label">ചെലവ്</string>
+    <string name="type_income_label">വരുമാനം</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">ചെലവ്</string>
+    <string name="chart_earned">വരുമാനം</string>
+    <string name="chart_categories_count">%1$d വിഭാഗങ്ങൾ</string>
+</resources>

@@ -81,7 +81,7 @@ const List<SupportedLanguage> supportedLanguages = [
     nativeName: 'മലയാളം',
     isRtl: false,
     flagEmoji: '🇮🇳',
-    enabled: false,
+    enabled: true,
   ),
 ];
 

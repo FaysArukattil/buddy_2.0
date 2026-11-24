@@ -31,7 +31,8 @@ void main() {
       expect(languageByCode('en').enabled, isTrue);
       expect(languageByCode('ar').enabled, isTrue);
       expect(languageByCode('hi').enabled, isTrue);
-      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi']));
+      expect(languageByCode('ml').enabled, isTrue);
+      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi', 'ml']));
     });
 
     test('all required languages are present (en, ar, hi, ml)', () {
@@ -125,9 +126,9 @@ void main() {
       expect(LocaleService.localeNotifier.value.languageCode, 'en');
     });
 
-    test('setLocale to hi works', () async {
-      await LocaleService.setLocale('hi');
-      expect(LocaleService.localeNotifier.value.languageCode, 'hi');
+    test('setLocale to ml works', () async {
+      await LocaleService.setLocale('ml');
+      expect(LocaleService.localeNotifier.value.languageCode, 'ml');
     });
 
     test('setLocale to ar works', () async {
