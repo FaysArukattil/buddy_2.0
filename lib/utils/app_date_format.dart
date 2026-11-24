@@ -11,7 +11,7 @@ class AppDateFormat {
   AppDateFormat._();
 
   /// Converts any non-Latin digits (Arabic-Indic ٠-٩, Eastern Arabic-Indic ۰-۹,
-  /// Devanagari ०-९, Malayalam ൦-൯) to standard ASCII Latin digits (0-9).
+  /// Devanagari ०-९, Bengali ০-৯, Tamil ௦-௯, Telugu dev-dev, Malayalam ൦-൯) to standard ASCII Latin digits (0-9).
   static String toLatinDigits(String input) {
     if (input.isEmpty) return input;
     final codeUnits = input.codeUnits;
@@ -20,6 +20,9 @@ class AppDateFormat {
       if ((unit >= 0x0660 && unit <= 0x0669) ||
           (unit >= 0x06F0 && unit <= 0x06F9) ||
           (unit >= 0x0966 && unit <= 0x096F) ||
+          (unit >= 0x09E6 && unit <= 0x09EF) ||
+          (unit >= 0x0BE6 && unit <= 0x0BEF) ||
+          (unit >= 0x0C66 && unit <= 0x0C6F) ||
           (unit >= 0x0D66 && unit <= 0x0D6F)) {
         hasNonLatin = true;
         break;
@@ -35,6 +38,12 @@ class AppDateFormat {
         buffer.writeCharCode(0x0030 + (unit - 0x06F0));
       } else if (unit >= 0x0966 && unit <= 0x096F) {
         buffer.writeCharCode(0x0030 + (unit - 0x0966));
+      } else if (unit >= 0x09E6 && unit <= 0x09EF) {
+        buffer.writeCharCode(0x0030 + (unit - 0x09E6));
+      } else if (unit >= 0x0BE6 && unit <= 0x0BEF) {
+        buffer.writeCharCode(0x0030 + (unit - 0x0BE6));
+      } else if (unit >= 0x0C66 && unit <= 0x0C6F) {
+        buffer.writeCharCode(0x0030 + (unit - 0x0C66));
       } else if (unit >= 0x0D66 && unit <= 0x0D6F) {
         buffer.writeCharCode(0x0030 + (unit - 0x0D66));
       } else {

@@ -5,19 +5,24 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   group('ARB Key Parity & Integrity Tests', () {
     late Map<String, dynamic> en;
-    late Map<String, dynamic> ar;
-    late Map<String, dynamic> hi;
-    late Map<String, dynamic> ml;
+    late Map<String, Map<String, dynamic>> translations;
 
     setUpAll(() {
       en = jsonDecode(File('lib/l10n/app_en.arb').readAsStringSync())
           as Map<String, dynamic>;
-      ar = jsonDecode(File('lib/l10n/app_ar.arb').readAsStringSync())
-          as Map<String, dynamic>;
-      hi = jsonDecode(File('lib/l10n/app_hi.arb').readAsStringSync())
-          as Map<String, dynamic>;
-      ml = jsonDecode(File('lib/l10n/app_ml.arb').readAsStringSync())
-          as Map<String, dynamic>;
+
+      translations = {};
+      final dir = Directory('lib/l10n');
+      for (final entity in dir.listSync()) {
+        if (entity is File &&
+            entity.path.endsWith('.arb') &&
+            !entity.path.endsWith('app_en.arb')) {
+          final filename = entity.uri.pathSegments.last;
+          final lang = filename.replaceAll('app_', '').replaceAll('.arb', '');
+          translations[lang] = jsonDecode(entity.readAsStringSync())
+              as Map<String, dynamic>;
+        }
+      }
     });
 
     Set<String> getMessageKeys(Map<String, dynamic> arb) {
@@ -31,55 +36,37 @@ void main() {
 
     test('All ARB files have identical message keys', () {
       final enKeys = getMessageKeys(en);
-      final arKeys = getMessageKeys(ar);
-      final hiKeys = getMessageKeys(hi);
-      final mlKeys = getMessageKeys(ml);
 
-      final missingInAr = enKeys.difference(arKeys);
-      final extraInAr = arKeys.difference(enKeys);
-      expect(missingInAr, isEmpty,
-          reason: 'Keys in en but missing in ar: $missingInAr');
-      expect(extraInAr, isEmpty,
-          reason: 'Keys in ar but not in en: $extraInAr');
+      for (final entry in translations.entries) {
+        final lang = entry.key;
+        final langKeys = getMessageKeys(entry.value);
 
-      final missingInHi = enKeys.difference(hiKeys);
-      final extraInHi = hiKeys.difference(enKeys);
-      expect(missingInHi, isEmpty,
-          reason: 'Keys in en but missing in hi: $missingInHi');
-      expect(extraInHi, isEmpty,
-          reason: 'Keys in hi but not in en: $extraInHi');
+        final missingInLang = enKeys.difference(langKeys);
+        final extraInLang = langKeys.difference(enKeys);
 
-      final missingInMl = enKeys.difference(mlKeys);
-      final extraInMl = mlKeys.difference(enKeys);
-      expect(missingInMl, isEmpty,
-          reason: 'Keys in en but missing in ml: $missingInMl');
-      expect(extraInMl, isEmpty,
-          reason: 'Keys in ml but not in en: $extraInMl');
+        expect(missingInLang, isEmpty,
+            reason: 'Keys in en but missing in $lang: $missingInLang');
+        expect(extraInLang, isEmpty,
+            reason: 'Keys in $lang but not in en: $extraInLang');
+      }
     });
 
     test('Every key has non-empty values across all languages', () {
       final enKeys = getMessageKeys(en);
       for (final key in enKeys) {
         final enVal = en[key];
-        final arVal = ar[key];
-        final hiVal = hi[key];
-        final mlVal = ml[key];
-
         expect(enVal, isA<String>(), reason: '$key in en is not a string');
         expect((enVal as String).trim(), isNotEmpty,
             reason: '$key in en is empty');
 
-        expect(arVal, isA<String>(), reason: '$key in ar is not a string');
-        expect((arVal as String).trim(), isNotEmpty,
-            reason: '$key in ar is empty');
+        for (final entry in translations.entries) {
+          final lang = entry.key;
+          final val = entry.value[key];
 
-        expect(hiVal, isA<String>(), reason: '$key in hi is not a string');
-        expect((hiVal as String).trim(), isNotEmpty,
-            reason: '$key in hi is empty');
-
-        expect(mlVal, isA<String>(), reason: '$key in ml is not a string');
-        expect((mlVal as String).trim(), isNotEmpty,
-            reason: '$key in ml is empty');
+          expect(val, isA<String>(), reason: '$key in $lang is not a string');
+          expect((val as String).trim(), isNotEmpty,
+              reason: '$key in $lang is empty');
+        }
       }
     });
 
@@ -104,33 +91,29 @@ void main() {
       final enKeys = getMessageKeys(en);
       for (final key in enKeys) {
         final enPlaceholders = extractPlaceholders(en[key] as String);
-        final arPlaceholders = extractPlaceholders(ar[key] as String);
-        final hiPlaceholders = extractPlaceholders(hi[key] as String);
-        final mlPlaceholders = extractPlaceholders(ml[key] as String);
 
-        expect(arPlaceholders, enPlaceholders,
-            reason: 'Placeholders mismatch for key "$key" in Arabic');
-        expect(hiPlaceholders, enPlaceholders,
-            reason: 'Placeholders mismatch for key "$key" in Hindi');
-        expect(mlPlaceholders, enPlaceholders,
-            reason: 'Placeholders mismatch for key "$key" in Malayalam');
+        for (final entry in translations.entries) {
+          final lang = entry.key;
+          final val = entry.value[key] as String;
+          final placeholders = extractPlaceholders(val);
+
+          expect(placeholders, enPlaceholders,
+              reason: 'Placeholders mismatch for key "$key" in $lang');
+        }
       }
     });
 
     test('All plural messages contain valid ICU plural forms and "other" fallback', () {
       final enKeys = getMessageKeys(en);
-      final pluralKeys = enKeys.where((k) => (en[k] as String).contains('plural,')).toList();
+      final pluralKeys =
+          enKeys.where((k) => (en[k] as String).contains('plural,')).toList();
 
       expect(pluralKeys, isNotEmpty);
 
       for (final key in pluralKeys) {
-        for (final entry in [
-          MapEntry('ar', ar[key] as String),
-          MapEntry('hi', hi[key] as String),
-          MapEntry('ml', ml[key] as String),
-        ]) {
+        for (final entry in translations.entries) {
           final lang = entry.key;
-          final val = entry.value;
+          final val = entry.value[key] as String;
 
           expect(val.contains('plural,'), isTrue,
               reason: 'Key "$key" in $lang must be an ICU plural expression');

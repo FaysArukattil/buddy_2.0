@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy புள்ளிவிவரங்கள்</string>
+    <string name="widget_description">இருப்பு, வருமானம், செலவுகள் மற்றும் சமீபத்திய பரிவர்த்தனைகள் ஒரே பார்வையில்.</string>
+    <string name="widget_quick_add_description">ஒரே தட்டலில் புதிய பரிவர்த்தனையை விரைவாகச் சேர்க்கவும்.</string>
+    <string name="widget_stats_description">இன்று, மாதம், டோனட் மற்றும் ஹீட்மேப் பகுப்பாய்வுகளுடன் கூடிய 3×3 மேலோட்டம்.</string>
+    <string name="widget_full_description">அனைத்து புள்ளிவிவரங்கள் மற்றும் வரைபடங்களுடன் முழுமையான 4×4 நிதி டாஷ்போர்டு.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">இன்று</string>
+    <string name="widget_month">மாதம்</string>
+    <string name="widget_donut">டோனட்</string>
+    <string name="widget_heatmap">ஹீட்மேப்</string>
+    <string name="widget_add_transaction">பரிவர்த்தனை சேர்க்க</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">இன்றைய செலவு</string>
+    <string name="widget_earned_today">இன்றைய வருமானம்</string>
+    <string name="widget_spent">செலவு</string>
+    <string name="widget_earned">வருமானம்</string>
+    <string name="widget_balance">இருப்பு</string>
+    <string name="widget_deficit">பற்றாக்குறை</string>
+    <string name="widget_spending">செலவு</string>
+    <string name="widget_earning">வருமானம்</string>
+    <string name="widget_month_balance">மாதம் · இருப்பு</string>
+    <string name="widget_month_spent">மாதம் · செலவு</string>
+    <string name="widget_month_earned">மாதம் · வருமானம்</string>
+    <string name="widget_no_transactions_today">இன்று எந்த பரிவர்த்தனையும் இல்லை</string>
+    <string name="widget_tap_add_hint">செலவை பதிவு செய்ய கீழே உள்ள + சேர் என்பதைத் தட்டவும்</string>
+    <string name="widget_no_spending_today">இன்று எந்த செலவும் இல்லை</string>
+    <string name="widget_more_txns_hint">+%1$d மேலும் · Buddy-ஐ திறக்க தட்டவும்</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ பரிவர்த்தனை சேர்க்கப்பட்டது</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ இன்று இதே தொகை கண்டறியப்பட்டது: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — தானாக சேர்க்கப்படவில்லை. புதியது என்றால் \"சேர்\" என்பதைத் தட்டவும்.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nஇந்தத் தொகை இன்று ஏற்கனவே பதிவு செய்யப்பட்டுள்ளது. நகல்களைத் தவிர்க்க, இது தானாகச் சேர்க்கப்படவில்லை.\n\nஇது தனிப் பரிவர்த்தனை என்றால், கீழே உள்ள \"சேர்\" என்பதைத் தட்டவும்.</string>
+    <string name="notif_action_add">➕ சேர்</string>
+    <string name="notif_action_ignore">✕ புறக்கணி</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">நகல் பரிவர்த்தனையா?</string>
+    <string name="dialog_duplicate_yes">✅ ஆம், சேர்க்கவும்</string>
+    <string name="dialog_duplicate_no">❌ இல்லை, புறக்கணிக்கவும்</string>
+    <string name="dialog_duplicate_header">⚠️ சாத்தியமான நகல் பரிவர்த்தனை</string>
+    <string name="dialog_duplicate_amount">%1$s தொகை: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 வகை: %1$s</string>
+    <string name="dialog_duplicate_type">📊 வகை: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 கடந்த 24 மணிநேரத்தில் %1$d ஒத்த பரிவர்த்தனை(கள்) கண்டறியப்பட்டன</string>
+    <string name="dialog_duplicate_prompt">இது ஒரு புதிய பரிவர்த்தனையா?</string>
+    <string name="type_expense_label">செலவு</string>
+    <string name="type_income_label">வருமானம்</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">செலவு</string>
+    <string name="chart_earned">வருமானம்</string>
+    <string name="chart_categories_count">%1$d வகைகள்</string>
+</resources>

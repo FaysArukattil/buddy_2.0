@@ -9,16 +9,26 @@ object LocaleHelper {
     private const val KEY_LANGUAGE_CODE = "flutter.language_code"
 
     /**
+     * Set of active supported language codes.
+     */
+    val SUPPORTED_LANGUAGES = setOf(
+        "en", "ar", "hi", "ml", "ta", "te", "bn", "mr", "ur",
+        "es", "fr", "pt", "de", "ru", "tr", "id",
+        "it", "zh", "ja", "ko", "vi"
+    )
+
+    /**
      * Resolves the user's preferred language code from a raw string value.
-     * Only "en" and "ar" are active for this release. All other codes (including "hi", "ml") fall back to "en".
+     * Checks against SUPPORTED_LANGUAGES and falls back to "en".
      */
     fun resolveLanguageCode(rawCode: String?): String {
-        return if (rawCode == "ar") "ar" else "en"
+        val trimmed = rawCode?.trim() ?: return "en"
+        return if (SUPPORTED_LANGUAGES.contains(trimmed)) trimmed else "en"
     }
 
     /**
      * Resolves the user's preferred language code from Flutter's SharedPreferences.
-     * Only "en" and "ar" are active for this release. Defaults to "en".
+     * Defaults to "en".
      */
     fun getLanguageCode(context: Context): String {
         return try {
@@ -31,12 +41,22 @@ object LocaleHelper {
     }
 
     /**
-     * Returns a Context configured for the user's preferred locale (Arabic or English).
+     * Returns a Context configured for the user's preferred locale.
      * Never relies on device default locale.
      */
     fun getLocalizedContext(context: Context): Context {
         val lang = getLanguageCode(context)
-        val locale = Locale(lang)
+        val locale = when {
+            lang.contains("-") -> {
+                val parts = lang.split("-")
+                Locale(parts[0], parts[1])
+            }
+            lang.contains("_") -> {
+                val parts = lang.split("_")
+                Locale(parts[0], parts[1])
+            }
+            else -> Locale(lang)
+        }
         val config = Configuration(context.resources.configuration)
         config.setLocale(locale)
         config.setLayoutDirection(locale)

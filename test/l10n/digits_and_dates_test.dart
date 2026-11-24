@@ -51,6 +51,30 @@ void main() {
       );
     });
 
+    test('converts Bengali digits (০-৯) to Latin (0-9)', () {
+      expect(AppDateFormat.toLatinDigits('০১২৩৪৫৬৭৮৯'), '0123456789');
+      expect(
+        AppDateFormat.toLatinDigits('মোট: ১২৫০ টাকা'),
+        'মোট: 1250 টাকা',
+      );
+    });
+
+    test('converts Tamil digits (௦-௯) to Latin (0-9)', () {
+      expect(AppDateFormat.toLatinDigits('௦௧௨௩௪௫௬௭௮௯'), '0123456789');
+      expect(
+        AppDateFormat.toLatinDigits('மொத்தம்: ௧௨௫௦'),
+        'மொத்தம்: 1250',
+      );
+    });
+
+    test('converts Telugu digits (౦-౯) to Latin (0-9)', () {
+      expect(AppDateFormat.toLatinDigits('౦౧౨౩౪౫౬౭౮౯'), '0123456789');
+      expect(
+        AppDateFormat.toLatinDigits('మొత్తం: ౧౨౫౦'),
+        'మొత్తం: 1250',
+      );
+    });
+
     test('preserves ASCII Latin digits and non-digit characters', () {
       expect(AppDateFormat.toLatinDigits('ABC 12345 !@#'), 'ABC 12345 !@#');
       expect(AppDateFormat.toLatinDigits(''), '');

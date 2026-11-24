@@ -32,18 +32,19 @@ void main() {
       expect(languageByCode('ar').enabled, isTrue);
       expect(languageByCode('hi').enabled, isTrue);
       expect(languageByCode('ml').enabled, isTrue);
-      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi', 'ml']));
+      expect(languageByCode('ta').enabled, isTrue);
+      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi', 'ml', 'ta']));
     });
 
-    test('all required languages are present (en, ar, hi, ml)', () {
+    test('all required languages are present', () {
       final codes = supportedLanguages.map((l) => l.code).toSet();
-      expect(codes, containsAll(['en', 'ar', 'hi', 'ml']));
+      expect(codes, containsAll(['en', 'ar', 'hi', 'ml', 'ta']));
     });
 
-    test('Arabic is RTL, others are LTR', () {
+    test('Arabic and Urdu are RTL, others are LTR', () {
       for (final lang in supportedLanguages) {
-        if (lang.code == 'ar') {
-          expect(lang.isRtl, isTrue, reason: 'Arabic must be RTL');
+        if (lang.code == 'ar' || lang.code == 'ur') {
+          expect(lang.isRtl, isTrue, reason: '${lang.code} must be RTL');
         } else {
           expect(lang.isRtl, isFalse, reason: '${lang.code} must be LTR');
         }

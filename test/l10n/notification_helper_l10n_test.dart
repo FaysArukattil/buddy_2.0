@@ -149,8 +149,8 @@ void main() {
     });
 
     test('Disabled language setting falls back to English', () async {
-      // Disabled language (ml) falls back to en
-      await LocaleService.setLocale('ml');
+      // Unsupported or disabled language falls back to en
+      await LocaleService.setLocale('zz');
       LocaleService.resetForTesting();
       final l10n = await NotificationHelper.getL10nForTesting();
       expect(l10n.notif_added_title, '✅ Transaction Added');

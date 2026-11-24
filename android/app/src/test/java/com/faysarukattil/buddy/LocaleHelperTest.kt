@@ -8,9 +8,8 @@ import org.junit.Test
  *
  * Verifies that:
  * 1. "en" resolves to "en"
- * 2. "ar" resolves to "ar"
- * 3. Disabled codes for this release ("hi", "ml") fall back to "en"
- * 4. Missing, blank, or unsupported codes fall back to "en"
+ * 2. Supported languages (e.g. "ar", "hi", "ml", "ta", "te", "bn", "mr", "ur") resolve to themselves
+ * 3. Null, empty, blank, or unknown codes fall back to "en"
  */
 class LocaleHelperTest {
 
@@ -36,16 +35,35 @@ class LocaleHelperTest {
     }
 
     @Test
-    fun `disabled codes hi and ml fall back to english`() {
-        assertEquals("en", LocaleHelper.resolveLanguageCode("hi"))
-        assertEquals("en", LocaleHelper.resolveLanguageCode("ml"))
+    fun `supported indic and regional codes resolve to themselves`() {
+        assertEquals("hi", LocaleHelper.resolveLanguageCode("hi"))
+        assertEquals("ml", LocaleHelper.resolveLanguageCode("ml"))
+        assertEquals("ta", LocaleHelper.resolveLanguageCode("ta"))
+        assertEquals("te", LocaleHelper.resolveLanguageCode("te"))
+        assertEquals("bn", LocaleHelper.resolveLanguageCode("bn"))
+        assertEquals("mr", LocaleHelper.resolveLanguageCode("mr"))
+        assertEquals("ur", LocaleHelper.resolveLanguageCode("ur"))
+    }
+
+    @Test
+    fun `supported global language codes resolve to themselves`() {
+        assertEquals("es", LocaleHelper.resolveLanguageCode("es"))
+        assertEquals("fr", LocaleHelper.resolveLanguageCode("fr"))
+        assertEquals("de", LocaleHelper.resolveLanguageCode("de"))
+        assertEquals("ru", LocaleHelper.resolveLanguageCode("ru"))
+        assertEquals("tr", LocaleHelper.resolveLanguageCode("tr"))
+        assertEquals("id", LocaleHelper.resolveLanguageCode("id"))
+        assertEquals("it", LocaleHelper.resolveLanguageCode("it"))
+        assertEquals("zh", LocaleHelper.resolveLanguageCode("zh"))
+        assertEquals("ja", LocaleHelper.resolveLanguageCode("ja"))
+        assertEquals("ko", LocaleHelper.resolveLanguageCode("ko"))
+        assertEquals("vi", LocaleHelper.resolveLanguageCode("vi"))
     }
 
     @Test
     fun `unknown language codes fall back to english`() {
-        assertEquals("en", LocaleHelper.resolveLanguageCode("es"))
-        assertEquals("en", LocaleHelper.resolveLanguageCode("fr"))
-        assertEquals("en", LocaleHelper.resolveLanguageCode("de"))
-        assertEquals("en", LocaleHelper.resolveLanguageCode("zh"))
+        assertEquals("en", LocaleHelper.resolveLanguageCode("xx"))
+        assertEquals("en", LocaleHelper.resolveLanguageCode("zz"))
+        assertEquals("en", LocaleHelper.resolveLanguageCode("unsupported"))
     }
 }
