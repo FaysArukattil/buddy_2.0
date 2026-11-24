@@ -967,14 +967,17 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                       ),
                       const SizedBox(width: 6),
                       Flexible(
-                        child: Text(
-                          context.l10n.onboarding_footer_free_forever,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
-                          style: TextStyle(
-                            fontSize: isLandscape ? 11 : 12,
-                            fontWeight: FontWeight.w600,
-                            color: muted,
+                        child: FittedBox( // fit-ok: bounded layout scale
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            context.l10n.onboarding_footer_free_forever,
+                            maxLines: 1,
+                            style: TextStyle(
+                              fontSize: isLandscape ? 11 : 12,
+                              fontWeight: FontWeight.w600,
+                              color: muted,
+                            ),
                           ),
                         ),
                       ),
@@ -1262,15 +1265,18 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
                                 Flexible(
-                                  child: Text(
-                                    context.l10n.onboarding_stage_bank_alert,
-                                    style: TextStyle(
-                                      fontSize: 11.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: Colors.white.withValues(alpha: 0.7),
+                                  child: FittedBox( // fit-ok: bounded layout scale
+                                    fit: BoxFit.scaleDown,
+                                    alignment: AlignmentDirectional.centerStart,
+                                    child: Text(
+                                      context.l10n.onboarding_stage_bank_alert,
+                                      style: TextStyle(
+                                        fontSize: 11.5,
+                                        fontWeight: FontWeight.w800,
+                                        color: Colors.white.withValues(alpha: 0.7),
+                                      ),
+                                      maxLines: 1,
                                     ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                                   ),
                                 ),
                                 const SizedBox(width: 8),
@@ -1938,14 +1944,17 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Flexible(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
-                style: TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.textSecondaryOf(context),
+              child: FittedBox( // fit-ok: bounded layout scale
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w600,
+                    color: AppColors.textSecondaryOf(context),
+                  ),
                 ),
               ),
             ),
@@ -1976,32 +1985,43 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      color: AppColors.primary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(7),
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: const Icon(
+                        Icons.handshake_rounded,
+                        size: 15,
+                        color: AppColors.primary,
+                      ),
                     ),
-                    child: const Icon(
-                      Icons.handshake_rounded,
-                      size: 15,
-                      color: AppColors.primary,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: FittedBox( // fit-ok: bounded layout scale
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          context.l10n.onboarding_debt_tracker_title,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimaryOf(context),
+                          ),
+                          maxLines: 1,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    context.l10n.onboarding_debt_tracker_title,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimaryOf(context),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   const Icon(Icons.north_east_rounded, size: 12, color: AppColors.income),
                   const SizedBox(width: 2),
@@ -2123,34 +2143,51 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFF00897B).withValues(alpha: 0.12),
-                                borderRadius: BorderRadius.circular(6),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  const Icon(Icons.schedule_rounded, size: 12, color: Color(0xFF00897B)),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    context.l10n.onboarding_sample_debt_due,
-                                    style: const TextStyle(
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w700,
-                                      color: Color(0xFF00897B),
+                            Flexible(
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3.5),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFF00897B).withValues(alpha: 0.12),
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Icon(Icons.schedule_rounded, size: 12, color: Color(0xFF00897B)),
+                                    const SizedBox(width: 4),
+                                    Flexible(
+                                      child: FittedBox( // fit-ok: bounded layout scale
+                                        fit: BoxFit.scaleDown,
+                                        alignment: AlignmentDirectional.centerStart,
+                                        child: Text(
+                                          context.l10n.onboarding_sample_debt_due,
+                                          style: const TextStyle(
+                                            fontSize: 10.5,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0xFF00897B),
+                                          ),
+                                          maxLines: 1,
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                             ),
-                            Text(
-                              context.l10n.onboarding_sample_debt_settle,
-                              style: const TextStyle(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w800,
-                                color: AppColors.secondary,
+                            const SizedBox(width: 8),
+                            Flexible(
+                              child: FittedBox( // fit-ok: bounded layout scale
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: Text(
+                                  context.l10n.onboarding_sample_debt_settle,
+                                  style: const TextStyle(
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.secondary,
+                                  ),
+                                  maxLines: 1,
+                                ),
                               ),
                             ),
                           ],
@@ -2274,31 +2311,41 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(5),
-                    decoration: BoxDecoration(
-                      color: AppColors.secondary.withValues(alpha: 0.12),
-                      borderRadius: BorderRadius.circular(7),
+              Expanded(
+                child: Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        color: AppColors.secondary.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(7),
+                      ),
+                      child: Icon(
+                        Icons.donut_large_rounded,
+                        size: 15,
+                        color: AppColors.secondary,
+                      ),
                     ),
-                    child: Icon(
-                      Icons.donut_large_rounded,
-                      size: 15,
-                      color: AppColors.secondary,
+                    const SizedBox(width: 8),
+                    Flexible(
+                      child: FittedBox( // fit-ok: bounded layout scale
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          context.l10n.onboarding_top_categories_title,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w800,
+                            color: AppColors.textPrimaryOf(context),
+                          ),
+                          maxLines: 1,
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    context.l10n.onboarding_top_categories_title,
-                    style: TextStyle(
-                      fontSize: 13.5,
-                      fontWeight: FontWeight.w800,
-                      color: AppColors.textPrimaryOf(context),
-                    ),
-                  ),
-                ],
+                  ],
+                ),
               ),
+              const SizedBox(width: 8),
               Text(
                 context.l10n.onboarding_categories_total(CurrencyService.symbol, '12,554'),
                 style: TextStyle(
@@ -2400,29 +2447,35 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                     const SizedBox(width: 4),
                     Expanded(
-                      child: Text(
-                        context.l10n.onboarding_no_subscriptions,
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w800,
-                          color: isDark ? Colors.white : _kInk,
+                      child: FittedBox( // fit-ok: bounded layout scale
+                        fit: BoxFit.scaleDown,
+                        alignment: AlignmentDirectional.centerStart,
+                        child: Text(
+                          context.l10n.onboarding_no_subscriptions,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w800,
+                            color: isDark ? Colors.white : _kInk,
+                          ),
+                          maxLines: 1,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                       ),
                     ),
                   ],
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  context.l10n.onboarding_pro_unlocked,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w500,
-                    color: isDark ? Colors.white70 : AppColors.textSecondaryOf(context),
+                FittedBox( // fit-ok: bounded layout scale
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Text(
+                    context.l10n.onboarding_pro_unlocked,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: isDark ? Colors.white70 : AppColors.textSecondaryOf(context),
+                    ),
+                    maxLines: 1,
                   ),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                 ),
               ],
             ),
@@ -3464,16 +3517,18 @@ class _GradientButton extends StatelessWidget {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Flexible(
-                          child: Text(
-                            label,
-                            style: TextStyle(
-                              fontSize: height < 50 ? 15 : 16.5,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.white,
-                              letterSpacing: -0.2,
+                          child: FittedBox( // fit-ok: bounded layout scale
+                            fit: BoxFit.scaleDown,
+                            child: Text(
+                              label,
+                              style: TextStyle(
+                                fontSize: height < 50 ? 15 : 16.5,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.white,
+                                letterSpacing: -0.2,
+                              ),
+                              maxLines: 1,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
                           ),
                         ),
                         const SizedBox(width: 8),

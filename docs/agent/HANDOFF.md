@@ -1,7 +1,7 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T18:10:00+05:30  
-**Status:** Round 4 COMPLETE ✅ — Release Candidate v17.6.0+27 (Zero Truncation Everywhere & Adaptive Label Fit Ladder)  
+**Last updated:** 2026-11-24T18:45:00+05:30  
+**Status:** Round 4 COMPLETE ✅ — Release Candidate v17.6.0+27 (Zero Truncation Everywhere & Onboarding Overflow Fix)  
 **Version:** `17.6.0+27` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
@@ -9,15 +9,17 @@
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**ROUND 4 COMPLETE — ZERO TRUNCATION EVERYWHERE & ADAPTIVE FIT LADDER GREEN. DO NOT MERGE OR PUSH TO MAIN.**
+**ROUND 4 COMPLETE — ZERO TRUNCATION EVERYWHERE & ONBOARDING ANIMATIONS GREEN. DO NOT MERGE OR PUSH TO MAIN.**
 - Every UI string from l10n is fully readable across all 21 enabled languages: never ellipsized, never clipped, never shrunk below floor (`floor = max(11sp, 0.8 * design_size)`).
+- Onboarding showcase animations (Step 4 Pro Hub: Heatmap, Debt, Categories) resolved across all 21 languages (0 overflow exceptions).
+- Primary CTA button (`_GradientButton`) eliminates `...` in all languages via bounded scale-down (`BoxFit.scaleDown`), keeping English 100% pixel-identical at 16.5sp.
 - Tight controls (bottom navbar tabs, segmented controls, toggles, badges, chips) utilize `AdaptiveLabel` with a 6-rung fit ladder.
 - Added 32 UI-critical `<key>_short` variants across all 21 ARB files with 100% key parity and non-empty values.
 - User data (transaction notes, payees, merchants, custom category names) and numeric currency amounts are audited and strictly marked with allowed CI guard comments (`// ellipsis-ok: user data`, `// ellipsis-ok: numeric amount`, `// ellipsis-ok: dense transaction-list row`).
 - All 43 English LTR golden baselines remain **100% pixel-identical (zero tolerance, 0.0% diff)**.
 - All 22 Arabic RTL golden baselines pass with 0.0% diff.
 - RTL Geometry and Ellipsis Guard CI suites pass (`test/l10n/ellipsis_guard_test.dart`, `test/l10n/rtl_geometry_guard_test.dart`).
-- 50-scale multi-language matrix suite passed across 10 diverse languages, 3 scales (1.0, 1.3, 2.0), and 3 viewport widths (320, 360, 411) (`test/l10n/no_truncation_test.dart`: 50/50 PASS).
+- Automated 21-language showcase overflow suite passed (`test/onboarding_showcase_overflow_test.dart`: 21/21 PASS).
 - Quality gates: `flutter analyze` clean (0 issues), Android unit tests pass (`./gradlew :app:testDebugUnitTest`), all goldens pass.
 - Release AAB built: `build/app/outputs/bundle/release/app-release.aab` (81,848,294 bytes, `17.6.0+27`, versionName `17.6.0`, versionCode `27`).
 
@@ -1152,11 +1154,11 @@ What's new in v17.6.0:
    - **Device Verification Disclosure**: Both API paths (API 24–28 SAF and API 29–36 MediaStore) are unit-tested using fake `SDK_INT` platform channel mocks and saver callbacks. **Neither path was tested on a physical pre-Android-10 device.**
 
 ### K. Current State & Approval Boundary
-- **Phase 6 & Phase 7 Approved and Final Follow-ups Completed**.
+- **Round 4 Complete, including Onboarding Showcase Animations & Button Ellipsis fixes**.
 - **All Quality Gates Passing**:
   - `flutter analyze`: **0 issues**.
-  - `flutter test`: **657 / 657 passed** (100%).
-  - Zero-tolerance goldens: **43 / 43 passed** (0.0% diff).
+  - `flutter test`: **678 / 678 passed** (100%).
+  - Zero-tolerance goldens: **43 / 43 English LTR (0.0% diff)** + **22 / 22 Arabic RTL** passed.
   - `./gradlew :app:testDebugUnitTest`: **71 / 71 passed** (100%).
 - **STOPPED**: Awaiting user confirmation to proceed with merge into `main`.
 

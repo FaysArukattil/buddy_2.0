@@ -519,6 +519,13 @@
   - [x] Android unit tests → `./gradlew :app:testDebugUnitTest` PASS
   - [x] Bump `pubspec.yaml` to `17.6.0+27`
   - [x] Built release AAB: `build/app/outputs/bundle/release/app-release.aab` (81,848,294 bytes, `17.6.0+27`, versionName `17.6.0`, versionCode `27`)
+- [x] **F. Onboarding Showcase Animations Overflow & Primary CTA Ellipsis Fix**:
+  - [x] Fixed `_GradientButton` primary CTA button ellipsis `...` across all languages by replacing `TextOverflow.ellipsis` with bounded `FittedBox(fit: BoxFit.scaleDown)` (`// fit-ok: bounded layout scale`). Leaves English 100% pixel-identical at 16.5sp, while allowing long localized labels to scale down smoothly without `...`.
+  - [x] Fixed overflow in `_buildDebtPreviewCard` header row and footer action row in long languages (`ml`, `ta`, `de`, `ru`) with `Expanded` + `Flexible` + `FittedBox`.
+  - [x] Fixed overflow in `_buildCategoryPreviewCard` header row with `Expanded` + `Flexible` + `FittedBox`.
+  - [x] Fixed `_miniStat` heatmap preview label to avoid ellipsis using `FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart)`.
+  - [x] Added automated 21-language showcase animation test suite `test/onboarding_showcase_overflow_test.dart` asserting all 3 tabs (Heatmap, Debt, Categories) on 360x800 with 0 overflows.
+  - [x] All 43 English LTR goldens verified 100% pixel-identical (0.0% diff). All 22 Arabic RTL goldens pass.
 
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
