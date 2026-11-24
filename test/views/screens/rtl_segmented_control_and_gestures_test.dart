@@ -224,15 +224,10 @@ void main() {
         ));
         await tester.pump(const Duration(milliseconds: 600));
 
-        final navLayoutBuilder = find.byType(LayoutBuilder).last;
-        final navStackFinder = find.descendant(
-          of: navLayoutBuilder,
+        final tabsRowFinder = find.byKey(const ValueKey('bottom_navbar_tabs_row'));
+        final navStackFinder = find.ancestor(
+          of: tabsRowFinder,
           matching: find.byType(Stack),
-        ).first;
-
-        final tabsRowFinder = find.descendant(
-          of: navStackFinder,
-          matching: find.byType(Row),
         ).first;
         final tabsFinder = find.descendant(
           of: tabsRowFinder,
