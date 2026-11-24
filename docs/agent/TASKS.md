@@ -466,6 +466,28 @@
 - [x] Android unit tests → 72/72 pass (`./gradlew :app:testDebugUnitTest`)
 - [x] Release App Bundle built and size delta verified (< 1.5MB per batch)
 
+### ROUND 3 — Physical Device RTL & Stress Overflow Hardening ✅ DONE
+- [x] **A. RTL Gestures & Positioning**:
+  - [x] Created `lib/utils/rtl_gesture_helper.dart` (direction-aware velocity, delta accumulators, drag thresholds)
+  - [x] Created `lib/views/widgets/sliding_segmented_control.dart` (direction-aware capsule slider)
+  - [x] HomeScreen: Inverted balance/income/expense view swiping fixed in RTL
+  - [x] StatisticsScreen: Expense/Income toggles and period selectors fixed with direction-aware pill positioning
+  - [x] BorrowLendScreen, AddTransactionScreen, FilteredTransactionsScreen, ProfileScreen, SettingModal, AuthShell direction-aware updates
+  - [x] RTL Geometry Guard Test: `test/l10n/rtl_geometry_guard_test.dart` (0 unannotated violations)
+  - [x] Arabic RTL Golden Test Suite: `test/goldens/arabic_rtl_goldens_test.dart` (22/22 pass)
+  - [x] English LTR Golden Baselines: 100% pixel-identical (0.0% diff across all 43 views)
+- [x] **B. Overflow Stress Testing & Hardening**:
+  - [x] Realistic font loading harness with bundled NotoSans, NotoSansMalayalam, NotoSansArabic, NotoSansDevanagari
+  - [x] Onboarding stress suite across 15 languages: `test/onboarding_overflow_stress_test.dart` (211/211 pass)
+  - [x] Debt sheets & modals stress suite: `test/debt_sheets_overflow_stress_test.dart` (108/108 pass)
+  - [x] Comprehensive sweep across 14 screens & modals: `test/full_overflow_sweep_test.dart` (270/270 pass)
+  - [x] Documented in `docs/agent/OVERFLOW_MATRIX_ROUND3.md` and `docs/agent/RTL_AUDIT_ROUND3.md`
+- [x] **C. Quality Gates & Release Build**:
+  - [x] `flutter analyze` → 0 issues
+  - [x] Android unit tests → `./gradlew :app:testDebugUnitTest` PASS
+  - [x] Bump `pubspec.yaml` to `17.6.0+26`
+  - [x] Built release AAB: `build/app/outputs/bundle/release/app-release.aab` (81,808,501 bytes)
+
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
 - [ ] 8.2 Local-first writes: Store imported/added transactions in local device storage (SQLite/offline buffer) when daily quota or network is constrained

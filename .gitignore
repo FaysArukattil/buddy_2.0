@@ -52,3 +52,6 @@ app.*.map.json
 # Release test directory
 release_test/
 
+# Test fonts cache
+test/fonts_cache/
+

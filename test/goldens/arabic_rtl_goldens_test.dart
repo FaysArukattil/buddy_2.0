@@ -246,6 +246,42 @@ void main() {
       );
     });
 
+    testWidgets('4b. Home Screen (Income selected) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      await tester.pumpWidget(
+        _buildArabicApp(
+          HomeScreen(
+            transactionsStreamForTesting: Stream.value(sampleTransactions),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.tap(find.text('الدخل').last);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/home_income_360x800.png'),
+      );
+    });
+
+    testWidgets('4c. Home Screen (Expense selected) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      await tester.pumpWidget(
+        _buildArabicApp(
+          HomeScreen(
+            transactionsStreamForTesting: Stream.value(sampleTransactions),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.tap(find.text('المصاريف').last);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/home_expense_360x800.png'),
+      );
+    });
+
     testWidgets('5. Add Transaction Screen - Arabic RTL', (tester) async {
       setScreenSize(tester, targetSize);
       await tester.pumpWidget(
@@ -270,7 +306,7 @@ void main() {
       );
     });
 
-    testWidgets('7. Statistics Screen - Arabic RTL', (tester) async {
+    testWidgets('7. Statistics Screen (Expense) - Arabic RTL', (tester) async {
       setScreenSize(tester, targetSize);
       await tester.pumpWidget(
         _buildArabicApp(const StatisticsScreen()),
@@ -282,7 +318,21 @@ void main() {
       );
     });
 
-    testWidgets('8. Borrow/Lend List Screen - Arabic RTL', (tester) async {
+    testWidgets('7b. Statistics Screen (Income) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      await tester.pumpWidget(
+        _buildArabicApp(const StatisticsScreen()),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.tap(find.text('دخل').first);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/statistics_income_360x800.png'),
+      );
+    });
+
+    testWidgets('8. Borrow/Lend List Screen (All) - Arabic RTL', (tester) async {
       setScreenSize(tester, targetSize);
       await tester.pumpWidget(
         _buildArabicApp(
@@ -295,6 +345,42 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('ar/borrow_lend_list_360x800.png'),
+      );
+    });
+
+    testWidgets('8b. Borrow/Lend List Screen (To Receive) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      await tester.pumpWidget(
+        _buildArabicApp(
+          BorrowLendScreen(
+            debtsStreamForTesting: Stream.value([sampleDebt]),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.tap(find.text('للاستلام').first);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/debts_to_receive_360x800.png'),
+      );
+    });
+
+    testWidgets('8c. Borrow/Lend List Screen (To Pay) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      await tester.pumpWidget(
+        _buildArabicApp(
+          BorrowLendScreen(
+            debtsStreamForTesting: Stream.value([sampleDebt]),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      await tester.tap(find.text('للدفع').first);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/debts_to_pay_360x800.png'),
       );
     });
 

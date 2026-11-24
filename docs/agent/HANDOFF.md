@@ -1,18 +1,25 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T13:16:00+05:30  
-**Status:** Round 2 COMPLETE ✅ — Release Candidate v17.6.0+25 (21 Languages & Scoped Storage CSV)  
-**Version:** `17.6.0+25` (branch `feature/l10n-csv-import`)  
+**Last updated:** 2026-11-24T16:25:00+05:30  
+**Status:** Round 3 COMPLETE ✅ — Release Candidate v17.6.0+26 (RTL Gestures & Comprehensive Overflow Hardening)  
+**Version:** `17.6.0+26` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**ROUND 2 COMPLETE — ALL 21 LANGUAGES SHIPPED, ZERO-TOLERANCE GOLDENS GREEN, ANALYZER CLEAN. DO NOT MERGE OR PUSH TO MAIN.**
-All migration checkpoints, hardening, audit reports, deterministic tests, release drafts, and 21 localized languages are complete.
-- Quality gates: All Flutter unit/widget tests pass, 72/72 Android unit tests pass, 43/43 zero-tolerance goldens pass, analyzer clean (0 issues).
-- Branch is strictly ready for final merge into `main` pending user instruction.
+**ROUND 3 COMPLETE — PHYSICAL DEVICE RTL GESTURES & COMPREHENSIVE OVERFLOW HARDENING GREEN. DO NOT MERGE OR PUSH TO MAIN.**
+- All RTL gestures and physical-offset bugs reported from physical phone testing have been resolved using direction-aware math (`RtlGestureHelper`, `SlidingSegmentedControl`, `PositionedDirectional`).
+- English LTR goldens remain **100% pixel-identical (zero tolerance, 0.0% diff across 43 baselines)**.
+- Arabic RTL goldens pass across all 22 views.
+- RTL Geometry Guard test passes with 0 unannotated physical geometry violations (`test/l10n/rtl_geometry_guard_test.dart`).
+- Stress overflow sweeps verified across 15 languages on 3 viewports:
+  - Onboarding suite: 211 / 211 PASS (`test/onboarding_overflow_stress_test.dart`)
+  - Debt sheets suite: 108 / 108 PASS (`test/debt_sheets_overflow_stress_test.dart`)
+  - Full sweep (14 components x 9 languages x 3 viewports): 270 / 270 PASS (`test/full_overflow_sweep_test.dart`)
+- Quality gates: `flutter analyze` clean (0 issues), Android unit tests pass (`./gradlew :app:testDebugUnitTest`), all goldens pass.
+- Release AAB built: `build/app/outputs/bundle/release/app-release.aab` (81,808,501 bytes, `17.6.0+26`).
 
 ---
 
