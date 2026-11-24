@@ -155,6 +155,14 @@ const List<SupportedLanguage> supportedLanguages = [
     flagEmoji: '🇩🇪',
     enabled: true,
   ),
+  SupportedLanguage(
+    code: 'ru',
+    englishName: 'Russian',
+    nativeName: 'Русский',
+    isRtl: false,
+    flagEmoji: '🇷🇺',
+    enabled: true,
+  ),
 ];
 
 /// List of currently enabled languages available for user selection.

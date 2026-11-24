@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Статистика Buddy</string>
+    <string name="widget_description">Баланс, доходы, расходы и недавние транзакции на одном экране.</string>
+    <string name="widget_quick_add_description">Быстрое добавление новой транзакции в одно касание.</string>
+    <string name="widget_stats_description">Обзор 3×3: Сегодня, Месяц, Диаграмма и Тепловая карта.</string>
+    <string name="widget_full_description">Полная финансовая панель 4×4 со всеми статистическими данными и графиками.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">Сегодня</string>
+    <string name="widget_month">Месяц</string>
+    <string name="widget_donut">Диаграмма</string>
+    <string name="widget_heatmap">Тепловая карта</string>
+    <string name="widget_add_transaction">Добавить транзакцию</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">ПОТРАЧЕНО СЕГОДНЯ</string>
+    <string name="widget_earned_today">ПОЛУЧЕНО СЕГОДНЯ</string>
+    <string name="widget_spent">ПОТРАЧЕНО</string>
+    <string name="widget_earned">ПОЛУЧЕНО</string>
+    <string name="widget_balance">БАЛАНС</string>
+    <string name="widget_deficit">ДЕФИЦИТ</string>
+    <string name="widget_spending">Расходы</string>
+    <string name="widget_earning">Доходы</string>
+    <string name="widget_month_balance">МЕСЯЦ · БАЛАНС</string>
+    <string name="widget_month_spent">МЕСЯЦ · РАСХОДЫ</string>
+    <string name="widget_month_earned">МЕСЯЦ · ДОХОДЫ</string>
+    <string name="widget_no_transactions_today">Сегодня нет транзакций</string>
+    <string name="widget_tap_add_hint">Нажмите + Добавить ниже, чтобы записать расход</string>
+    <string name="widget_no_spending_today">Сегодня нет расходов</string>
+    <string name="widget_more_txns_hint">+%1$d еще · нажмите, чтобы открыть Buddy</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ Транзакция добавлена</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ Сегодня обнаружена такая же сумма: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — Не добавлено автоматически. Нажмите Добавить, если новая.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nЭта сумма уже была записана сегодня. Во избежание дублирования она НЕ была добавлена автоматически.\n\nЕсли это отдельная транзакция, нажмите \"Добавить\" ниже.</string>
+    <string name="notif_action_add">➕ Добавить</string>
+    <string name="notif_action_ignore">✕ Пропустить</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">Повторяющаяся транзакция?</string>
+    <string name="dialog_duplicate_yes">✅ Да, добавить</string>
+    <string name="dialog_duplicate_no">❌ Нет, пропустить</string>
+    <string name="dialog_duplicate_header">⚠️ Возможно, повторяющаяся транзакция</string>
+    <string name="dialog_duplicate_amount">%1$s Сумма: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 Категория: %1$s</string>
+    <string name="dialog_duplicate_type">📊 Тип: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 Найдено %1$d похожих транзакций за последние 24 часа</string>
+    <string name="dialog_duplicate_prompt">Это новая транзакция?</string>
+    <string name="type_expense_label">Расход</string>
+    <string name="type_income_label">Доход</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">Потрачено</string>
+    <string name="chart_earned">Получено</string>
+    <string name="chart_categories_count">%1$d категорий</string>
+</resources>
