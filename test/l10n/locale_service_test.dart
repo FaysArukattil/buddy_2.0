@@ -40,12 +40,13 @@ void main() {
       expect(languageByCode('es').enabled, isTrue);
       expect(languageByCode('fr').enabled, isTrue);
       expect(languageByCode('pt').enabled, isTrue);
-      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi', 'ml', 'ta', 'te', 'bn', 'mr', 'ur', 'es', 'fr', 'pt']));
+      expect(languageByCode('de').enabled, isTrue);
+      expect(enabledLanguages.map((l) => l.code), containsAll(['en', 'ar', 'hi', 'ml', 'ta', 'te', 'bn', 'mr', 'ur', 'es', 'fr', 'pt', 'de']));
     });
 
     test('all required languages are present', () {
       final codes = supportedLanguages.map((l) => l.code).toSet();
-      expect(codes, containsAll(['en', 'ar', 'hi', 'ml', 'ta', 'te', 'bn', 'mr', 'ur', 'es', 'fr', 'pt']));
+      expect(codes, containsAll(['en', 'ar', 'hi', 'ml', 'ta', 'te', 'bn', 'mr', 'ur', 'es', 'fr', 'pt', 'de']));
     });
 
     test('Arabic and Urdu are RTL, others are LTR', () {
