@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Buddy 統計</string>
+    <string name="widget_description">残高、収入、支出、最近の取引を一目で確認。</string>
+    <string name="widget_quick_add_description">1タップで新しい取引を素早く記録・追加。</string>
+    <string name="widget_stats_description">今日、今月、ドーナツ、ヒートマップ分析を備えた3×3の概要。</string>
+    <string name="widget_full_description">すべての統計とチャートを備えた4×4の完全な財務ダッシュボード。</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">今日</string>
+    <string name="widget_month">今月</string>
+    <string name="widget_donut">ドーナツ</string>
+    <string name="widget_heatmap">ヒートマップ</string>
+    <string name="widget_add_transaction">取引を追加</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">今日の支出</string>
+    <string name="widget_earned_today">今日の収入</string>
+    <string name="widget_spent">支出</string>
+    <string name="widget_earned">収入</string>
+    <string name="widget_balance">残高</string>
+    <string name="widget_deficit">赤字</string>
+    <string name="widget_spending">支出</string>
+    <string name="widget_earning">収入</string>
+    <string name="widget_month_balance">今月 · 残高</string>
+    <string name="widget_month_spent">今月 · 支出</string>
+    <string name="widget_month_earned">今月 · 収入</string>
+    <string name="widget_no_transactions_today">今日の取引はありません</string>
+    <string name="widget_tap_add_hint">下の「+ 追加」をタップして支出を記録</string>
+    <string name="widget_no_spending_today">今日の支出はありません</string>
+    <string name="widget_more_txns_hint">他 %1$d 件 · タップしてBuddyを開く</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ 取引を追加しました</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ 本日同じ金額が検出されました: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — 自動追加されていません。新規の場合は「追加」をタップ。</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nこの金額は本日すでに記録されています。重複を防ぐため、自動追加されませんでした。\n\nこれが別の取引である場合は、下の \"追加\" をタップしてください。</string>
+    <string name="notif_action_add">➕ 追加</string>
+    <string name="notif_action_ignore">✕ 無視</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">重複した取引ですか？</string>
+    <string name="dialog_duplicate_yes">✅ はい、追加します</string>
+    <string name="dialog_duplicate_no">❌ いいえ、無視します</string>
+    <string name="dialog_duplicate_header">⚠️ 重複取引の可能性があります</string>
+    <string name="dialog_duplicate_amount">%1$s 金額: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 カテゴリ: %1$s</string>
+    <string name="dialog_duplicate_type">📊 種別: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 過去24時間以内に類似した取引が %1$d 件見つかりました</string>
+    <string name="dialog_duplicate_prompt">これは新しい取引ですか？</string>
+    <string name="type_expense_label">支出</string>
+    <string name="type_income_label">収入</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">支出</string>
+    <string name="chart_earned">収入</string>
+    <string name="chart_categories_count">%1$d カテゴリ</string>
+</resources>
