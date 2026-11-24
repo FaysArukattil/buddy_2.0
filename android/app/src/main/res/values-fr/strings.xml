@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Statistiques Buddy</string>
+    <string name="widget_description">Solde, revenus, dépenses et transactions récentes en un coup d\'œil.</string>
+    <string name="widget_quick_add_description">Enregistrez et ajoutez rapidement une nouvelle transaction en un geste.</string>
+    <string name="widget_stats_description">Aperçu 3×3 avec analyses Aujourd\'hui, Mois, Graphique circulaire et Carte thermique.</string>
+    <string name="widget_full_description">Tableau de bord financier complet 4×4 avec toutes les statistiques et tous les graphiques.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">Aujourd\'hui</string>
+    <string name="widget_month">Mois</string>
+    <string name="widget_donut">Anneau</string>
+    <string name="widget_heatmap">Carte thermique</string>
+    <string name="widget_add_transaction">Ajouter une transaction</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">DÉPENSÉ AUJOURD\'HUI</string>
+    <string name="widget_earned_today">GAGNÉ AUJOURD\'HUI</string>
+    <string name="widget_spent">DÉPENSÉ</string>
+    <string name="widget_earned">GAGNÉ</string>
+    <string name="widget_balance">SOLDE</string>
+    <string name="widget_deficit">DÉFICIT</string>
+    <string name="widget_spending">Dépenses</string>
+    <string name="widget_earning">Revenus</string>
+    <string name="widget_month_balance">MOIS · SOLDE</string>
+    <string name="widget_month_spent">MOIS · DÉPENSÉ</string>
+    <string name="widget_month_earned">MOIS · GAGNÉ</string>
+    <string name="widget_no_transactions_today">Aucune transaction aujourd\'hui</string>
+    <string name="widget_tap_add_hint">Appuyez sur + Ajouter ci-dessous pour enregistrer une dépense</string>
+    <string name="widget_no_spending_today">Aucune dépense aujourd\'hui</string>
+    <string name="widget_more_txns_hint">+%1$d de plus · appuyez pour ouvrir Buddy</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ Transaction ajoutée</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ Même montant détecté aujourd\'hui : %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — Non ajoutée automatiquement. Appuyez sur Ajouter si nouvelle.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nCe montant a déjà été enregistré aujourd\'hui. Pour éviter les doublons, il n\'a PAS été ajouté automatiquement.\n\nS\'il s\'agit d\'une transaction distincte, appuyez sur \"Ajouter\" ci-dessous.</string>
+    <string name="notif_action_add">➕ Ajouter</string>
+    <string name="notif_action_ignore">✕ Ignorer</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">Transaction en double ?</string>
+    <string name="dialog_duplicate_yes">✅ Oui, l\'ajouter</string>
+    <string name="dialog_duplicate_no">❌ Non, ignorer</string>
+    <string name="dialog_duplicate_header">⚠️ Transaction potentiellement en double</string>
+    <string name="dialog_duplicate_amount">%1$s Montant : %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 Catégorie : %1$s</string>
+    <string name="dialog_duplicate_type">📊 Type : %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 %1$d transaction(s) similaire(s) trouvée(s) au cours des dernières 24 heures</string>
+    <string name="dialog_duplicate_prompt">Est-ce une NOUVELLE transaction ?</string>
+    <string name="type_expense_label">Dépense</string>
+    <string name="type_income_label">Revenu</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">Dépensé</string>
+    <string name="chart_earned">Gagné</string>
+    <string name="chart_categories_count">%1$d catégories</string>
+</resources>
