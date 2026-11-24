@@ -27,6 +27,7 @@ import 'package:buddy/views/screens/transaction_detail_screen.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/statistics_screen.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/borrow_lend_screen.dart';
 import 'package:buddy/views/screens/bottomnavbarscreen/profile_screen.dart';
+import 'package:buddy/views/screens/bottomnavbarscreen/bottom_navbar_screen.dart';
 import 'package:buddy/views/widgets/setting_modal.dart';
 import 'package:buddy/views/widgets/language_picker_sheet.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
@@ -376,6 +377,64 @@ void main() {
       await expectLater(
         find.byType(MaterialApp),
         matchesGoldenFile('ar/csv_import_preview_360x800.png'),
+      );
+    });
+
+    testWidgets('14. Bottom Navbar Screen (Home selected) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      final key = GlobalKey<BottomNavbarScreenState>();
+      await tester.pumpWidget(
+        _buildArabicApp(BottomNavbarScreen(key: key)),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/bottom_navbar_home_360x800.png'),
+      );
+    });
+
+    testWidgets('15. Bottom Navbar Screen (Stats selected) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      final key = GlobalKey<BottomNavbarScreenState>();
+      await tester.pumpWidget(
+        _buildArabicApp(BottomNavbarScreen(key: key)),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      key.currentState!.switchTab(1);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/bottom_navbar_stats_360x800.png'),
+      );
+    });
+
+    testWidgets('16. Bottom Navbar Screen (Debts selected) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      final key = GlobalKey<BottomNavbarScreenState>();
+      await tester.pumpWidget(
+        _buildArabicApp(BottomNavbarScreen(key: key)),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      key.currentState!.switchTab(2);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/bottom_navbar_debts_360x800.png'),
+      );
+    });
+
+    testWidgets('17. Bottom Navbar Screen (Profile selected) - Arabic RTL', (tester) async {
+      setScreenSize(tester, targetSize);
+      final key = GlobalKey<BottomNavbarScreenState>();
+      await tester.pumpWidget(
+        _buildArabicApp(BottomNavbarScreen(key: key)),
+      );
+      await tester.pump(const Duration(milliseconds: 700));
+      key.currentState!.switchTab(3);
+      await tester.pump(const Duration(milliseconds: 700));
+      await expectLater(
+        find.byType(MaterialApp),
+        matchesGoldenFile('ar/bottom_navbar_profile_360x800.png'),
       );
     });
   });

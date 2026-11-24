@@ -154,7 +154,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
     final double s = sw.clamp(0.8, 1.3);
 
     final isDark = AppColors.isDark(context);
-    final double navBarH = (52 * s).clamp(44.0, 64.0);
+    final double navBarH = (52 * s).clamp(48.0, 64.0);
     const double navRadius = 100.0; // Clean capsule pill shape
     final double hPad = (16 * s).clamp(12.0, 24.0);
     final double vPad = (6 * s).clamp(4.0, 10.0);
@@ -268,6 +268,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                           final itemWidth = totalWidth / itemCount;
                           const double pillInset = 2.5;
                           final double pillWidth = itemWidth - 2 * pillInset;
+                          final isRtl = Directionality.of(context) == TextDirection.rtl;
 
                           return GestureDetector(
                             behavior: HitTestBehavior.opaque,
@@ -283,7 +284,8 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                               HapticFeedback.lightImpact();
                             },
                             onHorizontalDragUpdate: (details) {
-                              _dragAccumX += details.delta.dx;
+                              final double dx = isRtl ? -details.delta.dx : details.delta.dx;
+                              _dragAccumX += dx;
                               final deltaPages = _dragAccumX / itemWidth;
                               final double newPage =
                                   (_dragStartPage + deltaPages).clamp(0.0, 3.0);
@@ -305,7 +307,8 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                       _pageController.position.haveDimensions
                                   ? (_pageController.page ?? _currentIndex.toDouble())
                                   : _currentIndex.toDouble();
-                              final v = details.primaryVelocity ?? 0;
+                              final rawV = details.primaryVelocity ?? 0;
+                              final double v = isRtl ? -rawV : rawV;
                               int target = curP.round().clamp(0, 3);
                               if (v > 200) {
                                 target = (curP.floor() + 1).clamp(0, 3);
@@ -339,7 +342,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                 // Organic liquid stretch as slider glides between tabs
                                 final double stretch = (1.0 - 2.0 * (currentPage - currentPage.floor() - 0.5).abs()).clamp(0.0, 1.0) * (5.0 * s);
                                 final double activePillWidth = pillWidth + stretch;
-                                final double activeLeftOffset = (currentPage * itemWidth + pillInset - stretch / 2.0)
+                                final double activeStartOffset = (currentPage * itemWidth + pillInset - stretch / 2.0)
                                     .clamp(pillInset, totalWidth - activePillWidth - pillInset);
 
                                 return SizedBox(
@@ -347,8 +350,8 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                   child: Stack(
                                     children: [
                                       // ── Seamless Physical Sliding Pill (glides smoothly across tabs) ──
-                                      Positioned(
-                                        left: activeLeftOffset,
+                                      PositionedDirectional(
+                                        start: activeStartOffset,
                                         width: activePillWidth,
                                         top: 2,
                                         bottom: 2,
@@ -416,25 +419,28 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                                         isDark,
                                                       ),
                                                     ),
-                                                    ClipRect(
-                                                      child: Align(
-                                                        alignment: Alignment.centerLeft,
-                                                        widthFactor: growFactor,
-                                                        child: Padding(
-                                                          padding: EdgeInsets.only(left: 4.5 * s),
-                                                          child: Text(
-                                                            _navLabel(context, i),
-                                                            style: TextStyle(
-                                                              color: Colors.white.withValues(
-                                                                alpha: growFactor.clamp(0.0, 1.0),
+                                                    Flexible(
+                                                      fit: FlexFit.loose,
+                                                      child: ClipRect(
+                                                        child: Align(
+                                                          alignment: AlignmentDirectional.centerStart,
+                                                          widthFactor: growFactor,
+                                                          child: Padding(
+                                                            padding: EdgeInsetsDirectional.only(start: 4.5 * s),
+                                                            child: Text(
+                                                              _navLabel(context, i),
+                                                              style: TextStyle(
+                                                                color: Colors.white.withValues(
+                                                                  alpha: growFactor.clamp(0.0, 1.0),
+                                                                ),
+                                                                fontSize: labelSize,
+                                                                fontWeight: FontWeight.w800,
+                                                                letterSpacing: -0.2,
                                                               ),
-                                                              fontSize: labelSize,
-                                                              fontWeight: FontWeight.w800,
-                                                              letterSpacing: -0.2,
+                                                              maxLines: 1,
+                                                              softWrap: false,
+                                                              overflow: TextOverflow.ellipsis,
                                                             ),
-                                                            maxLines: 1,
-                                                            softWrap: false,
-                                                            overflow: TextOverflow.clip,
                                                           ),
                                                         ),
                                                       ),
@@ -465,9 +471,9 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
           // Animated themed Liquid Glass FAB above navbar (rendered last to be on top)
           Positioned.fill(
             child: Align(
-              alignment: Alignment.bottomRight,
+              alignment: AlignmentDirectional.bottomEnd,
               child: Padding(
-                padding: EdgeInsets.only(bottom: fabBottom, right: fabRight),
+                padding: EdgeInsetsDirectional.only(bottom: fabBottom, end: fabRight),
                 child: AnimatedBuilder(
                   animation: _fabBob,
                   builder: (context, child) => Transform.translate(
