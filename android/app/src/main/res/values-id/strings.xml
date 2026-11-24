@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Widget Descriptions -->
+    <string name="app_name">Buddy</string>
+    <string name="widget_app_name">Buddy</string>
+    <string name="widget_stats_title">Statistik Buddy</string>
+    <string name="widget_description">Saldo, pemasukan, pengeluaran, dan transaksi terkini dalam sekejap.</string>
+    <string name="widget_quick_add_description">Catat dan tambahkan transaksi baru dengan cepat dalam satu ketukan.</string>
+    <string name="widget_stats_description">Ringkasan 3×3 dengan analitik Hari Ini, Bulan, Donat, dan Heatmap.</string>
+    <string name="widget_full_description">Dasbor keuangan lengkap 4×4 dengan semua statistik dan grafik.</string>
+
+    <!-- Widget Tabs & Controls -->
+    <string name="widget_today">Hari Ini</string>
+    <string name="widget_month">Bulan</string>
+    <string name="widget_donut">Donat</string>
+    <string name="widget_heatmap">Heatmap</string>
+    <string name="widget_add_transaction">Tambah Transaksi</string>
+
+    <!-- Widget Metrics & Labels -->
+    <string name="widget_spent_today">PENGELUARAN HARI INI</string>
+    <string name="widget_earned_today">PEMASUKAN HARI INI</string>
+    <string name="widget_spent">PENGELUARAN</string>
+    <string name="widget_earned">PEMASUKAN</string>
+    <string name="widget_balance">SALDO</string>
+    <string name="widget_deficit">DEFISIT</string>
+    <string name="widget_spending">Pengeluaran</string>
+    <string name="widget_earning">Pemasukan</string>
+    <string name="widget_month_balance">BULAN · SALDO</string>
+    <string name="widget_month_spent">BULAN · PENGELUARAN</string>
+    <string name="widget_month_earned">BULAN · PEMASUKAN</string>
+    <string name="widget_no_transactions_today">Tidak ada transaksi hari ini</string>
+    <string name="widget_tap_add_hint">Ketuk + Tambah di bawah untuk mencatat pengeluaran</string>
+    <string name="widget_no_spending_today">Tidak ada pengeluaran hari ini</string>
+    <string name="widget_more_txns_hint">+%1$d lagi · ketuk untuk membuka Buddy</string>
+
+    <!-- Notifications -->
+    <string name="notif_transaction_added_title">✅ Transaksi Ditambahkan</string>
+    <string name="notif_transaction_added_body">%1$s %2$s%3$s - %4$s</string>
+    <string name="notif_duplicate_detected_title">⚠️ Jumlah yang sama terdeteksi hari ini: %1$s%2$s</string>
+    <string name="notif_duplicate_detected_body">%1$s %2$s%3$s (%4$s) — Tidak ditambahkan otomatis. Ketuk Tambah jika baru.</string>
+    <string name="notif_duplicate_big_text">%1$s %2$s%3$s - %4$s (%5$s)\n\nJumlah ini sudah dicatat hari ini. Untuk mencegah duplikat, ini TIDAK ditambahkan secara otomatis.\n\nJika ini adalah transaksi terpisah, ketuk \"Tambah\" di bawah.</string>
+    <string name="notif_action_add">➕ Tambah</string>
+    <string name="notif_action_ignore">✕ Abaikan</string>
+
+    <!-- Duplicate Dialog -->
+    <string name="dialog_duplicate_title">Transaksi Duplikat?</string>
+    <string name="dialog_duplicate_yes">✅ Ya, Tambahkan</string>
+    <string name="dialog_duplicate_no">❌ Tidak, Abaikan</string>
+    <string name="dialog_duplicate_header">⚠️ Kemungkinan Transaksi Duplikat</string>
+    <string name="dialog_duplicate_amount">%1$s Jumlah: %2$s%3$s</string>
+    <string name="dialog_duplicate_category">📁 Kategori: %1$s</string>
+    <string name="dialog_duplicate_type">📊 Tipe: %1$s</string>
+    <string name="dialog_duplicate_similar">🔄 Ditemukan %1$d transaksi serupa dalam 24 jam terakhir</string>
+    <string name="dialog_duplicate_prompt">Apakah ini transaksi BARU?</string>
+    <string name="type_expense_label">Pengeluaran</string>
+    <string name="type_income_label">Pemasukan</string>
+
+    <!-- Charts -->
+    <string name="chart_spent">Pengeluaran</string>
+    <string name="chart_earned">Pemasukan</string>
+    <string name="chart_categories_count">%1$d kategori</string>
+</resources>

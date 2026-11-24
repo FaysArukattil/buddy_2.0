@@ -171,6 +171,14 @@ const List<SupportedLanguage> supportedLanguages = [
     flagEmoji: '🇹🇷',
     enabled: true,
   ),
+  SupportedLanguage(
+    code: 'id',
+    englishName: 'Indonesian',
+    nativeName: 'Bahasa Indonesia',
+    isRtl: false,
+    flagEmoji: '🇮🇩',
+    enabled: true,
+  ),
 ];
 
 /// List of currently enabled languages available for user selection.
