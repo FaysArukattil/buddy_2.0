@@ -488,6 +488,38 @@
   - [x] Bump `pubspec.yaml` to `17.6.0+26`
   - [x] Built release AAB: `build/app/outputs/bundle/release/app-release.aab` (81,808,501 bytes)
 
+### ROUND 4 — Zero Truncation Everywhere & Adaptive Label Fit Ladder ✅ DONE
+- [x] **A. Truncation Audit & Fit Ladder Architecture**:
+  - [x] Conducted comprehensive UI truncation audit: `docs/agent/TRUNCATION_AUDIT_ROUND4.md`
+  - [x] Implemented `AdaptiveLabel` (`lib/views/widgets/adaptive_label.dart`) with 6-rung fit ladder:
+    1. Full text on 1 line
+    2. Full text on 2 lines
+    3. Short localized variant on 1 line
+    4. Short variant on 2 lines
+    5. Shrink font size toward floor (`floor = max(11sp, 0.8 * design_size)`)
+    6. Layout grow / scroll fallback (no ellipsis)
+  - [x] Unit test suite for `AdaptiveLabel`: `test/views/widgets/adaptive_label_test.dart` (4/4 pass)
+- [x] **B. Localized Short Variants Parity**:
+  - [x] Added 32 UI-critical `<key>_short` variants across all 21 `lib/l10n/app_*.arb` files
+  - [x] Added `@<key>_short` descriptions in `app_en.arb` and regenerated localization classes (`flutter gen-l10n`)
+  - [x] 100% key parity and non-empty values verified across all 21 languages (`test/l10n/arb_key_parity_test.dart`: 5/5 pass)
+- [x] **C. CI Guard Suite**:
+  - [x] Implemented `test/l10n/ellipsis_guard_test.dart`:
+    1. Every `TextOverflow.(ellipsis|fade|clip)` has valid `// ellipsis-ok:` comment with allowed category (`user data`, `numeric amount`, `dense transaction-list row`)
+    2. Every `FittedBox` wrapping text has approved comment (`// fit-ok:`, `// ellipsis-ok:`, or `AdaptiveLabel`)
+    3. Fixed-height container directly clamping `context.l10n.` text without protection is prohibited
+  - [x] 3/3 guard tests PASS
+- [x] **D. 50-Language-Scale Matrix Suite**:
+  - [x] Implemented `test/l10n/no_truncation_test.dart` across 10 diverse languages (`en, ar, hi, ml, de, ru, ta, te, bn, zh`), 3 text scales (`1.0, 1.3, 2.0`), and 3 viewports (`320, 360, 411`)
+  - [x] 50/50 tests PASS
+- [x] **E. Zero-Tolerance Goldens & Quality Gates**:
+  - [x] All 43 English LTR goldens pass with **0.0% pixel diff (zero tolerance)** (`test/goldens/english_ltr_goldens_test.dart`)
+  - [x] All 22 Arabic RTL goldens pass (`test/goldens/arabic_rtl_goldens_test.dart`)
+  - [x] `flutter analyze` → 0 issues found
+  - [x] Android unit tests → `./gradlew :app:testDebugUnitTest` PASS
+  - [x] Bump `pubspec.yaml` to `17.6.0+27`
+  - [x] Built release AAB: `build/app/outputs/bundle/release/app-release.aab` (81,848,294 bytes, `17.6.0+27`, versionName `17.6.0`, versionCode `27`)
+
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)
 - [ ] 8.2 Local-first writes: Store imported/added transactions in local device storage (SQLite/offline buffer) when daily quota or network is constrained

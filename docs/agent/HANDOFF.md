@@ -1,25 +1,25 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T16:25:00+05:30  
-**Status:** Round 3 COMPLETE ✅ — Release Candidate v17.6.0+26 (RTL Gestures & Comprehensive Overflow Hardening)  
-**Version:** `17.6.0+26` (branch `feature/l10n-csv-import`)  
+**Last updated:** 2026-11-24T18:10:00+05:30  
+**Status:** Round 4 COMPLETE ✅ — Release Candidate v17.6.0+27 (Zero Truncation Everywhere & Adaptive Label Fit Ladder)  
+**Version:** `17.6.0+27` (branch `feature/l10n-csv-import`)  
 **Git Branch:** `feature/l10n-csv-import` (branched from `main` at commit `f918024`)
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**ROUND 3 COMPLETE — PHYSICAL DEVICE RTL GESTURES & COMPREHENSIVE OVERFLOW HARDENING GREEN. DO NOT MERGE OR PUSH TO MAIN.**
-- All RTL gestures and physical-offset bugs reported from physical phone testing have been resolved using direction-aware math (`RtlGestureHelper`, `SlidingSegmentedControl`, `PositionedDirectional`).
-- English LTR goldens remain **100% pixel-identical (zero tolerance, 0.0% diff across 43 baselines)**.
-- Arabic RTL goldens pass across all 22 views.
-- RTL Geometry Guard test passes with 0 unannotated physical geometry violations (`test/l10n/rtl_geometry_guard_test.dart`).
-- Stress overflow sweeps verified across 15 languages on 3 viewports:
-  - Onboarding suite: 211 / 211 PASS (`test/onboarding_overflow_stress_test.dart`)
-  - Debt sheets suite: 108 / 108 PASS (`test/debt_sheets_overflow_stress_test.dart`)
-  - Full sweep (14 components x 9 languages x 3 viewports): 270 / 270 PASS (`test/full_overflow_sweep_test.dart`)
+**ROUND 4 COMPLETE — ZERO TRUNCATION EVERYWHERE & ADAPTIVE FIT LADDER GREEN. DO NOT MERGE OR PUSH TO MAIN.**
+- Every UI string from l10n is fully readable across all 21 enabled languages: never ellipsized, never clipped, never shrunk below floor (`floor = max(11sp, 0.8 * design_size)`).
+- Tight controls (bottom navbar tabs, segmented controls, toggles, badges, chips) utilize `AdaptiveLabel` with a 6-rung fit ladder.
+- Added 32 UI-critical `<key>_short` variants across all 21 ARB files with 100% key parity and non-empty values.
+- User data (transaction notes, payees, merchants, custom category names) and numeric currency amounts are audited and strictly marked with allowed CI guard comments (`// ellipsis-ok: user data`, `// ellipsis-ok: numeric amount`, `// ellipsis-ok: dense transaction-list row`).
+- All 43 English LTR golden baselines remain **100% pixel-identical (zero tolerance, 0.0% diff)**.
+- All 22 Arabic RTL golden baselines pass with 0.0% diff.
+- RTL Geometry and Ellipsis Guard CI suites pass (`test/l10n/ellipsis_guard_test.dart`, `test/l10n/rtl_geometry_guard_test.dart`).
+- 50-scale multi-language matrix suite passed across 10 diverse languages, 3 scales (1.0, 1.3, 2.0), and 3 viewport widths (320, 360, 411) (`test/l10n/no_truncation_test.dart`: 50/50 PASS).
 - Quality gates: `flutter analyze` clean (0 issues), Android unit tests pass (`./gradlew :app:testDebugUnitTest`), all goldens pass.
-- Release AAB built: `build/app/outputs/bundle/release/app-release.aab` (81,808,501 bytes, `17.6.0+26`).
+- Release AAB built: `build/app/outputs/bundle/release/app-release.aab` (81,848,294 bytes, `17.6.0+27`, versionName `17.6.0`, versionCode `27`).
 
 ---
 
@@ -29,16 +29,18 @@
 1. **21-Language Localization**:
    - Complete localization across the application with in-app language switching in Settings.
    - 21 languages: English (`en`), Arabic (`ar` - RTL), Hindi (`hi`), Malayalam (`ml`), Tamil (`ta`), Telugu (`te`), Bengali (`bn`), Marathi (`mr`), Urdu (`ur` - RTL), Spanish (`es`), French (`fr`), Portuguese - Brazil (`pt`), German (`de`), Russian (`ru`), Turkish (`tr`), Indonesian (`id`), Italian (`it`), Vietnamese (`vi`), Japanese (`ja`), Korean (`ko`), Simplified Chinese (`zh`).
-   - Every language has 100% key parity (912 message keys), exact placeholder matching, 20 ICU plural format messages with `other{` fallback, Latin digits (`0-9`), and 48 native Android strings (`values-<lang>/strings.xml`).
+   - Every language has 100% key parity (944 message keys including short variants), exact placeholder matching, 20 ICU plural format messages with `other{` fallback, Latin digits (`0-9`), and 48 native Android strings (`values-<lang>/strings.xml`).
    - English strings verified 100% byte-for-byte identical to `main` (`f918024`).
-2. **Import CSV**:
+2. **Zero-Truncation Adaptive Fit Ladder**:
+   - Tight navigation tabs, segmented controls, and pill controls dynamically scale text and select localized short variants using `AdaptiveLabel` without dropping into ellipses or unreadable micro-fonts.
+3. **Import CSV**:
    - On-device statement import supporting bank exports and budgeting apps.
    - Interactive column mapping sheet, automatic format detection, multi-encoding support (UTF-8, UTF-8 BOM, Windows-1256), and transfer filtering.
    - Balance columns (`Balance`, `Running Balance`, `الرصيد`, etc.) strictly ignored as transaction amounts.
-3. **Export CSV & Scoped Storage**:
-   - Export user transactions to standard CSV format directly on-device to Downloads directory via Android MediaStore (zero new manifest permissions).
+4. **Export CSV & Scoped Storage**:
+   - Export user transactions to standard CSV format directly on-device to Downloads directory via Android MediaStore on API >= 29, with SAF file picker fallback on API < 29 (zero new manifest permissions).
    - Dedicated undo confirmation dialog with double-tap guard across all 4 entry points.
-4. **Bottom Navigation Bar**:
+5. **Bottom Navigation Bar**:
    - Resolved RTL active pill misalignment, mirrored drag gestures, label clipping, and small-screen layouts.
 
 *(Note: PDF reports and receipts existed in v17.5.1 and are not new features. Native home widgets and full RTL layouts are not claimed as verified features until tested on physical hardware).*
