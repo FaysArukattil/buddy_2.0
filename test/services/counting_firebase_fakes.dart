@@ -19,6 +19,7 @@ class CountingFirestoreStats {
   int listenerAttaches = 0;
   int batchCommits = 0;
   int snapshotEventsEmitted = 0;
+  int aggregateCalls = 0;
 
   void reset() {
     serverReads = 0;
@@ -30,6 +31,7 @@ class CountingFirestoreStats {
     listenerAttaches = 0;
     batchCommits = 0;
     snapshotEventsEmitted = 0;
+    aggregateCalls = 0;
   }
 
   Map<String, int> toMap() => {
@@ -41,6 +43,7 @@ class CountingFirestoreStats {
         'docGetCalls': docGetCalls,
         'listenerAttaches': listenerAttaches,
         'batchCommits': batchCommits,
+        'aggregateCalls': aggregateCalls,
       };
 }
 
@@ -420,6 +423,63 @@ class CountingFirestorePlatform extends FirebaseFirestorePlatform {
     );
   }
 
+  Future<AggregateQuerySnapshotPlatform> _executeAggregateGet(
+    String path,
+    Map<String, dynamic> params,
+    List<AggregateField> fields,
+  ) async {
+    stats.aggregateCalls++;
+    final matches = _queryDocs(path, params);
+    // Spark billing: 1 read per batch of up to 1,000 matched index entries (min 1)
+    final billed = matches.isEmpty ? 1 : ((matches.length + 999) ~/ 1000);
+    stats.serverReads += billed;
+
+    int? countVal;
+    final sums = <AggregateQueryResponse>[];
+    final avgs = <AggregateQueryResponse>[];
+    for (final f in fields) {
+      if (f is count) {
+        countVal = matches.length;
+      } else if (f is sum) {
+        var total = 0.0;
+        for (final doc in matches) {
+          final v = doc.data()?[f.field];
+          if (v is num) total += v.toDouble();
+        }
+        sums.add(
+          AggregateQueryResponse(
+            type: AggregateType.sum,
+            field: f.field,
+            value: total,
+          ),
+        );
+      } else if (f is average) {
+        var total = 0.0;
+        var n = 0;
+        for (final doc in matches) {
+          final v = doc.data()?[f.field];
+          if (v is num) {
+            total += v.toDouble();
+            n++;
+          }
+        }
+        avgs.add(
+          AggregateQueryResponse(
+            type: AggregateType.average,
+            field: f.field,
+            value: n > 0 ? total / n : null,
+          ),
+        );
+      }
+    }
+
+    return AggregateQuerySnapshotPlatform(
+      count: countVal,
+      sum: sums,
+      average: avgs,
+    );
+  }
+
   Stream<QuerySnapshotPlatform> _attachQueryListener(
     String path,
     Map<String, dynamic> params,
@@ -478,6 +538,8 @@ class _DeleteFieldMarker {
   const _DeleteFieldMarker();
 }
 
+AggregateField _makeCountField() => count();
+
 class _FakeQueryPlatform extends QueryPlatform {
   final CountingFirestorePlatform db;
   final String collectionPath;
@@ -532,11 +594,78 @@ class _FakeQueryPlatform extends QueryPlatform {
       db._executeQueryGet(collectionPath, parameters, options);
 
   @override
+  AggregateQueryPlatform count() => aggregate(_makeCountField());
+
+  @override
+  AggregateQueryPlatform aggregate(
+    AggregateField aggregateField1, [
+    AggregateField? aggregateField2,
+    AggregateField? aggregateField3,
+    AggregateField? aggregateField4,
+    AggregateField? aggregateField5,
+    AggregateField? aggregateField6,
+    AggregateField? aggregateField7,
+    AggregateField? aggregateField8,
+    AggregateField? aggregateField9,
+    AggregateField? aggregateField10,
+    AggregateField? aggregateField11,
+    AggregateField? aggregateField12,
+    AggregateField? aggregateField13,
+    AggregateField? aggregateField14,
+    AggregateField? aggregateField15,
+    AggregateField? aggregateField16,
+    AggregateField? aggregateField17,
+    AggregateField? aggregateField18,
+    AggregateField? aggregateField19,
+    AggregateField? aggregateField20,
+    AggregateField? aggregateField21,
+    AggregateField? aggregateField22,
+    AggregateField? aggregateField23,
+    AggregateField? aggregateField24,
+    AggregateField? aggregateField25,
+    AggregateField? aggregateField26,
+    AggregateField? aggregateField27,
+    AggregateField? aggregateField28,
+    AggregateField? aggregateField29,
+    AggregateField? aggregateField30,
+  ]) {
+    final fields = [
+      aggregateField1,
+      aggregateField2,
+      aggregateField3,
+      aggregateField4,
+      aggregateField5,
+    ].whereType<AggregateField>().toList();
+    return _FakeAggregateQueryPlatform(this, db, collectionPath, parameters, fields);
+  }
+
+  @override
   Stream<QuerySnapshotPlatform> snapshots({
     bool includeMetadataChanges = false,
     required ListenSource listenSource,
   }) =>
       db._attachQueryListener(collectionPath, parameters, includeMetadataChanges);
+}
+
+class _FakeAggregateQueryPlatform extends AggregateQueryPlatform {
+  final CountingFirestorePlatform db;
+  final String collectionPath;
+  final Map<String, dynamic> params;
+  final List<AggregateField> fields;
+
+  _FakeAggregateQueryPlatform(
+    super.query,
+    this.db,
+    this.collectionPath,
+    this.params,
+    this.fields,
+  );
+
+  @override
+  Future<AggregateQuerySnapshotPlatform> get({
+    required AggregateSource source,
+  }) =>
+      db._executeAggregateGet(collectionPath, params, fields);
 }
 
 class _FakeCollectionReferencePlatform extends CollectionReferencePlatform {
@@ -571,6 +700,52 @@ class _FakeCollectionReferencePlatform extends CollectionReferencePlatform {
   @override
   Future<QuerySnapshotPlatform> get([GetOptions options = const GetOptions()]) =>
       db._executeQueryGet(path, parameters, options);
+
+  @override
+  AggregateQueryPlatform count() => aggregate(_makeCountField());
+
+  @override
+  AggregateQueryPlatform aggregate(
+    AggregateField aggregateField1, [
+    AggregateField? aggregateField2,
+    AggregateField? aggregateField3,
+    AggregateField? aggregateField4,
+    AggregateField? aggregateField5,
+    AggregateField? aggregateField6,
+    AggregateField? aggregateField7,
+    AggregateField? aggregateField8,
+    AggregateField? aggregateField9,
+    AggregateField? aggregateField10,
+    AggregateField? aggregateField11,
+    AggregateField? aggregateField12,
+    AggregateField? aggregateField13,
+    AggregateField? aggregateField14,
+    AggregateField? aggregateField15,
+    AggregateField? aggregateField16,
+    AggregateField? aggregateField17,
+    AggregateField? aggregateField18,
+    AggregateField? aggregateField19,
+    AggregateField? aggregateField20,
+    AggregateField? aggregateField21,
+    AggregateField? aggregateField22,
+    AggregateField? aggregateField23,
+    AggregateField? aggregateField24,
+    AggregateField? aggregateField25,
+    AggregateField? aggregateField26,
+    AggregateField? aggregateField27,
+    AggregateField? aggregateField28,
+    AggregateField? aggregateField29,
+    AggregateField? aggregateField30,
+  ]) {
+    final fields = [
+      aggregateField1,
+      aggregateField2,
+      aggregateField3,
+      aggregateField4,
+      aggregateField5,
+    ].whereType<AggregateField>().toList();
+    return _FakeAggregateQueryPlatform(this, db, path, parameters, fields);
+  }
 
   @override
   Stream<QuerySnapshotPlatform> snapshots({

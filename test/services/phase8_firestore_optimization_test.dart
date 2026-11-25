@@ -56,11 +56,22 @@ class CountingTransactionBackend implements TransactionDataBackend {
   final _catStreamCtrl =
       StreamController<RepoQuerySnapshot<Category>>.broadcast();
 
+  DateTime? lastWatchWindowStart;
+  int getTransactionByIdCalls = 0;
+  int findByHashCalls = 0;
+  int aggregateCalls = 0;
+  int lastWindowDeliveredCount = 0;
+  int rangeQueryCalls = 0;
+
   void emitTransactions({bool fromCache = false}) {
-    final list = storedTxns.values.toList()
+    final all = storedTxns.values
+        .where((t) =>
+            lastWatchWindowStart == null || !t.date.isBefore(lastWatchWindowStart!))
+        .toList()
       ..sort((a, b) => b.date.compareTo(a.date));
+    lastWindowDeliveredCount = all.length;
     _txnStreamCtrl.add(RepoQuerySnapshot<TransactionModel>(
-      items: list,
+      items: all,
       pendingWriteIds: Set<String>.from(pendingTxnIds),
       hasPendingWrites: pendingTxnIds.isNotEmpty,
       isFromCache: fromCache,
@@ -74,8 +85,12 @@ class CountingTransactionBackend implements TransactionDataBackend {
   }
 
   @override
-  Stream<RepoQuerySnapshot<TransactionModel>> watchTransactions(String uid) {
+  Stream<RepoQuerySnapshot<TransactionModel>> watchTransactions(
+    String uid, {
+    DateTime? windowStart,
+  }) {
     watchTransactionsCalls++;
+    lastWatchWindowStart = windowStart;
     return _txnStreamCtrl.stream;
   }
 
@@ -83,20 +98,82 @@ class CountingTransactionBackend implements TransactionDataBackend {
   Future<List<TransactionModel>> getTransactions(
     String uid, {
     bool cacheOnly = false,
+    DateTime? startInclusive,
+    DateTime? endExclusive,
+    int? limit,
   }) async {
     if (cacheOnly) {
       getTransactionsCacheCalls++;
     } else {
       getTransactionsServerCalls++;
+      if (startInclusive != null || endExclusive != null) {
+        rangeQueryCalls++;
+      }
     }
-    final list = storedTxns.values.toList()
+    var list = storedTxns.values.where((t) {
+      if (startInclusive != null && t.date.isBefore(startInclusive)) {
+        return false;
+      }
+      if (endExclusive != null && !t.date.isBefore(endExclusive)) {
+        return false;
+      }
+      return true;
+    }).toList()
       ..sort((a, b) => b.date.compareTo(a.date));
+    if (limit != null && limit > 0 && list.length > limit) {
+      list = list.sublist(0, limit);
+    }
     return list;
   }
 
   @override
-  String newTransactionId(String uid) =>
-      'gen_${storedTxns.length + upsertTxnDocsCount + 1}';
+  Future<TransactionModel?> getTransactionById(String uid, String docId) async {
+    getTransactionByIdCalls++;
+    return storedTxns[docId];
+  }
+
+  @override
+  Future<TransactionModel?> findTransactionByNotificationHash(
+    String uid,
+    String hash,
+  ) async {
+    findByHashCalls++;
+    for (final t in storedTxns.values) {
+      if (t.notificationHash == hash) return t;
+    }
+    return null;
+  }
+
+  @override
+  Future<LifetimeSummary> aggregateIncomeExpense(String uid) async {
+    aggregateCalls++;
+    var inc = 0.0;
+    var exp = 0.0;
+    var incCount = 0;
+    var expCount = 0;
+    for (final t in storedTxns.values) {
+      if (t.type == 'income') {
+        inc += t.amount;
+        incCount++;
+      } else {
+        exp += t.amount;
+        expCount++;
+      }
+    }
+    return LifetimeSummary(
+      totalIncome: inc,
+      totalExpense: exp,
+      incomeCount: incCount,
+      expenseCount: expCount,
+      fetchedAt: AppClock.now(),
+      isFromAggregate: true,
+    );
+  }
+
+  int _nextGenId = 0;
+
+  @override
+  String newTransactionId(String uid) => 'gen_${++_nextGenId}';
 
   @override
   Future<FirestoreBatchWriteStatus> upsertTransactionsBatch(

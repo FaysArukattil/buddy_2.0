@@ -1195,11 +1195,35 @@ class _DelayedSwitchTransactionBackend implements TransactionDataBackend {
   }
 
   @override
-  Stream<RepoQuerySnapshot<TransactionModel>> watchTransactions(String uid) {
+  Stream<RepoQuerySnapshot<TransactionModel>> watchTransactions(
+    String uid, {
+    DateTime? windowStart,
+  }) {
     final ctrl = StreamController<RepoQuerySnapshot<TransactionModel>>.broadcast();
     _txnCtrls[uid] = ctrl;
     return ctrl.stream;
   }
+
+  @override
+  Future<TransactionModel?> getTransactionById(String uid, String docId) async =>
+      null;
+
+  @override
+  Future<TransactionModel?> findTransactionByNotificationHash(
+    String uid,
+    String hash,
+  ) async =>
+      null;
+
+  @override
+  Future<LifetimeSummary> aggregateIncomeExpense(String uid) async =>
+      LifetimeSummary(
+        totalIncome: 0,
+        totalExpense: 0,
+        incomeCount: 0,
+        expenseCount: 0,
+        fetchedAt: DateTime.now(),
+      );
 
   @override
   Stream<RepoQuerySnapshot<Category>> watchCategories(String uid) {
@@ -1216,6 +1240,9 @@ class _DelayedSwitchTransactionBackend implements TransactionDataBackend {
   Future<List<TransactionModel>> getTransactions(
     String uid, {
     bool cacheOnly = false,
+    DateTime? startInclusive,
+    DateTime? endExclusive,
+    int? limit,
   }) async =>
       const [];
 
