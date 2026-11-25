@@ -1,15 +1,66 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-25T11:15:00+05:30  
-**Status:** CSV Import Redesign Round COMPLETE ✅ (on `main`)  
-**Version:** `17.6.0+29` (branch `main`, pre-round tag `pre-import-hardening` at `6ad0dff`)  
+**Last updated:** 2026-11-25T16:10:00+05:30  
+**Status:** Phase 8 Part A + Part B Design COMPLETE ✅ (on `main`)  
+**Version:** `17.6.0+30` (branch `main`, pre-import-round tag `pre-import-hardening` at `6ad0dff`)  
 **Git Branch:** `main`
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**CSV IMPORT REDESIGN ROUND COMPLETE ON `main` — FULL TEST SUITE ZERO FAILURES (`1,408 / 1,408`).**
+**PHASE 8 (MINIMAL FIRESTORE USAGE, ZERO DATA LOSS & LIVE-UPDATING UI) COMPLETE ON `main` — FULL TEST SUITE ZERO FAILURES (`2,856 / 2,856`).**
+- **Audit & Part B Design Documents:**
+  - [FIRESTORE_USAGE_AUDIT.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_USAGE_AUDIT.md) — Spark limits (`50k reads / 20k writes / 20k deletes/day`, midnight PT reset), billing/30-min reconnect rules, verified `firebase-firestore-25.1.4-runtime.jar` `RESOURCE_EXHAUSTED` behavior (`Datastore.isPermanentError == false`), `file:line` inventory, and worked cost tables.
+  - [FIRESTORE_STRUCTURAL_PLAN.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_STRUCTURAL_PLAN.md) — Part B architectural design **only** (NOT implemented). Recommends **Option 2 (90-day bounded listener + lazy older paging + `AggregateQuery` lifetime sums + local cold-page cache)** first for 100% compatibility with live `17.5.1` clients, holding `updatedAt` soft-delete cursor sync until `17.5.1` is retired, and keeping Firestore's native SQLite write queue rather than duplicating single-mutation outboxes.
+- **Worked Cost Table (`Before` vs `After` Phase 8 Part A, `C = 14`, `3 cold launches + 2 resumes/day`, `K = 5` synced notifications):**
+
+| Metric / Workload | `M = 500` Before -> After | `M = 3,000` Before -> After | `M = 10,000` Before -> After |
+|---|---|---|---|
+| **Single cold launch (baseline Home)** | `1,081` -> `515` (**-52%**) | `6,331` -> `3,015` (**-52%**) | `20,531` -> `10,015` (**-51%**) |
+| **Daily Reads (3 launches, 2 resumes, 4 Add Txn opens, Stats refresh, Profile, Export)** | **`4,940` -> `1,545`** (**-68.7%**) | **`28,140` -> `9,045`** (**-67.9%**) | **`86,740` -> `30,045`** (**-65.4%**) |
+| **Sync `K = 5` auto-detected txns** | `74` reads / `5` writes -> **`0` reads / `1` batch (`5` writes)** | `324` reads / `5` writes -> **`0` reads / `1` batch (`5` writes)** | `524` reads / `5` writes -> **`0` reads / `1` batch (`5` writes)** |
+| **CSV Import `N = 500` + refresh + undo** | Refresh `M` + undo `500` reads -> **`0` refresh + `0` undo reads** | Savings on refresh + undo alone: **`1,000 .. 10,500` reads saved** | |
+
+- **Remote Config Parameters (`ImportLimitsService` + shared `combinedRemoteConfigDefaults`):**
+
+| Key | Default | Validated / Clamped Range | Purpose |
+|---|---|---|---|
+| `import_enabled` | `true` | `bool` | Remote kill switch for CSV imports |
+| `import_max_rows_per_import` | `1000` | `1 .. 2000` (`default 1000`) | Max rows allowed per single import session |
+| `import_max_rows_per_day` | `1500` | `1 .. 2000` (`default 1500`) | Per-user daily import row budget (`users/{uid}.importUsage.<yyyy-MM-dd>`) |
+| `import_min_seconds_between` | `60` | `0 .. 3600` (`default 60`) | Cooldown seconds between imports (`AppClock`) |
+| `import_chunk_size` | `500` | `10 .. 500` (`default 500`) | `WriteBatch` commit chunk size |
+| `import_chunk_delay_ms` | `0` | `0 .. 5000` (`default 0`) | Optional pacing delay between import chunks |
+| `export_min_interval_seconds` | `3` | `0 .. 60` (`default 3`) | Debounce window for CSV/PDF export actions |
+
+- **`firestore.rules` Recommendations (NOT applied — file untouched per constraint):**
+  1. Require authenticated `request.auth.uid == userId` on `users/{userId}` and subcollections (`transactions`, `categories`, `debts`) with bounded field validation (`amount is number && amount >= 0`, string length caps on `note`/`category`/`title`) while remaining additive with `17.5.1` writes.
+  2. Validate `importUsage` map keys/values (`map` entries are non-negative `int`s) so modified clients cannot forge negative daily usage or bloat the user profile doc.
+  3. Disallow un-batched / oversized arbitrary writes and reject empty or malformed category docs on new writes.
+- **Known Limitations:**
+  - Firebase Spark quotas (`50k` reads / `20k` writes / `20k` deletes/day) are project-wide across all users; Part A per-user limits are advisory client/profile safeguards only.
+  - Because `17.5.1` compatibility forbids changing query shapes/schemas immediately, cold starts after `>30m` offline still listen to the user's full transaction collection `M` (**Part B Option 2** addresses this next).
+  - **Translation review:** 28 new Phase 8 ARB keys in all 20 non-English `.arb` files are marked `NEEDS_NATIVE_REVIEW` in [TRANSLATION_REVIEW.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/TRANSLATION_REVIEW.md).
+- **Phase 8 Verification Summary (`17.6.0+30`):**
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test`: **2,856 passed, 0 failed, 0 skipped**:
+    - `test` (root): `707 passed, 0 failed, 0 skipped`
+    - `test/csv`: `146 passed, 0 failed, 0 skipped`
+    - `test/fonts_cache`: `1,428 passed, 0 failed, 0 skipped`
+    - `test/goldens`: `64 passed, 0 failed, 0 skipped` (all untouched EN LTR goldens at `0.0%` pixel diff; added 4 new `phase8_sync_interrupted_{en,ar}_{light,dark}_360x800.png` goldens)
+    - `test/l10n`: `197 passed, 0 failed, 0 skipped`
+    - `test/parsing`: `214 passed, 0 failed, 0 skipped`
+    - `test/pdf`: `8 passed, 0 failed, 0 skipped`
+    - `test/services`: `12 passed, 0 failed, 0 skipped` (`phase8_firestore_optimization_test.dart`)
+    - `test/views`: `80 passed, 0 failed, 0 skipped` (includes `phase8_ui_sync_recovery_test.dart`)
+  - `./gradlew :app:testDebugUnitTest`: **BUILD SUCCESSFUL**
+  - `flutter build appbundle --release`: **`build/app/outputs/bundle/release/app-release.aab` (`84,170,930` bytes, `17.6.0`, versionCode `30`)**
+- **Next Recommended Step (Part B):** Implement Option 2 in [FIRESTORE_STRUCTURAL_PLAN.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_STRUCTURAL_PLAN.md) (rolling 90-day listener + lazy older paging + `AggregateQuery` totals + local disk cache).
+
+---
+
+## Previous Handoff Snapshot (CSV Import Redesign `17.6.0+29`)
 - **Design Brief & Documentation:**
   - [IMPORT_UI_DESIGN_BRIEF.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/IMPORT_UI_DESIGN_BRIEF.md) — design tokens (`AppColors`/`AppTheme`), hero/tile/sheet patterns, and reused widgets.
   - [TRANSLATION_REVIEW.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/TRANSLATION_REVIEW.md) — updated with all redesign ARB keys marked **`NEEDS_NATIVE_REVIEW`** across all 20 non-English languages.
