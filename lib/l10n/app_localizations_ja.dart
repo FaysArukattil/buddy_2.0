@@ -3829,4 +3829,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'クラウド書き込み上限に達しました。$saved件を保存し、残りはローカルに安全に保持されています。';
   }
+
+  @override
+  String get windowed_loading_older_transactions => '過去の取引を読み込み中...';
+
+  @override
+  String get windowed_load_older_error => '過去の取引を読み込めませんでした。';
+
+  @override
+  String get windowed_retry_btn => '再試行';
+
+  @override
+  String get windowed_search_older_btn => '過去の取引を検索';
+
+  @override
+  String get windowed_search_older_desc => '最近の期間より前の取引を読み込みます。';
+
+  @override
+  String get windowed_full_export_warn_title => 'すべての履歴をエクスポートしますか？';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      '最近の期間外の過去の取引を一度読み込み、この端末にキャッシュします。';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'すべてエクスポート';
 }

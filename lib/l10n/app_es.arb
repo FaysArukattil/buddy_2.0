@@ -1062,5 +1062,13 @@
   "settings_pending_import_discard": "Descartar",
   "settings_export_cooldown_msg": "Espera {seconds}s antes de exportar de nuevo.",
   "csv_import_undo_partial": "Se eliminaron {deleted} elementos ({remaining} no se pudieron eliminar — toca Deshacer otra vez para reintentar).",
-  "import_quota_paused_msg": "Se alcanzó el límite de escritura en la nube. {saved} guardadas; el resto sigue guardado localmente."
+  "import_quota_paused_msg": "Se alcanzó el límite de escritura en la nube. {saved} guardadas; el resto sigue guardado localmente.",
+  "windowed_loading_older_transactions": "Cargando transacciones anteriores...",
+  "windowed_load_older_error": "No se pudieron cargar las transacciones anteriores.",
+  "windowed_retry_btn": "Reintentar",
+  "windowed_search_older_btn": "Buscar transacciones anteriores",
+  "windowed_search_older_desc": "Carga transacciones anteriores a tu período reciente.",
+  "windowed_full_export_warn_title": "¿Exportar historial completo?",
+  "windowed_full_export_warn_body": "Las transacciones anteriores fuera de tu período reciente se cargarán una vez y se guardarán en caché en este dispositivo.",
+  "windowed_full_export_confirm_btn": "Exportar todo"
 }

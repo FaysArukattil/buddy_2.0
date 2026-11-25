@@ -5390,5 +5390,37 @@
         "type": "int"
       }
     }
+  },
+  "windowed_loading_older_transactions": "Loading older transactions...",
+  "@windowed_loading_older_transactions": {
+    "description": "Progress message when loading older transactions outside the recent window"
+  },
+  "windowed_load_older_error": "Couldn't load older transactions.",
+  "@windowed_load_older_error": {
+    "description": "Error text when loading older transactions outside the recent window fails"
+  },
+  "windowed_retry_btn": "Retry",
+  "@windowed_retry_btn": {
+    "description": "Retry button label after an error loading older transactions"
+  },
+  "windowed_search_older_btn": "Search older transactions",
+  "@windowed_search_older_btn": {
+    "description": "Button label to fetch older transactions beyond the recent window"
+  },
+  "windowed_search_older_desc": "Load transactions from before your recent window.",
+  "@windowed_search_older_desc": {
+    "description": "Helper description above the button to search/load older transactions"
+  },
+  "windowed_full_export_warn_title": "Export complete history?",
+  "@windowed_full_export_warn_title": {
+    "description": "Confirmation dialog title before fetching full history for CSV export"
+  },
+  "windowed_full_export_warn_body": "Older transactions outside your recent window will be loaded once and cached on this device.",
+  "@windowed_full_export_warn_body": {
+    "description": "Confirmation dialog explanation before fetching older pages for full CSV export"
+  },
+  "windowed_full_export_confirm_btn": "Export all",
+  "@windowed_full_export_confirm_btn": {
+    "description": "Confirm button label in the full history CSV export warning dialog"
   }
 }

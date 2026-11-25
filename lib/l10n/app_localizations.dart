@@ -6533,6 +6533,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cloud write limit reached. {saved} saved; remaining rows stay saved locally so nothing is lost.'**
   String import_quota_paused_msg(int saved);
+
+  /// Progress message when loading older transactions outside the recent window
+  ///
+  /// In en, this message translates to:
+  /// **'Loading older transactions...'**
+  String get windowed_loading_older_transactions;
+
+  /// Error text when loading older transactions outside the recent window fails
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load older transactions.'**
+  String get windowed_load_older_error;
+
+  /// Retry button label after an error loading older transactions
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get windowed_retry_btn;
+
+  /// Button label to fetch older transactions beyond the recent window
+  ///
+  /// In en, this message translates to:
+  /// **'Search older transactions'**
+  String get windowed_search_older_btn;
+
+  /// Helper description above the button to search/load older transactions
+  ///
+  /// In en, this message translates to:
+  /// **'Load transactions from before your recent window.'**
+  String get windowed_search_older_desc;
+
+  /// Confirmation dialog title before fetching full history for CSV export
+  ///
+  /// In en, this message translates to:
+  /// **'Export complete history?'**
+  String get windowed_full_export_warn_title;
+
+  /// Confirmation dialog explanation before fetching older pages for full CSV export
+  ///
+  /// In en, this message translates to:
+  /// **'Older transactions outside your recent window will be loaded once and cached on this device.'**
+  String get windowed_full_export_warn_body;
+
+  /// Confirm button label in the full history CSV export warning dialog
+  ///
+  /// In en, this message translates to:
+  /// **'Export all'**
+  String get windowed_full_export_confirm_btn;
 }
 
 class _AppLocalizationsDelegate

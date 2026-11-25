@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Sil",
   "settings_export_cooldown_msg": "Tekrar dışa aktarmadan önce {seconds} sn bekleyin.",
   "csv_import_undo_partial": "{deleted} öğe kaldırıldı ({remaining} silinemedi — tekrar denemek için Geri Al’a basın).",
-  "import_quota_paused_msg": "Bulut yazma sınırına ulaşıldı. {saved} kaydedildi; kalan satırlar yerel olarak güvende."
+  "import_quota_paused_msg": "Bulut yazma sınırına ulaşıldı. {saved} kaydedildi; kalan satırlar yerel olarak güvende.",
+  "windowed_loading_older_transactions": "Eski işlemler yükleniyor...",
+  "windowed_load_older_error": "Eski işlemler yüklenemedi.",
+  "windowed_retry_btn": "Yeniden dene",
+  "windowed_search_older_btn": "Eski işlemlerde ara",
+  "windowed_search_older_desc": "Son dönem öncesindeki işlemleri yükleyin.",
+  "windowed_full_export_warn_title": "Tüm geçmiş dışa aktarılsın mı?",
+  "windowed_full_export_warn_body": "Son dönem dışındaki eski işlemler bir kez yüklenip bu cihazda önbelleğe alınacaktır.",
+  "windowed_full_export_confirm_btn": "Tümünü dışa aktar"
 }

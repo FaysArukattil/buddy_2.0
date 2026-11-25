@@ -1587,5 +1587,13 @@
   "settings_pending_import_discard": "ഉപേക്ഷിക്കുക",
   "settings_export_cooldown_msg": "വീണ്ടും എക്സ്പോർട്ട് ചെയ്യുന്നതിന് മുമ്പ് {seconds} സെക്കൻഡ് കാത്തിരിക്കുക.",
   "csv_import_undo_partial": "{deleted} എണ്ണം നീക്കം ചെയ്തു ({remaining} എണ്ണം നീക്കാനായില്ല — വീണ്ടും ശ്രമിക്കാൻ Undo ടാപ്പ് ചെയ്യുക).",
-  "import_quota_paused_msg": "ക്ലൗഡ് പരിധി എത്തി. {saved} സേവ് ചെയ്തു; ബാക്കി വരികൾ ലോക്കലായി സുരക്ഷിതമാണ്."
+  "import_quota_paused_msg": "ക്ലൗഡ് പരിധി എത്തി. {saved} സേവ് ചെയ്തു; ബാക്കി വരികൾ ലോക്കലായി സുരക്ഷിതമാണ്.",
+  "windowed_loading_older_transactions": "പഴയ ഇടപാടുകൾ ലോഡ് ചെയ്യുന്നു...",
+  "windowed_load_older_error": "പഴയ ഇടപാടുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.",
+  "windowed_retry_btn": "വീണ്ടും ശ്രമിക്കുക",
+  "windowed_search_older_btn": "പഴയ ഇടപാടുകൾ തിരയുക",
+  "windowed_search_older_desc": "സമീപകാല പരിധിക്ക് മുമ്പുള്ള ഇടപാടുകൾ ലോഡ് ചെയ്യുക.",
+  "windowed_full_export_warn_title": "മുഴുവൻ ചരിത്രവും എക്സ്പോർട്ട് ചെയ്യണോ?",
+  "windowed_full_export_warn_body": "സമീപകാല പരിധിക്ക് പുറത്തുള്ള പഴയ ഇടപാടുകൾ ഒരിക്കൽ ലോഡ് ചെയ്ത് ഈ ഉപകരണത്തിൽ ക്യാഷ് ചെയ്യും.",
+  "windowed_full_export_confirm_btn": "എല്ലാം എക്സ്പോർട്ട് ചെയ്യുക"
 }

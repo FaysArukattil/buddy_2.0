@@ -3994,4 +3994,32 @@ class AppLocalizationsDe extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'Cloud-Schreiblimit erreicht. $saved gespeichert; übrige Zeilen bleiben lokal sicher gespeichert.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'Ältere Transaktionen werden geladen...';
+
+  @override
+  String get windowed_load_older_error =>
+      'Ältere Transaktionen konnten nicht geladen werden.';
+
+  @override
+  String get windowed_retry_btn => 'Erneut versuchen';
+
+  @override
+  String get windowed_search_older_btn => 'Ältere Transaktionen durchsuchen';
+
+  @override
+  String get windowed_search_older_desc =>
+      'Transaktionen vor dem aktuellen Zeitraum laden.';
+
+  @override
+  String get windowed_full_export_warn_title => 'Gesamten Verlauf exportieren?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'Ältere Transaktionen außerhalb des aktuellen Zeitraums werden einmalig geladen und auf diesem Gerät zwischengespeichert.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'Alle exportieren';
 }

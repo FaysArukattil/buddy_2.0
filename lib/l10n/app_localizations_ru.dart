@@ -4045,4 +4045,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'Достигнут лимит записи в облако. Сохранено $saved; остальные строки надежно сохранены локально.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'Загрузка более старых операций...';
+
+  @override
+  String get windowed_load_older_error =>
+      'Не удалось загрузить старые операции.';
+
+  @override
+  String get windowed_retry_btn => 'Повторить';
+
+  @override
+  String get windowed_search_older_btn => 'Найти старые операции';
+
+  @override
+  String get windowed_search_older_desc =>
+      'Загрузить операции за период до недавнего окна.';
+
+  @override
+  String get windowed_full_export_warn_title => 'Экспортировать всю историю?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'Операции старше недавнего периода будут загружены один раз и сохранены в кеш устройства.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'Экспортировать все';
 }

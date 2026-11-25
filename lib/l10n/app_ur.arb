@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "مسترد کریں",
   "settings_export_cooldown_msg": "دوبارہ برآمد کرنے سے پہلے {seconds} سیکنڈ انتظار کریں۔",
   "csv_import_undo_partial": "{deleted} آئٹمز ہٹا دیے گئے ({remaining} حذف نہ ہو سکے — دوبارہ کوشش کے لیے واپس لیں پر ٹیپ کریں)۔",
-  "import_quota_paused_msg": "کلاؤڈ لکھنے کی حد پوری ہو گئی۔ {saved} محفوظ؛ باقی قطاریں مقامی طور پر محفوظ ہیں۔"
+  "import_quota_paused_msg": "کلاؤڈ لکھنے کی حد پوری ہو گئی۔ {saved} محفوظ؛ باقی قطاریں مقامی طور پر محفوظ ہیں۔",
+  "windowed_loading_older_transactions": "پرانے لین دین لوڈ ہو رہے ہیں...",
+  "windowed_load_older_error": "پرانے لین دین لوڈ نہیں ہو سکے۔",
+  "windowed_retry_btn": "دوبارہ کوشش کریں",
+  "windowed_search_older_btn": "پرانے لین دین تلاش کریں",
+  "windowed_search_older_desc": "حالیہ مدت سے پہلے کے لین دین لوڈ کریں۔",
+  "windowed_full_export_warn_title": "مکمل تاریخ برآمد کریں؟",
+  "windowed_full_export_warn_body": "حالیہ مدت سے باہر کے پرانے لین دین ایک بار لوڈ ہو کر اس ڈیوائس میں محفوظ ہو جائیں گے۔",
+  "windowed_full_export_confirm_btn": "سب برآمد کریں"
 }

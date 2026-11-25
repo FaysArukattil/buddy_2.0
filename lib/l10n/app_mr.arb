@@ -1062,5 +1062,13 @@
   "settings_pending_import_discard": "काढून टाका",
   "settings_export_cooldown_msg": "पुन्हा एक्सपोर्ट करण्यापूर्वी कृपया {seconds} सेकंद थांबा.",
   "csv_import_undo_partial": "{deleted} नोंदी काढल्या ({remaining} हटवता आल्या नाहीत — पुन्हा प्रयत्न करण्यासाठी Undo वर टॅप करा).",
-  "import_quota_paused_msg": "क्लाउड लेखन मर्यादा पूर्ण झाली. {saved} जतन झाल्या; उर्वरित ओळी स्थानिक पातळीवर सुरक्षित आहेत."
+  "import_quota_paused_msg": "क्लाउड लेखन मर्यादा पूर्ण झाली. {saved} जतन झाल्या; उर्वरित ओळी स्थानिक पातळीवर सुरक्षित आहेत.",
+  "windowed_loading_older_transactions": "जुने व्यवहार लोड होत आहेत...",
+  "windowed_load_older_error": "जुने व्यवहार लोड करता आले नाहीत.",
+  "windowed_retry_btn": "पुन्हा प्रयत्न करा",
+  "windowed_search_older_btn": "जुने व्यवहार शोधा",
+  "windowed_search_older_desc": "अलीकडील कालावधीपूर्वीचे व्यवहार लोड करा.",
+  "windowed_full_export_warn_title": "संपूर्ण इतिहास निर्यात करायचा का?",
+  "windowed_full_export_warn_body": "अलीकडील कालावधीबाहेरील जुने व्यवहार एकदा लोड करून या डिव्हाइसवर जतन केले जातील.",
+  "windowed_full_export_confirm_btn": "सर्व निर्यात करा"
 }

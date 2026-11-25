@@ -3975,4 +3975,30 @@ class AppLocalizationsId extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'Batas tulis cloud tercapai. $saved tersimpan; sisa baris aman tersimpan secara lokal.';
   }
+
+  @override
+  String get windowed_loading_older_transactions => 'Memuat transaksi lama...';
+
+  @override
+  String get windowed_load_older_error => 'Tidak dapat memuat transaksi lama.';
+
+  @override
+  String get windowed_retry_btn => 'Coba lagi';
+
+  @override
+  String get windowed_search_older_btn => 'Cari transaksi lama';
+
+  @override
+  String get windowed_search_older_desc =>
+      'Muat transaksi sebelum periode terbaru Anda.';
+
+  @override
+  String get windowed_full_export_warn_title => 'Ekspor seluruh riwayat?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'Transaksi lama di luar periode terbaru akan dimuat sekali dan disimpan di cache perangkat ini.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'Ekspor semua';
 }

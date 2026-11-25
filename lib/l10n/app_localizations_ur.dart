@@ -3988,4 +3988,31 @@ class AppLocalizationsUr extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'کلاؤڈ لکھنے کی حد پوری ہو گئی۔ $saved محفوظ؛ باقی قطاریں مقامی طور پر محفوظ ہیں۔';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'پرانے لین دین لوڈ ہو رہے ہیں...';
+
+  @override
+  String get windowed_load_older_error => 'پرانے لین دین لوڈ نہیں ہو سکے۔';
+
+  @override
+  String get windowed_retry_btn => 'دوبارہ کوشش کریں';
+
+  @override
+  String get windowed_search_older_btn => 'پرانے لین دین تلاش کریں';
+
+  @override
+  String get windowed_search_older_desc =>
+      'حالیہ مدت سے پہلے کے لین دین لوڈ کریں۔';
+
+  @override
+  String get windowed_full_export_warn_title => 'مکمل تاریخ برآمد کریں؟';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'حالیہ مدت سے باہر کے پرانے لین دین ایک بار لوڈ ہو کر اس ڈیوائس میں محفوظ ہو جائیں گے۔';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'سب برآمد کریں';
 }

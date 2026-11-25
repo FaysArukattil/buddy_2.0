@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Buang",
   "settings_export_cooldown_msg": "Mohon tunggu {seconds}d sebelum mengekspor lagi.",
   "csv_import_undo_partial": "{deleted} item dihapus ({remaining} gagal dihapus — ketuk Urungkan lagi untuk mencoba lagi).",
-  "import_quota_paused_msg": "Batas tulis cloud tercapai. {saved} tersimpan; sisa baris aman tersimpan secara lokal."
+  "import_quota_paused_msg": "Batas tulis cloud tercapai. {saved} tersimpan; sisa baris aman tersimpan secara lokal.",
+  "windowed_loading_older_transactions": "Memuat transaksi lama...",
+  "windowed_load_older_error": "Tidak dapat memuat transaksi lama.",
+  "windowed_retry_btn": "Coba lagi",
+  "windowed_search_older_btn": "Cari transaksi lama",
+  "windowed_search_older_desc": "Muat transaksi sebelum periode terbaru Anda.",
+  "windowed_full_export_warn_title": "Ekspor seluruh riwayat?",
+  "windowed_full_export_warn_body": "Transaksi lama di luar periode terbaru akan dimuat sekali dan disimpan di cache perangkat ini.",
+  "windowed_full_export_confirm_btn": "Ekspor semua"
 }

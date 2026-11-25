@@ -4056,4 +4056,33 @@ class AppLocalizationsTa extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'கிளவுட் எழுதும் வரம்பு முடிந்தது. $saved சேமிக்கப்பட்டது; மீதமுள்ள வரிசைகள் உள்ளூரில் பாதுகாப்பாக உள்ளன.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'பழைய பரிவர்த்தனைகள் ஏற்றப்படுகின்றன...';
+
+  @override
+  String get windowed_load_older_error =>
+      'பழைய பரிவர்த்தனைகளை ஏற்ற முடியவில்லை.';
+
+  @override
+  String get windowed_retry_btn => 'மீண்டும் முயற்சி';
+
+  @override
+  String get windowed_search_older_btn => 'பழைய பரிவர்த்தனைகளைத் தேடு';
+
+  @override
+  String get windowed_search_older_desc =>
+      'சமீபத்திய காலத்திற்கு முந்தைய பரிவர்த்தனைகளை ஏற்றவும்.';
+
+  @override
+  String get windowed_full_export_warn_title =>
+      'முழு வரலாற்றையும் ஏற்றுமதி செய்யவா?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'சமீபத்திய காலத்திற்கு வெளியே உள்ள பழைய பரிவர்த்தனைகள் ஒருமுறை ஏற்றப்பட்டு இந்தச் சாதனத்தில் சேமிக்கப்படும்.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'அனைத்தையும் ஏற்றுமதி செய்';
 }

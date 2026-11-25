@@ -4059,4 +4059,31 @@ class AppLocalizationsAr extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'تم بلوغ حد الكتابة السحابي. تم حفظ $saved؛ وتبقى الصفوف المتبقية محفوظة محلياً حتى لا يضيع شيء.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'جارٍ تحميل المعاملات الأقدم...';
+
+  @override
+  String get windowed_load_older_error => 'تعذر تحميل المعاملات الأقدم.';
+
+  @override
+  String get windowed_retry_btn => 'إعادة المحاولة';
+
+  @override
+  String get windowed_search_older_btn => 'البحث في المعاملات الأقدم';
+
+  @override
+  String get windowed_search_older_desc =>
+      'تحميل المعاملات السابقة للفترة الأخيرة.';
+
+  @override
+  String get windowed_full_export_warn_title => 'تصدير السجل الكامل؟';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'سيتم تحميل المعاملات الأقدم خارج الفترة الأخيرة مرة واحدة وحفظها على هذا الجهاز.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'تصدير الكل';
 }

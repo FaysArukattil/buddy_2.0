@@ -1098,3 +1098,11 @@
 | `settings_export_cooldown_msg` | `Please wait {seconds}s before exporting again.` | `NEEDS_NATIVE_REVIEW` |
 | `csv_import_undo_partial` | `Removed {deleted} items ({remaining} could not be deleted — tap Undo again to retry).` | `NEEDS_NATIVE_REVIEW` |
 | `import_quota_paused_msg` | `Cloud write limit reached. {saved} saved; remaining rows stay saved locally so nothing is lost.` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_loading_older_transactions` | `Loading older transactions...` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_load_older_error` | `Couldn't load older transactions.` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_retry_btn` | `Retry` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_search_older_btn` | `Search older transactions` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_search_older_desc` | `Load transactions from before your recent window.` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_full_export_warn_title` | `Export complete history?` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_full_export_warn_body` | `Older transactions outside your recent window will be loaded once and cached on this device.` | `NEEDS_NATIVE_REVIEW` |
+| `windowed_full_export_confirm_btn` | `Export all` | `NEEDS_NATIVE_REVIEW` |

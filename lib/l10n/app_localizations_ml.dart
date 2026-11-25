@@ -4035,4 +4035,33 @@ class AppLocalizationsMl extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'ക്ലൗഡ് പരിധി എത്തി. $saved സേവ് ചെയ്തു; ബാക്കി വരികൾ ലോക്കലായി സുരക്ഷിതമാണ്.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'പഴയ ഇടപാടുകൾ ലോഡ് ചെയ്യുന്നു...';
+
+  @override
+  String get windowed_load_older_error =>
+      'പഴയ ഇടപാടുകൾ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല.';
+
+  @override
+  String get windowed_retry_btn => 'വീണ്ടും ശ്രമിക്കുക';
+
+  @override
+  String get windowed_search_older_btn => 'പഴയ ഇടപാടുകൾ തിരയുക';
+
+  @override
+  String get windowed_search_older_desc =>
+      'സമീപകാല പരിധിക്ക് മുമ്പുള്ള ഇടപാടുകൾ ലോഡ് ചെയ്യുക.';
+
+  @override
+  String get windowed_full_export_warn_title =>
+      'മുഴുവൻ ചരിത്രവും എക്സ്പോർട്ട് ചെയ്യണോ?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'സമീപകാല പരിധിക്ക് പുറത്തുള്ള പഴയ ഇടപാടുകൾ ഒരിക്കൽ ലോഡ് ചെയ്ത് ഈ ഉപകരണത്തിൽ ക്യാഷ് ചെയ്യും.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'എല്ലാം എക്സ്പോർട്ട് ചെയ്യുക';
 }

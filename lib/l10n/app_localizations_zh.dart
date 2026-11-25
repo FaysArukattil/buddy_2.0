@@ -3806,4 +3806,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return '已达到云端写入上限。已保存 $saved 条；其余行已安全保存在本地，不会丢失。';
   }
+
+  @override
+  String get windowed_loading_older_transactions => '正在加载较早的交易...';
+
+  @override
+  String get windowed_load_older_error => '无法加载较早的交易。';
+
+  @override
+  String get windowed_retry_btn => '重试';
+
+  @override
+  String get windowed_search_older_btn => '搜索较早的交易';
+
+  @override
+  String get windowed_search_older_desc => '加载最近时间范围之前的交易记录。';
+
+  @override
+  String get windowed_full_export_warn_title => '导出完整历史记录？';
+
+  @override
+  String get windowed_full_export_warn_body => '最近时间范围之外的较早交易将加载一次并缓存在此设备上。';
+
+  @override
+  String get windowed_full_export_confirm_btn => '全部导出';
 }

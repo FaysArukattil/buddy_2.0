@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Supprimer",
   "settings_export_cooldown_msg": "Veuillez patienter {seconds}s avant d’exporter à nouveau.",
   "csv_import_undo_partial": "{deleted} éléments supprimés ({remaining} n’ont pas pu l’être — appuyez encore sur Annuler pour réessayer).",
-  "import_quota_paused_msg": "Limite d’écriture cloud atteinte. {saved} enregistrés ; les lignes restantes restent sauvegardées localement."
+  "import_quota_paused_msg": "Limite d’écriture cloud atteinte. {saved} enregistrés ; les lignes restantes restent sauvegardées localement.",
+  "windowed_loading_older_transactions": "Chargement des anciennes transactions...",
+  "windowed_load_older_error": "Impossible de charger les anciennes transactions.",
+  "windowed_retry_btn": "Réessayer",
+  "windowed_search_older_btn": "Rechercher d'anciennes transactions",
+  "windowed_search_older_desc": "Charger les transactions antérieures à la période récente.",
+  "windowed_full_export_warn_title": "Exporter tout l'historique ?",
+  "windowed_full_export_warn_body": "Les transactions antérieures à la période récente seront chargées une fois et mises en cache sur cet appareil.",
+  "windowed_full_export_confirm_btn": "Tout exporter"
 }

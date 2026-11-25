@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Удалить",
   "settings_export_cooldown_msg": "Подождите {seconds} сек. перед повторным экспортом.",
   "csv_import_undo_partial": "Удалено {deleted} записей ({remaining} не удалось удалить — нажмите Отменить снова для повтора).",
-  "import_quota_paused_msg": "Достигнут лимит записи в облако. Сохранено {saved}; остальные строки надежно сохранены локально."
+  "import_quota_paused_msg": "Достигнут лимит записи в облако. Сохранено {saved}; остальные строки надежно сохранены локально.",
+  "windowed_loading_older_transactions": "Загрузка более старых операций...",
+  "windowed_load_older_error": "Не удалось загрузить старые операции.",
+  "windowed_retry_btn": "Повторить",
+  "windowed_search_older_btn": "Найти старые операции",
+  "windowed_search_older_desc": "Загрузить операции за период до недавнего окна.",
+  "windowed_full_export_warn_title": "Экспортировать всю историю?",
+  "windowed_full_export_warn_body": "Операции старше недавнего периода будут загружены один раз и сохранены в кеш устройства.",
+  "windowed_full_export_confirm_btn": "Экспортировать все"
 }

@@ -1587,5 +1587,13 @@
   "settings_pending_import_discard": "বাতিল করুন",
   "settings_export_cooldown_msg": "আবার এক্সপোর্ট করার আগে {seconds} সেকেন্ড অপেক্ষা করুন।",
   "csv_import_undo_partial": "{deleted}টি আইটেম সরানো হয়েছে ({remaining}টি মোছা যায়নি — আবার চেষ্টা করতে Undo ট্যাপ করুন)।",
-  "import_quota_paused_msg": "ক্লাউড রাইট সীমা পূর্ণ হয়েছে। {saved}টি সংরক্ষিত; বাকি সারিগুলো স্থানীয়ভাবে সুরক্ষিত আছে।"
+  "import_quota_paused_msg": "ক্লাউড রাইট সীমা পূর্ণ হয়েছে। {saved}টি সংরক্ষিত; বাকি সারিগুলো স্থানীয়ভাবে সুরক্ষিত আছে।",
+  "windowed_loading_older_transactions": "পুরানো লেনদেন লোড হচ্ছে...",
+  "windowed_load_older_error": "পুরানো লেনদেন লোড করা যায়নি।",
+  "windowed_retry_btn": "আবার চেষ্টা করুন",
+  "windowed_search_older_btn": "পুরানো লেনদেন খুঁজুন",
+  "windowed_search_older_desc": "সাম্প্রতিক সময়ের আগের লেনদেন লোড করুন।",
+  "windowed_full_export_warn_title": "সম্পূর্ণ ইতিহাস রপ্তানি করবেন?",
+  "windowed_full_export_warn_body": "সাম্প্রতিক সময়ের বাইরের পুরানো লেনদেন একবার লোড হয়ে এই ডিভাইসে সংরক্ষিত হবে।",
+  "windowed_full_export_confirm_btn": "সব রপ্তানি করুন"
 }

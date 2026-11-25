@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Verwerfen",
   "settings_export_cooldown_msg": "Bitte warte {seconds}s vor dem nächsten Export.",
   "csv_import_undo_partial": "{deleted} Einträge entfernt ({remaining} konnten nicht gelöscht werden — zum Wiederholen erneut auf Rückgängig tippen).",
-  "import_quota_paused_msg": "Cloud-Schreiblimit erreicht. {saved} gespeichert; übrige Zeilen bleiben lokal sicher gespeichert."
+  "import_quota_paused_msg": "Cloud-Schreiblimit erreicht. {saved} gespeichert; übrige Zeilen bleiben lokal sicher gespeichert.",
+  "windowed_loading_older_transactions": "Ältere Transaktionen werden geladen...",
+  "windowed_load_older_error": "Ältere Transaktionen konnten nicht geladen werden.",
+  "windowed_retry_btn": "Erneut versuchen",
+  "windowed_search_older_btn": "Ältere Transaktionen durchsuchen",
+  "windowed_search_older_desc": "Transaktionen vor dem aktuellen Zeitraum laden.",
+  "windowed_full_export_warn_title": "Gesamten Verlauf exportieren?",
+  "windowed_full_export_warn_body": "Ältere Transaktionen außerhalb des aktuellen Zeitraums werden einmalig geladen und auf diesem Gerät zwischengespeichert.",
+  "windowed_full_export_confirm_btn": "Alle exportieren"
 }

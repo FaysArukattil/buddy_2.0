@@ -3952,4 +3952,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'Cloud write limit reached. $saved saved; remaining rows stay saved locally so nothing is lost.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'Loading older transactions...';
+
+  @override
+  String get windowed_load_older_error => 'Couldn\'t load older transactions.';
+
+  @override
+  String get windowed_retry_btn => 'Retry';
+
+  @override
+  String get windowed_search_older_btn => 'Search older transactions';
+
+  @override
+  String get windowed_search_older_desc =>
+      'Load transactions from before your recent window.';
+
+  @override
+  String get windowed_full_export_warn_title => 'Export complete history?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'Older transactions outside your recent window will be loaded once and cached on this device.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'Export all';
 }

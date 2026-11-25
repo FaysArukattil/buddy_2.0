@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Scarta",
   "settings_export_cooldown_msg": "Attendi {seconds}s prima di esportare di nuovo.",
   "csv_import_undo_partial": "{deleted} elementi rimossi ({remaining} non eliminati — tocca Annulla di nuovo per riprovare).",
-  "import_quota_paused_msg": "Limite di scrittura cloud raggiunto. {saved} salvate; le altre righe restano salvate in locale."
+  "import_quota_paused_msg": "Limite di scrittura cloud raggiunto. {saved} salvate; le altre righe restano salvate in locale.",
+  "windowed_loading_older_transactions": "Caricamento delle transazioni precedenti...",
+  "windowed_load_older_error": "Impossibile caricare le transazioni precedenti.",
+  "windowed_retry_btn": "Riprova",
+  "windowed_search_older_btn": "Cerca transazioni precedenti",
+  "windowed_search_older_desc": "Carica le transazioni precedenti al periodo recente.",
+  "windowed_full_export_warn_title": "Esportare l'intera cronologia?",
+  "windowed_full_export_warn_body": "Le transazioni precedenti al periodo recente verranno caricate una sola volta e memorizzate nella cache di questo dispositivo.",
+  "windowed_full_export_confirm_btn": "Esporta tutto"
 }

@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "丢弃",
   "settings_export_cooldown_msg": "请等待 {seconds} 秒后再重新导出。",
   "csv_import_undo_partial": "已移除 {deleted} 项（另有 {remaining} 项未能删除 — 再次点击撤销即可重试）。",
-  "import_quota_paused_msg": "已达到云端写入上限。已保存 {saved} 条；其余行已安全保存在本地，不会丢失。"
+  "import_quota_paused_msg": "已达到云端写入上限。已保存 {saved} 条；其余行已安全保存在本地，不会丢失。",
+  "windowed_loading_older_transactions": "正在加载较早的交易...",
+  "windowed_load_older_error": "无法加载较早的交易。",
+  "windowed_retry_btn": "重试",
+  "windowed_search_older_btn": "搜索较早的交易",
+  "windowed_search_older_desc": "加载最近时间范围之前的交易记录。",
+  "windowed_full_export_warn_title": "导出完整历史记录？",
+  "windowed_full_export_warn_body": "最近时间范围之外的较早交易将加载一次并缓存在此设备上。",
+  "windowed_full_export_confirm_btn": "全部导出"
 }

@@ -1587,5 +1587,13 @@
   "settings_pending_import_discard": "تجاهل",
   "settings_export_cooldown_msg": "يرجى الانتظار {seconds} ثانية قبل التصدير مرة أخرى.",
   "csv_import_undo_partial": "تمت إزالة {deleted} عناصر (تعذر حذف {remaining} — اضغط تراجع مجدداً لإعادة المحاولة).",
-  "import_quota_paused_msg": "تم بلوغ حد الكتابة السحابي. تم حفظ {saved}؛ وتبقى الصفوف المتبقية محفوظة محلياً حتى لا يضيع شيء."
+  "import_quota_paused_msg": "تم بلوغ حد الكتابة السحابي. تم حفظ {saved}؛ وتبقى الصفوف المتبقية محفوظة محلياً حتى لا يضيع شيء.",
+  "windowed_loading_older_transactions": "جارٍ تحميل المعاملات الأقدم...",
+  "windowed_load_older_error": "تعذر تحميل المعاملات الأقدم.",
+  "windowed_retry_btn": "إعادة المحاولة",
+  "windowed_search_older_btn": "البحث في المعاملات الأقدم",
+  "windowed_search_older_desc": "تحميل المعاملات السابقة للفترة الأخيرة.",
+  "windowed_full_export_warn_title": "تصدير السجل الكامل؟",
+  "windowed_full_export_warn_body": "سيتم تحميل المعاملات الأقدم خارج الفترة الأخيرة مرة واحدة وحفظها على هذا الجهاز.",
+  "windowed_full_export_confirm_btn": "تصدير الكل"
 }

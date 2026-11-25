@@ -3961,4 +3961,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'Đã đạt giới hạn ghi đám mây. Đã lưu $saved; các dòng còn lại vẫn an toàn trên máy.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'Đang tải giao dịch cũ hơn...';
+
+  @override
+  String get windowed_load_older_error => 'Không thể tải các giao dịch cũ hơn.';
+
+  @override
+  String get windowed_retry_btn => 'Thử lại';
+
+  @override
+  String get windowed_search_older_btn => 'Tìm giao dịch cũ hơn';
+
+  @override
+  String get windowed_search_older_desc =>
+      'Tải các giao dịch trước khoảng thời gian gần đây.';
+
+  @override
+  String get windowed_full_export_warn_title => 'Xuất toàn bộ lịch sử?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'Các giao dịch cũ ngoài khoảng thời gian gần đây sẽ được tải một lần và lưu vào bộ nhớ đệm trên thiết bị này.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'Xuất tất cả';
 }

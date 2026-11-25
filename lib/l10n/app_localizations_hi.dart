@@ -3974,4 +3974,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'क्लाउड लिखने की सीमा पूरी हो गई। $saved सेव हुए; बाकी पंक्तियाँ लोकल रूप से सुरक्षित हैं।';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'पुराने लेन-देन लोड हो रहे हैं...';
+
+  @override
+  String get windowed_load_older_error => 'पुराने लेन-देन लोड नहीं हो सके।';
+
+  @override
+  String get windowed_retry_btn => 'पुनः प्रयास करें';
+
+  @override
+  String get windowed_search_older_btn => 'पुराने लेन-देन खोजें';
+
+  @override
+  String get windowed_search_older_desc =>
+      'हाल की अवधि से पहले के लेन-देन लोड करें।';
+
+  @override
+  String get windowed_full_export_warn_title => 'पूरा इतिहास निर्यात करें?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'हाल की अवधि से पहले के पुराने लेन-देन एक बार लोड होकर इस डिवाइस पर सहेजे जाएंगे।';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'सभी निर्यात करें';
 }

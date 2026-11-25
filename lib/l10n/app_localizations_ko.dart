@@ -3853,4 +3853,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return '클라우드 쓰기 한도에 도달했습니다. $saved건 저장되었으며 나머지 행은 로컬에 안전하게 보관됩니다.';
   }
+
+  @override
+  String get windowed_loading_older_transactions => '이전 거래 내역 불러오는 중...';
+
+  @override
+  String get windowed_load_older_error => '이전 거래 내역을 불러오지 못했습니다.';
+
+  @override
+  String get windowed_retry_btn => '다시 시도';
+
+  @override
+  String get windowed_search_older_btn => '이전 거래 검색';
+
+  @override
+  String get windowed_search_older_desc => '최근 기간 이전의 거래 내역을 불러옵니다.';
+
+  @override
+  String get windowed_full_export_warn_title => '전체 기록을 내보낼까요?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      '최근 기간 이전의 거래 내역을 한 번 불러와 이 기기에 캐시합니다.';
+
+  @override
+  String get windowed_full_export_confirm_btn => '모두 내보내기';
 }

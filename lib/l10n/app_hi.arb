@@ -1587,5 +1587,13 @@
   "settings_pending_import_discard": "हटाएं",
   "settings_export_cooldown_msg": "दोबारा एक्सपोर्ट करने से पहले {seconds} सेकंड प्रतीक्षा करें।",
   "csv_import_undo_partial": "{deleted} आइटम हटाए गए ({remaining} नहीं हट सके — पुनः प्रयास करने के लिए Undo पर टैप करें)।",
-  "import_quota_paused_msg": "क्लाउड लिखने की सीमा पूरी हो गई। {saved} सेव हुए; बाकी पंक्तियाँ लोकल रूप से सुरक्षित हैं।"
+  "import_quota_paused_msg": "क्लाउड लिखने की सीमा पूरी हो गई। {saved} सेव हुए; बाकी पंक्तियाँ लोकल रूप से सुरक्षित हैं।",
+  "windowed_loading_older_transactions": "पुराने लेन-देन लोड हो रहे हैं...",
+  "windowed_load_older_error": "पुराने लेन-देन लोड नहीं हो सके।",
+  "windowed_retry_btn": "पुनः प्रयास करें",
+  "windowed_search_older_btn": "पुराने लेन-देन खोजें",
+  "windowed_search_older_desc": "हाल की अवधि से पहले के लेन-देन लोड करें।",
+  "windowed_full_export_warn_title": "पूरा इतिहास निर्यात करें?",
+  "windowed_full_export_warn_body": "हाल की अवधि से पहले के पुराने लेन-देन एक बार लोड होकर इस डिवाइस पर सहेजे जाएंगे।",
+  "windowed_full_export_confirm_btn": "सभी निर्यात करें"
 }

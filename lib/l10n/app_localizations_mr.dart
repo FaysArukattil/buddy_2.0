@@ -3961,4 +3961,32 @@ class AppLocalizationsMr extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'क्लाउड लेखन मर्यादा पूर्ण झाली. $saved जतन झाल्या; उर्वरित ओळी स्थानिक पातळीवर सुरक्षित आहेत.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'जुने व्यवहार लोड होत आहेत...';
+
+  @override
+  String get windowed_load_older_error => 'जुने व्यवहार लोड करता आले नाहीत.';
+
+  @override
+  String get windowed_retry_btn => 'पुन्हा प्रयत्न करा';
+
+  @override
+  String get windowed_search_older_btn => 'जुने व्यवहार शोधा';
+
+  @override
+  String get windowed_search_older_desc =>
+      'अलीकडील कालावधीपूर्वीचे व्यवहार लोड करा.';
+
+  @override
+  String get windowed_full_export_warn_title =>
+      'संपूर्ण इतिहास निर्यात करायचा का?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'अलीकडील कालावधीबाहेरील जुने व्यवहार एकदा लोड करून या डिव्हाइसवर जतन केले जातील.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'सर्व निर्यात करा';
 }

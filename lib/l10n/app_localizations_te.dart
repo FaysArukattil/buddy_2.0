@@ -4017,4 +4017,33 @@ class AppLocalizationsTe extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'క్లౌడ్ పరిమితి చేరుకుంది. $saved సేవ్ అయ్యాయి; మిగిలినవి స్థానికంగా సురక్షితంగా ఉన్నాయి.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'పాత లావాదేవీలు లోడ్ అవుతున్నాయి...';
+
+  @override
+  String get windowed_load_older_error =>
+      'పాత లావాదేవీలను లోడ్ చేయడం సాధ్యం కాలేదు.';
+
+  @override
+  String get windowed_retry_btn => 'మళ్ళీ ప్రయత్నించండి';
+
+  @override
+  String get windowed_search_older_btn => 'పాత లావాదేవీలను వెతకండి';
+
+  @override
+  String get windowed_search_older_desc =>
+      'ఇటీవలి వ్యవధికి ముందు జరిగిన లావాదేవీలను లోడ్ చేయండి.';
+
+  @override
+  String get windowed_full_export_warn_title =>
+      'పూర్తి చరిత్రను ఎగుమతి చేయాలా?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'ఇటీవలి వ్యవధికి వెలుపల ఉన్న పాత లావాదేవీలు ఒకసారి లోడ్ అయి ఈ పరికరంలో క్యాష్ చేయబడతాయి.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'అన్నీ ఎగుమతి చేయండి';
 }

@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "విస్మరించు",
   "settings_export_cooldown_msg": "మళ్ళీ ఎగుమతి చేసే ముందు {seconds} సెకన్లు వేచి ఉండండి.",
   "csv_import_undo_partial": "{deleted} అంశాలు తొలగించబడ్డాయి ({remaining} తొలగించలేకపోయాము — మళ్ళీ ప్రయత్నించడానికి Undo నొక్కండి).",
-  "import_quota_paused_msg": "క్లౌడ్ పరిమితి చేరుకుంది. {saved} సేవ్ అయ్యాయి; మిగిలినవి స్థానికంగా సురక్షితంగా ఉన్నాయి."
+  "import_quota_paused_msg": "క్లౌడ్ పరిమితి చేరుకుంది. {saved} సేవ్ అయ్యాయి; మిగిలినవి స్థానికంగా సురక్షితంగా ఉన్నాయి.",
+  "windowed_loading_older_transactions": "పాత లావాదేవీలు లోడ్ అవుతున్నాయి...",
+  "windowed_load_older_error": "పాత లావాదేవీలను లోడ్ చేయడం సాధ్యం కాలేదు.",
+  "windowed_retry_btn": "మళ్ళీ ప్రయత్నించండి",
+  "windowed_search_older_btn": "పాత లావాదేవీలను వెతకండి",
+  "windowed_search_older_desc": "ఇటీవలి వ్యవధికి ముందు జరిగిన లావాదేవీలను లోడ్ చేయండి.",
+  "windowed_full_export_warn_title": "పూర్తి చరిత్రను ఎగుమతి చేయాలా?",
+  "windowed_full_export_warn_body": "ఇటీవలి వ్యవధికి వెలుపల ఉన్న పాత లావాదేవీలు ఒకసారి లోడ్ అయి ఈ పరికరంలో క్యాష్ చేయబడతాయి.",
+  "windowed_full_export_confirm_btn": "అన్నీ ఎగుమతి చేయండి"
 }

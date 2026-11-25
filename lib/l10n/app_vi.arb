@@ -1061,5 +1061,13 @@
   "settings_pending_import_discard": "Hủy bỏ",
   "settings_export_cooldown_msg": "Vui lòng đợi {seconds} giây trước khi xuất lại.",
   "csv_import_undo_partial": "Đã xóa {deleted} mục (không thể xóa {remaining} mục — chạm Hoàn tác lần nữa để thử lại).",
-  "import_quota_paused_msg": "Đã đạt giới hạn ghi đám mây. Đã lưu {saved}; các dòng còn lại vẫn an toàn trên máy."
+  "import_quota_paused_msg": "Đã đạt giới hạn ghi đám mây. Đã lưu {saved}; các dòng còn lại vẫn an toàn trên máy.",
+  "windowed_loading_older_transactions": "Đang tải giao dịch cũ hơn...",
+  "windowed_load_older_error": "Không thể tải các giao dịch cũ hơn.",
+  "windowed_retry_btn": "Thử lại",
+  "windowed_search_older_btn": "Tìm giao dịch cũ hơn",
+  "windowed_search_older_desc": "Tải các giao dịch trước khoảng thời gian gần đây.",
+  "windowed_full_export_warn_title": "Xuất toàn bộ lịch sử?",
+  "windowed_full_export_warn_body": "Các giao dịch cũ ngoài khoảng thời gian gần đây sẽ được tải một lần và lưu vào bộ nhớ đệm trên thiết bị này.",
+  "windowed_full_export_confirm_btn": "Xuất tất cả"
 }

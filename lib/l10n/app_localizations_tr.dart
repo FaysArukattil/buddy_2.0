@@ -3982,4 +3982,32 @@ class AppLocalizationsTr extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'Bulut yazma sınırına ulaşıldı. $saved kaydedildi; kalan satırlar yerel olarak güvende.';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'Eski işlemler yükleniyor...';
+
+  @override
+  String get windowed_load_older_error => 'Eski işlemler yüklenemedi.';
+
+  @override
+  String get windowed_retry_btn => 'Yeniden dene';
+
+  @override
+  String get windowed_search_older_btn => 'Eski işlemlerde ara';
+
+  @override
+  String get windowed_search_older_desc =>
+      'Son dönem öncesindeki işlemleri yükleyin.';
+
+  @override
+  String get windowed_full_export_warn_title =>
+      'Tüm geçmiş dışa aktarılsın mı?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'Son dönem dışındaki eski işlemler bir kez yüklenip bu cihazda önbelleğe alınacaktır.';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'Tümünü dışa aktar';
 }

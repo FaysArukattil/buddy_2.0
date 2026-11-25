@@ -3982,4 +3982,32 @@ class AppLocalizationsBn extends AppLocalizations {
   String import_quota_paused_msg(int saved) {
     return 'ক্লাউড রাইট সীমা পূর্ণ হয়েছে। $savedটি সংরক্ষিত; বাকি সারিগুলো স্থানীয়ভাবে সুরক্ষিত আছে।';
   }
+
+  @override
+  String get windowed_loading_older_transactions =>
+      'পুরানো লেনদেন লোড হচ্ছে...';
+
+  @override
+  String get windowed_load_older_error => 'পুরানো লেনদেন লোড করা যায়নি।';
+
+  @override
+  String get windowed_retry_btn => 'আবার চেষ্টা করুন';
+
+  @override
+  String get windowed_search_older_btn => 'পুরানো লেনদেন খুঁজুন';
+
+  @override
+  String get windowed_search_older_desc =>
+      'সাম্প্রতিক সময়ের আগের লেনদেন লোড করুন।';
+
+  @override
+  String get windowed_full_export_warn_title =>
+      'সম্পূর্ণ ইতিহাস রপ্তানি করবেন?';
+
+  @override
+  String get windowed_full_export_warn_body =>
+      'সাম্প্রতিক সময়ের বাইরের পুরানো লেনদেন একবার লোড হয়ে এই ডিভাইসে সংরক্ষিত হবে।';
+
+  @override
+  String get windowed_full_export_confirm_btn => 'সব রপ্তানি করুন';
 }
