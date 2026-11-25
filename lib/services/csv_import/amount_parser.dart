@@ -1,4 +1,5 @@
 // lib/services/csv_import/amount_parser.dart
+import 'csv_models.dart';
 import 'csv_text_utils.dart';
 
 /// Specific reason an amount cell failed validation.
@@ -67,9 +68,62 @@ class CsvAmountParser {
     r'[\$€£¥₹₽₺₩₫฿₪₱₦₲₴₵₸]',
   );
 
+  /// Scans all values in an amount column to determine whether comma or dot is the decimal separator.
+  static NumberConvention detectColumnConvention(List<String> rawAmounts) {
+    int dotEvidence = 0;
+    int commaEvidence = 0;
+
+    for (final raw in rawAmounts) {
+      var s = CsvTextUtils.stripInvisible(raw);
+      if (s.isEmpty) continue;
+      _digitNormalizationMap.forEach((k, v) => s = s.replaceAll(k, v));
+      s = s.replaceAll('٫', '.').replaceAll('٬', ',');
+      s = s
+          .replaceAll(_currencyTokenRegex, '')
+          .replaceAll(_currencySymbolsRegex, '')
+          .replaceAll(RegExp(r'[\s\u00A0()+-]'), '');
+      if (s.isEmpty || RegExp(r'[A-Za-z]').hasMatch(s)) continue;
+
+      final hasDot = s.contains('.');
+      final hasComma = s.contains(',');
+      if (hasDot && hasComma) {
+        if (s.lastIndexOf('.') > s.lastIndexOf(',')) {
+          dotEvidence += 5;
+        } else {
+          commaEvidence += 5;
+        }
+      } else if (hasComma && !hasDot) {
+        final parts = s.split(',');
+        if (parts.length == 2 && parts[1].isNotEmpty && parts[1].length != 3) {
+          commaEvidence += 2;
+        } else if (parts.length > 2) {
+          dotEvidence += 2; // 1,000,000 -> comma thousands -> dot decimal
+        }
+      } else if (hasDot && !hasComma) {
+        final parts = s.split('.');
+        if (parts.length == 2 && parts[1].isNotEmpty && parts[1].length != 3) {
+          dotEvidence += 2;
+        } else if (parts.length > 2 && _areValidThreeDigitGroups(parts)) {
+          commaEvidence += 2; // 1.000.000 -> dot thousands -> comma decimal
+        }
+      }
+    }
+
+    if (dotEvidence > 0 && commaEvidence > 0) {
+      // Mixed notations in one column (e.g. edge-case test file) fall back to per-cell
+      return NumberConvention.auto;
+    }
+    if (commaEvidence > dotEvidence) return NumberConvention.commaDecimal;
+    if (dotEvidence > commaEvidence) return NumberConvention.dotDecimal;
+    return NumberConvention.auto;
+  }
+
   /// Parses raw amount string into a clean positive [ParsedAmount] with negativity flag,
   /// rounded half-up to 2 decimal places.
-  static ParsedAmount parse(dynamic rawInput) {
+  static ParsedAmount parse(
+    dynamic rawInput, {
+    NumberConvention convention = NumberConvention.auto,
+  }) {
     if (rawInput == null) {
       return const ParsedAmount.invalid(null, AmountErrorKind.empty);
     }
@@ -179,7 +233,7 @@ class CsvAmountParser {
     }
 
     // 7. Resolve and validate decimal vs thousands separators
-    final numStr = _normalizeDecimals(strippedSpaces);
+    final numStr = _normalizeDecimals(strippedSpaces, convention: convention);
     if (numStr == null || numStr.isEmpty) {
       return ParsedAmount.invalid(rawStr, AmountErrorKind.invalidFormat);
     }
@@ -251,7 +305,10 @@ class CsvAmountParser {
   }
 
   /// Normalizes dot and comma placements and rejects malformed multi-separator strings like `12.5.3`.
-  static String? _normalizeDecimals(String str) {
+  static String? _normalizeDecimals(
+    String str, {
+    NumberConvention convention = NumberConvention.auto,
+  }) {
     final hasComma = str.contains(',');
     final hasDot = str.contains('.');
 
@@ -289,12 +346,13 @@ class CsvAmountParser {
       if (parts.length == 2) {
         // Handle trailing comma e.g. "5," -> "5"
         if (parts[1].isEmpty) return parts[0].isEmpty ? null : parts[0];
-        // If exactly 3 fractional digits and first part <= 3 digits and not 0, wait:
-        // e.g. "1,234" could be thousands, whereas "50,25" or "1234,5" or "3,80" is decimal!
-        // Note: existing tests expect 1,000 (parts[1].length == 3 && parts[0].length <= 3) as thousands if >1 part.
-        if (parts[1].length == 3 && parts[0].isNotEmpty && parts[0].length <= 3 && parts[0] != '0') {
-          // Wait: in European CSVs "100,999" with no dot could be decimal or thousands;
-          // 1,234 without dot in standard tests: check if existing code kept parts.join when len == 3.
+        if (convention == NumberConvention.commaDecimal) {
+          return '${parts[0]}.${parts[1]}';
+        }
+        if (parts[1].length == 3 &&
+            parts[0].isNotEmpty &&
+            parts[0].length <= 3 &&
+            parts[0] != '0') {
           return '${parts[0]}${parts[1]}';
         }
         return '${parts[0]}.${parts[1]}';
@@ -310,6 +368,13 @@ class CsvAmountParser {
       if (parts.length == 2) {
         if (parts[0].isEmpty && parts[1].isEmpty) return null;
         if (parts[1].isEmpty) return parts[0];
+        if (convention == NumberConvention.commaDecimal &&
+            parts[1].length == 3 &&
+            parts[0].isNotEmpty &&
+            parts[0].length <= 3 &&
+            parts[0] != '0') {
+          return '${parts[0]}${parts[1]}';
+        }
         return str;
       }
       // Multiple dots (e.g. 1.000.000): ONLY valid if proper 3-digit European thousands groups!

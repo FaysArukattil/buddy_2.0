@@ -21,6 +21,7 @@ class RowMapper {
     required int rawRowIndex,
     required FormatDetectionResult formatResult,
     DateFormatPreference datePreference = DateFormatPreference.auto,
+    NumberConvention numberConvention = NumberConvention.auto,
     Map<String, String>? customCategoryMappings,
     bool hasSignedAmounts = false,
     String? forcedRowType,
@@ -77,6 +78,7 @@ class RowMapper {
 
     // Check structural column count mismatch against header (4l)
     final expectedColCount = formatResult.rawHeaders.length;
+    final extraCells = <String>[];
     if (expectedColCount > 0) {
       if (row.length < expectedColCount) {
         warnings.add(
@@ -86,6 +88,11 @@ class RowMapper {
         errors.add(
           'Too many columns: expected $expectedColCount, found ${row.length}',
         );
+        for (int idx = expectedColCount; idx < row.length; idx++) {
+          final extra =
+              CsvTextUtils.stripInvisibleEnds(row[idx]?.toString() ?? '').trim();
+          if (extra.isNotEmpty) extraCells.add(extra);
+        }
       }
     }
 
@@ -132,8 +139,10 @@ class RowMapper {
     String? resolvedTypeInput = rawTypeStr.isNotEmpty ? rawTypeStr : null;
 
     if (hasSeparateCols) {
-      final parsedIncome = CsvAmountParser.parse(rawIncomeStr);
-      final parsedExpense = CsvAmountParser.parse(rawExpenseStr);
+      final parsedIncome =
+          CsvAmountParser.parse(rawIncomeStr, convention: numberConvention);
+      final parsedExpense =
+          CsvAmountParser.parse(rawExpenseStr, convention: numberConvention);
 
       final incomePos = parsedIncome.isValid && parsedIncome.value > 0;
       final expensePos = parsedExpense.isValid && parsedExpense.value > 0;
@@ -182,7 +191,8 @@ class RowMapper {
         errors.add('Amount is zero');
       }
     } else {
-      final parsedAmount = CsvAmountParser.parse(rawAmountStr);
+      final parsedAmount =
+          CsvAmountParser.parse(rawAmountStr, convention: numberConvention);
       isAmountNegative = parsedAmount.isNegative;
       if (!parsedAmount.isValid) {
         errors.add(_formatAmountError(rawAmountStr, parsedAmount.errorKind));
@@ -301,6 +311,7 @@ class RowMapper {
       rawAmount: hasSeparateCols
           ? (rawIncomeStr.isNotEmpty ? rawIncomeStr : rawExpenseStr)
           : rawAmountStr,
+      extraCells: extraCells,
     );
   }
 

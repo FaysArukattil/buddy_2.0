@@ -1,5 +1,7 @@
 // lib/services/csv_import/import_service.dart
+import 'dart:isolate';
 import '../../models/transaction.dart';
+import '../currency_service.dart';
 import 'csv_models.dart';
 import 'csv_reader.dart';
 import 'csv_text_utils.dart';
@@ -23,23 +25,63 @@ class CsvImportService {
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
     Map<int, String>? forcedRowTypes,
+    String? countryCode,
+    String? localeCode,
   }) {
+    final effectiveDelimiter = forcedDelimiter ?? CsvReader.detectDelimiter(content);
     final parseOutput = CsvReader.parseStringWithMeta(
       content,
-      explicitDelimiter: forcedDelimiter,
+      explicitDelimiter: effectiveDelimiter,
       keepBlankLines: true,
     );
 
     return _processParsedRows(
       rawRows: parseOutput.rows,
       unclosedQuoteRowIndex: parseOutput.unclosedQuoteRowIndex,
-      delimiter: forcedDelimiter ?? CsvReader.detectDelimiter(content),
+      delimiter: effectiveDelimiter,
       existingTransactions: existingTransactions,
       forcedDatePreference: forcedDatePreference,
       forcedFormat: forcedFormat,
       customCategoryMappings: customCategoryMappings,
       forcedColumnMap: forcedColumnMap,
       forcedRowTypes: forcedRowTypes,
+      countryCode: countryCode,
+      localeCode: localeCode,
+    );
+  }
+
+  /// Asynchronous isolate wrapper so 2,000-row detection & mapping never block the UI thread.
+  static Future<ImportPreviewData> processBytesAsync(
+    List<int> bytes, {
+    String? fileName,
+    List<TransactionModel> existingTransactions = const [],
+    DateFormatPreference? forcedDatePreference,
+    ImportFormat? forcedFormat,
+    String? forcedDelimiter,
+    CsvEncoding? forcedEncoding,
+    Map<String, String>? customCategoryMappings,
+    Map<String, int>? forcedColumnMap,
+    Map<int, String>? forcedRowTypes,
+    String? countryCode,
+    String? localeCode,
+  }) {
+    final effCountry = countryCode ?? CurrencyService.countryCode;
+    final effLocale = localeCode ?? CurrencyService.localeCode;
+    return Isolate.run(
+      () => processBytes(
+        bytes,
+        fileName: fileName,
+        existingTransactions: existingTransactions,
+        forcedDatePreference: forcedDatePreference,
+        forcedFormat: forcedFormat,
+        forcedDelimiter: forcedDelimiter,
+        forcedEncoding: forcedEncoding,
+        customCategoryMappings: customCategoryMappings,
+        forcedColumnMap: forcedColumnMap,
+        forcedRowTypes: forcedRowTypes,
+        countryCode: effCountry,
+        localeCode: effLocale,
+      ),
     );
   }
 
@@ -55,6 +97,8 @@ class CsvImportService {
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
     Map<int, String>? forcedRowTypes,
+    String? countryCode,
+    String? localeCode,
   }) {
     // 1. Check for Excel file rejection
     if (CsvReader.isExcelBytes(bytes) ||
@@ -64,8 +108,10 @@ class CsvImportService {
       throw const CsvExcelFileException();
     }
 
-    final encoding = forcedEncoding ?? CsvReader.detectEncoding(bytes);
-    final text = CsvReader.decodeBytes(bytes, encoding: encoding);
+    final encResult = forcedEncoding != null
+        ? EncodingDetectionResult(encoding: forcedEncoding)
+        : CsvReader.detectEncodingWithMeta(bytes);
+    final text = CsvReader.decodeBytes(bytes, encoding: encResult.encoding);
     final preview = processString(
       text,
       existingTransactions: existingTransactions,
@@ -75,9 +121,12 @@ class CsvImportService {
       customCategoryMappings: customCategoryMappings,
       forcedColumnMap: forcedColumnMap,
       forcedRowTypes: forcedRowTypes,
+      countryCode: countryCode,
+      localeCode: localeCode,
     );
     return preview.copyWith(
-      encoding: encoding,
+      encoding: encResult.encoding,
+      tiedEncodings: encResult.tiedCandidates,
       rawBytes: bytes,
     );
   }
@@ -94,6 +143,8 @@ class CsvImportService {
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
     Map<int, String>? forcedRowTypes,
+    String? countryCode,
+    String? localeCode,
   }) {
     return processBytes(
       bytes,
@@ -120,6 +171,8 @@ class CsvImportService {
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
     Map<int, String>? forcedRowTypes,
+    String? countryCode,
+    String? localeCode,
   }) {
     if (rawRows.isEmpty) {
       return ImportPreviewData(
@@ -161,18 +214,52 @@ class CsvImportService {
     final dataRows = analysis.dataRows;
 
     // 2. Scan date columns to resolve date ambiguity across the entire file
-    DateFormatPreference datePreference =
-        forcedDatePreference ?? DateFormatPreference.auto;
-
-    if (datePreference == DateFormatPreference.auto &&
-        formatResult.columnMap.containsKey('date')) {
+    final effCountry = countryCode ?? CurrencyService.countryCode;
+    final effLocale = localeCode ?? CurrencyService.localeCode;
+    DateAmbiguityInfo dateAmbiguity = const DateAmbiguityInfo();
+    if (formatResult.columnMap.containsKey('date')) {
       final dateColIdx = formatResult.columnMap['date']!;
       final dateSamples = dataRows
           .where((r) => r.cells.length > dateColIdx)
           .map((r) => r.cells[dateColIdx]?.toString() ?? '')
           .where((s) => CsvTextUtils.stripInvisible(s).isNotEmpty)
           .toList();
-      datePreference = CsvDateParser.resolveAmbiguity(dateSamples);
+      dateAmbiguity = CsvDateParser.analyzeAmbiguity(
+        dateSamples,
+        countryCode: effCountry,
+        localeCode: effLocale,
+      );
+    }
+
+    DateFormatPreference datePreference =
+        forcedDatePreference ??
+        (dateAmbiguity.isAmbiguous
+            ? dateAmbiguity.resolvedPreference
+            : dateAmbiguity.resolvedPreference);
+    if (forcedDatePreference != null && forcedDatePreference != DateFormatPreference.auto) {
+      dateAmbiguity = DateAmbiguityInfo(
+        resolvedPreference: forcedDatePreference,
+        isAmbiguous: false,
+      );
+      datePreference = forcedDatePreference;
+    }
+
+    // 2b. Scan amount columns once to infer column-wide decimal/thousands convention
+    NumberConvention numberConvention = NumberConvention.auto;
+    final rawAmtSamples = <String>[];
+    for (final colKey in ['amount', 'incomeAmount', 'expenseAmount']) {
+      final colIdx = formatResult.columnMap[colKey];
+      if (colIdx != null) {
+        for (final r in dataRows) {
+          if (r.cells.length > colIdx) {
+            final v = CsvTextUtils.stripInvisible(r.cells[colIdx]?.toString() ?? '');
+            if (v.isNotEmpty) rawAmtSamples.add(v);
+          }
+        }
+      }
+    }
+    if (rawAmtSamples.isNotEmpty) {
+      numberConvention = CsvAmountParser.detectColumnConvention(rawAmtSamples);
     }
 
     // 3. Build deduplication signature indexes from existing transactions ONLY
@@ -205,7 +292,10 @@ class CsvImportService {
       final amtCol = formatResult.columnMap['amount']!;
       for (final r in dataRows) {
         if (r.cells.length > amtCol) {
-          final parsed = CsvAmountParser.parse(r.cells[amtCol]?.toString() ?? '');
+          final parsed = CsvAmountParser.parse(
+            r.cells[amtCol]?.toString() ?? '',
+            convention: numberConvention,
+          );
           if (parsed.isValid && parsed.isNegative) {
             hasSignedAmounts = true;
             break;
@@ -230,6 +320,7 @@ class CsvImportService {
         rawRowIndex: indexedRow.rawRowIndex,
         formatResult: formatResult,
         datePreference: datePreference,
+        numberConvention: numberConvention,
         customCategoryMappings: customCategoryMappings,
         hasSignedAmounts: hasSignedAmounts,
         forcedRowType: forcedRowTypes?[indexedRow.rawRowIndex],
@@ -298,6 +389,9 @@ class CsvImportService {
       defaultedToOtherCount: defaultedToOtherCount,
       unclosedQuoteRowIndex:
           unclosedQuoteRowIndex != null ? unclosedQuoteRowIndex + 1 : null,
+      dateAmbiguity: dateAmbiguity,
+      numberConvention: numberConvention,
+      isHeaderAssumed: formatResult.isHeaderAssumed,
     );
   }
 

@@ -71,38 +71,165 @@ class CsvDateParser {
     return s;
   }
 
-  /// Scans date samples from CSV to detect whether day-first or month-first is proven.
-  static DateFormatPreference resolveAmbiguity(List<String> rawDateStrings) {
+  static const Set<String> _monthFirstCountries = {'US', 'FM', 'PW', 'MH'};
+
+  /// Scans date samples from CSV to detect whether day-first or month-first is proven,
+  /// falling back to monotonic sequence inference, then country/locale convention.
+  static DateAmbiguityInfo analyzeAmbiguity(
+    List<String> rawDateStrings, {
+    String? countryCode,
+    String? localeCode,
+  }) {
     bool hasDayFirstEvidence = false;
     bool hasMonthFirstEvidence = false;
+    String? ambiguousSampleRaw;
+    int? sampleT1;
+    int? sampleT2;
+    int? sampleYear;
+    bool hasAmbiguous2Digit = false;
+    String? twoDigitSample;
 
     final slashDashDotPattern =
         RegExp(r'^(\d{1,2})[/\.-](\d{1,2})[/\.-](\d{2,4})\b');
 
     for (final raw in rawDateStrings) {
       final trimmed = normalizeDateString(raw);
+      if (trimmed.isEmpty) continue;
+      // Exclude ISO yyyy-MM-dd
+      if (RegExp(r'^\d{4}[-/\.]\d{1,2}[-/\.]\d{1,2}').hasMatch(trimmed)) {
+        continue;
+      }
       final match = slashDashDotPattern.firstMatch(trimmed);
       if (match != null) {
         final token1 = int.tryParse(match.group(1)!);
         final token2 = int.tryParse(match.group(2)!);
-
+        final yGroup = match.group(3)!;
+        final yRaw = int.tryParse(yGroup);
+        if (yGroup.length == 2 && yRaw != null && yRaw > 50) {
+          hasAmbiguous2Digit = true;
+          twoDigitSample ??= trimmed;
+        }
         if (token1 != null && token2 != null) {
           if (token1 > 12 && token2 >= 1 && token2 <= 12) {
             hasDayFirstEvidence = true;
           } else if (token2 > 12 && token1 >= 1 && token1 <= 12) {
             hasMonthFirstEvidence = true;
+          } else if (token1 <= 12 && token2 <= 12 && token1 != token2) {
+            ambiguousSampleRaw ??= trimmed;
+            sampleT1 ??= token1;
+            sampleT2 ??= token2;
+            if (yRaw != null) {
+              sampleYear ??= yGroup.length == 2 ? 2000 + yRaw : yRaw;
+            }
           }
         }
       }
     }
 
     if (hasDayFirstEvidence && !hasMonthFirstEvidence) {
-      return DateFormatPreference.dayFirst;
+      return DateAmbiguityInfo(
+        resolvedPreference: DateFormatPreference.dayFirst,
+        isAmbiguous: false,
+        hasAmbiguousTwoDigitYear: hasAmbiguous2Digit,
+        twoDigitYearSampleRaw: twoDigitSample,
+      );
     }
     if (hasMonthFirstEvidence && !hasDayFirstEvidence) {
-      return DateFormatPreference.monthFirst;
+      return DateAmbiguityInfo(
+        resolvedPreference: DateFormatPreference.monthFirst,
+        isAmbiguous: false,
+        hasAmbiguousTwoDigitYear: hasAmbiguous2Digit,
+        twoDigitYearSampleRaw: twoDigitSample,
+      );
     }
-    return DateFormatPreference.auto;
+
+    // Pass 2: Monotonic sequence check when ambiguous pairs exist
+    if (ambiguousSampleRaw != null) {
+      final dayDates = <DateTime?>[];
+      final monthDates = <DateTime?>[];
+      for (final raw in rawDateStrings) {
+        final norm = normalizeDateString(raw);
+        if (norm.isEmpty) continue;
+        dayDates.add(parse(rawDate: norm, preference: DateFormatPreference.dayFirst));
+        monthDates.add(parse(rawDate: norm, preference: DateFormatPreference.monthFirst));
+      }
+
+      final dayValidAndMono = _isStrictlyMonotonicSequence(dayDates);
+      final monthValidAndMono = _isStrictlyMonotonicSequence(monthDates);
+
+      if (dayValidAndMono && !monthValidAndMono) {
+        return DateAmbiguityInfo(
+          resolvedPreference: DateFormatPreference.dayFirst,
+          isAmbiguous: false,
+          hasAmbiguousTwoDigitYear: hasAmbiguous2Digit,
+          twoDigitYearSampleRaw: twoDigitSample,
+        );
+      }
+      if (monthValidAndMono && !dayValidAndMono) {
+        return DateAmbiguityInfo(
+          resolvedPreference: DateFormatPreference.monthFirst,
+          isAmbiguous: false,
+          hasAmbiguousTwoDigitYear: hasAmbiguous2Digit,
+          twoDigitYearSampleRaw: twoDigitSample,
+        );
+      }
+    }
+
+    // Pass 3: Fall back to CurrencyService country / device locale convention
+    final cc = (countryCode ?? '').trim().toUpperCase();
+    final lc = (localeCode ?? '').trim().toUpperCase();
+    final isMonthDefault =
+        _monthFirstCountries.contains(cc) || lc == 'EN_US' || lc.endsWith('_US');
+    final fallbackPref =
+        isMonthDefault ? DateFormatPreference.monthFirst : DateFormatPreference.dayFirst;
+
+    DateTime? currentSampleDate;
+    DateTime? alternateSampleDate;
+    if (ambiguousSampleRaw != null &&
+        sampleT1 != null &&
+        sampleT2 != null &&
+        sampleYear != null) {
+      final dFirst = _validatedDate(sampleYear, sampleT2, sampleT1);
+      final mFirst = _validatedDate(sampleYear, sampleT1, sampleT2);
+      currentSampleDate =
+          fallbackPref == DateFormatPreference.monthFirst ? mFirst : dFirst;
+      alternateSampleDate =
+          fallbackPref == DateFormatPreference.monthFirst ? dFirst : mFirst;
+    }
+
+    return DateAmbiguityInfo(
+      resolvedPreference: fallbackPref,
+      isAmbiguous: ambiguousSampleRaw != null &&
+          currentSampleDate != null &&
+          alternateSampleDate != null,
+      sampleRawDate: ambiguousSampleRaw,
+      currentDate: currentSampleDate,
+      alternateDate: alternateSampleDate,
+      hasAmbiguousTwoDigitYear: hasAmbiguous2Digit,
+      twoDigitYearSampleRaw: twoDigitSample,
+    );
+  }
+
+  static bool _isStrictlyMonotonicSequence(List<DateTime?> dates) {
+    final valid = dates.whereType<DateTime>().toList();
+    if (valid.length != dates.length || valid.length < 2) return false;
+    bool nonDecreasing = true;
+    bool nonIncreasing = true;
+    bool hasDistinct = false;
+    for (int i = 1; i < valid.length; i++) {
+      final cmp = valid[i].compareTo(valid[i - 1]);
+      if (cmp != 0) hasDistinct = true;
+      if (cmp < 0) nonDecreasing = false;
+      if (cmp > 0) nonIncreasing = false;
+    }
+    return hasDistinct && (nonDecreasing || nonIncreasing);
+  }
+
+  /// Scans date samples from CSV to detect whether day-first or month-first is proven.
+  static DateFormatPreference resolveAmbiguity(List<String> rawDateStrings) {
+    final info = analyzeAmbiguity(rawDateStrings);
+    if (info.isAmbiguous) return DateFormatPreference.auto;
+    return info.resolvedPreference;
   }
 
   /// Strictly constructs a [DateTime] verifying NO calendar rollover (e.g. 2026-02-31, 2026-13-45).

@@ -337,4 +337,54 @@ class CsvService {
       savedToDownloads: saved,
     );
   }
+
+  /// Builds a clean 3-row Buddy-format CSV template with UTF-8 BOM and CRLF.
+  static String buildSampleCsv() {
+    final csvEncoder = Csv(
+      fieldDelimiter: ',',
+      lineDelimiter: '\r\n',
+      quoteCharacter: '"',
+      quoteMode: QuoteMode.necessary,
+      addBom: true,
+    );
+    final rows = <List<dynamic>>[
+      ['Date', 'Time', 'Type', 'Category', 'Amount', 'Note', 'Source'],
+      ['2026-11-01', '09:30', 'Expense', 'Coffee', '4.50', 'Morning latte', 'manual'],
+      ['2026-11-02', '13:15', 'Expense', 'Groceries', '52.80', 'Weekly produce', 'manual'],
+      ['2026-11-05', '10:00', 'Income', 'Salary', '2500.00', 'Monthly payroll', 'manual'],
+    ];
+    var result = csvEncoder.encode(rows);
+    if (!result.endsWith('\r\n')) {
+      result += '\r\n';
+    }
+    return result;
+  }
+
+  /// Saves the sample template CSV to Downloads via [DownloadsSaver], falling back to app cache.
+  static Future<CsvExportResult> saveSampleCsv({
+    DownloadsSaver? customSaver,
+    String fileName = 'buddy_sample_import.csv',
+  }) async {
+    final csvContent = buildSampleCsv();
+    final bytes = utf8.encode(csvContent);
+    final saver = customSaver ?? downloadsSaver;
+    final saved = await saver.saveToDownloads(
+      fileName: fileName,
+      bytes: bytes,
+      mimeType: 'text/csv',
+    );
+    String localPath = '';
+    if (!saved) {
+      final directory = await getApplicationDocumentsDirectory();
+      final file = File('${directory.path}/$fileName');
+      await file.writeAsString(csvContent, flush: true);
+      localPath = file.path;
+    }
+    return CsvExportResult(
+      count: 3,
+      fileName: fileName,
+      localFilePath: localPath,
+      savedToDownloads: saved,
+    );
+  }
 }

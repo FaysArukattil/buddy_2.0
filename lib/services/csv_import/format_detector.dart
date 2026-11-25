@@ -57,6 +57,8 @@ class FormatDetector {
       'तिथि',
       'തീയതി',
       'തിയ്യതി',
+      'дата',
+      'tarih',
     ],
     'time': [
       'time',
@@ -67,6 +69,9 @@ class FormatDetector {
       'الوقت',
       'समय',
       'സമയം',
+      'время',
+      'zaman',
+      'saat',
     ],
     'amount': [
       'amount',
@@ -77,6 +82,9 @@ class FormatDetector {
       'betrag',
       'importe',
       'monto',
+      'сумма',
+      'tutar',
+      'miktar',
       'مبلغ',
       'المبلغ',
       'القيمة',
@@ -143,6 +151,8 @@ class FormatDetector {
       'प्रकार',
       'തരം',
       'ഇനം',
+      'тип',
+      'tür',
     ],
     'category': [
       'category',
@@ -157,6 +167,8 @@ class FormatDetector {
       'श्रेणी',
       'वर्ग',
       'വിഭാഗം',
+      'категория',
+      'kategori',
     ],
     'note': [
       'note',
@@ -181,6 +193,11 @@ class FormatDetector {
       'टिप्पणी',
       'വിവരണം',
       'കുറിപ്പ്',
+      'примечание',
+      'описание',
+      'заметка',
+      'not',
+      'açıklama',
     ],
     'source': [
       'source',
@@ -688,22 +705,22 @@ class FormatDetector {
         delimiter: delimiter,
         rawHeaders: rawHeaders,
         columnMap: columnMap,
-        isHeaderAssumed: true,
+        isHeaderAssumed: false,
       );
     }
 
     // 3. Fallback
     double confidence = 0.2;
     if (unmappedNonEmptyHeaders > 0 && columnMap.containsKey('date')) {
-      // File has unknown headers (e.g. German 'Beschreibung'): surface Change columns prompt
+      // File has unknown headers (e.g. German 'Beschreibung'): trigger Match columns flow
       confidence = 0.65;
     } else if (isBuddyExact) {
-      confidence = 0.80;
+      confidence = 0.90;
     } else if (columnMap.containsKey('date') &&
         (columnMap.containsKey('amount') ||
             (columnMap.containsKey('incomeAmount') &&
                 columnMap.containsKey('expenseAmount')))) {
-      confidence = 0.75;
+      confidence = 0.85;
     } else if (columnMap.containsKey('amount') || columnMap.containsKey('date')) {
       confidence = 0.40;
     }

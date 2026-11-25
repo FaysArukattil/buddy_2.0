@@ -10,8 +10,11 @@ enum ImportFormat {
 /// Encoding of CSV file.
 enum CsvEncoding {
   utf8,
-  windows1256,
-  windows1252,
+  windows1256, // Arabic
+  windows1252, // Western European
+  windows1251, // Cyrillic
+  windows1254, // Turkish
+  iso8859_1,   // Latin-1
   utf16,
 }
 
@@ -20,6 +23,85 @@ enum DateFormatPreference {
   auto,
   dayFirst,   // dd/MM/yyyy
   monthFirst, // MM/dd/yyyy
+}
+
+/// Column-wide numeric decimal/thousands convention.
+enum NumberConvention {
+  auto,
+  dotDecimal,
+  commaDecimal,
+}
+
+/// Overall confidence bucket driving the streamlined UI flow.
+enum ImportConfidenceLevel {
+  high,
+  medium,
+  low,
+}
+
+/// Result of scoring candidate file encodings.
+class EncodingDetectionResult {
+  final CsvEncoding encoding;
+  final List<CsvEncoding> tiedCandidates;
+  final Map<CsvEncoding, double> scores;
+
+  const EncodingDetectionResult({
+    required this.encoding,
+    this.tiedCandidates = const [],
+    this.scores = const {},
+  });
+
+  bool get hasTie => tiedCandidates.length > 1;
+}
+
+/// Result of analyzing all dates in a CSV for day/month and 2-digit year ambiguity.
+class DateAmbiguityInfo {
+  final DateFormatPreference resolvedPreference;
+  final bool isAmbiguous;
+  final String? sampleRawDate;
+  final DateTime? currentDate;
+  final DateTime? alternateDate;
+  final bool hasAmbiguousTwoDigitYear;
+  final String? twoDigitYearSampleRaw;
+
+  const DateAmbiguityInfo({
+    this.resolvedPreference = DateFormatPreference.dayFirst,
+    this.isAmbiguous = false,
+    this.sampleRawDate,
+    this.currentDate,
+    this.alternateDate,
+    this.hasAmbiguousTwoDigitYear = false,
+    this.twoDigitYearSampleRaw,
+  });
+}
+
+/// Category of fixable / skippable issue groups in the redesigned UI.
+enum ImportIssueGroupType {
+  unknownType,
+  negativeIncome,
+  invalidDate,
+  invalidAmount,
+  tooManyColumns,
+  unclosedQuote,
+}
+
+/// Explicit per-row edits applied via the "Edit row" sheet.
+class ImportRowEdit {
+  final DateTime date;
+  final bool hasTime;
+  final double amount;
+  final String type; // 'expense' | 'income'
+  final String category;
+  final String? note;
+
+  const ImportRowEdit({
+    required this.date,
+    this.hasTime = false,
+    required this.amount,
+    required this.type,
+    required this.category,
+    this.note,
+  });
 }
 
 /// Standard column assignments for CSV mapping.
@@ -101,6 +183,9 @@ class ImportRow {
   final String? rawTime;
   final String? rawType;
   final String? rawAmount;
+  final List<String> extraCells;
+  final bool isSkippedByUser;
+  final bool isUserEdited;
 
   const ImportRow({
     required this.rawRowIndex,
@@ -125,9 +210,13 @@ class ImportRow {
     this.rawTime,
     this.rawType,
     this.rawAmount,
+    this.extraCells = const [],
+    this.isSkippedByUser = false,
+    this.isUserEdited = false,
   });
 
   bool get isValid =>
+      !isSkippedByUser &&
       errors.isEmpty &&
       !isUnclosedQuote &&
       date != null &&
@@ -137,11 +226,35 @@ class ImportRow {
 
   /// True if the row's ONLY problem is an unknown/missing transaction type.
   bool get isTypeOnlyError =>
+      !isSkippedByUser &&
       hasUnknownTypeError &&
       !isUnclosedQuote &&
       errors.length == 1 &&
       date != null &&
       amount != null;
+
+  bool get hasNegativeIncomeError =>
+      errors.any((e) => e.toLowerCase().contains('negative amount is not valid for income'));
+
+  bool get hasTooManyColumnsError =>
+      errors.any((e) => e.toLowerCase().startsWith('too many columns'));
+
+  bool get hasInvalidDateError =>
+      errors.any((e) =>
+          e.toLowerCase().contains('date is missing') ||
+          e.toLowerCase().contains('invalid or unparseable date'));
+
+  bool get hasInvalidAmountError =>
+      errors.any((e) =>
+          e.toLowerCase().contains('amount is missing') ||
+          e.toLowerCase().contains('amount is zero') ||
+          e.toLowerCase().contains('invalid or missing amount') ||
+          e.toLowerCase().contains('invalid amount') ||
+          e.toLowerCase().contains('scientific notation') ||
+          e.toLowerCase().contains('exceeds maximum allowed') ||
+          e.toLowerCase().contains('income and expense') ||
+          e.toLowerCase().startsWith('invalid income') ||
+          e.toLowerCase().startsWith('invalid expense'));
 
   ImportRow copyWith({
     int? rawRowIndex,
@@ -166,6 +279,9 @@ class ImportRow {
     String? rawTime,
     String? rawType,
     String? rawAmount,
+    List<String>? extraCells,
+    bool? isSkippedByUser,
+    bool? isUserEdited,
   }) {
     return ImportRow(
       rawRowIndex: rawRowIndex ?? this.rawRowIndex,
@@ -190,6 +306,9 @@ class ImportRow {
       rawTime: rawTime ?? this.rawTime,
       rawType: rawType ?? this.rawType,
       rawAmount: rawAmount ?? this.rawAmount,
+      extraCells: extraCells ?? this.extraCells,
+      isSkippedByUser: isSkippedByUser ?? this.isSkippedByUser,
+      isUserEdited: isUserEdited ?? this.isUserEdited,
     );
   }
 }
@@ -212,6 +331,10 @@ class ImportPreviewData {
   final int skippedPreambleRows;
   final int defaultedToOtherCount;
   final int? unclosedQuoteRowIndex;
+  final List<CsvEncoding> tiedEncodings;
+  final DateAmbiguityInfo dateAmbiguity;
+  final NumberConvention numberConvention;
+  final bool isHeaderAssumed;
 
   const ImportPreviewData({
     required this.format,
@@ -230,18 +353,34 @@ class ImportPreviewData {
     this.skippedPreambleRows = 0,
     this.defaultedToOtherCount = 0,
     this.unclosedQuoteRowIndex,
+    this.tiedEncodings = const [],
+    this.dateAmbiguity = const DateAmbiguityInfo(),
+    this.numberConvention = NumberConvention.auto,
+    this.isHeaderAssumed = false,
   });
 
   /// True if essential columns are missing or detection confidence is low (< 0.70).
   bool get isLowConfidence =>
       confidence < 0.70 ||
+      isHeaderAssumed ||
       !columnMap.containsKey('date') ||
       (!columnMap.containsKey('amount') &&
           !columnMap.containsKey('incomeAmount') &&
           !columnMap.containsKey('expenseAmount'));
 
+  ImportConfidenceLevel get confidenceLevel {
+    if (isLowConfidence) return ImportConfidenceLevel.low;
+    if (dateAmbiguity.isAmbiguous ||
+        tiedEncodings.length > 1 ||
+        confidence < 0.75) {
+      return ImportConfidenceLevel.medium;
+    }
+    return ImportConfidenceLevel.high;
+  }
+
   bool get hasUnclosedQuoteError =>
-      unclosedQuoteRowIndex != null || rows.any((r) => r.isUnclosedQuote);
+      unclosedQuoteRowIndex != null ||
+      rows.any((r) => !r.isSkippedByUser && r.isUnclosedQuote);
 
   int get totalRows => rows.length;
 
@@ -255,16 +394,47 @@ class ImportPreviewData {
 
   int get duplicateCount => duplicateRowsCount;
 
-  int get errorRowsCount => rows.where((r) => !r.isValid).length;
+  int get errorRowsCount =>
+      rows.where((r) => !r.isSkippedByUser && !r.isValid).length;
 
   int get errorCount => errorRowsCount;
 
   int get transfersSkippedCount =>
       rows.where((r) => r.isValid && r.isTransfer).length;
 
+  int get userSkippedRowsCount => rows.where((r) => r.isSkippedByUser).length;
+
   int get structuralSkippedCount => skippedRows.length;
 
-  int get totalSkippedCount => structuralSkippedCount + transfersSkippedCount;
+  int get skippedCount => structuralSkippedCount;
+
+  int get duplicatesCount => duplicateRowsCount;
+
+  /// Distinct unmatched source categories that would create new Buddy categories
+  /// unless remapped to "Other" or an existing category.
+  List<String> get newCategoriesToCreate {
+    final seen = <String>{};
+    final result = <String>[];
+    for (final r in rows) {
+      if (r.isSkippedByUser || !r.isValid) continue;
+      final raw = r.rawCategory?.trim() ?? '';
+      if (raw.isEmpty || raw.toLowerCase() == 'other') continue;
+      final mapped = categoryMappings[raw];
+      if (mapped != null) {
+        // Already explicitly mapped (e.g., to Other or an existing category)
+        continue;
+      }
+      if (r.category == 'Other' && raw.toLowerCase() != 'other') {
+        if (seen.add(raw)) {
+          result.add(raw);
+        }
+      }
+    }
+    return result;
+  }
+
+  int get totalSkippedCount =>
+      structuralSkippedCount + transfersSkippedCount + userSkippedRowsCount;
 
   /// Total non-header rows read: ALWAYS equals
   /// ready + duplicates + errors + totalSkippedCount.
@@ -272,6 +442,24 @@ class ImportPreviewData {
 
   List<ImportRow> get unknownTypeErrorRows =>
       rows.where((r) => !r.isValid && r.isTypeOnlyError).toList();
+
+  List<ImportRow> get minorAdjustmentRows => rows
+      .where((r) =>
+          !r.isSkippedByUser && r.isValid && !r.isTransfer && r.warnings.isNotEmpty)
+      .toList();
+
+  (DateTime, DateTime)? get dateRange {
+    DateTime? minDate;
+    DateTime? maxDate;
+    for (final r in rows) {
+      if (r.isSkippedByUser || r.date == null) continue;
+      final d = r.date!;
+      if (minDate == null || d.isBefore(minDate)) minDate = d;
+      if (maxDate == null || d.isAfter(maxDate)) maxDate = d;
+    }
+    if (minDate == null || maxDate == null) return null;
+    return (minDate, maxDate);
+  }
 
   double get totalIncome => rows
       .where((r) =>
@@ -297,7 +485,8 @@ class ImportPreviewData {
 
   List<ImportRow> get sampleRows => rows.take(20).toList();
 
-  List<ImportRow> get errorRows => rows.where((r) => !r.isValid).toList();
+  List<ImportRow> get errorRows =>
+      rows.where((r) => !r.isSkippedByUser && !r.isValid).toList();
 
   List<ImportRow> get duplicateRows =>
       rows.where((r) => r.isValid && !r.isTransfer && r.isDuplicate).toList();
@@ -323,7 +512,9 @@ class ImportPreviewData {
   }
 
   int effectiveSkippedCount({bool includeTransfers = false}) {
-    return structuralSkippedCount + (includeTransfers ? 0 : transfersSkippedCount);
+    return structuralSkippedCount +
+        userSkippedRowsCount +
+        (includeTransfers ? 0 : transfersSkippedCount);
   }
 
   List<ImportRow> readyRows({bool includeDuplicates = false, bool includeTransfers = false}) {
@@ -352,6 +543,10 @@ class ImportPreviewData {
     int? skippedPreambleRows,
     int? defaultedToOtherCount,
     int? unclosedQuoteRowIndex,
+    List<CsvEncoding>? tiedEncodings,
+    DateAmbiguityInfo? dateAmbiguity,
+    NumberConvention? numberConvention,
+    bool? isHeaderAssumed,
   }) {
     return ImportPreviewData(
       format: format ?? this.format,
@@ -370,6 +565,10 @@ class ImportPreviewData {
       skippedPreambleRows: skippedPreambleRows ?? this.skippedPreambleRows,
       defaultedToOtherCount: defaultedToOtherCount ?? this.defaultedToOtherCount,
       unclosedQuoteRowIndex: unclosedQuoteRowIndex ?? this.unclosedQuoteRowIndex,
+      tiedEncodings: tiedEncodings ?? this.tiedEncodings,
+      dateAmbiguity: dateAmbiguity ?? this.dateAmbiguity,
+      numberConvention: numberConvention ?? this.numberConvention,
+      isHeaderAssumed: isHeaderAssumed ?? this.isHeaderAssumed,
     );
   }
 }
