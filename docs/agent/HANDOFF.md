@@ -1,15 +1,60 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-25T16:42:00+05:30  
-**Status:** Phase 8 Verification & Hardening COMPLETE ✅ (on `main`)  
-**Version:** `17.6.0+30` (kept at `17.6.0+30`; bump to `+31` only if `+30` was already uploaded to Play Internal Testing)  
+**Last updated:** 2026-11-25T22:43:00+05:30  
+**Status:** Phase 8 Part B Option 2 COMPLETE ✅ (on `main`)  
+**Version:** `17.6.0+31` (`versionCode` bumped `30 -> 31`)  
 **Git Branch:** `main`
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 8 PART A + VERIFICATION ROUND COMPLETE ON `main` — FULL TEST SUITE ZERO FAILURES (`1,441 / 1,441` ACROSS 8 TRACKED FOLDERS).**
+**PHASE 8 PART B (OPTION 2) COMPLETE ON `main` — FULL TEST SUITE ZERO FAILURES (`1,457 / 1,457` ACROSS 8 TRACKED FOLDERS), RELEASE AAB `17.6.0+31` BUILT (`84,525,334` BYTES).**
+
+### Phase 8 Part B Summary (`17.6.0+31` — Windowed Listener, Lazy Paging & Aggregates)
+- **Remote Config Feature Flags & Percentage Rollout (`ImportLimitsService`):**
+  - `windowed_listener_enabled` (`bool`, default **`false`**) — when `false`, behavior and listeners remain 100% full-collection identical to `17.6.0+30`.
+  - `window_days` (`int`, default **`90`**, clamped **`30..365`**).
+  - **Live zero-restart / zero-migration switching:** Changing either key via Remote Config refresh (cold start or 1h-throttled resume) swaps only `TransactionRepository`'s active listener stream dynamically without data migration/backfill writes or restarting more than once.
+  - **Staged Percentage Rollout:** In Firebase Console -> Remote Config -> `windowed_listener_enabled`, create a **User in random percentile <= X%** condition (e.g. `10% -> 25% -> 50% -> 100%`) returning `true` with `window_days = 90`, leaving the default `false` while monitoring Spark read drops before full enablement.
+
+- **Windowed Feature Behavior Matrix:**
+  - **Lifetime totals & count (`ProfileScreen`, `TransactionRepository.getLifetimeSummary`):** Uses 2 server `AggregateQuery` calls (`where('type', ==, 'income'|'expense').aggregate(sum('amount'), count())` — verified supported in `cloud_firestore: 5.6.12`), cached per-UID in `AtomicFileStore` (`15m` TTL) and adjusted deterministically by local writes (`_unackedLocalOps`), listener deltas, and `windowStart` boundary checks (`getTransactionById` on unexpected window removals, stale-delete pruning).
+  - **Statistics (`StatisticsScreen`):** Current & inside-window periods compute instantaneously (`0` reads). When `_periodRange(previous: true).start < windowStart` and the range is not cached, automatically fetches missing intervals via `ensureRangeLoaded`, caches merged intervals in `AtomicFileStore`, and renders inline loading / error-retry UI (`0` visual change when flag off). PDF export ensures `[start, end)` is loaded first.
+  - **Filtered & Search (`FilteredTransactionsScreen`):** Instant inside `windowStart..now`. When navigating `< windowStart` onto an uncached range, shows an explicit **"Search older transactions"** action (`windowed_search_older_btn`), loading state, true empty state, and error+retry (`0` visual change when flag off).
+  - **CSV/JSON Export & Summary Report (`SettingModal`, `CsvService`, `ExportManager`):** Full-history CSV export prompts confirmation (`windowed_full_export_warn_title`/`body`), respects `ImportLimitsService` export rate limit (`3s`), and calls `loadFullHistory` once per session/device cache; ranged exports & monthly summaries only fetch uncovered dates via `ensureRangeLoaded`.
+  - **CSV Import Deduplication (`ImportCsvScreen`):** In windowed mode, parses CSV dates, fetches only `[minDate, min(maxDate+1, windowStart))` via `ensureRangeLoaded`, and re-evaluates duplicates without pulling unrelated history.
+  - **Undo (`CommitService.undoBatch`):** Deletes directly by stored `committedDocIds` (`0` query reads), updating older cache & lifetime deltas.
+  - **Home Widget & Borrow/Lend:** Widget totals use Today & Current Month (always within `>=30d` window); Borrow/Lend uses `users/{uid}/debts` (unaffected).
+  - **Native Auto-Detection Deduplication (`TransactionRepository.isNotificationHashDuplicate`):** Checks in-memory hash set first (`0` reads); on miss in windowed mode (when full history isn't loaded), performs 1 targeted `.where('notificationHash', isEqualTo: hash).limit(1).get()` and caches both positive hits and bounded (`500`) negative misses per UID (works for both `auto_<hash>` and `17.5.1` random-ID docs).
+
+- **Measured Counting-Fake Cold-Start Reads (`CloudFirestoreTransactionBackend` + `CountingFirestorePlatform`, 365-day uniform dataset, 90d window):**
+
+| Total History `M` | Before (`windowed = false`, Cold Start Reads) | After (`windowed = true, window_days = 90`, Window + Aggregate Reads) | Reduction (Dense 1-Yr Dataset) |
+|---|---|---|---|
+| **`500`** (`~125` in window) | `501` reads (`500` docs) | `126` window + `2` aggregate = **`128`** total reads | **-74.5%** |
+| **`3,000`** (`~748` in window) | `3,001` reads (`3,000` docs) | `749` window + `3` aggregate = **`752`** total reads | **-74.9%** |
+| **`10,000`** (`~2,494` in window) | `10,001` reads (`10,000` docs) | `2,495` window + `11` aggregate = **`2,506`** total reads | **-74.9%** |
+
+*(Multi-year histories save 90%+ proportionally as `m_window / M` shrinks; inside-window warm starts remain cached.)*
+
+- **Part B Verification Summary (`17.6.0+31`):**
+  - `flutter analyze`: **0 issues found**.
+  - `flutter test --no-pub --file-reporter json:/tmp/buddy_part_b_test_results.json`: **`1,457` passed, `0` failed, `0` skipped**:
+    - `test (root)`: `707 passed, 0 failed, 0 skipped`
+    - `test/csv`: `146 passed, 0 failed, 0 skipped`
+    - `test/goldens`: `64 passed, 0 failed, 0 skipped` (all EN LTR & AR RTL goldens **`0.0%` pixel diff**)
+    - `test/l10n`: `197 passed, 0 failed, 0 skipped` (all 8 new keys in 21 ARBs; marked `NEEDS_NATIVE_REVIEW` in [TRANSLATION_REVIEW.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/TRANSLATION_REVIEW.md))
+    - `test/parsing`: `214 passed, 0 failed, 0 skipped`
+    - `test/pdf`: `8 passed, 0 failed, 0 skipped`
+    - `test/services`: `34 passed, 0 failed, 0 skipped` (incl. `9` new Part B tests in [phase8_part_b_windowed_test.dart](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/services/phase8_part_b_windowed_test.dart) covering property tests, boundary moves, midnight/DST, 2-device, offline kill/restart, `17.5.1` compat, & counting benchmarks)
+    - `test/views`: `87 passed, 0 failed, 0 skipped` (incl. `7` new UI/locale/scale/CSV-range tests in [phase8_part_b_ui_test.dart](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/views/phase8_part_b_ui_test.dart))
+  - `./gradlew :app:testDebugUnitTest`: **BUILD SUCCESSFUL**.
+  - **Release App Bundle:** `build/app/outputs/bundle/release/app-release.aab` (**`84,525,334` bytes** / `84.5 MB`, `versionName: 17.6.0`, `versionCode: 31`).
+
+---
+
+## Previous Snapshot — Phase 8 Part A & Verification Round (`17.6.0+30`)
 - **Audit & Part B Design Documents:**
   - [FIRESTORE_USAGE_AUDIT.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_USAGE_AUDIT.md) — Spark limits (`50k reads / 20k writes / 20k deletes/day`, midnight PT reset), billing/30-min reconnect rules, verified `firebase-firestore-25.1.4-runtime.jar` `RESOURCE_EXHAUSTED` behavior (`Datastore.isPermanentError == false`), `file:line` inventory, and worked + measured cost tables.
   - [FIRESTORE_STRUCTURAL_PLAN.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_STRUCTURAL_PLAN.md) — Part B architectural design **only** (NOT implemented). Recommends **Option 2 (90-day bounded listener + lazy older paging + `AggregateQuery` lifetime sums + local cold-page cache)** first for 100% compatibility with live `17.5.1` clients, holding `updatedAt` soft-delete cursor sync until `17.5.1` is retired, and keeping Firestore's native SQLite write queue rather than duplicating single-mutation outboxes.
