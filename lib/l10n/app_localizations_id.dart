@@ -3421,4 +3421,91 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Bulan Ini';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total baris dibaca: $ready siap, $duplicates duplikat, $errors galat, $skipped dilewati';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Ketuk untuk melihat baris yang dilewati dan alasannya';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Baris Dilewati ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Baris kosong';
+
+  @override
+  String get csv_import_skipped_summary => 'Baris ringkasan atau total';
+
+  @override
+  String get csv_import_skipped_header => 'Baris tajuk berulang';
+
+  @override
+  String get csv_import_skipped_preamble => 'Baris tajuk laporan';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'Transfer (dikecualikan secara default)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count baris tidak memiliki kategori dan akan diimpor sebagai Other',
+      one: '1 baris tidak memiliki kategori dan akan diimpor sebagai Other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Simpan baris ditolak';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Simpan ditolak';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count baris ditolak disimpan ke Unduhan sebagai $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Anggap $count baris ini sebagai pengeluaran';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count jadi pengeluaran';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Anggap $count baris ini sebagai pemasukan';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count jadi pemasukan';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'Tidak ada transaksi ditemukan dalam berkas ini.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Tanda kutip tidak tertutup terdeteksi. Periksa daftar galat sebelum mengimpor.';
 }

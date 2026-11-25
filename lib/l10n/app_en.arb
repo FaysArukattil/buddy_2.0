@@ -4654,5 +4654,145 @@
   },
   "@filtered_toggle_this_month_short": {
     "description": "Short variant or UI label for filtered_toggle_this_month_short"
+  },
+  "csv_import_reconciliation_summary": "{total} rows read: {ready} ready, {duplicates} duplicates, {errors} errors, {skipped} skipped",
+  "@csv_import_reconciliation_summary": {
+    "description": "Reconciliation summary line showing total rows read partitioned into ready, duplicates, errors, and skipped.",
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "example": "88"
+      },
+      "ready": {
+        "type": "int",
+        "example": "64"
+      },
+      "duplicates": {
+        "type": "int",
+        "example": "0"
+      },
+      "errors": {
+        "type": "int",
+        "example": "17"
+      },
+      "skipped": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "csv_import_reconciliation_tap_hint": "Tap to view skipped rows and reasons",
+  "@csv_import_reconciliation_tap_hint": {
+    "description": "Hint indicating the reconciliation line can be tapped to inspect skipped rows."
+  },
+  "csv_import_skipped_sheet_title": "Skipped Rows ({count})",
+  "@csv_import_skipped_sheet_title": {
+    "description": "Title of modal sheet listing rows skipped during CSV import preview.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "csv_import_skipped_blank": "Blank or empty row",
+  "@csv_import_skipped_blank": {
+    "description": "Reason label for a skipped blank line or commas-only row."
+  },
+  "csv_import_skipped_summary": "Summary or total row",
+  "@csv_import_skipped_summary": {
+    "description": "Reason label for a skipped total or closing balance summary row."
+  },
+  "csv_import_skipped_header": "Repeated header row",
+  "@csv_import_skipped_header": {
+    "description": "Reason label for a skipped repeated header row in the middle of a CSV."
+  },
+  "csv_import_skipped_preamble": "Statement header line",
+  "@csv_import_skipped_preamble": {
+    "description": "Reason label for a skipped statement title or preamble line above the table header."
+  },
+  "csv_import_skipped_transfer": "Transfer (excluded by default)",
+  "@csv_import_skipped_transfer": {
+    "description": "Reason label for a skipped transfer transaction."
+  },
+  "csv_import_other_default_notice": "{count, plural, =1{1 row had no category and will import as Other} other{{count} rows had no category and will import as Other}}",
+  "@csv_import_other_default_notice": {
+    "description": "Notice showing how many rows had empty categories defaulted to Other.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "csv_import_save_rejected_button": "Save rejected rows",
+  "@csv_import_save_rejected_button": {
+    "description": "Button to export rejected/error rows as a CSV file with reasons."
+  },
+  "csv_import_save_rejected_button_short": "Save rejected",
+  "@csv_import_save_rejected_button_short": {
+    "description": "Short variant for Save rejected rows button."
+  },
+  "csv_import_rejected_saved_message": "Saved {count} rejected rows to Downloads as {fileName}",
+  "@csv_import_rejected_saved_message": {
+    "description": "Confirmation message after saving rejected rows CSV to Downloads.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      },
+      "fileName": {
+        "type": "String",
+        "example": "buddy_rejected_2026.csv"
+      }
+    }
+  },
+  "csv_import_treat_as_expense": "Treat these {count} rows as expense",
+  "@csv_import_treat_as_expense": {
+    "description": "Bulk action button to assign unknown-type rows as expenses.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "csv_import_treat_as_expense_short": "Treat {count} as expense",
+  "@csv_import_treat_as_expense_short": {
+    "description": "Short variant for bulk treat as expense button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "csv_import_treat_as_income": "Treat these {count} rows as income",
+  "@csv_import_treat_as_income": {
+    "description": "Bulk action button to assign unknown-type rows as income.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "csv_import_treat_as_income_short": "Treat {count} as income",
+  "@csv_import_treat_as_income_short": {
+    "description": "Short variant for bulk treat as income button.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "csv_import_no_transactions_found": "No transactions found in this file.",
+  "@csv_import_no_transactions_found": {
+    "description": "Message when a CSV file has headers or blank lines but zero transaction rows."
+  },
+  "csv_import_unclosed_quote_banner": "Possible unclosed quote detected. Check the errors list before importing.",
+  "@csv_import_unclosed_quote_banner": {
+    "description": "Warning banner shown when an unclosed quote likely swallowed subsequent CSV rows."
   }
 }

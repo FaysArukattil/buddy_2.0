@@ -3396,4 +3396,90 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'या महिन्यात';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total ओळी वाचल्या: $ready तयार, $duplicates डुप्लिकेट, $errors त्रुटी, $skipped वगळल्या';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'वगळलेल्या ओळी आणि कारणे पाहण्यासाठी टॅप करा';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'वगळलेल्या ओळी ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'रिकामी ओळ';
+
+  @override
+  String get csv_import_skipped_summary => 'सारांश किंवा एकूण ओळ';
+
+  @override
+  String get csv_import_skipped_header => 'पुन्हा आलेला हेडर';
+
+  @override
+  String get csv_import_skipped_preamble => 'स्टेटमेंट शीर्षक ओळ';
+
+  @override
+  String get csv_import_skipped_transfer => 'ट्रान्सफर (डिफॉल्टनुसार वगळले)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count ओळींमध्ये श्रेणी नव्हती, त्या Other म्हणून आयात केल्या जातील',
+      one: '1 ओळीत श्रेणी नव्हती, ती Other म्हणून आयात केली जाईल',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'नाकारलेल्या ओळी जतन करा';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'नाकारलेल्या जतन';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count नाकारलेल्या ओळी Downloads मध्ये $fileName म्हणून जतन केल्या';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'या $count ओळी खर्च माना';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count खर्च माना';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'या $count ओळी उत्पन्न माना';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count उत्पन्न माना';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'या फाइलमध्ये कोणतेही व्यवहार सापडले नाहीत.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'बंद न केलेले अवतरण चिन्ह आढळले. आयात करण्यापूर्वी त्रुटी यादी तपासा.';
 }

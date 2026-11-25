@@ -3408,4 +3408,91 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'यह माह';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total पंक्तियाँ पढ़ी गईं: $ready तैयार, $duplicates डुप्लिकेट, $errors त्रुटियाँ, $skipped छोड़ी गईं';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'छोड़ी गई पंक्तियाँ और कारण देखने के लिए टैप करें';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'छोड़ी गई पंक्तियाँ ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'खाली पंक्ति';
+
+  @override
+  String get csv_import_skipped_summary => 'सारांश या कुल पंक्ति';
+
+  @override
+  String get csv_import_skipped_header => 'दोहराया गया हेडर';
+
+  @override
+  String get csv_import_skipped_preamble => 'विवरण शीर्षक पंक्ति';
+
+  @override
+  String get csv_import_skipped_transfer => 'ट्रांसफर (डिफ़ॉल्ट रूप से बाहर)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count पंक्तियों में कोई श्रेणी नहीं थी और इन्हें Other के रूप में आयात किया जाएगा',
+      one:
+          '1 पंक्ति में कोई श्रेणी नहीं थी और इसे Other के रूप में आयात किया जाएगा',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'अस्वीकृत पंक्तियाँ सहेजें';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'अस्वीकृत सहेजें';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count अस्वीकृत पंक्तियाँ Downloads में $fileName के रूप में सहेजी गईं';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'इन $count पंक्तियों को खर्च मानें';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count खर्च मानें';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'इन $count पंक्तियों को आय मानें';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count आय मानें';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'इस फ़ाइल में कोई लेनदेन नहीं मिला।';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'संभवतः बंद न किया गया उद्धरण मिला। आयात करने से पहले त्रुटि सूची जांचें।';
 }

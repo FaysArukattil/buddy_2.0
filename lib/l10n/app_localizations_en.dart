@@ -3388,4 +3388,89 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'This Month';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total rows read: $ready ready, $duplicates duplicates, $errors errors, $skipped skipped';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Tap to view skipped rows and reasons';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Skipped Rows ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Blank or empty row';
+
+  @override
+  String get csv_import_skipped_summary => 'Summary or total row';
+
+  @override
+  String get csv_import_skipped_header => 'Repeated header row';
+
+  @override
+  String get csv_import_skipped_preamble => 'Statement header line';
+
+  @override
+  String get csv_import_skipped_transfer => 'Transfer (excluded by default)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rows had no category and will import as Other',
+      one: '1 row had no category and will import as Other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Save rejected rows';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Save rejected';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return 'Saved $count rejected rows to Downloads as $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Treat these $count rows as expense';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return 'Treat $count as expense';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Treat these $count rows as income';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return 'Treat $count as income';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'No transactions found in this file.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Possible unclosed quote detected. Check the errors list before importing.';
 }

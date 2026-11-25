@@ -3445,4 +3445,90 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Este mes';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total filas leídas: $ready listas, $duplicates duplicadas, $errors errores, $skipped omitidas';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Toca para ver las filas omitidas y sus motivos';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Filas omitidas ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Fila vacía';
+
+  @override
+  String get csv_import_skipped_summary => 'Fila de resumen o total';
+
+  @override
+  String get csv_import_skipped_header => 'Encabezado repetido';
+
+  @override
+  String get csv_import_skipped_preamble => 'Línea de cabecera del extracto';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'Transferencia (excluida por defecto)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count filas no tenían categoría y se importarán como Other',
+      one: '1 fila no tenía categoría y se importará como Other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Guardar filas rechazadas';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Guardar rechazadas';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return 'Se guardaron $count filas rechazadas en Descargas como $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Tratar estas $count filas como gasto';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count como gasto';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Tratar estas $count filas como ingreso';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count como ingreso';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'No se encontraron transacciones en este archivo.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Posible comilla sin cerrar detectada. Revisa la lista de errores antes de importar.';
 }

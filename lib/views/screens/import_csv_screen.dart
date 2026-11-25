@@ -1,7 +1,9 @@
 // lib/views/screens/import_csv_screen.dart
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:share_plus/share_plus.dart';
 import '../../models/transaction.dart';
+import '../../services/csv_service.dart';
 import '../../services/csv_import/csv_models.dart';
 import '../../services/csv_import/csv_reader.dart';
 import '../../services/csv_import/commit_models.dart';
@@ -15,16 +17,18 @@ import '../../utils/app_snackbar.dart';
 import '../../utils/app_date_format.dart';
 import '../../utils/app_clock.dart';
 import '../../utils/colors.dart';
+import '../widgets/adaptive_label.dart';
 import '../widgets/column_mapping_sheet.dart';
 
 /// Screen displaying pre-import CSV preview, format/encoding selectors,
-/// duplicate inspection, category mapping, and exact write count.
+/// duplicate inspection, category mapping, reconciliation, and exact write count.
 class ImportCsvScreen extends StatefulWidget {
   final List<int> rawBytes;
   final String fileName;
   final List<TransactionModel> existingTransactions;
   final ImportPreviewData? initialPreview;
   final CommitBackend? commitBackend;
+  final DownloadsSaver? downloadsSaver;
 
   const ImportCsvScreen({
     super.key,
@@ -33,6 +37,7 @@ class ImportCsvScreen extends StatefulWidget {
     this.existingTransactions = const [],
     this.initialPreview,
     this.commitBackend,
+    this.downloadsSaver,
   });
 
   @override
@@ -45,6 +50,10 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
 
   @visibleForTesting
   void openCategoryMappingSheetForTesting() => _openCategoryMappingSheet();
+
+  @visibleForTesting
+  void openSkippedRowsSheetForTesting() => _showSkippedRowsSheet();
+
   late ImportPreviewData _preview;
   late ImportFormat _selectedFormat;
   late CsvEncoding _selectedEncoding;
@@ -55,7 +64,9 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
   bool _importTransfersAnyway = false;
   Map<String, String> _customCategoryMappings = {};
   Map<String, int>? _customColumnMap;
+  Map<int, String> _forcedRowTypes = {};
   String? _excelErrorMessage;
+  CsvRowLimitExceededException? _rowLimitExceeded;
   bool _isDuplicatesExpanded = false;
   bool _isTransfersExpanded = false;
   bool _isErrorsExpanded = false;
@@ -85,6 +96,14 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
         dateFormatPreference: DateFormatPreference.auto,
         rows: [],
       );
+    } on CsvRowLimitExceededException catch (e) {
+      _rowLimitExceeded = e;
+      _preview = const ImportPreviewData(
+        format: ImportFormat.other,
+        delimiter: ',',
+        dateFormatPreference: DateFormatPreference.auto,
+        rows: [],
+      );
     }
     _selectedFormat = ImportFormat.autoDetect;
     _selectedEncoding = _preview.encoding;
@@ -103,6 +122,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
     DateFormatPreference? dateFormat,
     Map<String, String>? categoryMappings,
     Map<String, int>? columnMap,
+    Map<int, String>? forcedRowTypes,
   }) {
     final newFormat = format ?? _selectedFormat;
     final newEncoding = encoding ?? _selectedEncoding;
@@ -110,6 +130,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
     final newDateFormat = dateFormat ?? _selectedDateFormat;
     final newMappings = categoryMappings ?? _customCategoryMappings;
     final newColMap = columnMap ?? _customColumnMap;
+    final newForcedRowTypes = forcedRowTypes ?? _forcedRowTypes;
 
     setState(() {
       _selectedFormat = newFormat;
@@ -118,6 +139,9 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
       _selectedDateFormat = newDateFormat;
       _customCategoryMappings = newMappings;
       _customColumnMap = newColMap;
+      _forcedRowTypes = newForcedRowTypes;
+
+      if (_rowLimitExceeded != null || _excelErrorMessage != null) return;
 
       _preview = CsvImportService.processBytes(
         widget.rawBytes,
@@ -129,6 +153,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
         forcedDatePreference: newDateFormat,
         customCategoryMappings: newMappings,
         forcedColumnMap: newColMap,
+        forcedRowTypes: newForcedRowTypes.isEmpty ? null : newForcedRowTypes,
       );
     });
   }
@@ -666,7 +691,9 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
       includeDuplicates: _importDuplicatesAnyway,
       includeTransfers: _importTransfersAnyway,
     );
-    final totalWrites = readyCount;
+    final totalWrites =
+        (_rowLimitExceeded != null || _excelErrorMessage != null) ? 0 : readyCount;
+    final isEmptyBytes = widget.initialPreview == null && widget.rawBytes.isEmpty;
 
     return PopScope(
       canPop: !_isImporting,
@@ -748,6 +775,91 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                   ),
                 ),
               )
+            : _rowLimitExceeded != null
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const Icon(
+                        Icons.warning_amber_rounded,
+                        size: 64,
+                        color: AppColors.expense,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.csv_import_row_limit_exceeded(
+                          _rowLimitExceeded!.rowCount,
+                          _rowLimitExceeded!.maxLimit,
+                        ),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimaryOf(context),
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      ElevatedButton(
+                        key: const ValueKey('row_limit_back_button'),
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: Text(
+                          l10n.common_back,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
+            : isEmptyBytes
+            ? Center(
+                child: Padding(
+                  padding: const EdgeInsets.all(24.0),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.insert_drive_file_outlined,
+                        size: 64,
+                        color: isDark ? Colors.white38 : Colors.black38,
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.csv_import_empty_file,
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.textPrimaryOf(context),
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      ElevatedButton(
+                        key: const ValueKey('empty_file_back_button'),
+                        onPressed: () => Navigator.of(context).pop(),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                        ),
+                        child: Text(
+                          l10n.common_back,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              )
             : SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                 child: Column(
@@ -757,14 +869,46 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                     _buildFileInfoCard(isDark),
                     const SizedBox(height: 14),
 
+                    // ── No Transactions Banner (e.g. header-only file) ──
+                    if (_preview.rowsReadCount == 0) ...[
+                      _buildWarningBanner(
+                        icon: Icons.info_outline_rounded,
+                        message: l10n.csv_import_no_transactions_found,
+                        isDark: isDark,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+
+                    // ── Possible Unclosed Quote Warning Banner (4a) ──
+                    if (_preview.hasUnclosedQuoteError) ...[
+                      _buildWarningBanner(
+                        icon: Icons.error_outline_rounded,
+                        message: l10n.csv_import_unclosed_quote_banner,
+                        isDark: isDark,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+
                     // ── Low Confidence / Missing Required Columns Warning ──
-                    if (_preview.isLowConfidence) ...[
+                    if (_preview.isLowConfidence && _preview.rowsReadCount > 0) ...[
                       _buildWarningBanner(
                         icon: Icons.warning_amber_rounded,
                         message: l10n.csv_import_column_required_error,
                         isDark: isDark,
                         actionLabel: l10n.csv_import_change_columns_button,
                         onAction: _openColumnMappingSheet,
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+
+                    // ── Empty Category -> Other Notice (4g) ──
+                    if (_preview.defaultedToOtherCount > 0) ...[
+                      _buildWarningBanner(
+                        icon: Icons.category_outlined,
+                        message: l10n.csv_import_other_default_notice(
+                          _preview.defaultedToOtherCount,
+                        ),
+                        isDark: isDark,
                       ),
                       const SizedBox(height: 10),
                     ],
@@ -823,6 +967,10 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
 
               // ── Data Preview Table ──
               _buildPreviewTable(isDark),
+              const SizedBox(height: 12),
+
+              // ── Full Reconciliation Line (tappable to view skipped rows) ──
+              _buildReconciliationCard(readyCount, isDark),
               const SizedBox(height: 80),
             ],
           ),
@@ -1482,6 +1630,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
   Widget _buildErrorsCard(bool isDark) {
     final l10n = context.l10n;
     final errors = _preview.errorRows;
+    final unknownTypeRows = _preview.unknownTypeErrorRows;
 
     return Container(
       decoration: BoxDecoration(
@@ -1513,6 +1662,120 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
               onPressed: () {
                 setState(() => _isErrorsExpanded = !_isErrorsExpanded);
               },
+            ),
+          ),
+          // Bulk action for rows whose only error is unknown type (4e)
+          if (unknownTypeRows.isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const ValueKey('bulk_treat_expense_button'),
+                      onPressed: () {
+                        final updated = Map<int, String>.from(_forcedRowTypes);
+                        for (final r in unknownTypeRows) {
+                          updated[r.rawRowIndex] = 'expense';
+                        }
+                        _recompute(forcedRowTypes: updated);
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.expense,
+                        side: BorderSide(
+                          color: AppColors.expense.withValues(alpha: 0.5),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 8,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: AdaptiveLabel(
+                        text: l10n.csv_import_treat_as_expense(
+                          unknownTypeRows.length,
+                        ),
+                        shortText: l10n.csv_import_treat_as_expense_short(
+                          unknownTypeRows.length,
+                        ),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: OutlinedButton(
+                      key: const ValueKey('bulk_treat_income_button'),
+                      onPressed: () {
+                        final updated = Map<int, String>.from(_forcedRowTypes);
+                        for (final r in unknownTypeRows) {
+                          updated[r.rawRowIndex] = 'income';
+                        }
+                        _recompute(forcedRowTypes: updated);
+                      },
+                      style: OutlinedButton.styleFrom(
+                        foregroundColor: AppColors.income,
+                        side: BorderSide(
+                          color: AppColors.income.withValues(alpha: 0.5),
+                        ),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 8,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: AdaptiveLabel(
+                        text: l10n.csv_import_treat_as_income(
+                          unknownTypeRows.length,
+                        ),
+                        shortText: l10n.csv_import_treat_as_income_short(
+                          unknownTypeRows.length,
+                        ),
+                        style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+          // Save rejected rows CSV action (4m)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                key: const ValueKey('save_rejected_rows_button'),
+                onPressed: _saveRejectedRows,
+                icon: const Icon(Icons.download_rounded, size: 18),
+                label: AdaptiveLabel(
+                  text: l10n.csv_import_save_rejected_button,
+                  shortText: l10n.csv_import_save_rejected_button_short,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: isDark ? Colors.white : AppColors.textPrimary,
+                  side: BorderSide(
+                    color: isDark ? AppColors.darkBorder : AppColors.border,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+              ),
             ),
           ),
           if (_isErrorsExpanded) ...[
@@ -1559,6 +1822,246 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
             ),
           ],
         ],
+      ),
+    );
+  }
+
+  Future<void> _saveRejectedRows() async {
+    final l10n = context.l10n;
+    final errors = _preview.errorRows;
+    if (errors.isEmpty) return;
+
+    try {
+      final result = await CsvService.saveRejectedRows(
+        errors,
+        customSaver: widget.downloadsSaver,
+      );
+      if (!mounted) return;
+      if (result.savedToDownloads) {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_rejected_saved_message(result.count, result.fileName),
+        );
+      } else {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(result.localFilePath)],
+            subject: l10n.csv_import_save_rejected_button,
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, l10n.csv_export_err_prefix(e.toString()));
+    }
+  }
+
+  // ── Reconciliation Summary & Skipped Sheet ──
+  Widget _buildReconciliationCard(int readyCount, bool isDark) {
+    final l10n = context.l10n;
+    final total = _preview.rowsReadCount;
+    final duplicates = _preview.effectiveDuplicatesCount(
+      includeDuplicates: _importDuplicatesAnyway,
+      includeTransfers: _importTransfersAnyway,
+    );
+    final errors = _preview.errorRowsCount;
+    final skipped = _preview.effectiveSkippedCount(
+      includeTransfers: _importTransfersAnyway,
+    );
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        key: const ValueKey('reconciliation_summary_card'),
+        borderRadius: BorderRadius.circular(14),
+        onTap: _showSkippedRowsSheet,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          decoration: BoxDecoration(
+            color: isDark ? AppColors.darkCard : AppColors.cardBackground,
+            borderRadius: BorderRadius.circular(14),
+            border: Border.all(
+              color: isDark ? AppColors.darkBorder : AppColors.border,
+              width: 0.8,
+            ),
+          ),
+          child: Row(
+            children: [
+              const Icon(
+                Icons.fact_check_outlined,
+                size: 20,
+                color: AppColors.primary,
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.csv_import_reconciliation_summary(
+                        total,
+                        readyCount,
+                        duplicates,
+                        errors,
+                        skipped,
+                      ),
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? Colors.white : AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      l10n.csv_import_reconciliation_tap_hint,
+                      style: TextStyle(
+                        fontSize: 11,
+                        color: isDark ? Colors.white60 : AppColors.textSecondary,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Icon(
+                Icons.chevron_right_rounded,
+                size: 20,
+                color: isDark ? Colors.white54 : AppColors.textSecondary,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showSkippedRowsSheet() {
+    final l10n = context.l10n;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final skippedTransfers =
+        _importTransfersAnyway ? <ImportRow>[] : _preview.transferRows;
+    final structural = _preview.skippedRows;
+    final totalSkipped = structural.length + skippedTransfers.length;
+
+    String reasonLabel(SkipReason reason) {
+      switch (reason) {
+        case SkipReason.blank:
+          return l10n.csv_import_skipped_blank;
+        case SkipReason.summary:
+          return l10n.csv_import_skipped_summary;
+        case SkipReason.repeatedHeader:
+          return l10n.csv_import_skipped_header;
+        case SkipReason.preamble:
+          return l10n.csv_import_skipped_preamble;
+      }
+    }
+
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (ctx) => Container(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.of(ctx).size.height * 0.72,
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+        decoration: BoxDecoration(
+          color: isDark ? const Color(0xFF132228) : Colors.white,
+          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Expanded(
+                  child: Text(
+                    l10n.csv_import_skipped_sheet_title(totalSkipped),
+                    style: TextStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: isDark ? Colors.white : AppColors.textPrimary,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.close),
+                  onPressed: () => Navigator.pop(ctx),
+                ),
+              ],
+            ),
+            const Divider(),
+            if (totalSkipped == 0)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 24),
+                child: Center(
+                  child: Text(
+                    l10n.csv_import_skipped_sheet_title(0),
+                    style: TextStyle(
+                      color: isDark ? Colors.white60 : AppColors.textSecondary,
+                    ),
+                  ),
+                ),
+              )
+            else
+              Flexible(
+                child: ListView(
+                  shrinkWrap: true,
+                  children: [
+                    ...structural.map(
+                      (s) => ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(Icons.skip_next_rounded, size: 18),
+                        title: Text(
+                          '${l10n.csv_import_row_number(s.rawRowIndex)} • ${reasonLabel(s.reason)}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: isDark ? Colors.white : AppColors.textPrimary,
+                          ),
+                        ),
+                        subtitle: s.previewText != null && s.previewText!.isNotEmpty
+                            ? Text(
+                                s.previewText!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
+                              )
+                            : null,
+                      ),
+                    ),
+                    ...skippedTransfers.map(
+                      (t) => ListTile(
+                        dense: true,
+                        contentPadding: EdgeInsets.zero,
+                        leading: const Icon(
+                          Icons.swap_horiz_rounded,
+                          size: 18,
+                          color: Colors.blueGrey,
+                        ),
+                        title: Text(
+                          '${l10n.csv_import_row_number(t.rawRowIndex)} • ${l10n.csv_import_skipped_transfer}',
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: isDark ? Colors.white : AppColors.textPrimary,
+                          ),
+                        ),
+                        subtitle: t.note != null && t.note!.isNotEmpty
+                            ? Text(
+                                t.note!,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis, // ellipsis-ok: user data
+                              )
+                            : null,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -1699,6 +2202,17 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                     style: TextStyle(
                       fontSize: 12,
                       color: isDark ? Colors.white60 : AppColors.textSecondary,
+                    ),
+                  ),
+                ],
+                if (row.warnings.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    row.warnings.join(' • '),
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.amber.shade800,
                     ),
                   ),
                 ],

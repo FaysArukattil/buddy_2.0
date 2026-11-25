@@ -3487,4 +3487,91 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'இந்த மாதம்';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total வரிசைகள் படிக்கப்பட்டன: $ready தயார், $duplicates நகல்கள், $errors பிழைகள், $skipped தவிர்க்கப்பட்டன';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'தவிர்க்கப்பட்ட வரிசைகள் மற்றும் காரணங்களைக் காண தட்டவும்';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'தவிர்க்கப்பட்ட வரிசைகள் ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'காலியான வரிசை';
+
+  @override
+  String get csv_import_skipped_summary => 'சுருக்கம் அல்லது மொத்த வரிசை';
+
+  @override
+  String get csv_import_skipped_header => 'மீண்டும் வந்த தலைப்பு வரிசை';
+
+  @override
+  String get csv_import_skipped_preamble => 'அறிக்கை தலைப்பு வரி';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'பரிமாற்றம் (இயல்பாக விலக்கப்பட்டது)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count வரிசைகளுக்கு வகை இல்லை, Other என இறக்குமதி செய்யப்படும்',
+      one: '1 வரிசைக்கு வகை இல்லை, Other என இறக்குமதி செய்யப்படும்',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button =>
+      'நிராகரிக்கப்பட்ட வரிசைகளைச் சேமி';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'நிராகரித்தவை சேமி';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count நிராகரிக்கப்பட்ட வரிசைகள் Downloads-ல் $fileName ஆகச் சேமிக்கப்பட்டன';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'இந்த $count வரிசைகளைச் செலவாகக் கருதுக';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count செலவாக';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'இந்த $count வரிசைகளை வருமானமாகக் கருதுக';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count வருமானமாக';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'இந்தக் கோப்பில் பரிவர்த்தனைகள் எதுவும் இல்லை.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'மூடப்படாத மேற்கோள் கண்டறியப்பட்டது. இறக்குமதி செய்வதற்கு முன் பிழைப் பட்டியலைச் சரிபார்க்கவும்.';
 }

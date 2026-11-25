@@ -3455,4 +3455,89 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'هذا الشهر';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return 'تمت قراءة $total صفًا: $ready جاهز، $duplicates مكرر، $errors أخطاء، $skipped متخطى';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'اضغط لعرض الصفوف المتخطاة والأسباب';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'الصفوف المتخطاة ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'صف فارغ';
+
+  @override
+  String get csv_import_skipped_summary => 'صف ملخص أو إجمالي';
+
+  @override
+  String get csv_import_skipped_header => 'صف عنوان مكرر';
+
+  @override
+  String get csv_import_skipped_preamble => 'سطر ترويسة الكشف';
+
+  @override
+  String get csv_import_skipped_transfer => 'تحويل (مستبعد افتراضيًا)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صفوف بلا فئة وسيتم استيرادها كـ أخرى',
+      one: 'صف واحد بلا فئة وسيتم استيراده كـ أخرى',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'حفظ الصفوف المرفوضة';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'حفظ المرفوضة';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return 'تم حفظ $count صفًا مرفوضًا في التنزيلات باسم $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'تعامل مع هذه الـ $count صفوف كمصروف';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count كمصروف';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'تعامل مع هذه الـ $count صفوف كدخل';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count كدخل';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'لم يتم العثور على معاملات في هذا الملف.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'تم اكتشاف علامة اقتباس غير مغلقة. راجع قائمة الأخطاء قبل الاستيراد.';
 }

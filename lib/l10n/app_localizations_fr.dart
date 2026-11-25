@@ -3474,4 +3474,90 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Ce mois-ci';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total lignes lues : $ready prêtes, $duplicates doublons, $errors erreurs, $skipped ignorées';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Appuyez pour voir les lignes ignorées et les raisons';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Lignes ignorées ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Ligne vide';
+
+  @override
+  String get csv_import_skipped_summary => 'Ligne de résumé ou total';
+
+  @override
+  String get csv_import_skipped_header => 'En-tête répété';
+
+  @override
+  String get csv_import_skipped_preamble => 'Ligne d\'en-tête du relevé';
+
+  @override
+  String get csv_import_skipped_transfer => 'Virement (exclu par défaut)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes sans catégorie seront importées comme Other',
+      one: '1 ligne sans catégorie sera importée comme Other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button =>
+      'Enregistrer les lignes rejetées';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Enregistrer rejetées';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count lignes rejetées enregistrées dans Téléchargements sous $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Traiter ces $count lignes comme dépense';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count en dépense';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Traiter ces $count lignes comme revenu';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count en revenu';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'Aucune transaction trouvée dans ce fichier.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Guillemet non fermé possible détecté. Vérifiez la liste d\'erreurs avant d\'importer.';
 }

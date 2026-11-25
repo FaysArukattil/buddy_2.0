@@ -3418,4 +3418,91 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'এই মাস';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$totalটি সারি পড়া হয়েছে: $readyটি প্রস্তুত, $duplicatesটি ডুপ্লিকেট, $errorsটি ত্রুটি, $skippedটি এড়ানো হয়েছে';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'এড়ানো সারি ও কারণ দেখতে ট্যাপ করুন';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'এড়ানো সারি ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'ফাঁকা সারি';
+
+  @override
+  String get csv_import_skipped_summary => 'সারাংশ বা মোট সারি';
+
+  @override
+  String get csv_import_skipped_header => 'পুনরাবৃত্ত হেডার সারি';
+
+  @override
+  String get csv_import_skipped_preamble => 'বিবৃতি শিরোনাম লাইন';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'ট্রান্সফার (ডিফল্টরূপে বাদ দেওয়া)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countটি সারিতে কোনো বিভাগ ছিল না এবং এগুলো Other হিসেবে আমদানি হবে',
+      one: '1টি সারিতে কোনো বিভাগ ছিল না এবং এটি Other হিসেবে আমদানি হবে',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'বাতিল সারি সংরক্ষণ করুন';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'বাতিল সংরক্ষণ';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$countটি বাতিল সারি Downloads-এ $fileName নামে সংরক্ষিত হয়েছে';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'এই $countটি সারিকে ব্যয় হিসেবে ধরুন';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$countটি ব্যয়';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'এই $countটি সারিকে আয় হিসেবে ধরুন';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$countটি আয়';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'এই ফাইলে কোনো লেনদেন পাওয়া যায়নি।';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'সম্ভবত বন্ধ না করা উদ্ধৃতি চিহ্ন পাওয়া গেছে। আমদানির আগে ত্রুটির তালিকা দেখুন।';
 }

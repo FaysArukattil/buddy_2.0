@@ -5809,6 +5809,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This Month'**
   String get filtered_toggle_this_month_short;
+
+  /// Reconciliation summary line showing total rows read partitioned into ready, duplicates, errors, and skipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{total} rows read: {ready} ready, {duplicates} duplicates, {errors} errors, {skipped} skipped'**
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  );
+
+  /// Hint indicating the reconciliation line can be tapped to inspect skipped rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to view skipped rows and reasons'**
+  String get csv_import_reconciliation_tap_hint;
+
+  /// Title of modal sheet listing rows skipped during CSV import preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped Rows ({count})'**
+  String csv_import_skipped_sheet_title(int count);
+
+  /// Reason label for a skipped blank line or commas-only row.
+  ///
+  /// In en, this message translates to:
+  /// **'Blank or empty row'**
+  String get csv_import_skipped_blank;
+
+  /// Reason label for a skipped total or closing balance summary row.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary or total row'**
+  String get csv_import_skipped_summary;
+
+  /// Reason label for a skipped repeated header row in the middle of a CSV.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeated header row'**
+  String get csv_import_skipped_header;
+
+  /// Reason label for a skipped statement title or preamble line above the table header.
+  ///
+  /// In en, this message translates to:
+  /// **'Statement header line'**
+  String get csv_import_skipped_preamble;
+
+  /// Reason label for a skipped transfer transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer (excluded by default)'**
+  String get csv_import_skipped_transfer;
+
+  /// Notice showing how many rows had empty categories defaulted to Other.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row had no category and will import as Other} other{{count} rows had no category and will import as Other}}'**
+  String csv_import_other_default_notice(int count);
+
+  /// Button to export rejected/error rows as a CSV file with reasons.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rejected rows'**
+  String get csv_import_save_rejected_button;
+
+  /// Short variant for Save rejected rows button.
+  ///
+  /// In en, this message translates to:
+  /// **'Save rejected'**
+  String get csv_import_save_rejected_button_short;
+
+  /// Confirmation message after saving rejected rows CSV to Downloads.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved {count} rejected rows to Downloads as {fileName}'**
+  String csv_import_rejected_saved_message(int count, String fileName);
+
+  /// Bulk action button to assign unknown-type rows as expenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat these {count} rows as expense'**
+  String csv_import_treat_as_expense(int count);
+
+  /// Short variant for bulk treat as expense button.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat {count} as expense'**
+  String csv_import_treat_as_expense_short(int count);
+
+  /// Bulk action button to assign unknown-type rows as income.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat these {count} rows as income'**
+  String csv_import_treat_as_income(int count);
+
+  /// Short variant for bulk treat as income button.
+  ///
+  /// In en, this message translates to:
+  /// **'Treat {count} as income'**
+  String csv_import_treat_as_income_short(int count);
+
+  /// Message when a CSV file has headers or blank lines but zero transaction rows.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions found in this file.'**
+  String get csv_import_no_transactions_found;
+
+  /// Warning banner shown when an unclosed quote likely swallowed subsequent CSV rows.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible unclosed quote detected. Check the errors list before importing.'**
+  String get csv_import_unclosed_quote_banner;
 }
 
 class _AppLocalizationsDelegate

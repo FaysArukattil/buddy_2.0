@@ -3292,4 +3292,86 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => '今月';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total行を読み込み: $ready件準備完了、$duplicates件重複、$errors件エラー、$skipped件スキップ';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint => 'タップしてスキップされた行と理由を表示';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'スキップされた行 ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => '空行';
+
+  @override
+  String get csv_import_skipped_summary => '集計または合計行';
+
+  @override
+  String get csv_import_skipped_header => '重複したヘッダー行';
+
+  @override
+  String get csv_import_skipped_preamble => '明細ヘッダー行';
+
+  @override
+  String get csv_import_skipped_transfer => '振替 (既定で除外)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count行にカテゴリがないため Other として取り込まれます',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'エラー行を保存';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'エラー行保存';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count件のエラー行をダウンロードに $fileName として保存しました';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'これら$count行を支出として扱う';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count件を支出にする';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'これら$count行を収入として扱う';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count件を収入にする';
+  }
+
+  @override
+  String get csv_import_no_transactions_found => 'このファイルに取引が見つかりません。';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      '閉じられていない引用符が検出されました。取り込む前にエラー一覧を確認してください。';
 }

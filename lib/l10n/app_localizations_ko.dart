@@ -3314,4 +3314,86 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => '이번 달';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total행 읽음: $ready개 준비, $duplicates개 중복, $errors개 오류, $skipped개 건너뜀';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint => '건너뛴 행과 사유를 보려면 탭하세요';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return '건너뛴 행 ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => '빈 행';
+
+  @override
+  String get csv_import_skipped_summary => '요약 또는 합계 행';
+
+  @override
+  String get csv_import_skipped_header => '반복된 헤더 행';
+
+  @override
+  String get csv_import_skipped_preamble => '명세서 헤더 줄';
+
+  @override
+  String get csv_import_skipped_transfer => '이체 (기본 제외)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 행에 카테고리가 없어 Other로 가져옵니다',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => '거부된 행 저장';
+
+  @override
+  String get csv_import_save_rejected_button_short => '거부 행 저장';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count개의 거부된 행을 다운로드에 $fileName(으)로 저장했습니다';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return '이 $count개 행을 지출로 처리';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count개 지출로';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return '이 $count개 행을 수입으로 처리';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count개 수입으로';
+  }
+
+  @override
+  String get csv_import_no_transactions_found => '이 파일에서 거래를 찾을 수 없습니다.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      '닫히지 않은 따옴표가 감지되었습니다. 가져오기 전에 오류 목록을 확인하세요.';
 }

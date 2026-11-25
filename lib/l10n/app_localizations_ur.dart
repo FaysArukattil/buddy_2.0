@@ -3422,4 +3422,91 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'اس مہینے';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total قطاریں پڑھی گئیں: $ready تیار، $duplicates ڈپلیکیٹ، $errors غلطیاں، $skipped چھوڑی گئیں';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'چھوڑی گئی قطاریں اور وجوہات دیکھنے کے لیے ٹیپ کریں';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'چھوڑی گئی قطاریں ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'خالی قطار';
+
+  @override
+  String get csv_import_skipped_summary => 'خلاصہ یا کل قطار';
+
+  @override
+  String get csv_import_skipped_header => 'دہرائی گئی ہیڈر قطار';
+
+  @override
+  String get csv_import_skipped_preamble => 'اسٹیٹمنٹ ہیڈر لائن';
+
+  @override
+  String get csv_import_skipped_transfer => 'ٹرانسفر (بطور ڈیفالٹ مستثنیٰ)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count قطاروں میں کوئی زمرہ نہیں تھا اور انہیں Other کے طور پر درآمد کیا جائے گا',
+      one:
+          '1 قطار میں کوئی زمرہ نہیں تھا اور اسے Other کے طور پر درآمد کیا جائے گا',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'مسترد قطاریں محفوظ کریں';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'مسترد محفوظ';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count مسترد قطاریں Downloads میں $fileName کے نام سے محفوظ ہو گئیں';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'ان $count قطاروں کو خرچ سمجھیں';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count بطور خرچ';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'ان $count قطاروں کو آمدنی سمجھیں';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count بطور آمدنی';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'اس فائل میں کوئی لین دین نہیں ملا۔';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'ممکنہ غیر بند اقتباس کا نشان ملا۔ درآمد سے پہلے غلطیوں کی فہرست چیک کریں۔';
 }

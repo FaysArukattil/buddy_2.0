@@ -3411,4 +3411,89 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Tháng này';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return 'Đã đọc $total dòng: $ready sẵn sàng, $duplicates trùng lặp, $errors lỗi, $skipped bỏ qua';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Chạm để xem các dòng bị bỏ qua và lý do';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Các dòng bị bỏ qua ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Dòng trống';
+
+  @override
+  String get csv_import_skipped_summary => 'Dòng tổng kết';
+
+  @override
+  String get csv_import_skipped_header => 'Dòng tiêu đề lặp lại';
+
+  @override
+  String get csv_import_skipped_preamble => 'Dòng tiêu đề sao kê';
+
+  @override
+  String get csv_import_skipped_transfer => 'Chuyển khoản (loại trừ mặc định)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng chưa có danh mục và sẽ nhập thành Other',
+      one: '1 dòng chưa có danh mục và sẽ nhập thành Other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Lưu các dòng bị từ chối';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Lưu dòng lỗi';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return 'Đã lưu $count dòng bị từ chối vào Tải xuống thành $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Xem $count dòng này là chi tiêu';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count là chi tiêu';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Xem $count dòng này là thu nhập';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count là thu nhập';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'Không tìm thấy giao dịch nào trong tệp này.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Phát hiện dấu ngoặc kép chưa đóng. Kiểm tra danh sách lỗi trước khi nhập.';
 }

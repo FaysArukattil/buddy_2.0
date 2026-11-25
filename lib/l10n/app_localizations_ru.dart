@@ -3453,4 +3453,89 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Этот месяц';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return 'Прочитано строк: $total — готово: $ready, дубли: $duplicates, ошибки: $errors, пропущено: $skipped';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Нажмите, чтобы увидеть пропущенные строки и причины';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Пропущенные строки ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Пустая строка';
+
+  @override
+  String get csv_import_skipped_summary => 'Итоговая строка';
+
+  @override
+  String get csv_import_skipped_header => 'Повторный заголовок';
+
+  @override
+  String get csv_import_skipped_preamble => 'Строка заголовка выписки';
+
+  @override
+  String get csv_import_skipped_transfer => 'Перевод (исключен по умолчанию)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count строк без категории будут импортированы как Other',
+      one: '1 строка без категории будет импортирована как Other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Сохранить отклоненные строки';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Сохранить ошибки';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return 'Сохранено $count отклоненных строк в Загрузки: $fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Считать эти $count строк расходом';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count как расход';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Считать эти $count строк доходом';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count как доход';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'В этом файле не найдено транзакций.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Обнаружена незакрытая кавычка. Проверьте список ошибок перед импортом.';
 }

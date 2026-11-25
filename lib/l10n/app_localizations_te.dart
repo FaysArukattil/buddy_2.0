@@ -3451,4 +3451,91 @@ class AppLocalizationsTe extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'ఈ నెల';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total వరుసలు చదవబడ్డాయి: $ready సిద్ధం, $duplicates నకిలీలు, $errors లోపాలు, $skipped దాటవేయబడినవి';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'దాటవేసిన వరుసలు మరియు కారణాలను చూడటానికి నొక్కండి';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'దాటవేసిన వరుసలు ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'ఖాళీ వరుస';
+
+  @override
+  String get csv_import_skipped_summary => 'సారాంశం లేదా మొత్తం వరుస';
+
+  @override
+  String get csv_import_skipped_header => 'పునరావృత హెడర్ వరుస';
+
+  @override
+  String get csv_import_skipped_preamble => 'స్టేట్‌మెంట్ శీర్షిక పంక్తి';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'బదిలీ (డిఫాల్ట్‌గా మినహాయించబడింది)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count వరుసలకు వర్గం లేదు, Other గా దిగుమతి చేయబడతాయి',
+      one: '1 వరుసకు వర్గం లేదు, Other గా దిగుమతి చేయబడుతుంది',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button =>
+      'తిరస్కరించబడిన వరుసలను సేవ్ చేయండి';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'తిరస్కరించినవి సేవ్';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count తిరస్కరించబడిన వరుసలు Downloads లో $fileName గా సేవ్ చేయబడ్డాయి';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'ఈ $count వరుసలను ఖర్చుగా పరిగణించండి';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count ఖర్చుగా';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'ఈ $count వరుసలను ఆదాయంగా పరిగణించండి';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count ఆదాయంగా';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'ఈ ఫైల్‌లో లావాదేవీలు ఏవీ కనుగొనబడలేదు.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'మూయని కోట్ గుర్తించబడింది. దిగుమతి చేసే ముందు లోపాల జాబితాను తనిఖీ చేయండి.';
 }

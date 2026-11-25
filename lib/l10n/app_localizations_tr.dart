@@ -3417,4 +3417,89 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Bu Ay';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total satır okundu: $ready hazır, $duplicates yinelenen, $errors hata, $skipped atlandı';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Atlanan satırları ve nedenlerini görmek için dokunun';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Atlanan Satırlar ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Boş satır';
+
+  @override
+  String get csv_import_skipped_summary => 'Özet veya toplam satırı';
+
+  @override
+  String get csv_import_skipped_header => 'Yinelenen başlık satırı';
+
+  @override
+  String get csv_import_skipped_preamble => 'Hesap özeti başlık satırı';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'Transfer (varsayılan olarak hariç)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count satırda kategori yok ve Other olarak içe aktarılacak',
+      one: '1 satırda kategori yok ve Other olarak içe aktarılacak',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Reddedilen satırları kaydet';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Reddedilenleri kaydet';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count reddedilen satır İndirilenler\'e $fileName olarak kaydedildi';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Bu $count satırı gider say';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count satırı gider yap';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Bu $count satırı gelir say';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count satırı gelir yap';
+  }
+
+  @override
+  String get csv_import_no_transactions_found => 'Bu dosyada işlem bulunamadı.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Kapatılmamış tırnak işareti algılandı. İçe aktarmadan önce hata listesini kontrol edin.';
 }

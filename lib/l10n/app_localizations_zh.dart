@@ -3272,4 +3272,85 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => '本月';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '已读取 $total 行：$ready 条就绪，$duplicates 条重复，$errors 条错误，$skipped 条已跳过';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint => '点击查看已跳过的行及原因';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return '已跳过的行 ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => '空行';
+
+  @override
+  String get csv_import_skipped_summary => '汇总或总计行';
+
+  @override
+  String get csv_import_skipped_header => '重复的表头行';
+
+  @override
+  String get csv_import_skipped_preamble => '账单表头前置行';
+
+  @override
+  String get csv_import_skipped_transfer => '转账（默认排除）';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行没有分类，将作为 Other 导入',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => '保存失败行';
+
+  @override
+  String get csv_import_save_rejected_button_short => '保存失败行';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '已将 $count 条失败行保存至下载目录：$fileName';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return '将这 $count 行视为支出';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count 行设为支出';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return '将这 $count 行视为收入';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count 行设为收入';
+  }
+
+  @override
+  String get csv_import_no_transactions_found => '此文件中未找到任何交易记录。';
+
+  @override
+  String get csv_import_unclosed_quote_banner => '检测到可能未闭合的引号。导入前请检查错误列表。';
 }

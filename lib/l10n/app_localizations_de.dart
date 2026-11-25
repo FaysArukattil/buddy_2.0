@@ -3427,4 +3427,91 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get filtered_toggle_this_month_short => 'Dieser Monat';
+
+  @override
+  String csv_import_reconciliation_summary(
+    int total,
+    int ready,
+    int duplicates,
+    int errors,
+    int skipped,
+  ) {
+    return '$total Zeilen gelesen: $ready bereit, $duplicates Duplikate, $errors Fehler, $skipped übersprungen';
+  }
+
+  @override
+  String get csv_import_reconciliation_tap_hint =>
+      'Tippen für übersprungene Zeilen und Gründe';
+
+  @override
+  String csv_import_skipped_sheet_title(int count) {
+    return 'Übersprungene Zeilen ($count)';
+  }
+
+  @override
+  String get csv_import_skipped_blank => 'Leere Zeile';
+
+  @override
+  String get csv_import_skipped_summary => 'Summen- oder Abschlusszeile';
+
+  @override
+  String get csv_import_skipped_header => 'Wiederholte Kopfzeile';
+
+  @override
+  String get csv_import_skipped_preamble => 'Kontoauszug-Kopfzeile';
+
+  @override
+  String get csv_import_skipped_transfer =>
+      'Umbuchung (standardmäßig ausgeschlossen)';
+
+  @override
+  String csv_import_other_default_notice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Zeilen hatten keine Kategorie und werden als Other importiert',
+      one: '1 Zeile hatte keine Kategorie und wird als Other importiert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_save_rejected_button => 'Abgelehnte Zeilen speichern';
+
+  @override
+  String get csv_import_save_rejected_button_short => 'Abgelehnte speichern';
+
+  @override
+  String csv_import_rejected_saved_message(int count, String fileName) {
+    return '$count abgelehnte Zeilen in Downloads als $fileName gespeichert';
+  }
+
+  @override
+  String csv_import_treat_as_expense(int count) {
+    return 'Diese $count Zeilen als Ausgabe behandeln';
+  }
+
+  @override
+  String csv_import_treat_as_expense_short(int count) {
+    return '$count als Ausgabe';
+  }
+
+  @override
+  String csv_import_treat_as_income(int count) {
+    return 'Diese $count Zeilen als Einnahme behandeln';
+  }
+
+  @override
+  String csv_import_treat_as_income_short(int count) {
+    return '$count als Einnahme';
+  }
+
+  @override
+  String get csv_import_no_transactions_found =>
+      'Keine Transaktionen in dieser Datei gefunden.';
+
+  @override
+  String get csv_import_unclosed_quote_banner =>
+      'Mögliches nicht geschlossenes Anführungszeichen erkannt. Prüfen Sie vor dem Import die Fehlerliste.';
 }
