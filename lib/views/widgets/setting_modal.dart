@@ -32,6 +32,8 @@ import 'package:buddy/views/widgets/adaptive_label.dart';
 import 'package:buddy/services/csv_import/commit_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
+import 'package:buddy/views/widgets/import_csv/import_intro_sheet.dart';
+import 'package:buddy/utils/app_date_format.dart';
 import 'package:buddy/services/locale_service.dart';
 import 'package:buddy/l10n/supported_languages.dart';
 import 'package:buddy/l10n/app_localizations.dart';
@@ -174,6 +176,7 @@ class _SettingsModalState extends State<SettingsModal> {
   bool _isUndoingImport = false;
   // Non-India auto-detection status (loaded asynchronously)
   bool _globalParsingEnabled = false;
+  ImportBatchRecord? _latestImportBatch;
   String? _accountActionMessage;
   String _appVersion = 'v1.0.0';
   final AuthService _authService = AuthService();
@@ -186,7 +189,17 @@ class _SettingsModalState extends State<SettingsModal> {
   @override
   void initState() {
     super.initState();
+    _loadLatestImportBatch();
     _loadSettings();
+  }
+
+  Future<void> _loadLatestImportBatch() async {
+    try {
+      final batches = await CommitService.getRecentBatches();
+      if (mounted && batches.isNotEmpty) {
+        setState(() => _latestImportBatch = batches.first);
+      }
+    } catch (_) {}
   }
 
   Future<void> _loadSettings() async {
@@ -581,6 +594,38 @@ class _SettingsModalState extends State<SettingsModal> {
     }
   }
 
+  void _openImportIntroSheet() {
+    ImportIntroSheet.show(
+      context,
+      onChooseFile: _pickAndImportCsv,
+      onDownloadSample: _downloadSampleCsv,
+    );
+  }
+
+  Future<void> _downloadSampleCsv() async {
+    final l10n = context.l10n;
+    try {
+      final result = await CsvService.saveSampleCsv();
+      if (!mounted) return;
+      if (result.savedToDownloads) {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_sample_saved(result.fileName),
+        );
+      } else {
+        await SharePlus.instance.share(
+          ShareParams(
+            files: [XFile(result.localFilePath)],
+            subject: l10n.csv_import_download_sample_btn,
+          ),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, l10n.csv_export_err_prefix(e.toString()));
+    }
+  }
+
   Future<void> _pickAndImportCsv() async {
     final l10n = context.l10n;
     try {
@@ -609,9 +654,11 @@ class _SettingsModalState extends State<SettingsModal> {
             rawBytes: bytes,
             fileName: file.name,
             existingTransactions: existing,
+            useAsyncParsing: true,
           ),
         ),
       );
+      await _loadSettings();
     } on CsvRowLimitExceededException catch (e) {
       if (!mounted) return;
       AppSnackbar.showError(
@@ -1481,14 +1528,26 @@ class _SettingsModalState extends State<SettingsModal> {
                             icon: Icons.file_upload_outlined,
                             title: context.l10n.settings_import_csv,
                             subtitle: context.l10n.settings_import_csv_subtitle,
-                            onTap: _pickAndImportCsv,
+                            onTap: _openImportIntroSheet,
                           ),
                           _divider(),
                           _tile(
                             icon: Icons.undo_rounded,
                             title: context.l10n.settings_undo_import,
-                            subtitle:
-                                context.l10n.settings_undo_import_subtitle,
+                            subtitle: _latestImportBatch != null
+                                ? context.l10n.settings_undo_import_last_batch(
+                                    _latestImportBatch!.committedCount > 0
+                                        ? _latestImportBatch!.committedCount
+                                        : _latestImportBatch!.count,
+                                    AppDateFormat.formatDate(
+                                      _latestImportBatch!.startedAt,
+                                      pattern: 'dd MMM yyyy',
+                                      locale: Localizations.localeOf(
+                                        context,
+                                      ).toLanguageTag(),
+                                    ),
+                                  )
+                                : context.l10n.settings_undo_import_subtitle,
                             onTap: _showUndoImportDialog,
                           ),
                           _divider(),
