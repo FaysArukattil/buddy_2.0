@@ -3538,4 +3538,377 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'Обнаружена незакрытая кавычка. Проверьте список ошибок перед импортом.';
+
+  @override
+  String get csv_import_intro_title => 'Импорт операций';
+
+  @override
+  String get csv_import_intro_body =>
+      'Подходит любой CSV из банка/приложения или экспорт Buddy. В Excel сначала выберите «Сохранить как > CSV».';
+
+  @override
+  String get csv_import_choose_file_btn => 'Выбрать файл';
+
+  @override
+  String get csv_import_download_sample_btn => 'Скачать образец файла';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'Образец сохранён как $fileName';
+  }
+
+  @override
+  String get csv_import_reading_file => 'Чтение файла…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Найдено $count операций',
+      many: 'Найдено $count операций',
+      few: 'Найдено $count операции',
+      one: 'Найдена 1 операция',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'Готово';
+
+  @override
+  String get csv_import_status_attention => 'Нужно проверить';
+
+  @override
+  String get csv_import_status_attention_short => 'Проверить';
+
+  @override
+  String get csv_import_status_skipped => 'Пропущено';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'Определено: $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'Разделитель — запятая';
+
+  @override
+  String get csv_import_delimiter_word_semicolon =>
+      'Разделитель — точка с запятой';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'Разделитель — табуляция';
+
+  @override
+  String get csv_import_delimiter_word_pipe =>
+      'Разделитель — вертикальная черта';
+
+  @override
+  String get csv_import_date_word_dmy => 'день/месяц/год';
+
+  @override
+  String get csv_import_date_word_mdy => 'месяц/день/год';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample читается как $currentDate. Переключить на $alternateDate?';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'Переключить';
+
+  @override
+  String get csv_import_keep_btn => 'Оставить как есть';
+
+  @override
+  String get csv_import_encoding_tie_question =>
+      'Выберите читаемый вариант текста:';
+
+  @override
+  String get csv_import_match_title => 'Сопоставьте столбцы';
+
+  @override
+  String get csv_import_match_subtitle =>
+      'Укажите, что находится в каждом столбце.';
+
+  @override
+  String get csv_import_match_continue => 'Перейти к сводке';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'Примеры: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'Это $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'Предпросмотр операций';
+
+  @override
+  String get csv_import_see_all => 'Показать все';
+
+  @override
+  String get csv_import_filter_all => 'Все';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'Нет операций готовых к импорту';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Будет создано $count категорий',
+      many: 'Будет создано $count новых категорий',
+      few: 'Будет создано $count новые категории',
+      one: 'Будет создана 1 новая категория',
+      zero: 'Все категории найдены',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => 'Поместить все новые в «Другое»';
+
+  @override
+  String get csv_import_put_all_other_short => 'Все в Другое';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count уже в Buddy (пропущено)',
+      many: '$count уже в Buddy (пропущено)',
+      few: '$count уже в Buddy (пропущены)',
+      one: '1 уже в Buddy (пропущена)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'Открыть операции';
+
+  @override
+  String get csv_import_overflow_not_right => 'Читается неправильно?';
+
+  @override
+  String get csv_import_advanced_title => 'Дополнительные настройки';
+
+  @override
+  String get csv_import_fix_everything => 'Исправить всё возможное';
+
+  @override
+  String get csv_import_fix_everything_short => 'Исправить всё';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: 'Исправлено $fixed проблем',
+      many: 'Исправлено $fixed проблем',
+      few: 'Исправлено $fixed проблемы',
+      one: 'Исправлена 1 проблема',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Неясен тип ($count)',
+      many: 'В $count строках неясен тип',
+      few: 'В $count строках неясен тип',
+      one: 'В 1 строке неясен тип',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'Укажите: расход, доход или пропустить.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Отрицательный доход ($count)',
+      many: 'В $count доходах отрицательная сумма',
+      few: 'В $count доходах отрицательная сумма',
+      one: 'В 1 доходе отрицательная сумма',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'Отрицательный доход обычно является расходом.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Неверная дата ($count)',
+      many: 'В $count строках неверная дата',
+      few: 'В $count строках неверная дата',
+      one: 'В 1 строке неверная дата',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'Выберите дату, возьмите дату предыдущей строки или пропустите.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Неверная сумма ($count)',
+      many: 'В $count строках неверная сумма',
+      few: 'В $count строках неверная сумма',
+      one: 'В 1 строке неверная или нулевая сумма',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'Сумму нельзя угадать. Нажмите на строку для правки или пропустите.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Лишние столбцы ($count)',
+      many: 'В $count строках лишние столбцы',
+      few: 'В $count строках лишние столбцы',
+      one: 'В 1 строке лишние столбцы',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'Обычно вызвано запятыми внутри заметок.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Незакрытая кавычка ($count)',
+      many: 'В $count строках незакрытые кавычки',
+      few: 'В $count строках незакрытые кавычки',
+      one: 'В 1 строке незакрытая кавычка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'Незакрытая кавычка склеивает несколько строк в одну.';
+
+  @override
+  String get csv_import_action_expense => 'Расход';
+
+  @override
+  String get csv_import_action_income => 'Доход';
+
+  @override
+  String get csv_import_action_skip_these => 'Пропустить';
+
+  @override
+  String get csv_import_action_treat_expense => 'Считать расходом';
+
+  @override
+  String get csv_import_action_pick_date => 'Выбрать дату для всех';
+
+  @override
+  String get csv_import_action_prev_date => 'Взять предыдущую дату';
+
+  @override
+  String get csv_import_action_merge_note => 'Добавить в заметку';
+
+  @override
+  String get csv_import_action_skip_damaged => 'Пропустить повреждённую часть';
+
+  @override
+  String get csv_import_action_cancel_file => 'Отменить и исправить файл';
+
+  @override
+  String get csv_import_action_keep_skipped => 'Оставить пропущенными';
+
+  @override
+  String get csv_import_action_as_expense => 'Импортировать как расход';
+
+  @override
+  String get csv_import_action_as_income => 'Импортировать как доход';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count уточнений',
+      many: '$count небольших уточнений',
+      few: '$count небольших уточнения',
+      one: '1 небольшое уточнение',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count строк пропущено',
+      many: '$count служебных строк пропущено',
+      few: '$count служебные строки пропущены',
+      one: '1 служебная строка пропущена',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'Редактировать строку';
+
+  @override
+  String get csv_import_edit_save_include => 'Сохранить и включить';
+
+  @override
+  String get csv_import_edit_amount_error => 'Введите сумму больше 0';
+
+  @override
+  String get csv_import_sample_rows_hint => 'Нажмите на строку для изменения';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Последний импорт: $count операций ($date)',
+      many: 'Последний импорт: $count операций ($date)',
+      few: 'Последний импорт: $count операции ($date)',
+      one: 'Последний импорт: 1 операция ($date)',
+    );
+    return '$_temp0';
+  }
 }

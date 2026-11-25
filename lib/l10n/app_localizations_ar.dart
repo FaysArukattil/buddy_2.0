@@ -3540,4 +3540,390 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'تم اكتشاف علامة اقتباس غير مغلقة. راجع قائمة الأخطاء قبل الاستيراد.';
+
+  @override
+  String get csv_import_intro_title => 'استيراد المعاملات';
+
+  @override
+  String get csv_import_intro_body =>
+      'يعمل مع أي ملف CSV من البنك أو التطبيقات أو تصدير Buddy. لملفات Excel استخدم «حفظ باسم > CSV» أولاً.';
+
+  @override
+  String get csv_import_choose_file_btn => 'اختر ملفاً';
+
+  @override
+  String get csv_import_download_sample_btn => 'تنزيل ملف نموذجي';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'تم حفظ الملف النموذجي باسم $fileName';
+  }
+
+  @override
+  String get csv_import_reading_file => 'جارٍ قراءة الملف…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم العثور على $count معاملة',
+      many: 'تم العثور على $count معاملة',
+      few: 'تم العثور على $count معاملات',
+      two: 'تم العثور على معاملتين',
+      one: 'تم العثور على معاملة واحدة',
+      zero: 'لم يتم العثور على معاملات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'جاهز';
+
+  @override
+  String get csv_import_status_attention => 'يحتاج مراجعة';
+
+  @override
+  String get csv_import_status_attention_short => 'مراجعة';
+
+  @override
+  String get csv_import_status_skipped => 'تم تخطيها';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'المكتشف: $delimiter، $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'مفصول بفواصل';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => 'مفصول بفاصلة منقوطة';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'مفصول بعلامة جدولة';
+
+  @override
+  String get csv_import_delimiter_word_pipe => 'مفصول بخط عمودي';
+
+  @override
+  String get csv_import_date_word_dmy => 'يوم/شهر/سنة';
+
+  @override
+  String get csv_import_date_word_mdy => 'شهر/يوم/سنة';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return 'يُقرأ $sample كتاريخ $currentDate. هل تريد التبديل إلى $alternateDate؟';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'تبديل';
+
+  @override
+  String get csv_import_keep_btn => 'إبقاء كما هو';
+
+  @override
+  String get csv_import_encoding_tie_question =>
+      'تطابق أكثر من ترميز. اختر التنسيق الذي يظهر بوضوح:';
+
+  @override
+  String get csv_import_match_title => 'مطابقة الأعمدة';
+
+  @override
+  String get csv_import_match_subtitle => 'أخبر Buddy بمحتوى كل عمود في ملفك.';
+
+  @override
+  String get csv_import_match_continue => 'المتابعة إلى الملخص';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'أمثلة: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'هذا العمود هو $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'معاينة المعاملات';
+
+  @override
+  String get csv_import_see_all => 'عرض الكل';
+
+  @override
+  String get csv_import_filter_all => 'الكل';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'لا توجد معاملات جاهزة للاستيراد';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'سيتم إنشاء $count فئة جديدة',
+      many: 'سيتم إنشاء $count فئة جديدة',
+      few: 'سيتم إنشاء $count فئات جديدة',
+      two: 'سيتم إنشاء فئتين جديدتين',
+      one: 'سيتم إنشاء فئة جديدة واحدة',
+      zero: 'تمت مطابقة جميع الفئات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => 'وضع غير المطابقة في «أخرى»';
+
+  @override
+  String get csv_import_put_all_other_short => 'الكل إلى أخرى';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count موجودة بالفعل (تم تخطيها)',
+      many: '$count موجودة بالفعل (تم تخطيها)',
+      few: '$count موجودة بالفعل (تم تخطيها)',
+      two: 'معاملتان موجودتان بالفعل (تم تخطيهما)',
+      one: 'معاملة واحدة موجودة بالفعل (تم تخطيها)',
+      zero: 'لا توجد مكررات',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'عرض المعاملات';
+
+  @override
+  String get csv_import_overflow_not_right => 'القراءة غير صحيحة؟';
+
+  @override
+  String get csv_import_advanced_title => 'خيارات متقدمة';
+
+  @override
+  String get csv_import_fix_everything => 'إصلاح كل ما يمكنني';
+
+  @override
+  String get csv_import_fix_everything_short => 'إصلاح الكل';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: 'تم إصلاح $fixed مشكلة',
+      many: 'تم إصلاح $fixed مشكلة',
+      few: 'تم إصلاح $fixed مشاكل',
+      two: 'تم إصلاح مشكلتين',
+      one: 'تم إصلاح مشكلة واحدة',
+      zero: 'لم يتم تغيير أي صف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف بنوع غير معروف',
+      many: '$count صفاً بنوع غير معروف',
+      few: '$count صفوف بنوع غير معروف',
+      two: 'صفان بنوع غير معروف',
+      one: 'صف واحد بنوع غير معروف',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'اختر ما إذا كانت هذه الصفوف مصروفات أو دخلاً أو يتم تخطيها.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف دخل بمبلغ سالب',
+      many: '$count صف دخل بمبلغ سالب',
+      few: '$count صفوف دخل بمبلغ سالب',
+      two: 'صفا دخل بمبلغ سالب',
+      one: 'صف دخل واحد بمبلغ سالب',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'الدخل السالب يكون عادةً مصروفاً أو خصماً.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف بتاريخ مفقود أو غير صالح',
+      many: '$count صفاً بتاريخ مفقود أو غير صالح',
+      few: '$count صفوف بتاريخ مفقود أو غير صالح',
+      two: 'صفان بتاريخ مفقود أو غير صالح',
+      one: 'صف واحد بتاريخ مفقود أو غير صالح',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'اختر تاريخاً للجميع، انسخ تاريخ الصف الصالح السابق، أو تخطَّ هذه الصفوف.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف بمبلغ غير صالح أو صفر',
+      many: '$count صفاً بمبلغ غير صالح أو صفر',
+      few: '$count صفوف بمبلغ غير صالح أو صفر',
+      two: 'صفان بمبلغ مفقود أو صفر',
+      one: 'صف واحد بمبلغ مفقود أو صفر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'لا يمكن تخمين المبلغ بأمان. اضغط على الصف لتعديله أو تخطِّ هذه الصفوف.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف بأعمدة إضافية',
+      many: '$count صفاً بأعمدة إضافية',
+      few: '$count صفوف بأعمدة إضافية',
+      two: 'صفان بأعمدة إضافية',
+      one: 'صف واحد بأعمدة إضافية',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'تنتج الأعمدة الإضافية عادةً عن فواصل داخل الملاحظات.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count صف بعلامة اقتباس غير مغلقة',
+      many: '$count صفاً بعلامة اقتباس غير مغلقة',
+      few: '$count صفوف بعلامة اقتباس غير مغلقة',
+      two: 'صفان بعلامة اقتباس غير مغلقة',
+      one: 'صف واحد بعلامة اقتباس غير مغلقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'قد تؤدي علامة الاقتباس المفتوحة إلى دمج عدة أسطر في صف واحد.';
+
+  @override
+  String get csv_import_action_expense => 'مصروف';
+
+  @override
+  String get csv_import_action_income => 'دخل';
+
+  @override
+  String get csv_import_action_skip_these => 'تخطي هذه';
+
+  @override
+  String get csv_import_action_treat_expense => 'معاملة كمصروف';
+
+  @override
+  String get csv_import_action_pick_date => 'اختيار تاريخ للجميع';
+
+  @override
+  String get csv_import_action_prev_date => 'استخدام تاريخ الصف السابق';
+
+  @override
+  String get csv_import_action_merge_note => 'دمج النص الإضافي في الملاحظة';
+
+  @override
+  String get csv_import_action_skip_damaged => 'تخطي الجزء التالف';
+
+  @override
+  String get csv_import_action_cancel_file => 'إلغاء وإصلاح الملف';
+
+  @override
+  String get csv_import_action_keep_skipped => 'إبقاء متخطى';
+
+  @override
+  String get csv_import_action_as_expense => 'استيراد كمصروف';
+
+  @override
+  String get csv_import_action_as_income => 'استيراد كدخل';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تعديل بسيط',
+      many: '$count تعديلاً بسيطاً',
+      few: '$count تعديلات بسيطة',
+      two: 'تعديلان بسيطان',
+      one: 'تعديل بسيط واحد',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'تم تجاهل $count سطر غير معاملة',
+      many: 'تم تجاهل $count سطراً غير معاملات',
+      few: 'تم تجاهل $count أسطر غير معاملات',
+      two: 'تم تجاهل سطرين غير معاملة',
+      one: 'تم تجاهل سطر واحد غير معاملة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'تعديل الصف';
+
+  @override
+  String get csv_import_edit_save_include => 'حفظ وتضمين';
+
+  @override
+  String get csv_import_edit_amount_error => 'أدخل مبلغاً أكبر من 0';
+
+  @override
+  String get csv_import_sample_rows_hint => 'اضغط على أي صف للتعديل';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'آخر استيراد: $count معاملة بتاريخ $date',
+      many: 'آخر استيراد: $count معاملة بتاريخ $date',
+      few: 'آخر استيراد: $count معاملات بتاريخ $date',
+      two: 'آخر استيراد: معاملتان بتاريخ $date',
+      one: 'آخر استيراد: معاملة واحدة بتاريخ $date',
+    );
+    return '$_temp0';
+  }
 }

@@ -3353,4 +3353,327 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get csv_import_unclosed_quote_banner => '检测到可能未闭合的引号。导入前请检查错误列表。';
+
+  @override
+  String get csv_import_intro_title => '导入交易记录';
+
+  @override
+  String get csv_import_intro_body =>
+      '支持任何银行或应用的 CSV 文件以及 Buddy 导出文件。Excel 表格请先“另存为 > CSV”。';
+
+  @override
+  String get csv_import_choose_file_btn => '选择文件';
+
+  @override
+  String get csv_import_download_sample_btn => '下载示例文件';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return '示例文件已保存为 $fileName';
+  }
+
+  @override
+  String get csv_import_reading_file => '正在读取文件…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '共发现 $count 条交易',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => '就绪';
+
+  @override
+  String get csv_import_status_attention => '需要处理';
+
+  @override
+  String get csv_import_status_attention_short => '需处理';
+
+  @override
+  String get csv_import_status_skipped => '已跳过';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return '已识别：$delimiter，$dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => '逗号分隔';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => '分号分隔';
+
+  @override
+  String get csv_import_delimiter_word_tab => '制表符分隔';
+
+  @override
+  String get csv_import_delimiter_word_pipe => '竖线分隔';
+
+  @override
+  String get csv_import_date_word_dmy => '日/月/年';
+
+  @override
+  String get csv_import_date_word_mdy => '月/日/年';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample 当前按 $currentDate 解析。要切换为 $alternateDate 吗？';
+  }
+
+  @override
+  String get csv_import_switch_btn => '切换';
+
+  @override
+  String get csv_import_keep_btn => '保持原样';
+
+  @override
+  String get csv_import_encoding_tie_question => '请选择显示清晰的文本编码：';
+
+  @override
+  String get csv_import_match_title => '匹配列内容';
+
+  @override
+  String get csv_import_match_subtitle => '请告诉 Buddy 文件中每一列对应的内容。';
+
+  @override
+  String get csv_import_match_continue => '继续查看摘要';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return '示例：$examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return '这是 $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => '交易预览';
+
+  @override
+  String get csv_import_see_all => '查看全部';
+
+  @override
+  String get csv_import_filter_all => '全部';
+
+  @override
+  String get csv_import_zero_disabled_reason => '没有可导入的就绪交易';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '将创建 $count 个新分类',
+      zero: '全部分类已匹配',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => '将未匹配分类全部归入“其他”';
+
+  @override
+  String get csv_import_put_all_other_short => '全归入其他';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 条已在 Buddy 中（已跳过）',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => '查看交易';
+
+  @override
+  String get csv_import_overflow_not_right => '读取有误？';
+
+  @override
+  String get csv_import_advanced_title => '高级选项';
+
+  @override
+  String get csv_import_fix_everything => '一键修复全部可修问题';
+
+  @override
+  String get csv_import_fix_everything_short => '全部修复';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: '已修复 $fixed 个问题',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行交易类型不明',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc => '请选择将它们设为支出、收入或跳过。';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行收入金额为负数',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc => '负收入通常代表支出或退款扣款。';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行日期缺失或无效',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc => '为所有行选一个日期、沿用上一行日期或跳过。';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行金额无效或为 0',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc => '无法安全猜测金额。请点按该行编辑或跳过。';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行包含多余列',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc => '通常由备注中未加引号的逗号导致。';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 行存在未闭合引号',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc => '未闭合引号会把多行数据吞并成一行。';
+
+  @override
+  String get csv_import_action_expense => '支出';
+
+  @override
+  String get csv_import_action_income => '收入';
+
+  @override
+  String get csv_import_action_skip_these => '跳过这些';
+
+  @override
+  String get csv_import_action_treat_expense => '按支出处理';
+
+  @override
+  String get csv_import_action_pick_date => '统一指定日期';
+
+  @override
+  String get csv_import_action_prev_date => '使用上一有效行日期';
+
+  @override
+  String get csv_import_action_merge_note => '将多余内容合并到备注';
+
+  @override
+  String get csv_import_action_skip_damaged => '跳过损坏部分';
+
+  @override
+  String get csv_import_action_cancel_file => '取消并修改文件';
+
+  @override
+  String get csv_import_action_keep_skipped => '保持跳过';
+
+  @override
+  String get csv_import_action_as_expense => '作为支出导入';
+
+  @override
+  String get csv_import_action_as_income => '作为收入导入';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 处微调',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已忽略 $count 条非交易行',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => '编辑行';
+
+  @override
+  String get csv_import_edit_save_include => '保存并包含';
+
+  @override
+  String get csv_import_edit_amount_error => '请输入大于 0 的金额';
+
+  @override
+  String get csv_import_sample_rows_hint => '点击任意行即可编辑';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '上次导入：$count 笔 ($date)',
+    );
+    return '$_temp0';
+  }
 }

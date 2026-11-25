@@ -3496,4 +3496,335 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'Phát hiện dấu ngoặc kép chưa đóng. Kiểm tra danh sách lỗi trước khi nhập.';
+
+  @override
+  String get csv_import_intro_title => 'Nhập giao dịch';
+
+  @override
+  String get csv_import_intro_body =>
+      'Hỗ trợ mọi tệp CSV ngân hàng hoặc bản xuất Buddy. Với Excel, hãy chọn Lưu thành > CSV trước.';
+
+  @override
+  String get csv_import_choose_file_btn => 'Chọn tệp';
+
+  @override
+  String get csv_import_download_sample_btn => 'Tải tệp mẫu';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'Đã lưu tệp mẫu thành $fileName';
+  }
+
+  @override
+  String get csv_import_reading_file => 'Đang đọc tệp…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tìm thấy $count giao dịch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'Sẵn sàng';
+
+  @override
+  String get csv_import_status_attention => 'Cần xem lại';
+
+  @override
+  String get csv_import_status_attention_short => 'Xem lại';
+
+  @override
+  String get csv_import_status_skipped => 'Đã bỏ qua';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'Đã phát hiện: $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'Phân cách dấu phẩy';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => 'Phân cách chấm phẩy';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'Phân cách Tab';
+
+  @override
+  String get csv_import_delimiter_word_pipe => 'Phân cách gạch đứng';
+
+  @override
+  String get csv_import_date_word_dmy => 'ngày/tháng/năm';
+
+  @override
+  String get csv_import_date_word_mdy => 'tháng/ngày/năm';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample đang được đọc là $currentDate. Đổi sang $alternateDate?';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'Đổi';
+
+  @override
+  String get csv_import_keep_btn => 'Giữ nguyên';
+
+  @override
+  String get csv_import_encoding_tie_question => 'Chọn kiểu văn bản đọc rõ:';
+
+  @override
+  String get csv_import_match_title => 'Ghép các cột';
+
+  @override
+  String get csv_import_match_subtitle =>
+      'Cho Buddy biết nội dung từng cột trong tệp.';
+
+  @override
+  String get csv_import_match_continue => 'Tiếp tục xem tóm tắt';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'Mẫu: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'Đây là $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'Xem trước giao dịch';
+
+  @override
+  String get csv_import_see_all => 'Xem tất cả';
+
+  @override
+  String get csv_import_filter_all => 'Tất cả';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'Không có giao dịch nào sẵn sàng nhập';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Sẽ tạo $count danh mục mới',
+      zero: 'Khớp toàn bộ danh mục',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => 'Đưa danh mục lạ vào Khác';
+
+  @override
+  String get csv_import_put_all_other_short => 'Vào Khác';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count đã có trong Buddy (bỏ qua)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'Xem giao dịch';
+
+  @override
+  String get csv_import_overflow_not_right => 'Đọc chưa đúng?';
+
+  @override
+  String get csv_import_advanced_title => 'Tùy chọn nâng cao';
+
+  @override
+  String get csv_import_fix_everything => 'Sửa tất cả các lỗi có thể';
+
+  @override
+  String get csv_import_fix_everything_short => 'Sửa tất cả';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: 'Đã sửa $fixed lỗi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng chưa rõ loại',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'Chọn chi tiêu, thu nhập hoặc bỏ qua.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng thu nhập có số âm',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'Thu nhập âm thường là khoản chi.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng thiếu hoặc sai ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'Chọn ngày chung, lấy ngày dòng trước hoặc bỏ qua.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng số tiền sai hoặc bằng 0',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'Không thể tự đoán số tiền. Chạm để sửa hoặc bỏ qua.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng bị dư cột',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'Thường do dấu phẩy nằm trong ghi chú.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dòng thiếu dấu ngoặc kép đóng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'Dấu ngoặc mở có thể gộp nhiều dòng lại.';
+
+  @override
+  String get csv_import_action_expense => 'Chi tiêu';
+
+  @override
+  String get csv_import_action_income => 'Thu nhập';
+
+  @override
+  String get csv_import_action_skip_these => 'Bỏ qua';
+
+  @override
+  String get csv_import_action_treat_expense => 'Xem như chi tiêu';
+
+  @override
+  String get csv_import_action_pick_date => 'Chọn 1 ngày cho tất cả';
+
+  @override
+  String get csv_import_action_prev_date => 'Dùng ngày hợp lệ trước đó';
+
+  @override
+  String get csv_import_action_merge_note => 'Gộp phần dư vào ghi chú';
+
+  @override
+  String get csv_import_action_skip_damaged => 'Bỏ qua phần lỗi';
+
+  @override
+  String get csv_import_action_cancel_file => 'Hủy & sửa tệp';
+
+  @override
+  String get csv_import_action_keep_skipped => 'Giữ bỏ qua';
+
+  @override
+  String get csv_import_action_as_expense => 'Nhập thành chi tiêu';
+
+  @override
+  String get csv_import_action_as_income => 'Nhập thành thu nhập';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count điều chỉnh nhỏ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã bỏ qua $count dòng không phải giao dịch',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'Sửa dòng';
+
+  @override
+  String get csv_import_edit_save_include => 'Lưu & thêm';
+
+  @override
+  String get csv_import_edit_amount_error => 'Nhập số tiền lớn hơn 0';
+
+  @override
+  String get csv_import_sample_rows_hint => 'Chạm vào bất kỳ dòng nào để sửa';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Lần nhập cuối: $count giao dịch ($date)',
+    );
+    return '$_temp0';
+  }
 }

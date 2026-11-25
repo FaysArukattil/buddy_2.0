@@ -3396,4 +3396,330 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       '닫히지 않은 따옴표가 감지되었습니다. 가져오기 전에 오류 목록을 확인하세요.';
+
+  @override
+  String get csv_import_intro_title => '거래 내역 가져오기';
+
+  @override
+  String get csv_import_intro_body =>
+      '은행/앱 CSV 파일이나 Buddy 내보내기를 지원합니다. Excel 파일은 먼저 CSV로 저장해 주세요.';
+
+  @override
+  String get csv_import_choose_file_btn => '파일 선택';
+
+  @override
+  String get csv_import_download_sample_btn => '샘플 파일 다운로드';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return '샘플 파일이 $fileName(으)로 저장되었습니다';
+  }
+
+  @override
+  String get csv_import_reading_file => '파일 읽는 중…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count건의 거래 발견',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => '준비됨';
+
+  @override
+  String get csv_import_status_attention => '확인 필요';
+
+  @override
+  String get csv_import_status_attention_short => '확인';
+
+  @override
+  String get csv_import_status_skipped => '건너뜀';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return '감지됨: $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => '쉼표 구분';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => '세미콜론 구분';
+
+  @override
+  String get csv_import_delimiter_word_tab => '탭 구분';
+
+  @override
+  String get csv_import_delimiter_word_pipe => '파이프 구분';
+
+  @override
+  String get csv_import_date_word_dmy => '일/월/년';
+
+  @override
+  String get csv_import_date_word_mdy => '월/일/년';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample이(가) $currentDate로 읽혔습니다. $alternateDate로 전환할까요?';
+  }
+
+  @override
+  String get csv_import_switch_btn => '전환';
+
+  @override
+  String get csv_import_keep_btn => '유지';
+
+  @override
+  String get csv_import_encoding_tie_question => '바르게 보이는 텍스트 스타일을 선택하세요:';
+
+  @override
+  String get csv_import_match_title => '열 연결하기';
+
+  @override
+  String get csv_import_match_subtitle => '파일의 각 열에 어떤 값이 들어 있는지 선택해 주세요.';
+
+  @override
+  String get csv_import_match_continue => '요약으로 계속';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return '샘플: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return '이 열은 $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => '거래 미리보기';
+
+  @override
+  String get csv_import_see_all => '전체 보기';
+
+  @override
+  String get csv_import_filter_all => '전체';
+
+  @override
+  String get csv_import_zero_disabled_reason => '가져올 준비된 거래가 없습니다';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '새 카테고리 $count개가 생성됩니다',
+      zero: '모든 카테고리 일치',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => '미일치 모두 \'기타\'에 넣기';
+
+  @override
+  String get csv_import_put_all_other_short => '모두 기타로';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count건은 이미 Buddy에 있음 (건너뜀)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => '거래 보기';
+
+  @override
+  String get csv_import_overflow_not_right => '잘못 읽혔나요?';
+
+  @override
+  String get csv_import_advanced_title => '고급 옵션';
+
+  @override
+  String get csv_import_fix_everything => '가능한 모든 항목 자동 수정';
+
+  @override
+  String get csv_import_fix_everything_short => '모두 수정';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: '$fixed건의 문제 수정됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 행의 유형을 알 수 없음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc => '지출, 수입 또는 건너뛰기를 선택하세요.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 수입 행에 음수 금액이 있음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc => '음수 수입은 보통 지출이나 환불입니다.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 행의 날짜가 없거나 잘못됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      '날짜를 직접 고르거나 이전 유효 날짜를 복사하거나 건너뛰세요.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 행의 금액이 잘못되었거나 0임',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      '금액은 자동으로 추측할 수 없습니다. 눌러서 수정하거나 건너뛰세요.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 행에 여분의 열이 있음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc => '메모 안의 쉼표 때문일 수 있습니다.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count개 행에 닫히지 않은 따옴표가 있음',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      '닫히지 않은 따옴표는 여러 줄을 한 줄로 합칩니다.';
+
+  @override
+  String get csv_import_action_expense => '지출';
+
+  @override
+  String get csv_import_action_income => '수입';
+
+  @override
+  String get csv_import_action_skip_these => '건너뛰기';
+
+  @override
+  String get csv_import_action_treat_expense => '지출로 처리';
+
+  @override
+  String get csv_import_action_pick_date => '모두 날짜 지정';
+
+  @override
+  String get csv_import_action_prev_date => '이전 유효 날짜 사용';
+
+  @override
+  String get csv_import_action_merge_note => '메모에 나머지 내용 합치기';
+
+  @override
+  String get csv_import_action_skip_damaged => '손상된 부분 건너뛰기';
+
+  @override
+  String get csv_import_action_cancel_file => '취소하고 파일 수정';
+
+  @override
+  String get csv_import_action_keep_skipped => '건너뛴 상태 유지';
+
+  @override
+  String get csv_import_action_as_expense => '지출로 가져오기';
+
+  @override
+  String get csv_import_action_as_income => '수입으로 가져오기';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '작은 조정 $count건',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '거래가 아닌 $count줄 제외됨',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => '행 편집';
+
+  @override
+  String get csv_import_edit_save_include => '저장 및 포함';
+
+  @override
+  String get csv_import_edit_amount_error => '0보다 큰 금액을 입력하세요';
+
+  @override
+  String get csv_import_sample_rows_hint => '수정하려면 행을 탭하세요';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '마지막 가져오기: $count건 ($date)',
+    );
+    return '$_temp0';
+  }
 }

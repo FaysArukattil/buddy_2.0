@@ -3495,4 +3495,350 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'संभवतः बंद न किया गया उद्धरण मिला। आयात करने से पहले त्रुटि सूची जांचें।';
+
+  @override
+  String get csv_import_intro_title => 'लेन-देन इम्पोर्ट करें';
+
+  @override
+  String get csv_import_intro_body =>
+      'किसी भी बैंक या ऐप की CSV फ़ाइल या Buddy एक्सपोर्ट के साथ काम करता है। Excel फ़ाइल को पहले Save As > CSV करें।';
+
+  @override
+  String get csv_import_choose_file_btn => 'फ़ाइल चुनें';
+
+  @override
+  String get csv_import_download_sample_btn => 'नमूना फ़ाइल डाउनलोड करें';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'नमूना फ़ाइल $fileName के रूप में सहेजी गई';
+  }
+
+  @override
+  String get csv_import_reading_file => 'आपकी फ़ाइल पढ़ी जा रही है…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count लेन-देन मिले',
+      one: '1 लेन-देन मिला',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'तैयार';
+
+  @override
+  String get csv_import_status_attention => 'ध्यान दें';
+
+  @override
+  String get csv_import_status_attention_short => 'ध्यान दें';
+
+  @override
+  String get csv_import_status_skipped => 'छोड़े गए';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'पहचाना गया: $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'कॉमा-अलग';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => 'सेमीकोलन-अलग';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'टैब-अलग';
+
+  @override
+  String get csv_import_delimiter_word_pipe => 'पाइप-अलग';
+
+  @override
+  String get csv_import_date_word_dmy => 'दिन/माह/वर्ष';
+
+  @override
+  String get csv_import_date_word_mdy => 'माह/दिन/वर्ष';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample को $currentDate पढ़ा जा रहा है। क्या $alternateDate पर बदलें?';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'बदलें';
+
+  @override
+  String get csv_import_keep_btn => 'यही रखें';
+
+  @override
+  String get csv_import_encoding_tie_question => 'सही टेक्स्ट शैली चुनें:';
+
+  @override
+  String get csv_import_match_title => 'कॉलम मिलान करें';
+
+  @override
+  String get csv_import_match_subtitle =>
+      'बताएं कि आपकी फ़ाइल के प्रत्येक कॉलम में क्या है।';
+
+  @override
+  String get csv_import_match_continue => 'सारांश पर आगे बढ़ें';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'उदाहरण: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'यह $role है';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'लेन-देन पूर्वावलोकन';
+
+  @override
+  String get csv_import_see_all => 'सभी देखें';
+
+  @override
+  String get csv_import_filter_all => 'सभी';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'इम्पोर्ट करने के लिए कोई तैयार लेन-देन नहीं';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count नई श्रेणियां बनाई जाएंगी',
+      one: '1 नई श्रेणी बनाई जाएगी',
+      zero: 'सभी श्रेणियां मिल गईं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => 'अन्य सभी को \'Other\' में डालें';
+
+  @override
+  String get csv_import_put_all_other_short => 'सभी Other में';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पहले से Buddy में हैं (छोड़े गए)',
+      one: '1 पहले से Buddy में है (छोड़ा गया)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'लेन-देन देखें';
+
+  @override
+  String get csv_import_overflow_not_right => 'सही नहीं पढ़ा जा रहा?';
+
+  @override
+  String get csv_import_advanced_title => 'उन्नत विकल्प';
+
+  @override
+  String get csv_import_fix_everything => 'जो संभव हो ठीक करें';
+
+  @override
+  String get csv_import_fix_everything_short => 'सभी ठीक करें';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: '$fixed समस्याएं ठीक की गईं',
+      one: '1 समस्या ठीक की गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियों का प्रकार अज्ञात है',
+      one: '1 पंक्ति का प्रकार अज्ञात है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'चुनें कि ये खर्च हैं, आय हैं या इन्हें छोड़ना है।';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count आय पंक्तियों में ऋणात्मक राशि है',
+      one: '1 आय पंक्ति में ऋणात्मक राशि है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'ऋणात्मक आय आमतौर पर खर्च होती है।';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियों में दिनांक अमान्य या अनुपस्थित है',
+      one: '1 पंक्ति में दिनांक अमान्य या अनुपस्थित है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'सबके लिए दिनांक चुनें, पिछला वैध दिनांक चुनें या छोड़ें।';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियों में अमान्य या 0 राशि है',
+      one: '1 पंक्ति में अमान्य या 0 राशि है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'राशि का अनुमान नहीं लगाया जा सकता। संपादित करने के लिए टैप करें या छोड़ें।';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियों में अतिरिक्त कॉलम हैं',
+      one: '1 पंक्ति में अतिरिक्त कॉलम हैं',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'नोट्स में कॉमा होने से अतिरिक्त कॉलम आ सकते हैं।';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count पंक्तियों में अपूर्ण उद्धरण चिह्न हैं',
+      one: '1 पंक्ति में अपूर्ण उद्धरण चिह्न है',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'अपूर्ण उद्धरण चिह्न कई पंक्तियों को एक में मिला सकता है।';
+
+  @override
+  String get csv_import_action_expense => 'खर्च';
+
+  @override
+  String get csv_import_action_income => 'आय';
+
+  @override
+  String get csv_import_action_skip_these => 'इन्हें छोड़ें';
+
+  @override
+  String get csv_import_action_treat_expense => 'खर्च के रूप में मानें';
+
+  @override
+  String get csv_import_action_pick_date => 'सभी के लिए दिनांक चुनें';
+
+  @override
+  String get csv_import_action_prev_date =>
+      'पिछली वैध पंक्ति का दिनांक उपयोग करें';
+
+  @override
+  String get csv_import_action_merge_note => 'अतिरिक्त टेक्स्ट नोट में जोड़ें';
+
+  @override
+  String get csv_import_action_skip_damaged => 'क्षतिग्रस्त भाग छोड़ें';
+
+  @override
+  String get csv_import_action_cancel_file => 'रद्द करें और फ़ाइल सुधारें';
+
+  @override
+  String get csv_import_action_keep_skipped => 'छोड़ा हुआ रखें';
+
+  @override
+  String get csv_import_action_as_expense => 'खर्च के रूप में इम्पोर्ट करें';
+
+  @override
+  String get csv_import_action_as_income => 'आय के रूप में इम्पोर्ट करें';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count छोटे सुधार',
+      one: '1 छोटा सुधार',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count गैर-लेन-देन पंक्तियां छोड़ी गईं',
+      one: '1 गैर-लेन-देन पंक्ति छोड़ी गई',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'पंक्ति संपादित करें';
+
+  @override
+  String get csv_import_edit_save_include => 'सहेजें और शामिल करें';
+
+  @override
+  String get csv_import_edit_amount_error => '0 से अधिक राशि दर्ज करें';
+
+  @override
+  String get csv_import_sample_rows_hint =>
+      'संपादित करने के लिए किसी भी पंक्ति पर टैप करें';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'अंतिम इम्पोर्ट: $count लेन-देन ($date)',
+      one: 'अंतिम इम्पोर्ट: 1 लेन-देन ($date)',
+    );
+    return '$_temp0';
+  }
 }

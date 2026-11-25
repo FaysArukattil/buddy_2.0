@@ -4794,5 +4794,395 @@
   "csv_import_unclosed_quote_banner": "Possible unclosed quote detected. Check the errors list before importing.",
   "@csv_import_unclosed_quote_banner": {
     "description": "Warning banner shown when an unclosed quote likely swallowed subsequent CSV rows."
+  },
+  "csv_import_intro_title": "Import transactions",
+  "@csv_import_intro_title": {
+    "description": "Title of CSV import intro sheet"
+  },
+  "csv_import_intro_body": "Works with any bank or app CSV file, or a Buddy export. For Excel files, use Save As > CSV first.",
+  "@csv_import_intro_body": {
+    "description": "Plain-language explanation on CSV import intro sheet"
+  },
+  "csv_import_choose_file_btn": "Choose file",
+  "@csv_import_choose_file_btn": {
+    "description": "Primary CTA to pick a CSV file"
+  },
+  "csv_import_download_sample_btn": "Download sample file",
+  "@csv_import_download_sample_btn": {
+    "description": "Action to download a Buddy CSV template"
+  },
+  "csv_import_sample_saved": "Saved sample file as {fileName}",
+  "@csv_import_sample_saved": {
+    "description": "Confirmation when sample CSV template is saved",
+    "placeholders": {
+      "fileName": {
+        "type": "String"
+      }
+    }
+  },
+  "csv_import_reading_file": "Reading your file…",
+  "@csv_import_reading_file": {
+    "description": "Loading label while parsing CSV off the UI thread"
+  },
+  "csv_import_tx_found": "{count, plural, =1{1 transaction found} other{{count} transactions found}}",
+  "@csv_import_tx_found": {
+    "description": "Hero count of transactions found",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_status_ready": "Ready",
+  "@csv_import_status_ready": {
+    "description": "Status card title for ready transactions"
+  },
+  "csv_import_status_attention": "Needs attention",
+  "@csv_import_status_attention": {
+    "description": "Status card title for rows needing user attention"
+  },
+  "csv_import_status_attention_short": "Attention",
+  "@csv_import_status_attention_short": {
+    "description": "Short variant for Needs attention"
+  },
+  "csv_import_status_skipped": "Skipped",
+  "@csv_import_status_skipped": {
+    "description": "Status card title for skipped rows"
+  },
+  "csv_import_detected_caption": "Detected: {delimiter}, {dateStyle}",
+  "@csv_import_detected_caption": {
+    "description": "Plain caption under hero card summarizing detected format",
+    "placeholders": {
+      "delimiter": {
+        "type": "String"
+      },
+      "dateStyle": {
+        "type": "String"
+      }
+    }
+  },
+  "csv_import_delimiter_word_comma": "Comma-separated",
+  "@csv_import_delimiter_word_comma": {
+    "description": "Plain word for comma delimiter"
+  },
+  "csv_import_delimiter_word_semicolon": "Semicolon-separated",
+  "@csv_import_delimiter_word_semicolon": {
+    "description": "Plain word for semicolon delimiter"
+  },
+  "csv_import_delimiter_word_tab": "Tab-separated",
+  "@csv_import_delimiter_word_tab": {
+    "description": "Plain word for tab delimiter"
+  },
+  "csv_import_delimiter_word_pipe": "Pipe-separated",
+  "@csv_import_delimiter_word_pipe": {
+    "description": "Plain word for pipe delimiter"
+  },
+  "csv_import_date_word_dmy": "day/month/year",
+  "@csv_import_date_word_dmy": {
+    "description": "Plain description for day-first date convention"
+  },
+  "csv_import_date_word_mdy": "month/day/year",
+  "@csv_import_date_word_mdy": {
+    "description": "Plain description for month-first date convention"
+  },
+  "csv_import_date_question": "{sample} reads as {currentDate}. Switch to {alternateDate}?",
+  "@csv_import_date_question": {
+    "description": "Plain-language inline question for ambiguous dates",
+    "placeholders": {
+      "sample": {
+        "type": "String"
+      },
+      "currentDate": {
+        "type": "String"
+      },
+      "alternateDate": {
+        "type": "String"
+      }
+    }
+  },
+  "csv_import_switch_btn": "Switch",
+  "@csv_import_switch_btn": {
+    "description": "Action button to switch date/encoding interpretation"
+  },
+  "csv_import_keep_btn": "Keep as is",
+  "@csv_import_keep_btn": {
+    "description": "Action button to dismiss inline date question"
+  },
+  "csv_import_encoding_tie_question": "Some text styles tied. Choose the option that reads cleanly:",
+  "@csv_import_encoding_tie_question": {
+    "description": "Inline prompt when encoding detection ties"
+  },
+  "csv_import_match_title": "Match your columns",
+  "@csv_import_match_title": {
+    "description": "Heading for friendly LOW-confidence column matching view"
+  },
+  "csv_import_match_subtitle": "Tell Buddy what each column in your file contains.",
+  "@csv_import_match_subtitle": {
+    "description": "Subtitle on Match your columns screen"
+  },
+  "csv_import_match_continue": "Continue to summary",
+  "@csv_import_match_continue": {
+    "description": "Primary CTA after matching columns"
+  },
+  "csv_import_sample_values_label": "Samples: {examples}",
+  "@csv_import_sample_values_label": {
+    "description": "Preview sample values under column name",
+    "placeholders": {
+      "examples": {
+        "type": "String"
+      }
+    }
+  },
+  "csv_import_match_this_is": "This is the {role}",
+  "@csv_import_match_this_is": {
+    "description": "Plain option label for column role",
+    "placeholders": {
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "csv_import_preview_top_title": "Transactions preview",
+  "@csv_import_preview_top_title": {
+    "description": "Section title above first 5 preview tiles"
+  },
+  "csv_import_see_all": "See all",
+  "@csv_import_see_all": {
+    "description": "Button to open full virtualized transaction list"
+  },
+  "csv_import_filter_all": "All",
+  "@csv_import_filter_all": {
+    "description": "Filter chip for all rows in See All screen"
+  },
+  "csv_import_zero_disabled_reason": "No ready transactions to import",
+  "@csv_import_zero_disabled_reason": {
+    "description": "Helper reason shown when Import button is disabled"
+  },
+  "csv_import_new_categories_summary": "{count, plural, =0{All categories matched} =1{1 new category will be created} other{{count} new categories will be created}}",
+  "@csv_import_new_categories_summary": {
+    "description": "Summary inside Categories card",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_put_all_other": "Put all unmatched in Other",
+  "@csv_import_put_all_other": {
+    "description": "1-tap action to assign all unmatched categories to Other"
+  },
+  "csv_import_put_all_other_short": "All to Other",
+  "@csv_import_put_all_other_short": {
+    "description": "Short label for Put all unmatched in Other"
+  },
+  "csv_import_duplicates_quiet_title": "{count, plural, =1{1 already in Buddy (skipped)} other{{count} already in Buddy (skipped)}}",
+  "@csv_import_duplicates_quiet_title": {
+    "description": "Quiet card header for duplicate rows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_view_transactions": "View transactions",
+  "@csv_import_view_transactions": {
+    "description": "Primary button on Import complete screen"
+  },
+  "csv_import_overflow_not_right": "Not reading it right?",
+  "@csv_import_overflow_not_right": {
+    "description": "Overflow menu option to open Advanced options"
+  },
+  "csv_import_advanced_title": "Advanced options",
+  "@csv_import_advanced_title": {
+    "description": "Title of Advanced sheet for manual overrides"
+  },
+  "csv_import_fix_everything": "Fix everything I can",
+  "@csv_import_fix_everything": {
+    "description": "Top-level 1-tap safe fix button"
+  },
+  "csv_import_fix_everything_short": "Fix all",
+  "@csv_import_fix_everything_short": {
+    "description": "Short variant of Fix everything I can"
+  },
+  "csv_import_fix_applied_summary": "{fixed, plural, =1{Fixed 1 issue} other{Fixed {fixed} issues}}",
+  "@csv_import_fix_applied_summary": {
+    "description": "Snackbar message after applying fixes",
+    "placeholders": {
+      "fixed": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_unknown_type_title": "{count, plural, =1{1 row has an unknown type} other{{count} rows have unknown type}}",
+  "@csv_import_issue_unknown_type_title": {
+    "description": "Group title for unknown type rows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_unknown_type_desc": "Choose whether these rows are expenses, income, or skipped.",
+  "@csv_import_issue_unknown_type_desc": {
+    "description": "Plain explanation for unknown type issue group"
+  },
+  "csv_import_issue_neg_income_title": "{count, plural, =1{1 income row has a negative amount} other{{count} income rows have negative amounts}}",
+  "@csv_import_issue_neg_income_title": {
+    "description": "Group title for negative income rows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_neg_income_desc": "Negative income is usually an expense or refund charge.",
+  "@csv_import_issue_neg_income_desc": {
+    "description": "Explanation for negative income group"
+  },
+  "csv_import_issue_bad_date_title": "{count, plural, =1{1 row has a missing or invalid date} other{{count} rows have missing or invalid dates}}",
+  "@csv_import_issue_bad_date_title": {
+    "description": "Group title for invalid/missing date rows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_bad_date_desc": "Pick a date for all, copy the previous valid row's date, or skip these.",
+  "@csv_import_issue_bad_date_desc": {
+    "description": "Explanation for invalid/missing date group"
+  },
+  "csv_import_issue_bad_amount_title": "{count, plural, =1{1 row has a missing or zero amount} other{{count} rows have missing, invalid, or zero amounts}}",
+  "@csv_import_issue_bad_amount_title": {
+    "description": "Group title for invalid/missing/zero amount rows",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_bad_amount_desc": "No safe guess for amounts. Tap a row to edit or skip these.",
+  "@csv_import_issue_bad_amount_desc": {
+    "description": "Explanation for invalid amount group"
+  },
+  "csv_import_issue_extra_cols_title": "{count, plural, =1{1 row has extra columns} other{{count} rows have extra columns}}",
+  "@csv_import_issue_extra_cols_title": {
+    "description": "Group title for rows with extra columns",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_extra_cols_desc": "Extra columns usually come from unquoted commas inside notes.",
+  "@csv_import_issue_extra_cols_desc": {
+    "description": "Explanation for extra columns group"
+  },
+  "csv_import_issue_unclosed_quote_title": "{count, plural, =1{1 row has an unclosed quote} other{{count} rows have unclosed quotes}}",
+  "@csv_import_issue_unclosed_quote_title": {
+    "description": "Group title for unclosed quote errors",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_issue_unclosed_quote_desc": "An unclosed quote can swallow multiple lines into a single row.",
+  "@csv_import_issue_unclosed_quote_desc": {
+    "description": "Explanation for unclosed quote group"
+  },
+  "csv_import_action_expense": "Expense",
+  "@csv_import_action_expense": {
+    "description": "1-tap action button Expense"
+  },
+  "csv_import_action_income": "Income",
+  "@csv_import_action_income": {
+    "description": "1-tap action button Income"
+  },
+  "csv_import_action_skip_these": "Skip these",
+  "@csv_import_action_skip_these": {
+    "description": "1-tap action button Skip these"
+  },
+  "csv_import_action_treat_expense": "Treat as expense",
+  "@csv_import_action_treat_expense": {
+    "description": "1-tap action button Treat as expense"
+  },
+  "csv_import_action_pick_date": "Use a date I pick for all",
+  "@csv_import_action_pick_date": {
+    "description": "1-tap action to pick one date"
+  },
+  "csv_import_action_prev_date": "Use the previous valid row's date",
+  "@csv_import_action_prev_date": {
+    "description": "1-tap action to copy previous valid row date"
+  },
+  "csv_import_action_merge_note": "Merge the extra text into the note",
+  "@csv_import_action_merge_note": {
+    "description": "1-tap action to merge extra column text into note"
+  },
+  "csv_import_action_skip_damaged": "Skip the damaged part",
+  "@csv_import_action_skip_damaged": {
+    "description": "1-tap action to skip unclosed quote row"
+  },
+  "csv_import_action_cancel_file": "Cancel and fix the file",
+  "@csv_import_action_cancel_file": {
+    "description": "Action to abort import and fix CSV"
+  },
+  "csv_import_action_keep_skipped": "Keep skipped",
+  "@csv_import_action_keep_skipped": {
+    "description": "Action to leave transfer rows skipped"
+  },
+  "csv_import_action_as_expense": "Import as expense",
+  "@csv_import_action_as_expense": {
+    "description": "Action to import transfers as expense"
+  },
+  "csv_import_action_as_income": "Import as income",
+  "@csv_import_action_as_income": {
+    "description": "Action to import transfers as income"
+  },
+  "csv_import_small_adjustments_title": "{count, plural, =1{1 small adjustment} other{{count} small adjustments}}",
+  "@csv_import_small_adjustments_title": {
+    "description": "Expandable info badge for non-blocking warnings",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_structural_ignored_title": "{count, plural, =1{1 non-transaction line ignored} other{{count} non-transaction lines ignored}}",
+  "@csv_import_structural_ignored_title": {
+    "description": "Informational label for ignored blank/summary/header lines",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_edit_row_title": "Edit row",
+  "@csv_import_edit_row_title": {
+    "description": "Header of per-row Edit sheet"
+  },
+  "csv_import_edit_save_include": "Save and include",
+  "@csv_import_edit_save_include": {
+    "description": "Save CTA on per-row Edit sheet"
+  },
+  "csv_import_edit_amount_error": "Enter an amount greater than 0",
+  "@csv_import_edit_amount_error": {
+    "description": "Validation message on Edit row amount field"
+  },
+  "csv_import_sample_rows_hint": "Tap any row to edit",
+  "@csv_import_sample_rows_hint": {
+    "description": "Subtle caption letting users know rows can be edited"
+  },
+  "settings_undo_import_last_batch": "Last import: {count, plural, =1{1 transaction} other{{count} transactions}} on {date}",
+  "@settings_undo_import_last_batch": {
+    "description": "Dynamic subtitle showing most recent import batch on Undo last import row",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -3508,4 +3508,338 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'Tanda kutip tidak tertutup terdeteksi. Periksa daftar galat sebelum mengimpor.';
+
+  @override
+  String get csv_import_intro_title => 'Impor transaksi';
+
+  @override
+  String get csv_import_intro_body =>
+      'Bekerja dengan file CSV bank/aplikasi apa saja atau ekspor Buddy. Untuk Excel, Simpan Sebagai > CSV dulu.';
+
+  @override
+  String get csv_import_choose_file_btn => 'Pilih file';
+
+  @override
+  String get csv_import_download_sample_btn => 'Unduh file contoh';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'File contoh disimpan sebagai $fileName';
+  }
+
+  @override
+  String get csv_import_reading_file => 'Membaca file…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transaksi ditemukan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'Siap';
+
+  @override
+  String get csv_import_status_attention => 'Perlu dicek';
+
+  @override
+  String get csv_import_status_attention_short => 'Cek';
+
+  @override
+  String get csv_import_status_skipped => 'Dilewati';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'Terdeteksi: $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'Dipisah koma';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => 'Dipisah titik koma';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'Dipisah tab';
+
+  @override
+  String get csv_import_delimiter_word_pipe => 'Dipisah pipa';
+
+  @override
+  String get csv_import_date_word_dmy => 'hari/bulan/tahun';
+
+  @override
+  String get csv_import_date_word_mdy => 'bulan/hari/tahun';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample terbaca sebagai $currentDate. Ubah ke $alternateDate?';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'Ubah';
+
+  @override
+  String get csv_import_keep_btn => 'Biarkan';
+
+  @override
+  String get csv_import_encoding_tie_question =>
+      'Pilih gaya teks yang terbaca jelas:';
+
+  @override
+  String get csv_import_match_title => 'Cocokkan kolom';
+
+  @override
+  String get csv_import_match_subtitle =>
+      'Beri tahu Buddy isi setiap kolom di file Anda.';
+
+  @override
+  String get csv_import_match_continue => 'Lanjut ke ringkasan';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'Contoh: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'Ini adalah $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'Pratinjau transaksi';
+
+  @override
+  String get csv_import_see_all => 'Lihat semua';
+
+  @override
+  String get csv_import_filter_all => 'Semua';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'Tidak ada transaksi siap diimpor';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count kategori baru akan dibuat',
+      zero: 'Semua kategori cocok',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other =>
+      'Masukkan semua yg tak cocok ke Lainnya';
+
+  @override
+  String get csv_import_put_all_other_short => 'Semua ke Lainnya';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sudah ada di Buddy (dilewati)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'Lihat transaksi';
+
+  @override
+  String get csv_import_overflow_not_right => 'Pembacaan kurang tepat?';
+
+  @override
+  String get csv_import_advanced_title => 'Opsi lanjutan';
+
+  @override
+  String get csv_import_fix_everything => 'Perbaiki semua yang bisa';
+
+  @override
+  String get csv_import_fix_everything_short => 'Perbaiki semua';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: '$fixed masalah diperbaiki',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris bertipe tidak dikenal',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'Pilih apakah baris ini pengeluaran, pemasukan, atau lewati.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris pemasukan bernilai negatif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'Pemasukan negatif biasanya merupakan pengeluaran.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris tanggal tidak valid',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'Pilih tanggal, salin tanggal valid sebelumnya, atau lewati.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris jumlah tidak valid atau 0',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'Jumlah tidak bisa ditebak aman. Ketuk untuk edit atau lewati.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris punya kolom berlebih',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'Biasanya karena tanda koma di dalam catatan.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris tanda kutip tak tertutup',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'Tanda kutip terbuka dapat menggabungkan banyak baris.';
+
+  @override
+  String get csv_import_action_expense => 'Pengeluaran';
+
+  @override
+  String get csv_import_action_income => 'Pemasukan';
+
+  @override
+  String get csv_import_action_skip_these => 'Lewati ini';
+
+  @override
+  String get csv_import_action_treat_expense => 'Anggap pengeluaran';
+
+  @override
+  String get csv_import_action_pick_date => 'Pilih satu tanggal untuk semua';
+
+  @override
+  String get csv_import_action_prev_date => 'Pakai tanggal valid sebelumnya';
+
+  @override
+  String get csv_import_action_merge_note => 'Gabung teks ekstra ke catatan';
+
+  @override
+  String get csv_import_action_skip_damaged => 'Lewati bagian rusak';
+
+  @override
+  String get csv_import_action_cancel_file => 'Batalkan dan perbaiki file';
+
+  @override
+  String get csv_import_action_keep_skipped => 'Biarkan dilewati';
+
+  @override
+  String get csv_import_action_as_expense => 'Impor sbg pengeluaran';
+
+  @override
+  String get csv_import_action_as_income => 'Impor sbg pemasukan';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count penyesuaian kecil',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count baris non-transaksi diabaikan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'Edit baris';
+
+  @override
+  String get csv_import_edit_save_include => 'Simpan & sertakan';
+
+  @override
+  String get csv_import_edit_amount_error => 'Masukkan jumlah lebih dari 0';
+
+  @override
+  String get csv_import_sample_rows_hint =>
+      'Ketuk baris mana saja untuk mengedit';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Impor terakhir: $count transaksi pd $date',
+    );
+    return '$_temp0';
+  }
 }

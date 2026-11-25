@@ -5923,6 +5923,442 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Possible unclosed quote detected. Check the errors list before importing.'**
   String get csv_import_unclosed_quote_banner;
+
+  /// Title of CSV import intro sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Import transactions'**
+  String get csv_import_intro_title;
+
+  /// Plain-language explanation on CSV import intro sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Works with any bank or app CSV file, or a Buddy export. For Excel files, use Save As > CSV first.'**
+  String get csv_import_intro_body;
+
+  /// Primary CTA to pick a CSV file
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get csv_import_choose_file_btn;
+
+  /// Action to download a Buddy CSV template
+  ///
+  /// In en, this message translates to:
+  /// **'Download sample file'**
+  String get csv_import_download_sample_btn;
+
+  /// Confirmation when sample CSV template is saved
+  ///
+  /// In en, this message translates to:
+  /// **'Saved sample file as {fileName}'**
+  String csv_import_sample_saved(String fileName);
+
+  /// Loading label while parsing CSV off the UI thread
+  ///
+  /// In en, this message translates to:
+  /// **'Reading your file…'**
+  String get csv_import_reading_file;
+
+  /// Hero count of transactions found
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 transaction found} other{{count} transactions found}}'**
+  String csv_import_tx_found(int count);
+
+  /// Status card title for ready transactions
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get csv_import_status_ready;
+
+  /// Status card title for rows needing user attention
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get csv_import_status_attention;
+
+  /// Short variant for Needs attention
+  ///
+  /// In en, this message translates to:
+  /// **'Attention'**
+  String get csv_import_status_attention_short;
+
+  /// Status card title for skipped rows
+  ///
+  /// In en, this message translates to:
+  /// **'Skipped'**
+  String get csv_import_status_skipped;
+
+  /// Plain caption under hero card summarizing detected format
+  ///
+  /// In en, this message translates to:
+  /// **'Detected: {delimiter}, {dateStyle}'**
+  String csv_import_detected_caption(String delimiter, String dateStyle);
+
+  /// Plain word for comma delimiter
+  ///
+  /// In en, this message translates to:
+  /// **'Comma-separated'**
+  String get csv_import_delimiter_word_comma;
+
+  /// Plain word for semicolon delimiter
+  ///
+  /// In en, this message translates to:
+  /// **'Semicolon-separated'**
+  String get csv_import_delimiter_word_semicolon;
+
+  /// Plain word for tab delimiter
+  ///
+  /// In en, this message translates to:
+  /// **'Tab-separated'**
+  String get csv_import_delimiter_word_tab;
+
+  /// Plain word for pipe delimiter
+  ///
+  /// In en, this message translates to:
+  /// **'Pipe-separated'**
+  String get csv_import_delimiter_word_pipe;
+
+  /// Plain description for day-first date convention
+  ///
+  /// In en, this message translates to:
+  /// **'day/month/year'**
+  String get csv_import_date_word_dmy;
+
+  /// Plain description for month-first date convention
+  ///
+  /// In en, this message translates to:
+  /// **'month/day/year'**
+  String get csv_import_date_word_mdy;
+
+  /// Plain-language inline question for ambiguous dates
+  ///
+  /// In en, this message translates to:
+  /// **'{sample} reads as {currentDate}. Switch to {alternateDate}?'**
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  );
+
+  /// Action button to switch date/encoding interpretation
+  ///
+  /// In en, this message translates to:
+  /// **'Switch'**
+  String get csv_import_switch_btn;
+
+  /// Action button to dismiss inline date question
+  ///
+  /// In en, this message translates to:
+  /// **'Keep as is'**
+  String get csv_import_keep_btn;
+
+  /// Inline prompt when encoding detection ties
+  ///
+  /// In en, this message translates to:
+  /// **'Some text styles tied. Choose the option that reads cleanly:'**
+  String get csv_import_encoding_tie_question;
+
+  /// Heading for friendly LOW-confidence column matching view
+  ///
+  /// In en, this message translates to:
+  /// **'Match your columns'**
+  String get csv_import_match_title;
+
+  /// Subtitle on Match your columns screen
+  ///
+  /// In en, this message translates to:
+  /// **'Tell Buddy what each column in your file contains.'**
+  String get csv_import_match_subtitle;
+
+  /// Primary CTA after matching columns
+  ///
+  /// In en, this message translates to:
+  /// **'Continue to summary'**
+  String get csv_import_match_continue;
+
+  /// Preview sample values under column name
+  ///
+  /// In en, this message translates to:
+  /// **'Samples: {examples}'**
+  String csv_import_sample_values_label(String examples);
+
+  /// Plain option label for column role
+  ///
+  /// In en, this message translates to:
+  /// **'This is the {role}'**
+  String csv_import_match_this_is(String role);
+
+  /// Section title above first 5 preview tiles
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions preview'**
+  String get csv_import_preview_top_title;
+
+  /// Button to open full virtualized transaction list
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get csv_import_see_all;
+
+  /// Filter chip for all rows in See All screen
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get csv_import_filter_all;
+
+  /// Helper reason shown when Import button is disabled
+  ///
+  /// In en, this message translates to:
+  /// **'No ready transactions to import'**
+  String get csv_import_zero_disabled_reason;
+
+  /// Summary inside Categories card
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{All categories matched} =1{1 new category will be created} other{{count} new categories will be created}}'**
+  String csv_import_new_categories_summary(int count);
+
+  /// 1-tap action to assign all unmatched categories to Other
+  ///
+  /// In en, this message translates to:
+  /// **'Put all unmatched in Other'**
+  String get csv_import_put_all_other;
+
+  /// Short label for Put all unmatched in Other
+  ///
+  /// In en, this message translates to:
+  /// **'All to Other'**
+  String get csv_import_put_all_other_short;
+
+  /// Quiet card header for duplicate rows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 already in Buddy (skipped)} other{{count} already in Buddy (skipped)}}'**
+  String csv_import_duplicates_quiet_title(int count);
+
+  /// Primary button on Import complete screen
+  ///
+  /// In en, this message translates to:
+  /// **'View transactions'**
+  String get csv_import_view_transactions;
+
+  /// Overflow menu option to open Advanced options
+  ///
+  /// In en, this message translates to:
+  /// **'Not reading it right?'**
+  String get csv_import_overflow_not_right;
+
+  /// Title of Advanced sheet for manual overrides
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced options'**
+  String get csv_import_advanced_title;
+
+  /// Top-level 1-tap safe fix button
+  ///
+  /// In en, this message translates to:
+  /// **'Fix everything I can'**
+  String get csv_import_fix_everything;
+
+  /// Short variant of Fix everything I can
+  ///
+  /// In en, this message translates to:
+  /// **'Fix all'**
+  String get csv_import_fix_everything_short;
+
+  /// Snackbar message after applying fixes
+  ///
+  /// In en, this message translates to:
+  /// **'{fixed, plural, =1{Fixed 1 issue} other{Fixed {fixed} issues}}'**
+  String csv_import_fix_applied_summary(int fixed);
+
+  /// Group title for unknown type rows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row has an unknown type} other{{count} rows have unknown type}}'**
+  String csv_import_issue_unknown_type_title(int count);
+
+  /// Plain explanation for unknown type issue group
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether these rows are expenses, income, or skipped.'**
+  String get csv_import_issue_unknown_type_desc;
+
+  /// Group title for negative income rows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 income row has a negative amount} other{{count} income rows have negative amounts}}'**
+  String csv_import_issue_neg_income_title(int count);
+
+  /// Explanation for negative income group
+  ///
+  /// In en, this message translates to:
+  /// **'Negative income is usually an expense or refund charge.'**
+  String get csv_import_issue_neg_income_desc;
+
+  /// Group title for invalid/missing date rows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row has a missing or invalid date} other{{count} rows have missing or invalid dates}}'**
+  String csv_import_issue_bad_date_title(int count);
+
+  /// Explanation for invalid/missing date group
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date for all, copy the previous valid row\'s date, or skip these.'**
+  String get csv_import_issue_bad_date_desc;
+
+  /// Group title for invalid/missing/zero amount rows
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row has a missing or zero amount} other{{count} rows have missing, invalid, or zero amounts}}'**
+  String csv_import_issue_bad_amount_title(int count);
+
+  /// Explanation for invalid amount group
+  ///
+  /// In en, this message translates to:
+  /// **'No safe guess for amounts. Tap a row to edit or skip these.'**
+  String get csv_import_issue_bad_amount_desc;
+
+  /// Group title for rows with extra columns
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row has extra columns} other{{count} rows have extra columns}}'**
+  String csv_import_issue_extra_cols_title(int count);
+
+  /// Explanation for extra columns group
+  ///
+  /// In en, this message translates to:
+  /// **'Extra columns usually come from unquoted commas inside notes.'**
+  String get csv_import_issue_extra_cols_desc;
+
+  /// Group title for unclosed quote errors
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 row has an unclosed quote} other{{count} rows have unclosed quotes}}'**
+  String csv_import_issue_unclosed_quote_title(int count);
+
+  /// Explanation for unclosed quote group
+  ///
+  /// In en, this message translates to:
+  /// **'An unclosed quote can swallow multiple lines into a single row.'**
+  String get csv_import_issue_unclosed_quote_desc;
+
+  /// 1-tap action button Expense
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get csv_import_action_expense;
+
+  /// 1-tap action button Income
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get csv_import_action_income;
+
+  /// 1-tap action button Skip these
+  ///
+  /// In en, this message translates to:
+  /// **'Skip these'**
+  String get csv_import_action_skip_these;
+
+  /// 1-tap action button Treat as expense
+  ///
+  /// In en, this message translates to:
+  /// **'Treat as expense'**
+  String get csv_import_action_treat_expense;
+
+  /// 1-tap action to pick one date
+  ///
+  /// In en, this message translates to:
+  /// **'Use a date I pick for all'**
+  String get csv_import_action_pick_date;
+
+  /// 1-tap action to copy previous valid row date
+  ///
+  /// In en, this message translates to:
+  /// **'Use the previous valid row\'s date'**
+  String get csv_import_action_prev_date;
+
+  /// 1-tap action to merge extra column text into note
+  ///
+  /// In en, this message translates to:
+  /// **'Merge the extra text into the note'**
+  String get csv_import_action_merge_note;
+
+  /// 1-tap action to skip unclosed quote row
+  ///
+  /// In en, this message translates to:
+  /// **'Skip the damaged part'**
+  String get csv_import_action_skip_damaged;
+
+  /// Action to abort import and fix CSV
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel and fix the file'**
+  String get csv_import_action_cancel_file;
+
+  /// Action to leave transfer rows skipped
+  ///
+  /// In en, this message translates to:
+  /// **'Keep skipped'**
+  String get csv_import_action_keep_skipped;
+
+  /// Action to import transfers as expense
+  ///
+  /// In en, this message translates to:
+  /// **'Import as expense'**
+  String get csv_import_action_as_expense;
+
+  /// Action to import transfers as income
+  ///
+  /// In en, this message translates to:
+  /// **'Import as income'**
+  String get csv_import_action_as_income;
+
+  /// Expandable info badge for non-blocking warnings
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 small adjustment} other{{count} small adjustments}}'**
+  String csv_import_small_adjustments_title(int count);
+
+  /// Informational label for ignored blank/summary/header lines
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 non-transaction line ignored} other{{count} non-transaction lines ignored}}'**
+  String csv_import_structural_ignored_title(int count);
+
+  /// Header of per-row Edit sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Edit row'**
+  String get csv_import_edit_row_title;
+
+  /// Save CTA on per-row Edit sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Save and include'**
+  String get csv_import_edit_save_include;
+
+  /// Validation message on Edit row amount field
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than 0'**
+  String get csv_import_edit_amount_error;
+
+  /// Subtle caption letting users know rows can be edited
+  ///
+  /// In en, this message translates to:
+  /// **'Tap any row to edit'**
+  String get csv_import_sample_rows_hint;
+
+  /// Dynamic subtitle showing most recent import batch on Undo last import row
+  ///
+  /// In en, this message translates to:
+  /// **'Last import: {count, plural, =1{1 transaction} other{{count} transactions}} on {date}'**
+  String settings_undo_import_last_batch(int count, String date);
 }
 
 class _AppLocalizationsDelegate

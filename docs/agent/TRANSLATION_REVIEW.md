@@ -985,3 +985,83 @@
 | `csv_import_no_transactions_found` | `No transactions found in this file.` | `NEEDS_NATIVE_REVIEW` |
 | `csv_import_unclosed_quote_banner` | `Possible unclosed quote detected. Check the errors list before importing.` | `NEEDS_NATIVE_REVIEW` |
 
+
+---
+## CSV Import Redesign Keys (72 new keys — `NEEDS_NATIVE_REVIEW`)
+
+> Added in the CSV Import Redesign round. All 20 non-English translations (`ar`, `bn`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `ml`, `mr`, `pt`, `ru`, `ta`, `te`, `tr`, `ur`, `vi`, `zh`) were machine/author-drafted and are marked **`NEEDS_NATIVE_REVIEW`**.
+
+| Key | English (`en`) | Review Status (All 20 Non-English Languages) |
+|:---|:---|:---|
+| `csv_import_intro_title` | `Import transactions` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_intro_body` | `Works with any bank or app CSV file, or a Buddy export. For Excel files, use Save As > CSV first.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_choose_file_btn` | `Choose file` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_download_sample_btn` | `Download sample file` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_sample_saved` | `Saved sample file as {fileName}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_reading_file` | `Reading your file…` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_tx_found` | `{count, plural, =1{1 transaction found} other{{count} transactions found}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_status_ready` | `Ready` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_status_attention` | `Needs attention` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_status_attention_short` | `Attention` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_status_skipped` | `Skipped` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_detected_caption` | `Detected: {delimiter}, {dateStyle}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_delimiter_word_comma` | `Comma-separated` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_delimiter_word_semicolon` | `Semicolon-separated` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_delimiter_word_tab` | `Tab-separated` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_delimiter_word_pipe` | `Pipe-separated` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_date_word_dmy` | `day/month/year` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_date_word_mdy` | `month/day/year` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_date_question` | `{sample} reads as {currentDate}. Switch to {alternateDate}?` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_switch_btn` | `Switch` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_keep_btn` | `Keep as is` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_encoding_tie_question` | `Some text styles tied. Choose the option that reads cleanly:` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_match_title` | `Match your columns` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_match_subtitle` | `Tell Buddy what each column in your file contains.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_match_continue` | `Continue to summary` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_sample_values_label` | `Samples: {examples}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_match_this_is` | `This is the {role}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_preview_top_title` | `Transactions preview` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_see_all` | `See all` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_filter_all` | `All` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_zero_disabled_reason` | `No ready transactions to import` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_new_categories_summary` | `{count, plural, =0{All categories matched} =1{1 new category will be created} other{{count} new categories will be created}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_put_all_other` | `Put all unmatched in Other` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_put_all_other_short` | `All to Other` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_duplicates_quiet_title` | `{count, plural, =1{1 already in Buddy (skipped)} other{{count} already in Buddy (skipped)}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_view_transactions` | `View transactions` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_overflow_not_right` | `Not reading it right?` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_advanced_title` | `Advanced options` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_fix_everything` | `Fix everything I can` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_fix_everything_short` | `Fix all` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_fix_applied_summary` | `{fixed, plural, =1{Fixed 1 issue} other{Fixed {fixed} issues}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_unknown_type_title` | `{count, plural, =1{1 row has an unknown type} other{{count} rows have unknown type}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_unknown_type_desc` | `Choose whether these rows are expenses, income, or skipped.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_neg_income_title` | `{count, plural, =1{1 income row has a negative amount} other{{count} income rows have negative amounts}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_neg_income_desc` | `Negative income is usually an expense or refund charge.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_bad_date_title` | `{count, plural, =1{1 row has a missing or invalid date} other{{count} rows have missing or invalid dates}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_bad_date_desc` | `Pick a date for all, copy the previous valid row's date, or skip these.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_bad_amount_title` | `{count, plural, =1{1 row has a missing or zero amount} other{{count} rows have missing, invalid, or zero amounts}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_bad_amount_desc` | `No safe guess for amounts. Tap a row to edit or skip these.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_extra_cols_title` | `{count, plural, =1{1 row has extra columns} other{{count} rows have extra columns}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_extra_cols_desc` | `Extra columns usually come from unquoted commas inside notes.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_unclosed_quote_title` | `{count, plural, =1{1 row has an unclosed quote} other{{count} rows have unclosed quotes}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_issue_unclosed_quote_desc` | `An unclosed quote can swallow multiple lines into a single row.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_expense` | `Expense` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_income` | `Income` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_skip_these` | `Skip these` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_treat_expense` | `Treat as expense` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_pick_date` | `Use a date I pick for all` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_prev_date` | `Use the previous valid row's date` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_merge_note` | `Merge the extra text into the note` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_skip_damaged` | `Skip the damaged part` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_cancel_file` | `Cancel and fix the file` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_keep_skipped` | `Keep skipped` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_as_expense` | `Import as expense` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_action_as_income` | `Import as income` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_small_adjustments_title` | `{count, plural, =1{1 small adjustment} other{{count} small adjustments}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_structural_ignored_title` | `{count, plural, =1{1 non-transaction line ignored} other{{count} non-transaction lines ignored}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_edit_row_title` | `Edit row` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_edit_save_include` | `Save and include` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_edit_amount_error` | `Enter an amount greater than 0` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_sample_rows_hint` | `Tap any row to edit` | `NEEDS_NATIVE_REVIEW` |
+| `settings_undo_import_last_batch` | `Last import: {count, plural, =1{1 transaction} other{{count} transactions}} on {date}` | `NEEDS_NATIVE_REVIEW` |

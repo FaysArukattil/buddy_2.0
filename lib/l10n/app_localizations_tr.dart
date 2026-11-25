@@ -3502,4 +3502,350 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'Kapatılmamış tırnak işareti algılandı. İçe aktarmadan önce hata listesini kontrol edin.';
+
+  @override
+  String get csv_import_intro_title => 'İşlemleri içe aktar';
+
+  @override
+  String get csv_import_intro_body =>
+      'Her banka/uygulama CSV dosyası veya Buddy dışa aktarımı ile çalışır. Excel dosyalarını önce CSV olarak kaydedin.';
+
+  @override
+  String get csv_import_choose_file_btn => 'Dosya seç';
+
+  @override
+  String get csv_import_download_sample_btn => 'Örnek dosya indir';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'Örnek dosya $fileName olarak kaydedildi';
+  }
+
+  @override
+  String get csv_import_reading_file => 'Dosya okunuyor…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count işlem bulundu',
+      one: '1 işlem bulundu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'Hazır';
+
+  @override
+  String get csv_import_status_attention => 'İnceleme gerekli';
+
+  @override
+  String get csv_import_status_attention_short => 'İncele';
+
+  @override
+  String get csv_import_status_skipped => 'Atlandı';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'Algılanan: $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'Virgülle ayrılmış';
+
+  @override
+  String get csv_import_delimiter_word_semicolon => 'Noktalı virgülle ayrılmış';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'Sekmeyle ayrılmış';
+
+  @override
+  String get csv_import_delimiter_word_pipe => 'Dikey çizgiyle ayrılmış';
+
+  @override
+  String get csv_import_date_word_dmy => 'gün/ay/yıl';
+
+  @override
+  String get csv_import_date_word_mdy => 'ay/gün/yıl';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample tarihi $currentDate olarak okunuyor. $alternateDate olarak değiştirilsin mi?';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'Değiştir';
+
+  @override
+  String get csv_import_keep_btn => 'Olduğu gibi tut';
+
+  @override
+  String get csv_import_encoding_tie_question =>
+      'Düzgün görünen metin biçimini seçin:';
+
+  @override
+  String get csv_import_match_title => 'Sütunları eşleştir';
+
+  @override
+  String get csv_import_match_subtitle =>
+      'Dosyanızdaki her sütunun ne içerdiğini belirtin.';
+
+  @override
+  String get csv_import_match_continue => 'Özete devam et';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'Örnekler: $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'Bu: $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'İşlem önizlemesi';
+
+  @override
+  String get csv_import_see_all => 'Tümünü gör';
+
+  @override
+  String get csv_import_filter_all => 'Tümü';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'İçe aktarılacak hazır işlem yok';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count yeni kategori oluşturulacak',
+      one: '1 yeni kategori oluşturulacak',
+      zero: 'Tüm kategoriler eşleşti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => 'Eşleşmeyenleri \'Diğer\'e koy';
+
+  @override
+  String get csv_import_put_all_other_short => 'Tümü Diğer';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zaten Buddy\'de (atlandı)',
+      one: '1 zaten Buddy\'de (atlandı)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'İşlemleri gör';
+
+  @override
+  String get csv_import_overflow_not_right => 'Doğru okunmuyor mu?';
+
+  @override
+  String get csv_import_advanced_title => 'Gelişmiş seçenekler';
+
+  @override
+  String get csv_import_fix_everything => 'Yapabildiğim her şeyi düzelt';
+
+  @override
+  String get csv_import_fix_everything_short => 'Tümünü düzelt';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: '$fixed sorun düzeltildi',
+      one: '1 sorun düzeltildi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count satırın türü belirsiz',
+      one: '1 satırın türü belirsiz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'Bunların gider, gelir veya atlanacak olup olmadığını seçin.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count gelir satırında negatif tutar var',
+      one: '1 gelir satırında negatif tutar var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'Negatif gelir genellikle giderdir.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count satırda geçersiz tarih var',
+      one: '1 satırda geçersiz tarih var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'Tarih seçin, önceki geçerli tarihi kullanın veya atlayın.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count satırda geçersiz veya 0 tutar',
+      one: '1 satırda geçersiz veya 0 tutar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'Tutarlar tahmin edilemez. Düzenlemek için dokunun veya atlayın.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count satırda fazla sütun var',
+      one: '1 satırda fazla sütun var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'Notlardaki virgüller ekstra sütun oluşturabilir.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count satırda kapanmamış tırnak var',
+      one: '1 satırda kapanmamış tırnak var',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'Kapanmamış tırnak birden çok satırı birleştirebilir.';
+
+  @override
+  String get csv_import_action_expense => 'Gider';
+
+  @override
+  String get csv_import_action_income => 'Gelir';
+
+  @override
+  String get csv_import_action_skip_these => 'Bunları atla';
+
+  @override
+  String get csv_import_action_treat_expense => 'Gider olarak işle';
+
+  @override
+  String get csv_import_action_pick_date => 'Tümü için tarih seç';
+
+  @override
+  String get csv_import_action_prev_date => 'Önceki geçerli tarihi kullan';
+
+  @override
+  String get csv_import_action_merge_note => 'Ek metni nota ekle';
+
+  @override
+  String get csv_import_action_skip_damaged => 'Bozuk kısmı atla';
+
+  @override
+  String get csv_import_action_cancel_file => 'İptal et ve dosyayı düzelt';
+
+  @override
+  String get csv_import_action_keep_skipped => 'Atlanmış bırak';
+
+  @override
+  String get csv_import_action_as_expense => 'Gider olarak aktar';
+
+  @override
+  String get csv_import_action_as_income => 'Gelir olarak aktar';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count küçük düzeltme',
+      one: '1 küçük düzeltme',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count işlem dışı satır yoksayıldı',
+      one: '1 işlem dışı satır yoksayıldı',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'Satırı düzenle';
+
+  @override
+  String get csv_import_edit_save_include => 'Kaydet ve ekle';
+
+  @override
+  String get csv_import_edit_amount_error => '0\'dan büyük bir tutar girin';
+
+  @override
+  String get csv_import_sample_rows_hint =>
+      'Düzenlemek için bir satıra dokunun';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Son içe aktarma: $count işlem ($date)',
+      one: 'Son içe aktarma: 1 işlem ($date)',
+    );
+    return '$_temp0';
+  }
 }

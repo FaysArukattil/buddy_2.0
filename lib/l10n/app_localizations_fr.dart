@@ -3560,4 +3560,350 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get csv_import_unclosed_quote_banner =>
       'Guillemet non fermé possible détecté. Vérifiez la liste d\'erreurs avant d\'importer.';
+
+  @override
+  String get csv_import_intro_title => 'Importer des transactions';
+
+  @override
+  String get csv_import_intro_body =>
+      'Fonctionne avec tout fichier CSV bancaire ou export Buddy. Pour Excel, choisissez Enregistrer sous > CSV d\'abord.';
+
+  @override
+  String get csv_import_choose_file_btn => 'Choisir un fichier';
+
+  @override
+  String get csv_import_download_sample_btn => 'Télécharger un exemple';
+
+  @override
+  String csv_import_sample_saved(String fileName) {
+    return 'Fichier exemple enregistré sous $fileName';
+  }
+
+  @override
+  String get csv_import_reading_file => 'Lecture du fichier…';
+
+  @override
+  String csv_import_tx_found(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count transactions trouvées',
+      one: '1 transaction trouvée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_status_ready => 'Prêt';
+
+  @override
+  String get csv_import_status_attention => 'À vérifier';
+
+  @override
+  String get csv_import_status_attention_short => 'Vérifier';
+
+  @override
+  String get csv_import_status_skipped => 'Ignorées';
+
+  @override
+  String csv_import_detected_caption(String delimiter, String dateStyle) {
+    return 'Détecté : $delimiter, $dateStyle';
+  }
+
+  @override
+  String get csv_import_delimiter_word_comma => 'Séparé par virgules';
+
+  @override
+  String get csv_import_delimiter_word_semicolon =>
+      'Séparé par points-virgules';
+
+  @override
+  String get csv_import_delimiter_word_tab => 'Séparé par tabulations';
+
+  @override
+  String get csv_import_delimiter_word_pipe => 'Séparé par barres';
+
+  @override
+  String get csv_import_date_word_dmy => 'jour/mois/année';
+
+  @override
+  String get csv_import_date_word_mdy => 'mois/jour/année';
+
+  @override
+  String csv_import_date_question(
+    String sample,
+    String currentDate,
+    String alternateDate,
+  ) {
+    return '$sample est lu comme $currentDate. Passer à $alternateDate ?';
+  }
+
+  @override
+  String get csv_import_switch_btn => 'Changer';
+
+  @override
+  String get csv_import_keep_btn => 'Conserver';
+
+  @override
+  String get csv_import_encoding_tie_question =>
+      'Choisissez l\'encodage lisible :';
+
+  @override
+  String get csv_import_match_title => 'Associer les colonnes';
+
+  @override
+  String get csv_import_match_subtitle =>
+      'Indiquez à Buddy ce que contient chaque colonne.';
+
+  @override
+  String get csv_import_match_continue => 'Continuer vers le résumé';
+
+  @override
+  String csv_import_sample_values_label(String examples) {
+    return 'Exemples : $examples';
+  }
+
+  @override
+  String csv_import_match_this_is(String role) {
+    return 'Ceci est $role';
+  }
+
+  @override
+  String get csv_import_preview_top_title => 'Aperçu des transactions';
+
+  @override
+  String get csv_import_see_all => 'Tout voir';
+
+  @override
+  String get csv_import_filter_all => 'Toutes';
+
+  @override
+  String get csv_import_zero_disabled_reason =>
+      'Aucune transaction prête à importer';
+
+  @override
+  String csv_import_new_categories_summary(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nouvelles catégories seront créées',
+      one: '1 nouvelle catégorie sera créée',
+      zero: 'Toutes les catégories correspondent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_put_all_other => 'Tout mettre dans Autre';
+
+  @override
+  String get csv_import_put_all_other_short => 'Tout dans Autre';
+
+  @override
+  String csv_import_duplicates_quiet_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count déjà dans Buddy (ignorées)',
+      one: '1 déjà dans Buddy (ignorée)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_view_transactions => 'Voir les transactions';
+
+  @override
+  String get csv_import_overflow_not_right => 'Lecture incorrecte ?';
+
+  @override
+  String get csv_import_advanced_title => 'Options avancées';
+
+  @override
+  String get csv_import_fix_everything => 'Tout corriger automatiquement';
+
+  @override
+  String get csv_import_fix_everything_short => 'Tout corriger';
+
+  @override
+  String csv_import_fix_applied_summary(int fixed) {
+    String _temp0 = intl.Intl.pluralLogic(
+      fixed,
+      locale: localeName,
+      other: '$fixed problèmes corrigés',
+      one: '1 problème corrigé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_issue_unknown_type_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes sans type connu',
+      one: '1 ligne sans type connu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unknown_type_desc =>
+      'Choisissez dépense, revenu ou ignorer.';
+
+  @override
+  String csv_import_issue_neg_income_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count revenus avec montant négatif',
+      one: '1 revenu avec montant négatif',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_neg_income_desc =>
+      'Un revenu négatif est généralement une dépense.';
+
+  @override
+  String csv_import_issue_bad_date_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes sans date valide',
+      one: '1 ligne sans date valide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_date_desc =>
+      'Choisissez une date, reprenez la précédente ou ignorez.';
+
+  @override
+  String csv_import_issue_bad_amount_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes avec montant nul ou invalide',
+      one: '1 ligne avec montant nul ou invalide',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_bad_amount_desc =>
+      'Aucun montant ne peut être deviné. Touchez pour modifier ou ignorer.';
+
+  @override
+  String csv_import_issue_extra_cols_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes avec colonnes en trop',
+      one: '1 ligne avec colonnes en trop',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_extra_cols_desc =>
+      'Des virgules non protégées dans les notes créent souvent des colonnes en trop.';
+
+  @override
+  String csv_import_issue_unclosed_quote_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes avec guillemets non fermés',
+      one: '1 ligne avec guillemet non fermé',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_issue_unclosed_quote_desc =>
+      'Un guillemet ouvert peut fusionner plusieurs lignes.';
+
+  @override
+  String get csv_import_action_expense => 'Dépense';
+
+  @override
+  String get csv_import_action_income => 'Revenu';
+
+  @override
+  String get csv_import_action_skip_these => 'Ignorer';
+
+  @override
+  String get csv_import_action_treat_expense => 'Traiter comme dépense';
+
+  @override
+  String get csv_import_action_pick_date => 'Choisir une date pour tout';
+
+  @override
+  String get csv_import_action_prev_date => 'Utiliser la date précédente';
+
+  @override
+  String get csv_import_action_merge_note => 'Fusionner dans la note';
+
+  @override
+  String get csv_import_action_skip_damaged => 'Ignorer la partie endommagée';
+
+  @override
+  String get csv_import_action_cancel_file => 'Annuler et corriger le fichier';
+
+  @override
+  String get csv_import_action_keep_skipped => 'Laisser ignorées';
+
+  @override
+  String get csv_import_action_as_expense => 'Importer en dépense';
+
+  @override
+  String get csv_import_action_as_income => 'Importer en revenu';
+
+  @override
+  String csv_import_small_adjustments_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count petits ajustements',
+      one: '1 petit ajustement',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String csv_import_structural_ignored_title(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lignes non transactionnelles ignorées',
+      one: '1 ligne non transactionnelle ignorée',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get csv_import_edit_row_title => 'Modifier la ligne';
+
+  @override
+  String get csv_import_edit_save_include => 'Enregistrer et inclure';
+
+  @override
+  String get csv_import_edit_amount_error => 'Entrez un montant supérieur à 0';
+
+  @override
+  String get csv_import_sample_rows_hint => 'Touchez une ligne pour modifier';
+
+  @override
+  String settings_undo_import_last_batch(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Dernier import : $count transactions le $date',
+      one: 'Dernier import : 1 transaction le $date',
+    );
+    return '$_temp0';
+  }
 }
