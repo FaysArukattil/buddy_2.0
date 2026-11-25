@@ -1,12 +1,17 @@
+import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:buddy/l10n/app_localizations.dart';
 import 'package:buddy/services/csv_import/import_service.dart';
 import 'package:buddy/services/csv_import/csv_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/services/csv_service.dart';
 import 'package:buddy/models/transaction.dart';
 import 'package:buddy/models/category.dart' as cat;
+import 'package:buddy/views/screens/import_csv_screen.dart';
+import 'package:buddy/views/widgets/column_mapping_sheet.dart';
 
 class _TestCommitBackend implements CommitBackend {
   final Map<String, cat.Category> createdCategories = {};
@@ -231,5 +236,123 @@ void main() {
         expect(realPreview.totalExpense, closeTo(11322.92, 0.001));
       });
     }
+
+    test('8. Round trip preserves notes and categories with "refund", "reason", and "balance"', () async {
+      final originalTxns = [
+        TransactionModel(
+          amount: 120.50,
+          type: 'income',
+          date: DateTime(2026, 11, 10, 14, 30),
+          note: 'Tax refund for reason: overcharge',
+          category: 'Refund',
+          icon: 0,
+          createdAt: DateTime(2026, 11, 10, 14, 30),
+        ),
+        TransactionModel(
+          amount: 45.00,
+          type: 'expense',
+          date: DateTime(2026, 11, 11, 9, 15),
+          note: 'Closing balance adjustment reason check',
+          category: 'Balance Check',
+          icon: 0,
+          createdAt: DateTime(2026, 11, 11, 9, 15),
+        ),
+        TransactionModel(
+          amount: 88.25,
+          type: 'expense',
+          date: DateTime(2026, 11, 12, 18, 0),
+          note: 'Refund dispute fee (Total balance = 500)',
+          category: 'Reason Fee',
+          icon: 0,
+          createdAt: DateTime(2026, 11, 12, 18, 0),
+        ),
+      ];
+
+      final exportedCsv = CsvService.buildCsv(originalTxns);
+      final preview = CsvImportService.processBytes(
+        utf8.encode(exportedCsv),
+        fileName: 'buddy_keywords_roundtrip.csv',
+      );
+
+      expect(preview.format, ImportFormat.buddy);
+      expect(preview.confidence, 1.0);
+      expect(preview.isLowConfidence, isFalse);
+      expect(preview.readyToImportCount, 3);
+      expect(preview.errorRowsCount, 0);
+      expect(preview.totalSkippedCount, 0);
+
+      final backend = _TestCommitBackend();
+      await CommitService.commit(
+        rows: preview.readyRows(),
+        categoryMappings: const {},
+        backend: backend,
+      );
+
+      expect(backend.committedTransactions.length, 3);
+      for (int i = 0; i < originalTxns.length; i++) {
+        expect(backend.committedTransactions[i].type, originalTxns[i].type);
+        expect(backend.committedTransactions[i].amount, originalTxns[i].amount);
+        expect(backend.committedTransactions[i].category, originalTxns[i].category);
+        expect(backend.committedTransactions[i].note, originalTxns[i].note);
+        expect(backend.committedTransactions[i].date, originalTxns[i].date);
+      }
+    });
+
+    test('9. Zero amount row (0.00) in Buddy export drops row with "Amount is zero" reason', () {
+      final zeroTxn = TransactionModel(
+        amount: 0.00,
+        type: 'expense',
+        date: DateTime(2026, 11, 15, 11, 0),
+        note: 'Zero placeholder entry',
+        category: 'Other',
+        icon: 0,
+        createdAt: DateTime(2026, 11, 15, 11, 0),
+      );
+      final validTxn = TransactionModel(
+        amount: 25.00,
+        type: 'expense',
+        date: DateTime(2026, 11, 15, 12, 0),
+        note: 'Coffee',
+        category: 'Coffee',
+        icon: 0,
+        createdAt: DateTime(2026, 11, 15, 12, 0),
+      );
+
+      final exportedCsv = CsvService.buildCsv([zeroTxn, validTxn]);
+      final preview = CsvImportService.processBytes(
+        utf8.encode(exportedCsv),
+        fileName: 'buddy_with_zero.csv',
+      );
+
+      expect(preview.format, ImportFormat.buddy);
+      expect(preview.rowsReadCount, 2);
+      expect(preview.readyToImportCount, 1);
+      expect(preview.errorRowsCount, 1);
+      expect(preview.errorRows.first.errors, contains('Amount is zero'));
+
+      final rejectedCsv = CsvService.buildRejectedRowsCsv(preview.errorRows);
+      expect(rejectedCsv, contains('Zero placeholder entry'));
+      expect(rejectedCsv, contains('Amount is zero'));
+    });
+
+    testWidgets('10. Buddy-format file never opens or shows ColumnMappingSheet trigger',
+        (WidgetTester tester) async {
+      final bytes = sanitizedFile.readAsBytesSync();
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ImportCsvScreen(
+            rawBytes: bytes,
+            fileName: 'buddy_export_sanitized.csv',
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ColumnMappingSheet), findsNothing);
+      expect(find.byKey(const ValueKey('change_columns_button')), findsNothing);
+      expect(find.text('Import 26 transactions'), findsOneWidget);
+    });
   });
 }

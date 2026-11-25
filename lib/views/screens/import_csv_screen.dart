@@ -882,6 +882,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
                     // ── Possible Unclosed Quote Warning Banner (4a) ──
                     if (_preview.hasUnclosedQuoteError) ...[
                       _buildWarningBanner(
+                        bannerKey: const ValueKey('unclosed_quote_banner'),
                         icon: Icons.error_outline_rounded,
                         message: l10n.csv_import_unclosed_quote_banner,
                         isDark: isDark,
@@ -1034,6 +1035,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
 
   // ── Warning Banner ──
   Widget _buildWarningBanner({
+    Key? bannerKey,
     required IconData icon,
     required String message,
     required bool isDark,
@@ -1041,6 +1043,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
     VoidCallback? onAction,
   }) {
     return Container(
+      key: bannerKey,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       decoration: BoxDecoration(
         color: Colors.amber.withValues(alpha: isDark ? 0.15 : 0.1),
@@ -1386,6 +1389,37 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
   // ── Category Mapping Entry ──
   Widget _buildCategoryMappingBanner(bool isDark) {
     final l10n = context.l10n;
+    final textScale = MediaQuery.textScalerOf(context).scale(14.0) / 14.0;
+    final actionBtn =
+        textScale < 1.5 && l10n.csv_import_category_mapping_button.length > 15
+            ? ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 115),
+                child: FittedBox( // fit-ok: bounded layout scale
+                  fit: BoxFit.scaleDown,
+                  child: TextButton(
+                    onPressed: _openCategoryMappingSheet,
+                    style: TextButton.styleFrom(
+                      foregroundColor: AppColors.primary,
+                      textStyle: const TextStyle(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 13,
+                      ),
+                    ),
+                    child: Text(l10n.csv_import_category_mapping_button),
+                  ),
+                ),
+              )
+            : TextButton(
+                onPressed: _openCategoryMappingSheet,
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  textStyle: const TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+                child: Text(l10n.csv_import_category_mapping_button),
+              );
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
@@ -1397,76 +1431,97 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
           width: 0.8,
         ),
       ),
-      child: Row(
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: AppColors.primary.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: const Icon(
-              Icons.alt_route_rounded,
-              color: AppColors.primary,
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      child: textScale >= 1.5
+          ? Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  l10n.csv_import_category_mapping_title,
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    color: isDark ? Colors.white : AppColors.textPrimary,
-                  ),
+                Row(
+                  children: [
+                    Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        color: AppColors.primary.withValues(alpha: 0.15),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Icon(
+                        Icons.alt_route_rounded,
+                        color: AppColors.primary,
+                        size: 20,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.csv_import_category_mapping_title,
+                            style: TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: isDark ? Colors.white : AppColors.textPrimary,
+                            ),
+                          ),
+                          Text(
+                            l10n.csv_import_category_mapping_subtitle,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: isDark ? Colors.white60 : AppColors.textSecondary,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  l10n.csv_import_category_mapping_subtitle,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: isDark ? Colors.white60 : AppColors.textSecondary,
-                  ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: actionBtn,
                 ),
               ],
-            ),
-          ),
-          if (l10n.csv_import_category_mapping_button.length > 15)
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 115),
-              child: FittedBox( // fit-ok: bounded layout scale
-                fit: BoxFit.scaleDown,
-                child: TextButton(
-                  onPressed: _openCategoryMappingSheet,
-                  style: TextButton.styleFrom(
-                    foregroundColor: AppColors.primary,
-                    textStyle: const TextStyle(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 13,
-                    ),
-                  ),
-                  child: Text(l10n.csv_import_category_mapping_button),
-                ),
-              ),
             )
-          else
-            TextButton(
-              onPressed: _openCategoryMappingSheet,
-              style: TextButton.styleFrom(
-                foregroundColor: AppColors.primary,
-                textStyle: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
+          : Row(
+              children: [
+                Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    color: AppColors.primary.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: const Icon(
+                    Icons.alt_route_rounded,
+                    color: AppColors.primary,
+                    size: 20,
+                  ),
                 ),
-              ),
-              child: Text(l10n.csv_import_category_mapping_button),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        l10n.csv_import_category_mapping_title,
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          color: isDark ? Colors.white : AppColors.textPrimary,
+                        ),
+                      ),
+                      Text(
+                        l10n.csv_import_category_mapping_subtitle,
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: isDark ? Colors.white60 : AppColors.textSecondary,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                actionBtn,
+              ],
             ),
-        ],
-      ),
     );
   }
 
@@ -1512,12 +1567,14 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  l10n.csv_import_duplicates_toggle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white70 : AppColors.textPrimary,
+                Expanded(
+                  child: Text(
+                    l10n.csv_import_duplicates_toggle,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white70 : AppColors.textPrimary,
+                    ),
                   ),
                 ),
                 Switch(
@@ -1590,12 +1647,14 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text(
-                  l10n.csv_import_transfers_toggle,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: isDark ? Colors.white70 : AppColors.textPrimary,
+                Expanded(
+                  child: Text(
+                    l10n.csv_import_transfers_toggle,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: isDark ? Colors.white70 : AppColors.textPrimary,
+                    ),
                   ),
                 ),
                 Switch(
