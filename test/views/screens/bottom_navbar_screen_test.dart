@@ -64,8 +64,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(locale: const Locale('en')));
       await tester.pump(const Duration(milliseconds: 500));
 
-      final navLayoutBuilder = find.byType(LayoutBuilder).last;
-      final navStackFinder = find.descendant(of: navLayoutBuilder, matching: find.byType(Stack)).first;
+      final navStackFinder = find.byKey(const ValueKey('bottom_navbar_stack'));
       expect(navStackFinder, findsOneWidget);
 
       final tabsRowFinder = find.descendant(
@@ -131,8 +130,7 @@ void main() {
       await tester.pumpWidget(_buildTestApp(locale: const Locale('ar')));
       await tester.pump(const Duration(milliseconds: 500));
 
-      final navLayoutBuilder = find.byType(LayoutBuilder).last;
-      final navStackFinder = find.descendant(of: navLayoutBuilder, matching: find.byType(Stack)).first;
+      final navStackFinder = find.byKey(const ValueKey('bottom_navbar_stack'));
       expect(navStackFinder, findsOneWidget);
 
       final tabsRowFinder = find.descendant(
@@ -152,6 +150,7 @@ void main() {
         ProfileScreen,
       ];
       final arabicLabels = ['الرئيسية', 'الإحصائيات', 'الديون', 'الملف الشخصي'];
+      final arabicShortLabels = ['الرئيسية', 'إحصائيات', 'ديون', 'الملف'];
 
       for (int i = 0; i < 4; i++) {
         await tester.tap(tabsFinder.at(i));
@@ -178,7 +177,15 @@ void main() {
           reason: 'Pill center (${pillRect.center.dx}) should align with Tab $i center (${tabRect.center.dx}) in RTL',
         );
 
-        expect(find.text(arabicLabels[i]), findsWidgets);
+        final activeLabelFinder = find.descendant(
+          of: tabsFinder.at(i),
+          matching: find.byWidgetPredicate(
+            (w) =>
+                w is Text &&
+                (w.data == arabicLabels[i] || w.data == arabicShortLabels[i]),
+          ),
+        );
+        expect(activeLabelFinder, findsOneWidget);
         expect(find.byType(pageTypes[i]), findsOneWidget);
       }
     });
@@ -263,9 +270,7 @@ void main() {
             await tester.pump(const Duration(milliseconds: 500));
 
             // Verify tap targets are at least 48dp
-            final navLayoutBuilder = find.byType(LayoutBuilder).last;
-            final navStackFinder =
-                find.descendant(of: navLayoutBuilder, matching: find.byType(Stack)).first;
+            final navStackFinder = find.byKey(const ValueKey('bottom_navbar_stack'));
             final tabsRowFinder =
                 find.descendant(of: navStackFinder, matching: find.byType(Row)).first;
             final tabsFinder =

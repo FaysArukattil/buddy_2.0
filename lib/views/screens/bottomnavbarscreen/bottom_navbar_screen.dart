@@ -376,6 +376,7 @@ class BottomNavbarScreenState extends State<BottomNavbarScreen>
                                 return SizedBox(
                                   height: navBarH,
                                   child: Stack(
+                                    key: const ValueKey('bottom_navbar_stack'),
                                     children: [
                                       // ── Seamless Physical Sliding Pill (glides smoothly across tabs) ──
                                       PositionedDirectional(
