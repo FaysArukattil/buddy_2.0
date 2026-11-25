@@ -3827,4 +3827,138 @@ class AppLocalizationsMr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count बदल सिंकच्या प्रतीक्षेत आहेत',
+      one: '1 बदल सिंकच्या प्रतीक्षेत आहे',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count सिंक बाकी';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'सिंक न झालेले बदल';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count बदल अद्याप सिंक झालेले नाहीत. साइन आउट केल्यास ते गमावले जाऊ शकतात.',
+      one:
+          '1 बदल अद्याप सिंक झालेला नाही. साइन आउट केल्यास तो गमावला जाऊ शकतो.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'थांबा';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'तरीही साइन आउट करा';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'तरीही पुढे जा';
+
+  @override
+  String get draft_restored_hint => 'मसुदा पुनर्प्राप्त झाला';
+
+  @override
+  String get draft_discard_btn => 'काढून टाका';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'इम्पोर्ट थांबला: $total पैकी $saved जतन झाले';
+  }
+
+  @override
+  String get import_interrupted_continue => 'सुरू ठेवा';
+
+  @override
+  String get import_interrupted_undo => 'मागे घ्या';
+
+  @override
+  String get import_interrupted_keep => 'जतन केलेले ठेवा';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV इम्पोर्ट तात्पुरता बंद आहे. कृपया नंतर पुन्हा प्रयत्न करा.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'पुढील इम्पोर्ट सुरू करण्यापूर्वी कृपया $seconds सेकंद थांबा.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'आजची इम्पोर्ट मर्यादा ($used/$limit ओळी) पूर्ण झाली आहे. या ओळी उद्यासाठी प्रलंबित म्हणून जतन करायच्या का?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'मोठा इम्पोर्ट विभागा';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'सध्या $total पैकी फक्त $allowed ओळी इम्पोर्ट करता येतील (आज $used/$dailyCap वापरले). आता $allowed इम्पोर्ट करून उर्वरित $remaining प्रलंबित ठेवायच्या का?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'आता $count इम्पोर्ट करा';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'प्रलंबित जतन करा ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'आजची इम्पोर्ट शिल्लक: $limit पैकी $remaining';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'प्रलंबित CSV इम्पोर्ट ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'उर्वरित ओळी सुरू ठेवण्यासाठी किंवा काढण्यासाठी टॅप करा';
+
+  @override
+  String get settings_pending_import_resume => 'इम्पोर्ट सुरू ठेवा';
+
+  @override
+  String get settings_pending_import_discard => 'काढून टाका';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'पुन्हा एक्सपोर्ट करण्यापूर्वी कृपया $seconds सेकंद थांबा.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted नोंदी काढल्या ($remaining हटवता आल्या नाहीत — पुन्हा प्रयत्न करण्यासाठी Undo वर टॅप करा).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'क्लाउड लेखन मर्यादा पूर्ण झाली. $saved जतन झाल्या; उर्वरित ओळी स्थानिक पातळीवर सुरक्षित आहेत.';
+  }
 }

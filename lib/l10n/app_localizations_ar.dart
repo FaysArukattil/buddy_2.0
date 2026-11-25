@@ -3926,4 +3926,137 @@ class AppLocalizationsAr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تغييرات بانتظار المزامنة',
+      one: 'تغيير واحد بانتظار المزامنة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count قيد المزامنة';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'تغييرات غير مزامنة';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'لم تتم مزامنة $count تغييرات بعد. قد يؤدي تسجيل الخروج إلى فقدانها.',
+      one: 'لم تتم مزامنة تغيير واحد بعد. قد يؤدي تسجيل الخروج إلى فقدانه.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'انتظار';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'تسجيل الخروج على أي حال';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'المتابعة على أي حال';
+
+  @override
+  String get draft_restored_hint => 'تمت استعادة المسودة';
+
+  @override
+  String get draft_discard_btn => 'تجاهل';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'تمت مقاطعة الاستيراد: تم حفظ $saved من $total';
+  }
+
+  @override
+  String get import_interrupted_continue => 'متابعة';
+
+  @override
+  String get import_interrupted_undo => 'تراجع';
+
+  @override
+  String get import_interrupted_keep => 'الاحتفاظ بما تم حفظه';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'استيراد CSV غير متاح مؤقتاً. يرجى المحاولة لاحقاً.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'يرجى الانتظار $seconds ثانية قبل بدء استيراد آخر.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'تم بلوغ الحد اليومي للاستيراد ($used/$limit صف). هل تريد حفظ هذه الصفوف كاستيراد معلق للغد؟';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'تقسيم الاستيراد الكبير';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'يمكن استيراد $allowed من $total صف فقط الآن (المستخدم اليوم $used/$dailyCap). هل تريد استيراد $allowed الآن وحفظ $remaining كاستيراد معلق؟';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'استيراد $count الآن';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'حفظ معلق ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'حصة الاستيراد اليوم: متبقي $remaining من $limit';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'استيراد CSV معلق ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'اضغط للاستئناف أو تجاهل الصفوف المتبقية';
+
+  @override
+  String get settings_pending_import_resume => 'استئناف الاستيراد';
+
+  @override
+  String get settings_pending_import_discard => 'تجاهل';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'يرجى الانتظار $seconds ثانية قبل التصدير مرة أخرى.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return 'تمت إزالة $deleted عناصر (تعذر حذف $remaining — اضغط تراجع مجدداً لإعادة المحاولة).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'تم بلوغ حد الكتابة السحابي. تم حفظ $saved؛ وتبقى الصفوف المتبقية محفوظة محلياً حتى لا يضيع شيء.';
+  }
 }

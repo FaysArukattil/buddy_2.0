@@ -3722,4 +3722,135 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '변경사항 $count건 동기화 대기 중',
+      one: '변경사항 1건 동기화 대기 중',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count 동기화 중';
+  }
+
+  @override
+  String get auth_pending_sync_title => '동기화되지 않은 변경사항';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '아직 동기화되지 않은 변경사항 $count건이 있습니다. 로그아웃하면 손실될 수 있습니다.',
+      one: '아직 동기화되지 않은 변경사항 1건이 있습니다. 로그아웃하면 손실될 수 있습니다.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => '대기';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => '그래도 로그아웃';
+
+  @override
+  String get auth_pending_sync_delete_anyway => '그래도 계속';
+
+  @override
+  String get draft_restored_hint => '임시 저장 복원됨';
+
+  @override
+  String get draft_discard_btn => '삭제';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return '가져오기 중단됨: $total개 중 $saved개 저장됨';
+  }
+
+  @override
+  String get import_interrupted_continue => '계속하기';
+
+  @override
+  String get import_interrupted_undo => '실행 취소';
+
+  @override
+  String get import_interrupted_keep => '저장된 항목만 유지';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV 가져오기를 일시적으로 사용할 수 없습니다. 나중에 다시 시도해 주세요.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return '다음 가져오기를 시작하기 전에 $seconds초 기다려 주세요.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return '오늘의 가져오기 한도($used/$limit행)에 도달했습니다. 내일을 위해 보류 항목으로 저장할까요?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => '대량 가져오기 분할';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return '지금은 $total행 중 $allowed행만 가져올 수 있습니다(오늘 $used/$dailyCap 사용). $allowed행을 지금 가져오고 $remaining행은 보류할까요?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return '지금 $count건 가져오기';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return '보류 저장 ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return '오늘 가져오기 가능 잔여량: $limit 중 $remaining';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return '보류 중인 CSV 가져오기 ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle => '남은 행을 이어서 가져오거나 삭제하려면 탭하세요';
+
+  @override
+  String get settings_pending_import_resume => '가져오기 재개';
+
+  @override
+  String get settings_pending_import_discard => '삭제';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return '다시 내보내기 전에 $seconds초 기다려 주세요.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted개 항목 제거됨 ($remaining개는 삭제 실패 — 다시 시도하려면 실행 취소를 한 번 더 탭하세요).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return '클라우드 쓰기 한도에 도달했습니다. $saved건 저장되었으며 나머지 행은 로컬에 안전하게 보관됩니다.';
+  }
 }

@@ -3842,4 +3842,137 @@ class AppLocalizationsId extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count perubahan menunggu sinkronisasi',
+      one: '1 perubahan menunggu sinkronisasi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count menunda';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'Perubahan belum tersinkron';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count perubahan belum disinkronkan. Keluar dapat menghilangkannya.',
+      one: '1 perubahan belum disinkronkan. Keluar dapat menghilangkannya.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'Tunggu';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'Tetap keluar';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'Tetap lanjutkan';
+
+  @override
+  String get draft_restored_hint => 'Draf dipulihkan';
+
+  @override
+  String get draft_discard_btn => 'Buang';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'Impor terhenti: $saved dari $total tersimpan';
+  }
+
+  @override
+  String get import_interrupted_continue => 'Lanjutkan';
+
+  @override
+  String get import_interrupted_undo => 'Urungkan';
+
+  @override
+  String get import_interrupted_keep => 'Simpan yang sudah masuk';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'Impor CSV sementara tidak tersedia. Silakan coba lagi nanti.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'Mohon tunggu ${seconds}d sebelum memulai impor lain.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'Batas impor harian ($used/$limit baris) tercapai. Simpan sebagai impor tertunda untuk besok?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'Bagi impor besar';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'Hanya $allowed dari $total baris yang bisa diimpor sekarang ($used/$dailyCap terpakai hari ini). Impor $allowed sekarang dan simpan $remaining sebagai tertunda?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'Impor $count sekarang';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'Simpan tertunda ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'Jatah impor hari ini: $remaining dari $limit tersisa';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'Impor CSV tertunda ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'Ketuk untuk melanjutkan atau membuang sisa baris';
+
+  @override
+  String get settings_pending_import_resume => 'Lanjutkan impor';
+
+  @override
+  String get settings_pending_import_discard => 'Buang';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'Mohon tunggu ${seconds}d sebelum mengekspor lagi.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted item dihapus ($remaining gagal dihapus — ketuk Urungkan lagi untuk mencoba lagi).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'Batas tulis cloud tercapai. $saved tersimpan; sisa baris aman tersimpan secara lokal.';
+  }
 }

@@ -3901,4 +3901,138 @@ class AppLocalizationsMl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count മാറ്റങ്ങൾ സിങ്ക് ചെയ്യാനുണ്ട്',
+      one: '1 മാറ്റം സിങ്ക് ചെയ്യാനുണ്ട്',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count സിങ്ക്';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'സിങ്ക് ചെയ്യാത്ത മാറ്റങ്ങൾ';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count മാറ്റങ്ങൾ ഇതുവരെ സിങ്ക് ചെയ്തിട്ടില്ല. സൈൻ ഔട്ട് ചെയ്താൽ അവ നഷ്ടപ്പെടാം.',
+      one:
+          '1 മാറ്റം ഇതുവരെ സിങ്ക് ചെയ്തിട്ടില്ല. സൈൻ ഔട്ട് ചെയ്താൽ അത് നഷ്ടപ്പെടാം.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'കാത്തിരിക്കുക';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'എങ്കിലും സൈൻ ഔട്ട് ചെയ്യുക';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'എങ്കിലും തുടരുക';
+
+  @override
+  String get draft_restored_hint => 'ഡ്രാഫ്റ്റ് പുനഃസ്ഥാപിച്ചു';
+
+  @override
+  String get draft_discard_btn => 'ഉപേക്ഷിക്കുക';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'ഇംപോർട്ട് തടസ്സപ്പെട്ടു: $total-ൽ $saved സേവ് ചെയ്തു';
+  }
+
+  @override
+  String get import_interrupted_continue => 'തുടരുക';
+
+  @override
+  String get import_interrupted_undo => 'പഴയപടിയാക്കുക';
+
+  @override
+  String get import_interrupted_keep => 'സേവ് ചെയ്തവ സൂക്ഷിക്കുക';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV ഇംപോർട്ട് താൽക്കാലികമായി ലഭ്യമല്ല. ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'മറ്റൊരു ഇംപോർട്ട് തുടങ്ങുന്നതിന് മുമ്പ് $seconds സെക്കൻഡ് കാത്തിരിക്കുക.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'ഇന്നത്തെ ഇംപോർട്ട് പരിധി ($used/$limit വരികൾ) എത്തി. ഇവ നാളത്തേക്കായി പെൻഡിംഗ് ആയി സേവ് ചെയ്യണോ?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'വലിയ ഇംപോർട്ട് വിഭജിക്കുക';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'ഇപ്പോൾ $total-ൽ $allowed വരികൾ മാത്രമേ ഇംപോർട്ട് ചെയ്യാനാകൂ (ഇന്ന് $used/$dailyCap ഉപയോഗിച്ചു). ഇപ്പോൾ $allowed ഇംപോർട്ട് ചെയ്ത് ബാക്കി $remaining പെൻഡിംഗ് ആക്കണോ?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'ഇപ്പോൾ $count ഇംപോർട്ട് ചെയ്യുക';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'പെൻഡിംഗ് സേവ് ചെയ്യുക ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'ഇന്നത്തെ ഇംപോർട്ട് പരിധി: $limit-ൽ $remaining ബാക്കി';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'പെൻഡിംഗ് CSV ഇംപോർട്ട് ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'ബാക്കി വരികൾ തുടരാനോ ഉപേക്ഷിക്കാനോ ടാപ്പ് ചെയ്യുക';
+
+  @override
+  String get settings_pending_import_resume => 'ഇംപോർട്ട് തുടരുക';
+
+  @override
+  String get settings_pending_import_discard => 'ഉപേക്ഷിക്കുക';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'വീണ്ടും എക്സ്പോർട്ട് ചെയ്യുന്നതിന് മുമ്പ് $seconds സെക്കൻഡ് കാത്തിരിക്കുക.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted എണ്ണം നീക്കം ചെയ്തു ($remaining എണ്ണം നീക്കാനായില്ല — വീണ്ടും ശ്രമിക്കാൻ Undo ടാപ്പ് ചെയ്യുക).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'ക്ലൗഡ് പരിധി എത്തി. $saved സേവ് ചെയ്തു; ബാക്കി വരികൾ ലോക്കലായി സുരക്ഷിതമാണ്.';
+  }
 }

@@ -1,12 +1,15 @@
 // ProfileScreen — clean, modern profile page.
 // One teal header (avatar, name, balance), a quiet stats row, and grouped settings lists.
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
+import 'package:buddy/models/transaction.dart';
 import 'package:buddy/services/firestore_service.dart';
+import 'package:buddy/views/widgets/pending_writes_guard_dialog.dart';
 import 'package:buddy/services/theme_service.dart';
 import 'package:buddy/services/feedback_service.dart';
 import 'package:buddy/services/support_service.dart';
@@ -81,6 +84,7 @@ class ProfileScreenState extends State<ProfileScreen>
 
   final AuthService _authService = AuthService();
   final ScrollController _scrollController = ScrollController();
+  StreamSubscription<List<TransactionModel>>? _txnSub;
 
   bool _isAccountActionLoading = false;
   String? _accountActionMessage;
@@ -99,6 +103,12 @@ class ProfileScreenState extends State<ProfileScreen>
     super.initState();
     CurrencyService.currencyNotifier.addListener(_onCurrencyChanged);
     _loadProfile();
+    try {
+      _txnSub = FirestoreService.instance.getTransactionsStream().listen((txns) {
+        if (!mounted) return;
+        _applyTransactionsToStats(txns);
+      });
+    } catch (_) {}
   }
 
   void _onCurrencyChanged() {
@@ -108,6 +118,7 @@ class ProfileScreenState extends State<ProfileScreen>
 
   @override
   void dispose() {
+    _txnSub?.cancel();
     CurrencyService.currencyNotifier.removeListener(_onCurrencyChanged);
     _scrollController.dispose();
     super.dispose();
@@ -164,35 +175,44 @@ class ProfileScreenState extends State<ProfileScreen>
     }
   }
 
+  void _applyTransactionsToStats(List<TransactionModel> allTxns) {
+    final now = DateTime.now();
+    double income = 0.0;
+    double expense = 0.0;
+    final counts = <String, int>{};
+
+    for (final t in allTxns) {
+      if (t.date.year == now.year && t.date.month == now.month) {
+        if (t.type == 'income') {
+          income += t.amount;
+        } else {
+          expense += t.amount;
+        }
+      }
+      counts[t.category] = (counts[t.category] ?? 0) + 1;
+    }
+
+    var top = '-';
+    if (counts.isNotEmpty) {
+      top = (counts.entries.toList()
+            ..sort((a, b) => b.value.compareTo(a.value)))
+          .first
+          .key;
+    }
+
+    setState(() {
+      _totalIncome = income;
+      _totalExpense = expense;
+      _topCategory = top;
+      _totalTxnsCount = allTxns.length;
+    });
+  }
+
   Future<void> _loadStats() async {
     try {
-      final now = DateTime.now();
-      final totals = await FirestoreService.instance.getMonthlyTotals(
-        now.year,
-        now.month,
-      );
       final allTxns = await FirestoreService.instance.getAllTransactions();
-
-      final counts = <String, int>{};
-      for (final t in allTxns) {
-        counts[t.category] = (counts[t.category] ?? 0) + 1;
-      }
-      var top = '-';
-      if (counts.isNotEmpty) {
-        top =
-            (counts.entries.toList()
-                  ..sort((a, b) => b.value.compareTo(a.value)))
-                .first
-                .key;
-      }
-
       if (!mounted) return;
-      setState(() {
-        _totalIncome = totals['income'] ?? 0;
-        _totalExpense = totals['expense'] ?? 0;
-        _topCategory = top;
-        _totalTxnsCount = allTxns.length;
-      });
+      _applyTransactionsToStats(allTxns);
     } catch (e) {
       debugPrint('Error loading stats: $e');
     }
@@ -1301,6 +1321,13 @@ class ProfileScreenState extends State<ProfileScreen>
         confirmLabel: context.l10n.profile_logout,
       );
       if (!confirmed || !mounted) return;
+    }
+    if (!isGuest) {
+      final safeToSignOut = await confirmProceedWithPendingWrites(
+        context,
+        authService: _authService,
+      );
+      if (!safeToSignOut || !mounted) return;
     }
     setState(() {
       _isAccountActionLoading = true;

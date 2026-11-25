@@ -3849,4 +3849,137 @@ class AppLocalizationsBn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countটি পরিবর্তন সিঙ্কের অপেক্ষায়',
+      one: '১টি পরিবর্তন সিঙ্কের অপেক্ষায়',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count সিঙ্ক হচ্ছে';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'অ-সিঙ্ককৃত পরিবর্তন';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$countটি পরিবর্তন এখনও সিঙ্ক হয়নি। সাইন আউট করলে সেগুলো হারাতে পারে।',
+      one: '১টি পরিবর্তন এখনও সিঙ্ক হয়নি। সাইন আউট করলে এটি হারাতে পারে।',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'অপেক্ষা করুন';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'তবুও সাইন আউট করুন';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'তবুও চালিয়ে যান';
+
+  @override
+  String get draft_restored_hint => 'খসড়া পুনরুদ্ধার হয়েছে';
+
+  @override
+  String get draft_discard_btn => 'বাতিল';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'ইমপোর্ট বিঘ্নিত হয়েছে: $total-এর মধ্যে $saved সংরক্ষিত';
+  }
+
+  @override
+  String get import_interrupted_continue => 'চালিয়ে যান';
+
+  @override
+  String get import_interrupted_undo => 'পূর্বাবস্থায় ফেরান';
+
+  @override
+  String get import_interrupted_keep => 'যা সংরক্ষিত হয়েছে তা রাখুন';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV ইমপোর্ট সাময়িকভাবে অনুপলব্ধ। অনুগ্রহ করে পরে আবার চেষ্টা করুন।';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'আরেকটি ইমপোর্ট শুরু করার আগে $seconds সেকেন্ড অপেক্ষা করুন।';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'আজকের ইমপোর্ট সীমা ($used/$limit সারি) পূর্ণ হয়েছে। আগামীকালের জন্য মুলতুবি ইমপোর্ট হিসেবে সংরক্ষণ করবেন?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'বড় ইমপোর্ট ভাগ করুন';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'এখন $total-এর মধ্যে কেবল $allowedটি সারি ইমপোর্ট করা যাবে (আজ ব্যবহৃত $used/$dailyCap)। এখন $allowedটি ইমপোর্ট করে বাকি $remainingটি মুলতুবি রাখবেন?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'এখন $countটি ইমপোর্ট করুন';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'মুলতুবি রাখুন ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'আজকের ইমপোর্ট অবশিষ্ট: $limit-এর মধ্যে $remaining';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'মুলতুবি CSV ইমপোর্ট ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'বাকি সারিগুলো পুনরায় শুরু বা বাতিল করতে ট্যাপ করুন';
+
+  @override
+  String get settings_pending_import_resume => 'ইমপোর্ট চালিয়ে যান';
+
+  @override
+  String get settings_pending_import_discard => 'বাতিল করুন';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'আবার এক্সপোর্ট করার আগে $seconds সেকেন্ড অপেক্ষা করুন।';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deletedটি আইটেম সরানো হয়েছে ($remainingটি মোছা যায়নি — আবার চেষ্টা করতে Undo ট্যাপ করুন)।';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'ক্লাউড রাইট সীমা পূর্ণ হয়েছে। $savedটি সংরক্ষিত; বাকি সারিগুলো স্থানীয়ভাবে সুরক্ষিত আছে।';
+  }
 }

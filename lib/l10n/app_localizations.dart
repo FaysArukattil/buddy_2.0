@@ -6359,6 +6359,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last import: {count, plural, =1{1 transaction} other{{count} transactions}} on {date}'**
   String settings_undo_import_last_batch(int count, String date);
+
+  /// Subtle indicator label showing number of local changes waiting to sync to cloud
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}'**
+  String sync_pending_count(int count);
+
+  /// Compact label showing number of local changes waiting to sync
+  ///
+  /// In en, this message translates to:
+  /// **'{count} syncing'**
+  String sync_pending_count_short(int count);
+
+  /// Dialog title warning user about unsynced local writes before sign-out
+  ///
+  /// In en, this message translates to:
+  /// **'Unsynced changes'**
+  String get auth_pending_sync_title;
+
+  /// Dialog body warning user about pending writes before signing out or switching account
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 change has not synced yet. Signing out may lose it.} other{{count} changes have not synced yet. Signing out may lose them.}}'**
+  String auth_pending_sync_message(int count);
+
+  /// Button label to wait for pending writes to finish syncing before sign-out
+  ///
+  /// In en, this message translates to:
+  /// **'Wait'**
+  String get auth_pending_sync_wait;
+
+  /// Destructive button label to proceed with sign-out even while writes remain unsynced
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out anyway'**
+  String get auth_pending_sync_sign_out_anyway;
+
+  /// Button label to continue deleting account despite pending local writes
+  ///
+  /// In en, this message translates to:
+  /// **'Continue anyway'**
+  String get auth_pending_sync_delete_anyway;
+
+  /// Compact hint shown when an unsaved form draft is restored on screen open
+  ///
+  /// In en, this message translates to:
+  /// **'Draft restored'**
+  String get draft_restored_hint;
+
+  /// Action label to discard a restored form draft
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get draft_discard_btn;
+
+  /// Recovery banner title when a prior CSV import stopped mid-way
+  ///
+  /// In en, this message translates to:
+  /// **'An import was interrupted: {saved} of {total} saved'**
+  String import_interrupted_title(int saved, int total);
+
+  /// Action button to resume an interrupted CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get import_interrupted_continue;
+
+  /// Action button to remove transactions already saved by an interrupted CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get import_interrupted_undo;
+
+  /// Action button to accept the partial transactions saved before interruption
+  ///
+  /// In en, this message translates to:
+  /// **'Keep what is saved'**
+  String get import_interrupted_keep;
+
+  /// Message shown when Remote Config disables CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'CSV import is temporarily unavailable. Please try again later.'**
+  String get import_limit_disabled_msg;
+
+  /// Message shown when user attempts an import before cooldown expires
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait {seconds}s before starting another import.'**
+  String import_limit_cooldown_msg(int seconds);
+
+  /// Prompt shown when daily CSV import quota is exhausted
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s import limit ({used}/{limit} rows) has been reached. Save these rows as a pending import for tomorrow?'**
+  String import_limit_daily_exhausted_msg(int used, int limit);
+
+  /// Dialog title when an import exceeds remaining daily or per-import row cap
+  ///
+  /// In en, this message translates to:
+  /// **'Split large import'**
+  String get import_limit_over_cap_title;
+
+  /// Prompt explaining split option for an over-cap CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Only {allowed} of {total} rows can be imported right now ({used}/{dailyCap} used today). Import {allowed} now and save {remaining} as pending?'**
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  );
+
+  /// Button to import allowed chunk of rows now and save remainder as pending
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} now'**
+  String import_limit_import_part_btn(int count);
+
+  /// Button to store rows locally as a pending import without committing yet
+  ///
+  /// In en, this message translates to:
+  /// **'Save pending ({count})'**
+  String import_limit_save_pending_btn(int count);
+
+  /// Subtle status pill showing remaining daily CSV import row budget
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s import allowance: {remaining} of {limit} left'**
+  String import_limit_budget_banner(int remaining, int limit);
+
+  /// Settings Data tile title when a deferred pending CSV import exists on disk
+  ///
+  /// In en, this message translates to:
+  /// **'Pending CSV import ({count})'**
+  String settings_pending_import_title(int count);
+
+  /// Settings Data tile subtitle for pending CSV import
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to resume or discard remaining rows'**
+  String get settings_pending_import_subtitle;
+
+  /// Button to resume a saved pending CSV import from Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Resume import'**
+  String get settings_pending_import_resume;
+
+  /// Button to delete a saved pending CSV import from Settings
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get settings_pending_import_discard;
+
+  /// Message shown when user taps CSV/PDF export again within the cooldown window
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait {seconds}s before exporting again.'**
+  String settings_export_cooldown_msg(int seconds);
+
+  /// Status message when batch undo only succeeded partway
+  ///
+  /// In en, this message translates to:
+  /// **'Removed {deleted} items ({remaining} could not be deleted — tap Undo again to retry).'**
+  String csv_import_undo_partial(int deleted, int remaining);
+
+  /// Error message shown when Firestore RESOURCE_EXHAUSTED stops a batch import partway
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud write limit reached. {saved} saved; remaining rows stay saved locally so nothing is lost.'**
+  String import_quota_paused_msg(int saved);
 }
 
 class _AppLocalizationsDelegate

@@ -27,7 +27,10 @@ import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 import 'package:buddy/views/widgets/buddy_refresh_control.dart';
 import 'package:buddy/services/widget_service.dart';
 import 'package:buddy/services/currency_service.dart';
+import 'package:buddy/services/csv_import/commit_service.dart';
+import 'package:buddy/services/import_limits_service.dart';
 import 'package:buddy/views/widgets/currency_picker_sheet.dart';
+import 'package:buddy/views/widgets/sync_status_banner.dart';
 import 'package:buddy/utils/app_clock.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -103,10 +106,10 @@ class HomeScreenState extends State<HomeScreen>
 
     _loadUser();
 
-    // Listen to Firestore transactions in real-time, sync any native transactions instantly, and check prompts
+    // Listen to shared transactions repository stream, check onboarding/tracking prompts
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _startListening();
-      AppInitHelper.syncNow();
+      CommitService.refreshInterruptedAndPendingState();
       _checkAndPromptCountrySelection();
       _checkAndPromptAutoTracking();
       _startAutoCycleTimer();
@@ -227,7 +230,6 @@ class HomeScreenState extends State<HomeScreen>
     super.didChangeAppLifecycleState(state);
     if (state == AppLifecycleState.resumed) {
       _loadUser();
-      AppInitHelper.syncNow();
       _checkAccessGrantedAfterReturn();
       if (!_userInteractedWithMode) {
         _startAutoCycleTimer();
@@ -257,6 +259,9 @@ class HomeScreenState extends State<HomeScreen>
         onError: (e) {
           debugPrint('❌ HOME: Error listening to transactions: $e');
           if (mounted) setState(() => _isLoading = false);
+        },
+        onDone: () {
+          if (mounted && _isLoading) setState(() => _isLoading = false);
         },
       );
     } catch (e) {
@@ -334,16 +339,69 @@ class HomeScreenState extends State<HomeScreen>
     } else if (_transactions.isNotEmpty) {
       _recalculateTotals(_transactions);
     }
-    // 2. Refresh from local offline cache / Firestore to ensure full parity
+    // 2. Sync native queue & flush pending writes cleanly (0 extra server collection reads)
     try {
-      final fresh =
-          await FirestoreService.instance.getAllTransactions(forceRefresh: true);
+      await AppInitHelper.syncNow();
+      await FirestoreService.instance.waitForPendingWrites(
+        timeout: const Duration(seconds: 3),
+      );
+      final fresh = await FirestoreService.instance.getAllTransactions();
       if (fresh.isNotEmpty && mounted) {
         _transactions = fresh;
         _recalculateTotals(fresh);
       }
     } catch (_) {}
     _startListening();
+  }
+
+  Future<void> _resumeInterruptedImport() async {
+    final l10n = context.l10n;
+    try {
+      final result = await CommitService.resumeInterruptedImport(
+        chunkSize: ImportLimitsService.instance.config.commitChunkSize,
+        chunkDelayMs: ImportLimitsService.instance.config.chunkDelayMs,
+      );
+      if (!mounted) return;
+      if (result.rowsCommitted > 0) {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_success_message(result.rowsCommitted),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(context, l10n.csv_import_err_prefix(e.toString()));
+    }
+  }
+
+  Future<void> _undoInterruptedImport() async {
+    final l10n = context.l10n;
+    final snap = CommitService.interruptedImportNotifier.value;
+    if (snap == null) return;
+    try {
+      final res = await CommitService.undoBatch(snap.batchId);
+      if (!mounted) return;
+      if (res.isPartial) {
+        AppSnackbar.showInfo(
+          context,
+          l10n.csv_import_undo_partial(
+            res.deletedCount,
+            res.failedRemainingCount,
+          ),
+        );
+      } else {
+        AppSnackbar.showSuccess(
+          context,
+          l10n.csv_import_undo_success(res.deletedCount),
+        );
+      }
+    } catch (e) {
+      if (!mounted) return;
+      AppSnackbar.showError(
+        context,
+        l10n.settings_undo_import_failed(e.toString()),
+      );
+    }
   }
 
   Future<void> _loadUser() async {
@@ -1318,6 +1376,16 @@ class HomeScreenState extends State<HomeScreen>
         ),
       ),
     ),
+              SliverToBoxAdapter(
+                child: SyncStatusBanner(),
+              ),
+              SliverToBoxAdapter(
+                child: InterruptedImportBanner(
+                  onContinue: _resumeInterruptedImport,
+                  onUndo: _undoInterruptedImport,
+                  onKeep: CommitService.keepPartialInterruptedImport,
+                ),
+              ),
               // ── Recent Transactions Header (Immediately below hero card) ──
               SliverToBoxAdapter(
                 child: Padding(

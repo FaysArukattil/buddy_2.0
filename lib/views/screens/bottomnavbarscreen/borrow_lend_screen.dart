@@ -1,3 +1,4 @@
+import 'dart:async' show unawaited;
 import 'package:buddy/utils/rtl_gesture_helper.dart';
 // lib/views/screens/bottomnavbarscreen/borrow_lend_screen.dart
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ import '../../../services/debt_service.dart';
 import '../../../utils/colors.dart';
 import '../../../utils/format_utils.dart';
 import '../../../services/currency_service.dart';
+import '../../../services/draft_service.dart';
 import '../../../services/Network_services.dart';
 import '../../../utils/app_snackbar.dart';
 import '../../../services/preference_service.dart';
@@ -4141,6 +4143,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
   DateTime _dueDate = DateTime.now().add(const Duration(days: 7));
   bool _remindOnDueDate = true;
   bool _isSaving = false;
+  bool _draftRestored = false;
 
   bool get isEditing => widget.existingDebt != null;
 
@@ -4159,6 +4162,11 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
       _loanDate = d.date;
       _dueDate = d.dueDate;
       _remindOnDueDate = d.remindOnDueDate;
+    } else {
+      _personController.addListener(_onDebtDraftChanged);
+      _amountController.addListener(_onDebtDraftChanged);
+      _noteController.addListener(_onDebtDraftChanged);
+      _restoreDebtDraft();
     }
     _sliderAnimController = AnimationController(
       vsync: this,
@@ -4167,8 +4175,64 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
     );
   }
 
+  Future<void> _restoreDebtDraft() async {
+    final draft = await DraftService.loadDebtDraft();
+    if (!mounted || draft == null || isEditing) return;
+    if (_personController.text.isNotEmpty ||
+        _amountController.text.isNotEmpty ||
+        _noteController.text.isNotEmpty) {
+      return;
+    }
+    setState(() {
+      final typeIdx = (draft['typeIndex'] as num?)?.toInt();
+      if (typeIdx == 0 || typeIdx == 1) {
+        _typeIndex = typeIdx!;
+        _sliderAnimController.value = _typeIndex.toDouble();
+      }
+      _personController.text = draft['personName'] as String? ?? '';
+      _amountController.text = draft['amount'] as String? ?? '';
+      _noteController.text = draft['note'] as String? ?? '';
+      final savedUrg = draft['urgency'] as String?;
+      if (savedUrg != null && savedUrg.isNotEmpty) _urgency = savedUrg;
+      final savedLoan = DateTime.tryParse(draft['loanDate'] as String? ?? '');
+      if (savedLoan != null) _loanDate = savedLoan;
+      final savedDue = DateTime.tryParse(draft['dueDate'] as String? ?? '');
+      if (savedDue != null) _dueDate = savedDue;
+      _draftRestored = true;
+    });
+  }
+
+  void _onDebtDraftChanged() {
+    if (isEditing) return;
+    DraftService.scheduleDebtDraft({
+      'typeIndex': _typeIndex,
+      'personName': _personController.text,
+      'amount': _amountController.text,
+      'note': _noteController.text,
+      'urgency': _urgency,
+      'loanDate': _loanDate.toIso8601String(),
+      'dueDate': _dueDate.toIso8601String(),
+    });
+  }
+
+  Future<void> _discardDebtDraft() async {
+    await DraftService.clearDebtDraft();
+    if (!mounted) return;
+    setState(() {
+      _personController.clear();
+      _amountController.clear();
+      _noteController.clear();
+      _draftRestored = false;
+    });
+  }
+
   @override
   void dispose() {
+    if (!isEditing) {
+      _personController.removeListener(_onDebtDraftChanged);
+      _amountController.removeListener(_onDebtDraftChanged);
+      _noteController.removeListener(_onDebtDraftChanged);
+    }
     _sliderAnimController.dispose();
     _amountController.dispose();
     _personController.dispose();
@@ -4613,6 +4677,7 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
           urgency: _urgency,
         );
         await DebtService.instance.addDebt(newDebt);
+        await DraftService.clearDebtDraft();
       }
 
       widget.onSaved();
@@ -4997,7 +5062,12 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                         ),
                       ),
                       GestureDetector(
-                        onTap: () => Navigator.pop(context),
+                        onTap: () {
+                          if (!isEditing) {
+                            unawaited(DraftService.clearDebtDraft());
+                          }
+                          Navigator.pop(context);
+                        },
                         child: Container(
                           padding: const EdgeInsets.all(6),
                           decoration: BoxDecoration(
@@ -5036,6 +5106,55 @@ class _AddEditDebtSheetState extends State<_AddEditDebtSheet>
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    if (_draftRestored) ...[
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: themeAccent.withValues(
+                            alpha: isDark ? 0.16 : 0.10,
+                          ),
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: themeAccent.withValues(alpha: 0.30),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.edit_note_rounded,
+                              size: 18,
+                              color: themeAccent,
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                context.l10n.draft_restored_hint,
+                                style: TextStyle(
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColors.textPrimaryOf(context),
+                                ),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: _discardDebtDraft,
+                              style: TextButton.styleFrom(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                minimumSize: const Size(0, 28),
+                              ),
+                              child: Text(context.l10n.draft_discard_btn),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
 
                     // Amount Input Card
                     Container(

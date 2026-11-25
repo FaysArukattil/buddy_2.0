@@ -1,8 +1,10 @@
 // lib/views/screens/widget_add_modal_host.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:buddy/views/screens/add_transaction_screen.dart';
 import 'package:buddy/services/firestore_service.dart';
+import 'package:buddy/services/transaction_repository.dart';
 import 'package:buddy/services/widget_service.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 
@@ -33,6 +35,14 @@ class _WidgetAddModalHostState extends State<WidgetAddModalHost> {
       }
     }
 
+    // Start shared listeners once per user in quick-add host (cache-first, zero double reads)
+    try {
+      final uid = FirebaseAuth.instance.currentUser?.uid;
+      if (uid != null && uid.isNotEmpty) {
+        TransactionRepository.instance.ensureListenersStarted(uid);
+      }
+    } catch (_) {}
+
     if (!mounted) return;
     setState(() => _isInitialized = true);
 
@@ -44,6 +54,14 @@ class _WidgetAddModalHostState extends State<WidgetAddModalHost> {
   }
 
   Future<void> _showAddSheet() async {
+    // Start shared listeners once per user in quick-add host (cache-first, zero double reads)
+    try {
+      final uid = FirebaseAuth.instance.currentUser?.uid;
+      if (uid != null && uid.isNotEmpty) {
+        TransactionRepository.instance.ensureListenersStarted(uid);
+      }
+    } catch (_) {}
+
     if (!mounted) return;
 
     // Exact same modal presentation as HomeScreen
@@ -74,11 +92,10 @@ class _WidgetAddModalHostState extends State<WidgetAddModalHost> {
       },
     );
 
-    // If transaction was added, refresh data & push to widget
+    // If transaction was added, update home widget from shared repository cache (0 server reads)
     if (result == true) {
       try {
-        final txns = await FirestoreService.instance
-            .getAllTransactions(forceRefresh: true);
+        final txns = await FirestoreService.instance.getAllTransactions();
         await WidgetService.updateFromTransactions(txns);
       } catch (e) {
         debugPrint('⚠️ Error refreshing widget after add: $e');

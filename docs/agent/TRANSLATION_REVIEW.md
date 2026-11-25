@@ -1065,3 +1065,36 @@
 | `csv_import_edit_amount_error` | `Enter an amount greater than 0` | `NEEDS_NATIVE_REVIEW` |
 | `csv_import_sample_rows_hint` | `Tap any row to edit` | `NEEDS_NATIVE_REVIEW` |
 | `settings_undo_import_last_batch` | `Last import: {count, plural, =1{1 transaction} other{{count} transactions}} on {date}` | `NEEDS_NATIVE_REVIEW` |
+
+## Phase 8 Strings (Firestore Optimization, Offline Sync, Recovery & Limits)
+
+| Key | English Source | Status (20 Non-EN ARBs) |
+|---|---|---|
+| `sync_pending_count` | `{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}` | `NEEDS_NATIVE_REVIEW` |
+| `sync_pending_count_short` | `{count} syncing` | `NEEDS_NATIVE_REVIEW` |
+| `auth_pending_sync_title` | `Unsynced changes` | `NEEDS_NATIVE_REVIEW` |
+| `auth_pending_sync_message` | `{count, plural, =1{1 change has not synced yet. Signing out may lose it.} other{{count} changes have not synced yet. Signing out may lose them.}}` | `NEEDS_NATIVE_REVIEW` |
+| `auth_pending_sync_wait` | `Wait` | `NEEDS_NATIVE_REVIEW` |
+| `auth_pending_sync_sign_out_anyway` | `Sign out anyway` | `NEEDS_NATIVE_REVIEW` |
+| `auth_pending_sync_delete_anyway` | `Continue anyway` | `NEEDS_NATIVE_REVIEW` |
+| `draft_restored_hint` | `Draft restored` | `NEEDS_NATIVE_REVIEW` |
+| `draft_discard_btn` | `Discard` | `NEEDS_NATIVE_REVIEW` |
+| `import_interrupted_title` | `An import was interrupted: {saved} of {total} saved` | `NEEDS_NATIVE_REVIEW` |
+| `import_interrupted_continue` | `Continue` | `NEEDS_NATIVE_REVIEW` |
+| `import_interrupted_undo` | `Undo` | `NEEDS_NATIVE_REVIEW` |
+| `import_interrupted_keep` | `Keep what is saved` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_disabled_msg` | `CSV import is temporarily unavailable. Please try again later.` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_cooldown_msg` | `Please wait {seconds}s before starting another import.` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_daily_exhausted_msg` | `Today's import limit ({used}/{limit} rows) has been reached. Save these rows as a pending import for tomorrow?` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_over_cap_title` | `Split large import` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_over_cap_msg` | `Only {allowed} of {total} rows can be imported right now ({used}/{dailyCap} used today). Import {allowed} now and save {remaining} as pending?` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_import_part_btn` | `Import {count} now` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_save_pending_btn` | `Save pending ({count})` | `NEEDS_NATIVE_REVIEW` |
+| `import_limit_budget_banner` | `Today's import allowance: {remaining} of {limit} left` | `NEEDS_NATIVE_REVIEW` |
+| `settings_pending_import_title` | `Pending CSV import ({count})` | `NEEDS_NATIVE_REVIEW` |
+| `settings_pending_import_subtitle` | `Tap to resume or discard remaining rows` | `NEEDS_NATIVE_REVIEW` |
+| `settings_pending_import_resume` | `Resume import` | `NEEDS_NATIVE_REVIEW` |
+| `settings_pending_import_discard` | `Discard` | `NEEDS_NATIVE_REVIEW` |
+| `settings_export_cooldown_msg` | `Please wait {seconds}s before exporting again.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_undo_partial` | `Removed {deleted} items ({remaining} could not be deleted — tap Undo again to retry).` | `NEEDS_NATIVE_REVIEW` |
+| `import_quota_paused_msg` | `Cloud write limit reached. {saved} saved; remaining rows stay saved locally so nothing is lost.` | `NEEDS_NATIVE_REVIEW` |

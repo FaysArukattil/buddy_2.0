@@ -13,6 +13,7 @@ import '../../services/csv_import/import_service.dart';
 import '../../services/csv_service.dart';
 import '../../services/currency_service.dart';
 import '../../services/firestore_service.dart';
+import '../../services/import_limits_service.dart';
 import '../../services/locale_service.dart';
 import '../../utils/app_clock.dart';
 import '../../utils/app_date_format.dart';
@@ -496,7 +497,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
   Future<void> _onImportPressed() async {
     if (_isImporting) return;
 
-    final rowsToCommit = _preview.rows
+    final allRowsToCommit = _preview.rows
         .where(
           (r) =>
               r.isValid &&
@@ -504,22 +505,128 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
               (_importDuplicatesAnyway || !r.isDuplicate),
         )
         .toList();
-    if (rowsToCommit.isEmpty) return;
+    if (allRowsToCommit.isEmpty) return;
 
     final l10n = context.l10n;
-    if (rowsToCommit.length > CsvReader.maxRowLimit) {
+    if (allRowsToCommit.length > CsvReader.maxRowLimit) {
       AppSnackbar.showError(
         context,
         l10n.csv_import_row_limit_exceeded(
-          rowsToCommit.length,
+          allRowsToCommit.length,
           CsvReader.maxRowLimit,
         ),
       );
       return;
     }
 
-    final totalChunks =
-        (rowsToCommit.length / CommitService.maxChunkSize).ceil();
+    var rowsToCommit = allRowsToCommit;
+    List<ImportRow> deferredRows = const [];
+    final isRealBackend = widget.commitBackend == null;
+
+    if (isRealBackend) {
+      final elig = await ImportLimitsService.instance
+          .evaluateEligibility(allRowsToCommit.length);
+      if (!mounted) return;
+
+      if (elig.importDisabled) {
+        AppSnackbar.showError(context, l10n.import_limit_disabled_msg);
+        return;
+      }
+      if (elig.cooldownRemainingSeconds > 0) {
+        AppSnackbar.showInfo(
+          context,
+          l10n.import_limit_cooldown_msg(elig.cooldownRemainingSeconds),
+        );
+        return;
+      }
+      if (elig.isDailyBudgetExhausted) {
+        final savePending = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l10n.import_limit_over_cap_title),
+            content: Text(
+              l10n.import_limit_daily_exhausted_msg(
+                elig.usedToday,
+                elig.dailyCap,
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, false),
+                child: Text(l10n.common_cancel),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(ctx, true),
+                child: Text(
+                  l10n.import_limit_save_pending_btn(allRowsToCommit.length),
+                ),
+              ),
+            ],
+          ),
+        );
+        if (savePending == true) {
+          await CommitService.savePendingImport(
+            fileName: widget.fileName,
+            rows: allRowsToCommit,
+            categoryMappings: _customCategoryMappings,
+          );
+          if (mounted) Navigator.pop(context);
+        }
+        return;
+      }
+      if (elig.isOverCap) {
+        final remaining = allRowsToCommit.length - elig.maxAllowedNow;
+        final choice = await showDialog<String>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l10n.import_limit_over_cap_title),
+            content: Text(
+              l10n.import_limit_over_cap_msg(
+                elig.maxAllowedNow,
+                allRowsToCommit.length,
+                elig.usedToday,
+                elig.dailyCap,
+                remaining,
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, 'cancel'),
+                child: Text(l10n.common_cancel),
+              ),
+              TextButton(
+                onPressed: () => Navigator.pop(ctx, 'pending'),
+                child: Text(
+                  l10n.import_limit_save_pending_btn(allRowsToCommit.length),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.pop(ctx, 'split'),
+                child: Text(
+                  l10n.import_limit_import_part_btn(elig.maxAllowedNow),
+                ),
+              ),
+            ],
+          ),
+        );
+        if (choice == 'pending') {
+          await CommitService.savePendingImport(
+            fileName: widget.fileName,
+            rows: allRowsToCommit,
+            categoryMappings: _customCategoryMappings,
+          );
+          if (mounted) Navigator.pop(context);
+          return;
+        }
+        if (choice != 'split') return;
+        rowsToCommit = allRowsToCommit.sublist(0, elig.maxAllowedNow);
+        deferredRows = allRowsToCommit.sublist(elig.maxAllowedNow);
+      }
+    }
+
+    final cfg = ImportLimitsService.instance.config;
+    final chunkSize = isRealBackend ? cfg.commitChunkSize : CommitService.maxChunkSize;
+    final totalChunks = (rowsToCommit.length / chunkSize).ceil();
 
     setState(() {
       _isImporting = true;
@@ -539,6 +646,10 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
       final result = await CommitService.commit(
         rows: rowsToCommit,
         categoryMappings: _customCategoryMappings,
+        fileName: widget.fileName,
+        chunkSize: chunkSize,
+        chunkDelayMs: isRealBackend ? cfg.chunkDelayMs : 0,
+        enforceLimits: isRealBackend,
         onProgress: (prog) {
           if (mounted) {
             setState(() => _commitProgress = prog);
@@ -548,6 +659,14 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
         isCancelled: () => _isCommitCancelled,
         backend: widget.commitBackend,
       );
+
+      if (deferredRows.isNotEmpty) {
+        await CommitService.savePendingImport(
+          fileName: widget.fileName,
+          rows: deferredRows,
+          categoryMappings: _customCategoryMappings,
+        );
+      }
 
       if (!mounted) return;
       _dismissProgressDialog();
@@ -571,10 +690,24 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
         });
       }
     } on CommitException catch (e) {
+      if (deferredRows.isNotEmpty) {
+        await CommitService.savePendingImport(
+          fileName: widget.fileName,
+          rows: deferredRows,
+          categoryMappings: _customCategoryMappings,
+        );
+      }
       if (!mounted) return;
       _dismissProgressDialog();
       setState(() => _isImporting = false);
-      _showCommitErrorDialog(e);
+      if (e.code == 'resource-exhausted') {
+        AppSnackbar.showError(
+          context,
+          l10n.import_quota_paused_msg(e.savedCount),
+        );
+      } else {
+        _showCommitErrorDialog(e);
+      }
     } catch (e) {
       if (!mounted) return;
       _dismissProgressDialog();

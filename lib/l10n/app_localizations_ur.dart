@@ -3855,4 +3855,137 @@ class AppLocalizationsUr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تبدیلیاں سنک ہونے کی منتظر ہیں',
+      one: '1 تبدیلی سنک ہونے کی منتظر ہے',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count زیرِ سنک';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'غیر سنک شدہ تبدیلیاں';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count تبدیلیاں ابھی سنک نہیں ہوئیں۔ سائن آؤٹ کرنے سے یہ ضائع ہو سکتی ہیں۔',
+      one: '1 تبدیلی ابھی سنک نہیں ہوئی۔ سائن آؤٹ کرنے سے یہ ضائع ہو سکتی ہے۔',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'انتظار کریں';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'پھر بھی سائن آؤٹ کریں';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'پھر بھی جاری رکھیں';
+
+  @override
+  String get draft_restored_hint => 'ڈرافٹ بحال ہو گیا';
+
+  @override
+  String get draft_discard_btn => 'مسترد کریں';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'درآمد منقطع ہو گئی: $total میں سے $saved محفوظ';
+  }
+
+  @override
+  String get import_interrupted_continue => 'جاری رکھیں';
+
+  @override
+  String get import_interrupted_undo => 'واپس لیں';
+
+  @override
+  String get import_interrupted_keep => 'محفوظ شدہ برقرار رکھیں';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV درآمد عارضی طور پر دستیاب نہیں ہے۔ براہ کرم بعد میں کوشش کریں۔';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'دوسری درآمد شروع کرنے سے پہلے $seconds سیکنڈ انتظار کریں۔';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'آج کی درآمد کی حد ($used/$limit قطاریں) پوری ہو گئی ہے۔ کل کے لیے زیر التواء محفوظ کریں؟';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'بڑی درآمد تقسیم کریں';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'ابھی $total میں سے صرف $allowed قطاریں درآمد ہو سکتی ہیں (آج استعمال $used/$dailyCap)۔ ابھی $allowed درآمد کریں اور باقی $remaining زیر التواء محفوظ کریں؟';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'ابھی $count درآمد کریں';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'زیر التواء محفوظ ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'آج کا درآمدی کوٹہ: $limit میں سے $remaining باقی';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'زیر التواء CSV درآمد ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'باقی قطاریں جاری رکھنے یا ہٹانے کے لیے ٹیپ کریں';
+
+  @override
+  String get settings_pending_import_resume => 'درآمد جاری رکھیں';
+
+  @override
+  String get settings_pending_import_discard => 'مسترد کریں';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'دوبارہ برآمد کرنے سے پہلے $seconds سیکنڈ انتظار کریں۔';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted آئٹمز ہٹا دیے گئے ($remaining حذف نہ ہو سکے — دوبارہ کوشش کے لیے واپس لیں پر ٹیپ کریں)۔';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'کلاؤڈ لکھنے کی حد پوری ہو گئی۔ $saved محفوظ؛ باقی قطاریں مقامی طور پر محفوظ ہیں۔';
+  }
 }

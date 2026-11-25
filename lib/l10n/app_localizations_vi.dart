@@ -3827,4 +3827,138 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count thay đổi đang chờ đồng bộ',
+      one: '1 thay đổi đang chờ đồng bộ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count đang đồng bộ';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'Thay đổi chưa đồng bộ';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count thay đổi chưa được đồng bộ. Đăng xuất có thể làm mất các dữ liệu này.',
+      one:
+          '1 thay đổi chưa được đồng bộ. Đăng xuất có thể làm mất dữ liệu này.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'Đợi';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'Vẫn đăng xuất';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'Vẫn tiếp tục';
+
+  @override
+  String get draft_restored_hint => 'Đã khôi phục bản nháp';
+
+  @override
+  String get draft_discard_btn => 'Bỏ qua';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'Nhập bị gián đoạn: đã lưu $saved/$total';
+  }
+
+  @override
+  String get import_interrupted_continue => 'Tiếp tục';
+
+  @override
+  String get import_interrupted_undo => 'Hoàn tác';
+
+  @override
+  String get import_interrupted_keep => 'Giữ phần đã lưu';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'Tính năng nhập CSV tạm thời không khả dụng. Vui lòng thử lại sau.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'Vui lòng đợi $seconds giây trước khi nhập tiếp.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'Đã đạt giới hạn hôm nay ($used/$limit dòng). Lưu thành bản nhập chờ cho ngày mai?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'Chia nhỏ tệp nhập';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'Hiện chỉ nhập được $allowed/$total dòng (hôm nay đã dùng $used/$dailyCap). Nhập $allowed ngay và lưu $remaining vào hàng chờ?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'Nhập $count ngay';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'Lưu chờ ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'Hạn mức hôm nay: còn $remaining/$limit';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'Bản nhập CSV đang chờ ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'Chạm để tiếp tục hoặc xóa các dòng còn lại';
+
+  @override
+  String get settings_pending_import_resume => 'Tiếp tục nhập';
+
+  @override
+  String get settings_pending_import_discard => 'Hủy bỏ';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'Vui lòng đợi $seconds giây trước khi xuất lại.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return 'Đã xóa $deleted mục (không thể xóa $remaining mục — chạm Hoàn tác lần nữa để thử lại).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'Đã đạt giới hạn ghi đám mây. Đã lưu $saved; các dòng còn lại vẫn an toàn trên máy.';
+  }
 }

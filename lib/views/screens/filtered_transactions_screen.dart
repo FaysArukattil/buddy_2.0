@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:buddy/utils/rtl_gesture_helper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -26,6 +27,7 @@ class FilteredTransactionsScreen extends StatefulWidget {
 
 class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen> {
   FirestoreService get _firestore => FirestoreService.instance;
+  StreamSubscription<List<TransactionModel>>? _txnSub;
   List<Map<String, dynamic>> _allRows = [];
   bool _isLoading = true;
   bool _showingToday = true;
@@ -62,6 +64,28 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
 
     CurrencyService.currencyNotifier.addListener(_onCurrencyChanged);
     _load();
+    try {
+      _txnSub = _firestore.getTransactionsStream().listen((txns) {
+        if (!mounted) return;
+        final rows = txns.map((t) => <String, dynamic>{
+          'amount': t.amount,
+          'type': t.type,
+          'date': t.date.toIso8601String(),
+          'category': t.category,
+          'icon': t.icon,
+          'note': t.note,
+          'id': t.id,
+          'autoDetected': t.autoDetected,
+          'auto_detected': t.autoDetected,
+          'notificationSource': t.notificationSource,
+        }).toList();
+        setState(() {
+          _allRows = rows;
+          _isLoading = false;
+          _updateTotal();
+        });
+      });
+    } catch (_) {}
   }
 
   void _onCurrencyChanged() {
@@ -71,6 +95,7 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
 
   @override
   void dispose() {
+    _txnSub?.cancel();
     CurrencyService.currencyNotifier.removeListener(_onCurrencyChanged);
     _dayController.dispose();
     _monthController.dispose();

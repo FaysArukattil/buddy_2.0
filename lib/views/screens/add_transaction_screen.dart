@@ -1,4 +1,5 @@
 import 'package:buddy/utils/rtl_gesture_helper.dart';
+import 'dart:async' show unawaited;
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
@@ -6,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:buddy/utils/colors.dart';
 import 'package:buddy/services/firestore_service.dart';
+import 'package:buddy/services/draft_service.dart';
 import 'package:buddy/models/transaction.dart';
 import 'package:buddy/models/category.dart' as cat;
 import 'package:buddy/utils/icon_helper.dart';
@@ -42,6 +44,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
   IconData? _selectedCategoryIcon;
   DateTime _selectedDate = AppClock.now();
   bool _isSaving = false;
+  bool _draftRestored = false;
 
   static List<cat.Category>? _persistedSortedExpense;
   static List<cat.Category>? _persistedSortedIncome;
@@ -109,11 +112,72 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
       if (iconCode != null) {
         _selectedCategoryIcon = IconHelper.getIcon(iconCode);
       }
+    } else {
+      _amountController.addListener(_onDraftInputChanged);
+      _noteController.addListener(_onDraftInputChanged);
+      _restoreDraftIfAvailable();
     }
+  }
+
+  Future<void> _restoreDraftIfAvailable() async {
+    final draft = await DraftService.loadTransactionDraft();
+    if (!mounted || draft == null || _isEditing) return;
+    if (_amountController.text.isNotEmpty || _noteController.text.isNotEmpty) {
+      return;
+    }
+    setState(() {
+      final typeIdx = (draft['typeIndex'] as num?)?.toInt();
+      if (typeIdx == 0 || typeIdx == 1) {
+        _typeIndex = typeIdx!;
+        _sliderAnimController.value = _typeIndex.toDouble();
+      }
+      _amountController.text = draft['amount'] as String? ?? '';
+      _noteController.text = draft['note'] as String? ?? '';
+      final savedCat = draft['category'] as String?;
+      if (savedCat != null && savedCat.isNotEmpty) {
+        _selectedCategoryName = savedCat;
+      }
+      final savedIcon = (draft['iconCodePoint'] as num?)?.toInt();
+      if (savedIcon != null) {
+        _selectedCategoryIcon = IconHelper.getIcon(savedIcon);
+      }
+      final savedDate = DateTime.tryParse(draft['date'] as String? ?? '');
+      if (savedDate != null) {
+        _selectedDate = savedDate;
+      }
+      _draftRestored = true;
+    });
+  }
+
+  void _onDraftInputChanged() {
+    if (_isEditing) return;
+    DraftService.scheduleTransactionDraft({
+      'typeIndex': _typeIndex,
+      'amount': _amountController.text,
+      'note': _noteController.text,
+      'category': _selectedCategoryName,
+      'iconCodePoint': _selectedCategoryIcon?.codePoint,
+      'date': _selectedDate.toIso8601String(),
+    });
+  }
+
+  Future<void> _discardDraft() async {
+    await DraftService.clearTransactionDraft();
+    if (!mounted) return;
+    setState(() {
+      _amountController.clear();
+      _noteController.clear();
+      _draftRestored = false;
+      _setDefaultCategory();
+    });
   }
 
   @override
   void dispose() {
+    if (!_isEditing) {
+      _amountController.removeListener(_onDraftInputChanged);
+      _noteController.removeListener(_onDraftInputChanged);
+    }
     _sliderAnimController.dispose();
     _scrollController.dispose();
     _saveAnimController.dispose();
@@ -471,7 +535,12 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
                           ),
                         ),
                         GestureDetector(
-                          onTap: () => Navigator.pop(context),
+                          onTap: () {
+                            if (!_isEditing) {
+                              unawaited(DraftService.clearTransactionDraft());
+                            }
+                            Navigator.pop(context);
+                          },
                           child: Container(
                             padding: const EdgeInsets.all(6),
                             decoration: BoxDecoration(
@@ -508,6 +577,10 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      if (_draftRestored) ...[
+                        _buildDraftBanner(themeAccent),
+                        const SizedBox(height: 10),
+                      ],
                       // Amount Card with Quick Chips
                       _buildAmountCard(themeAccent),
                       const SizedBox(height: 14),
@@ -535,6 +608,43 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDraftBanner(Color accent) {
+    final l10n = context.l10n;
+    final isDark = AppColors.isDark(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: isDark ? 0.16 : 0.10),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: accent.withValues(alpha: 0.30)),
+      ),
+      child: Row(
+        children: [
+          Icon(Icons.edit_note_rounded, size: 18, color: accent),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              l10n.draft_restored_hint,
+              style: TextStyle(
+                fontSize: 12.5,
+                fontWeight: FontWeight.w600,
+                color: AppColors.textPrimaryOf(context),
+              ),
+            ),
+          ),
+          TextButton(
+            onPressed: _discardDraft,
+            style: TextButton.styleFrom(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+              minimumSize: const Size(0, 28),
+            ),
+            child: Text(l10n.draft_discard_btn),
+          ),
+        ],
       ),
     );
   }
@@ -2160,6 +2270,7 @@ class AddTransactionScreenState extends State<AddTransactionScreen>
           icon: iconCodePoint,
         );
         await firestore.addTransaction(txn);
+        await DraftService.clearTransactionDraft();
         if (!mounted) return;
         final isOnline = NetworkHelper.isOnline.value;
         _showSuccess(

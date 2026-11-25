@@ -5184,5 +5184,211 @@
         "type": "String"
       }
     }
+  },
+  "sync_pending_count": "{count, plural, =1{1 change waiting to sync} other{{count} changes waiting to sync}}",
+  "@sync_pending_count": {
+    "description": "Subtle indicator label showing number of local changes waiting to sync to cloud",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sync_pending_count_short": "{count} syncing",
+  "@sync_pending_count_short": {
+    "description": "Compact label showing number of local changes waiting to sync",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auth_pending_sync_title": "Unsynced changes",
+  "@auth_pending_sync_title": {
+    "description": "Dialog title warning user about unsynced local writes before sign-out"
+  },
+  "auth_pending_sync_message": "{count, plural, =1{1 change has not synced yet. Signing out may lose it.} other{{count} changes have not synced yet. Signing out may lose them.}}",
+  "@auth_pending_sync_message": {
+    "description": "Dialog body warning user about pending writes before signing out or switching account",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "auth_pending_sync_wait": "Wait",
+  "@auth_pending_sync_wait": {
+    "description": "Button label to wait for pending writes to finish syncing before sign-out"
+  },
+  "auth_pending_sync_sign_out_anyway": "Sign out anyway",
+  "@auth_pending_sync_sign_out_anyway": {
+    "description": "Destructive button label to proceed with sign-out even while writes remain unsynced"
+  },
+  "auth_pending_sync_delete_anyway": "Continue anyway",
+  "@auth_pending_sync_delete_anyway": {
+    "description": "Button label to continue deleting account despite pending local writes"
+  },
+  "draft_restored_hint": "Draft restored",
+  "@draft_restored_hint": {
+    "description": "Compact hint shown when an unsaved form draft is restored on screen open"
+  },
+  "draft_discard_btn": "Discard",
+  "@draft_discard_btn": {
+    "description": "Action label to discard a restored form draft"
+  },
+  "import_interrupted_title": "An import was interrupted: {saved} of {total} saved",
+  "@import_interrupted_title": {
+    "description": "Recovery banner title when a prior CSV import stopped mid-way",
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "import_interrupted_continue": "Continue",
+  "@import_interrupted_continue": {
+    "description": "Action button to resume an interrupted CSV import"
+  },
+  "import_interrupted_undo": "Undo",
+  "@import_interrupted_undo": {
+    "description": "Action button to remove transactions already saved by an interrupted CSV import"
+  },
+  "import_interrupted_keep": "Keep what is saved",
+  "@import_interrupted_keep": {
+    "description": "Action button to accept the partial transactions saved before interruption"
+  },
+  "import_limit_disabled_msg": "CSV import is temporarily unavailable. Please try again later.",
+  "@import_limit_disabled_msg": {
+    "description": "Message shown when Remote Config disables CSV import"
+  },
+  "import_limit_cooldown_msg": "Please wait {seconds}s before starting another import.",
+  "@import_limit_cooldown_msg": {
+    "description": "Message shown when user attempts an import before cooldown expires",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "import_limit_daily_exhausted_msg": "Today's import limit ({used}/{limit} rows) has been reached. Save these rows as a pending import for tomorrow?",
+  "@import_limit_daily_exhausted_msg": {
+    "description": "Prompt shown when daily CSV import quota is exhausted",
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "import_limit_over_cap_title": "Split large import",
+  "@import_limit_over_cap_title": {
+    "description": "Dialog title when an import exceeds remaining daily or per-import row cap"
+  },
+  "import_limit_over_cap_msg": "Only {allowed} of {total} rows can be imported right now ({used}/{dailyCap} used today). Import {allowed} now and save {remaining} as pending?",
+  "@import_limit_over_cap_msg": {
+    "description": "Prompt explaining split option for an over-cap CSV import",
+    "placeholders": {
+      "allowed": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "used": {
+        "type": "int"
+      },
+      "dailyCap": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "import_limit_import_part_btn": "Import {count} now",
+  "@import_limit_import_part_btn": {
+    "description": "Button to import allowed chunk of rows now and save remainder as pending",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "import_limit_save_pending_btn": "Save pending ({count})",
+  "@import_limit_save_pending_btn": {
+    "description": "Button to store rows locally as a pending import without committing yet",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "import_limit_budget_banner": "Today's import allowance: {remaining} of {limit} left",
+  "@import_limit_budget_banner": {
+    "description": "Subtle status pill showing remaining daily CSV import row budget",
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "settings_pending_import_title": "Pending CSV import ({count})",
+  "@settings_pending_import_title": {
+    "description": "Settings Data tile title when a deferred pending CSV import exists on disk",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settings_pending_import_subtitle": "Tap to resume or discard remaining rows",
+  "@settings_pending_import_subtitle": {
+    "description": "Settings Data tile subtitle for pending CSV import"
+  },
+  "settings_pending_import_resume": "Resume import",
+  "@settings_pending_import_resume": {
+    "description": "Button to resume a saved pending CSV import from Settings"
+  },
+  "settings_pending_import_discard": "Discard",
+  "@settings_pending_import_discard": {
+    "description": "Button to delete a saved pending CSV import from Settings"
+  },
+  "settings_export_cooldown_msg": "Please wait {seconds}s before exporting again.",
+  "@settings_export_cooldown_msg": {
+    "description": "Message shown when user taps CSV/PDF export again within the cooldown window",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "csv_import_undo_partial": "Removed {deleted} items ({remaining} could not be deleted — tap Undo again to retry).",
+  "@csv_import_undo_partial": {
+    "description": "Status message when batch undo only succeeded partway",
+    "placeholders": {
+      "deleted": {
+        "type": "int"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "import_quota_paused_msg": "Cloud write limit reached. {saved} saved; remaining rows stay saved locally so nothing is lost.",
+  "@import_quota_paused_msg": {
+    "description": "Error message shown when Firestore RESOURCE_EXHAUSTED stops a batch import partway",
+    "placeholders": {
+      "saved": {
+        "type": "int"
+      }
+    }
   }
 }

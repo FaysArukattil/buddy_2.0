@@ -31,6 +31,8 @@ import 'package:buddy/services/csv_import/csv_models.dart';
 import 'package:buddy/views/widgets/adaptive_label.dart';
 import 'package:buddy/services/csv_import/commit_models.dart';
 import 'package:buddy/services/csv_import/commit_service.dart';
+import 'package:buddy/services/import_limits_service.dart';
+import 'package:buddy/views/widgets/pending_writes_guard_dialog.dart';
 import 'package:buddy/views/screens/import_csv_screen.dart';
 import 'package:buddy/views/widgets/import_csv/import_intro_sheet.dart';
 import 'package:buddy/utils/app_date_format.dart';
@@ -177,6 +179,7 @@ class _SettingsModalState extends State<SettingsModal> {
   // Non-India auto-detection status (loaded asynchronously)
   bool _globalParsingEnabled = false;
   ImportBatchRecord? _latestImportBatch;
+  PendingImportSnapshot? _pendingImport;
   String? _accountActionMessage;
   String _appVersion = 'v1.0.0';
   final AuthService _authService = AuthService();
@@ -196,8 +199,12 @@ class _SettingsModalState extends State<SettingsModal> {
   Future<void> _loadLatestImportBatch() async {
     try {
       final batches = await CommitService.getRecentBatches();
-      if (mounted && batches.isNotEmpty) {
-        setState(() => _latestImportBatch = batches.first);
+      final pending = await CommitService.getPendingImport();
+      if (mounted) {
+        setState(() {
+          if (batches.isNotEmpty) _latestImportBatch = batches.first;
+          _pendingImport = pending;
+        });
       }
     } catch (_) {}
   }
@@ -505,6 +512,15 @@ class _SettingsModalState extends State<SettingsModal> {
 
   Future<void> _executeExport(DateTimeRange? range) async {
     final l10n = context.l10n;
+    if (!ImportLimitsService.instance.tryAcquireExportSlot()) {
+      final secs =
+          ImportLimitsService.instance.remainingExportCooldownSeconds();
+      AppSnackbar.showInfo(
+        context,
+        l10n.settings_export_cooldown_msg(secs > 0 ? secs : 1),
+      );
+      return;
+    }
     try {
       HapticFeedback.lightImpact();
       final result = await CsvService.exportTransactions(
@@ -898,12 +914,21 @@ class _SettingsModalState extends State<SettingsModal> {
       if (!mounted) return;
       if (res.wasAlreadyUndone) {
         AppSnackbar.showInfo(context, l10n.csv_import_undo_already_undone);
+      } else if (res.isPartial) {
+        AppSnackbar.showInfo(
+          context,
+          l10n.csv_import_undo_partial(
+            res.deletedCount,
+            res.failedRemainingCount,
+          ),
+        );
       } else {
         AppSnackbar.showSuccess(
           context,
           l10n.csv_import_undo_success(res.deletedCount),
         );
       }
+      await _loadLatestImportBatch();
       widget.onDataCleared();
     } catch (e) {
       if (!mounted) return;
@@ -923,22 +948,23 @@ class _SettingsModalState extends State<SettingsModal> {
       icon: Icons.today_rounded,
     );
 
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
 
     try {
       final firestore = FirestoreService.instance;
       final txns = await firestore.getAllTransactions();
       final today = DateTime.now();
-      int deletedCount = 0;
+      final idsToDelete = txns
+          .where((txn) =>
+              txn.id != null &&
+              txn.date.year == today.year &&
+              txn.date.month == today.month &&
+              txn.date.day == today.day)
+          .map((txn) => txn.id!)
+          .toList();
 
-      for (final txn in txns) {
-        if (txn.date.year == today.year &&
-            txn.date.month == today.month &&
-            txn.date.day == today.day) {
-          await firestore.deleteTransaction(txn.id!);
-          deletedCount++;
-        }
-      }
+      await firestore.deleteTransactionsBatch(idsToDelete);
+      final int deletedCount = idsToDelete.length;
 
       if (!mounted) return;
 
@@ -965,20 +991,22 @@ class _SettingsModalState extends State<SettingsModal> {
       icon: Icons.calendar_month_rounded,
     );
 
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
 
     try {
       final firestore = FirestoreService.instance;
       final txns = await firestore.getAllTransactions();
       final now = DateTime.now();
-      int deletedCount = 0;
+      final idsToDelete = txns
+          .where((txn) =>
+              txn.id != null &&
+              txn.date.year == now.year &&
+              txn.date.month == now.month)
+          .map((txn) => txn.id!)
+          .toList();
 
-      for (final txn in txns) {
-        if (txn.date.year == now.year && txn.date.month == now.month) {
-          await firestore.deleteTransaction(txn.id!);
-          deletedCount++;
-        }
-      }
+      await firestore.deleteTransactionsBatch(idsToDelete);
+      final int deletedCount = idsToDelete.length;
 
       if (!mounted) return;
 
@@ -1006,7 +1034,7 @@ class _SettingsModalState extends State<SettingsModal> {
       icon: Icons.delete_forever_rounded,
     );
 
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
 
     try {
       await FirestoreService.instance.clearAllData();
@@ -1029,6 +1057,99 @@ class _SettingsModalState extends State<SettingsModal> {
     }
   }
 
+  Future<void> _handlePendingImportTap() async {
+    final snap = _pendingImport;
+    if (snap == null) return;
+    final l10n = context.l10n;
+    final action = await showDialog<String>(
+      context: context,
+      builder: (dialogCtx) => AlertDialog(
+        title: Text(l10n.settings_pending_import_title(snap.rows.length)),
+        content: Text(snap.fileName),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogCtx, 'cancel'),
+            child: Text(l10n.common_cancel),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogCtx, 'discard'),
+            style: TextButton.styleFrom(foregroundColor: AppColors.expense),
+            child: Text(l10n.settings_pending_import_discard),
+          ),
+          ElevatedButton(
+            onPressed: () => Navigator.pop(dialogCtx, 'resume'),
+            child: Text(l10n.settings_pending_import_resume),
+          ),
+        ],
+      ),
+    );
+    if (!mounted) return;
+    if (action == 'discard') {
+      await CommitService.discardPendingImport();
+      await _loadLatestImportBatch();
+      return;
+    }
+    if (action == 'resume') {
+      final elig = await ImportLimitsService.instance
+          .evaluateEligibility(snap.rows.length);
+      if (!mounted) return;
+      if (elig.importDisabled) {
+        AppSnackbar.showError(context, l10n.import_limit_disabled_msg);
+        return;
+      }
+      if (elig.cooldownRemainingSeconds > 0) {
+        AppSnackbar.showInfo(
+          context,
+          l10n.import_limit_cooldown_msg(elig.cooldownRemainingSeconds),
+        );
+        return;
+      }
+      if (elig.maxAllowedNow <= 0) {
+        AppSnackbar.showInfo(
+          context,
+          l10n.import_limit_daily_exhausted_msg(elig.usedToday, elig.dailyCap),
+        );
+        return;
+      }
+      final countToRun = snap.rows.length <= elig.maxAllowedNow
+          ? snap.rows.length
+          : elig.maxAllowedNow;
+      final toCommit = snap.rows.sublist(0, countToRun);
+      final remaining = snap.rows.sublist(countToRun);
+      try {
+        final result = await CommitService.commit(
+          rows: toCommit,
+          categoryMappings: snap.categoryMappings,
+          fileName: snap.fileName,
+          chunkSize: ImportLimitsService.instance.config.commitChunkSize,
+          chunkDelayMs: ImportLimitsService.instance.config.chunkDelayMs,
+          enforceLimits: true,
+        );
+        if (remaining.isEmpty) {
+          await CommitService.discardPendingImport();
+        } else {
+          await CommitService.savePendingImport(
+            fileName: snap.fileName,
+            rows: remaining,
+            categoryMappings: snap.categoryMappings,
+          );
+        }
+        await _loadLatestImportBatch();
+        if (!mounted) return;
+        widget.onDataCleared();
+        if (result.rowsCommitted > 0) {
+          AppSnackbar.showSuccess(
+            context,
+            l10n.csv_import_success_message(result.rowsCommitted),
+          );
+        }
+      } catch (e) {
+        if (!mounted) return;
+        AppSnackbar.showError(context, l10n.csv_import_err_prefix(e.toString()));
+      }
+    }
+  }
+
   // ── Logout ──
 
   Future<void> _handleLogout() async {
@@ -1040,7 +1161,13 @@ class _SettingsModalState extends State<SettingsModal> {
       icon: Icons.logout_rounded,
     );
 
-    if (!confirmed) return;
+    if (!confirmed || !mounted) return;
+
+    final safeToSignOut = await confirmProceedWithPendingWrites(
+      context,
+      authService: _authService,
+    );
+    if (!safeToSignOut || !mounted) return;
 
     setState(() {
       _isAccountActionLoading = true;
@@ -1530,6 +1657,17 @@ class _SettingsModalState extends State<SettingsModal> {
                             subtitle: context.l10n.settings_import_csv_subtitle,
                             onTap: _openImportIntroSheet,
                           ),
+                          if (_pendingImport != null) ...[
+                            _divider(),
+                            _tile(
+                              icon: Icons.pending_actions_rounded,
+                              title: context.l10n.settings_pending_import_title(
+                                _pendingImport!.rows.length,
+                              ),
+                              subtitle: context.l10n.settings_pending_import_subtitle,
+                              onTap: _handlePendingImportTap,
+                            ),
+                          ],
                           _divider(),
                           _tile(
                             icon: Icons.undo_rounded,

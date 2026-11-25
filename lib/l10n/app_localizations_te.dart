@@ -3884,4 +3884,137 @@ class AppLocalizationsTe extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count మార్పులు సింక్ కోసం వేచి ఉన్నాయి',
+      one: '1 మార్పు సింక్ కోసం వేచి ఉంది',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count సింక్';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'సింక్ కాని మార్పులు';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count మార్పులు ఇంకా సింక్ కాలేదు. సైన్ అవుట్ చేస్తే అవి పోవచ్చు.',
+      one: '1 మార్పు ఇంకా సింక్ కాలేదు. సైన్ అవుట్ చేస్తే అది పోవచ్చు.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'వేచి ఉండండి';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'అయినా సైన్ అవుట్ చేయండి';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'అయినా కొనసాగండి';
+
+  @override
+  String get draft_restored_hint => 'డ్రాఫ్ట్ పునరుద్ధరించబడింది';
+
+  @override
+  String get draft_discard_btn => 'విస్మరించు';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'దిగుమతి ఆగిపోయింది: $total లో $saved సేవ్ అయ్యాయి';
+  }
+
+  @override
+  String get import_interrupted_continue => 'కొనసాగించు';
+
+  @override
+  String get import_interrupted_undo => 'రద్దు చేయి';
+
+  @override
+  String get import_interrupted_keep => 'సేవ్ చేసినవి ఉంచు';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV దిగుమతి తాత్కాలికంగా అందుబాటులో లేదు. దయచేసి తర్వాత మళ్ళీ ప్రయత్నించండి.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'మరో దిగుమతి ప్రారంభించే ముందు $seconds సెకన్లు వేచి ఉండండి.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'నేటి దిగుమతి పరిమితి ($used/$limit వరుసలు) పూర్తయింది. రేపటి కోసం పెండింగ్ దిగుమతిగా సేవ్ చేయాలా?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'పెద్ద దిగుమతిని విభజించండి';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'ఇప్పుడు $total లో $allowed వరుసలు మాత్రమే దిగుమతి చేయవచ్చు (నేడు $used/$dailyCap). ఇప్పుడు $allowed దిగుమతి చేసి $remaining పెండింగ్‌లో సేవ్ చేయాలా?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'ఇప్పుడు $count దిగుమతి చేయి';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'పెండింగ్ సేవ్ ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'నేటి దిగుమతి కోటా: $limit లో $remaining మిగిలాయి';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'పెండింగ్ CSV దిగుమతి ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'మిగిలిన వరుసలను కొనసాగించడానికి లేదా తొలగించడానికి నొక్కండి';
+
+  @override
+  String get settings_pending_import_resume => 'దిగుమతి కొనసాగించు';
+
+  @override
+  String get settings_pending_import_discard => 'విస్మరించు';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'మళ్ళీ ఎగుమతి చేసే ముందు $seconds సెకన్లు వేచి ఉండండి.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted అంశాలు తొలగించబడ్డాయి ($remaining తొలగించలేకపోయాము — మళ్ళీ ప్రయత్నించడానికి Undo నొక్కండి).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'క్లౌడ్ పరిమితి చేరుకుంది. $saved సేవ్ అయ్యాయి; మిగిలినవి స్థానికంగా సురక్షితంగా ఉన్నాయి.';
+  }
 }

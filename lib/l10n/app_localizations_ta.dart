@@ -3922,4 +3922,138 @@ class AppLocalizationsTa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count மாற்றங்கள் ஒத்திசைக்க காத்திருக்கின்றன',
+      one: '1 மாற்றம் ஒத்திசைக்க காத்திருக்கிறது',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count ஒத்திசைவு';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'ஒத்திசைக்கப்படாத மாற்றங்கள்';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count மாற்றங்கள் இன்னும் ஒத்திசைக்கப்படவில்லை. வெளியேறினால் அவை இழக்கப்படலாம்.',
+      one:
+          '1 மாற்றம் இன்னும் ஒத்திசைக்கப்படவில்லை. வெளியேறினால் அது இழக்கப்படலாம்.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'காத்திரு';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'இருந்தாலும் வெளியேறு';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'இருந்தாலும் தொடரு';
+
+  @override
+  String get draft_restored_hint => 'வரைவு மீட்கப்பட்டது';
+
+  @override
+  String get draft_discard_btn => 'நீக்கு';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'இறக்குமதி தடைபட்டது: $total-இல் $saved சேமிக்கப்பட்டது';
+  }
+
+  @override
+  String get import_interrupted_continue => 'தொடரவும்';
+
+  @override
+  String get import_interrupted_undo => 'செயல்தவிர்';
+
+  @override
+  String get import_interrupted_keep => 'சேமித்ததை வைத்திரு';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV இறக்குமதி தற்காலிகமாக முடக்கப்பட்டுள்ளது. பிறகு மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'மற்றொரு இறக்குமதியைத் தொடங்கும் முன் $seconds வினாடிகள் காத்திருக்கவும்.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'இன்றைய இறக்குமதி வரம்பு ($used/$limit வரிசைகள்) முடிந்தது. நாளைக்காக நிலுவையில் சேமிக்கவா?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'பெரிய இறக்குமதியைப் பிரி';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'இப்போது $total-இல் $allowed வரிசைகளை மட்டுமே இறக்குமதி செய்ய முடியும் (இன்று $used/$dailyCap). $allowed இப்போது இறக்குமதி செய்து மீதி $remaining-ஐ நிலுவையில் வைக்கவா?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'இப்போது $count இறக்குமதி செய்';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'நிலுவையில் சேமி ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'இன்றைய வரம்பு: $limit-இல் $remaining மீதி';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'நிலுவையிலுள்ள CSV இறக்குமதி ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'மீதமுள்ள வரிசைகளைத் தொடர அல்லது நீக்க தட்டவும்';
+
+  @override
+  String get settings_pending_import_resume => 'இறக்குமதியைத் தொடரு';
+
+  @override
+  String get settings_pending_import_discard => 'நீக்கு';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'மீண்டும் ஏற்றுமதி செய்யும் முன் $seconds வினாடிகள் காத்திருக்கவும்.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted உருப்படிகள் நீக்கப்பட்டன ($remaining நீக்க முடியவில்லை — மீண்டும் முயற்சிக்க செயல்தவிர் என்பதைத் தட்டவும்).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'கிளவுட் எழுதும் வரம்பு முடிந்தது. $saved சேமிக்கப்பட்டது; மீதமுள்ள வரிசைகள் உள்ளூரில் பாதுகாப்பாக உள்ளன.';
+  }
 }

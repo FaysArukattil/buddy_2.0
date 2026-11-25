@@ -3848,4 +3848,138 @@ class AppLocalizationsTr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count değişiklik eşitleme bekliyor',
+      one: '1 değişiklik eşitleme bekliyor',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count bekliyor';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'Eşitlenmemiş değişiklikler';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count değişiklik henüz eşitlenmedi. Çıkış yapmak bunları kaybetmenize yol açabilir.',
+      one:
+          '1 değişiklik henüz eşitlenmedi. Çıkış yapmak bu değişikliği kaybetmenize yol açabilir.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'Bekle';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'Yine de çıkış yap';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'Yine de devam et';
+
+  @override
+  String get draft_restored_hint => 'Taslak geri yüklendi';
+
+  @override
+  String get draft_discard_btn => 'Sil';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'İçe aktarma kesildi: $total satırdan $saved kaydedildi';
+  }
+
+  @override
+  String get import_interrupted_continue => 'Devam et';
+
+  @override
+  String get import_interrupted_undo => 'Geri al';
+
+  @override
+  String get import_interrupted_keep => 'Kaydedilenleri tut';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'CSV içe aktarma geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'Başka bir içe aktarma için lütfen $seconds sn bekleyin.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'Günlük içe aktarma sınırına ($used/$limit satır) ulaşıldı. Yarın için bekleyen olarak kaydedilsin mi?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'Büyük içe aktarmayı böl';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'Şu anda $total satırdan yalnızca $allowed kadarı içe aktarılabilir (bugün $used/$dailyCap). Şimdi $allowed içe aktarılıp kalan $remaining bekleyen olarak kaydedilsin mi?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'Şimdi $count aktar';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'Bekleyen kaydet ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'Bugünkü hak: $limit içinden $remaining kaldı';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'Bekleyen CSV içe aktarma ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'Kalan satırları sürdürmek veya silmek için dokunun';
+
+  @override
+  String get settings_pending_import_resume => 'İçe aktarmayı sürdür';
+
+  @override
+  String get settings_pending_import_discard => 'Sil';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'Tekrar dışa aktarmadan önce $seconds sn bekleyin.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted öğe kaldırıldı ($remaining silinemedi — tekrar denemek için Geri Al’a basın).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'Bulut yazma sınırına ulaşıldı. $saved kaydedildi; kalan satırlar yerel olarak güvende.';
+  }
 }

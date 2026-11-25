@@ -3676,4 +3676,134 @@ class AppLocalizationsZh extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 项更改等待同步',
+      one: '1 项更改等待同步',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count 待同步';
+  }
+
+  @override
+  String get auth_pending_sync_title => '未同步的更改';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '有 $count 项更改尚未同步。退出登录可能会丢失这些更改。',
+      one: '有 1 项更改尚未同步。退出登录可能会丢失该更改。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => '等待';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => '仍然退出';
+
+  @override
+  String get auth_pending_sync_delete_anyway => '仍然继续';
+
+  @override
+  String get draft_restored_hint => '已恢复草稿';
+
+  @override
+  String get draft_discard_btn => '丢弃';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return '导入已中断：已保存 $saved/$total 条';
+  }
+
+  @override
+  String get import_interrupted_continue => '继续';
+
+  @override
+  String get import_interrupted_undo => '撤销';
+
+  @override
+  String get import_interrupted_keep => '保留已保存内容';
+
+  @override
+  String get import_limit_disabled_msg => 'CSV 导入暂时不可用，请稍后再试。';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return '请等待 $seconds 秒后再开始下一次导入。';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return '今日导入上限（$used/$limit 行）已满。是否保存为待导入以供明天继续？';
+  }
+
+  @override
+  String get import_limit_over_cap_title => '拆分大型导入';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return '当前最多只能导入 $total 条中的 $allowed 条（今日已用 $used/$dailyCap）。是否立即导入 $allowed 条并将剩余 $remaining 条保存为待处理？';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return '立即导入 $count 条';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return '存为待处理 ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return '今日剩余导入额度：$remaining/$limit';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return '待处理的 CSV 导入 ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle => '点击继续导入或丢弃剩余行';
+
+  @override
+  String get settings_pending_import_resume => '继续导入';
+
+  @override
+  String get settings_pending_import_discard => '丢弃';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return '请等待 $seconds 秒后再重新导出。';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '已移除 $deleted 项（另有 $remaining 项未能删除 — 再次点击撤销即可重试）。';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return '已达到云端写入上限。已保存 $saved 条；其余行已安全保存在本地，不会丢失。';
+  }
 }

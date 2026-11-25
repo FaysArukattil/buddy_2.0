@@ -3876,4 +3876,137 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cambios pendientes de sincronizar',
+      one: '1 cambio pendiente de sincronizar',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count pend.';
+  }
+
+  @override
+  String get auth_pending_sync_title => 'Cambios sin sincronizar';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count cambios aún no se han sincronizado. Cerrar sesión puede perderlos.',
+      one: '1 cambio aún no se ha sincronizado. Cerrar sesión puede perderlo.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => 'Esperar';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'Cerrar sesión igual';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'Continuar igual';
+
+  @override
+  String get draft_restored_hint => 'Borrador restaurado';
+
+  @override
+  String get draft_discard_btn => 'Descartar';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'Importación interrumpida: $saved de $total guardadas';
+  }
+
+  @override
+  String get import_interrupted_continue => 'Continuar';
+
+  @override
+  String get import_interrupted_undo => 'Deshacer';
+
+  @override
+  String get import_interrupted_keep => 'Conservar lo guardado';
+
+  @override
+  String get import_limit_disabled_msg =>
+      'La importación CSV no está disponible temporalmente. Inténtalo más tarde.';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return 'Espera ${seconds}s antes de iniciar otra importación.';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return 'Se alcanzó el límite diario ($used/$limit filas). ¿Guardar estas filas como importación pendiente para mañana?';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'Dividir importación grande';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return 'Solo se pueden importar $allowed de $total filas ahora ($used/$dailyCap usadas hoy). ¿Importar $allowed ahora y guardar $remaining como pendiente?';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return 'Importar $count ahora';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return 'Guardar pendiente ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return 'Cupo de importación hoy: $remaining de $limit restantes';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return 'Importación CSV pendiente ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle =>
+      'Toca para reanudar o descartar las filas restantes';
+
+  @override
+  String get settings_pending_import_resume => 'Reanudar importación';
+
+  @override
+  String get settings_pending_import_discard => 'Descartar';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return 'Espera ${seconds}s antes de exportar de nuevo.';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return 'Se eliminaron $deleted elementos ($remaining no se pudieron eliminar — toca Deshacer otra vez para reintentar).';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'Se alcanzó el límite de escritura en la nube. $saved guardadas; el resto sigue guardado localmente.';
+  }
 }

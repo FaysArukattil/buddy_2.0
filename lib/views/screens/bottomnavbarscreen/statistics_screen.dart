@@ -20,7 +20,9 @@ import 'package:buddy/utils/colors.dart';
 import 'package:buddy/utils/format_utils.dart';
 import 'package:buddy/utils/icon_helper.dart';
 import 'package:buddy/utils/app_snackbar.dart';
+import 'package:buddy/models/transaction.dart';
 import 'package:buddy/services/firestore_service.dart';
+import 'package:buddy/services/import_limits_service.dart';
 import 'package:buddy/services/pdf_service.dart';
 import 'package:buddy/services/preference_service.dart';
 import 'package:buddy/services/currency_service.dart';
@@ -58,6 +60,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
 
   final ScrollController _scrollController = ScrollController();
   FirestoreService get _firestore => FirestoreService.instance;
+  StreamSubscription<List<TransactionModel>>? _txnSub;
   List<Map<String, dynamic>> _rows = [];
   int _dataVersion = 0;
 
@@ -116,6 +119,22 @@ class StatisticsScreenState extends State<StatisticsScreen>
     } else {
       _load();
     }
+    _subscribeLiveTransactions();
+  }
+
+  void _subscribeLiveTransactions() {
+    try {
+      _txnSub = _firestore.getTransactionsStream().listen((txns) {
+        if (!mounted) return;
+        final rows = _toRows(txns);
+        setState(() {
+          _rows = rows;
+          _dataVersion++;
+          _isLoading = false;
+          _recompute();
+        });
+      });
+    } catch (_) {}
   }
 
   void _onCurrencyChanged() {
@@ -125,6 +144,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
 
   @override
   void dispose() {
+    _txnSub?.cancel();
     CurrencyService.currencyNotifier.removeListener(_onCurrencyChanged);
     _heroAutoCycleTimer?.cancel();
     _heroVisualPageController.dispose();
@@ -214,7 +234,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
     }
   }
 
-  Future<void> refreshData() => _load(forceRefresh: true);
+  Future<void> refreshData() async {
+    await _firestore.waitForPendingWrites(timeout: const Duration(seconds: 3));
+    await _load(forceRefresh: false);
+  }
 
   /// Cheap, so we compute immediately (no debounce, nothing gets skipped).
   void _computeData() {
@@ -593,6 +616,15 @@ class StatisticsScreenState extends State<StatisticsScreen>
   // ───────────────────────── PDF export ─────────────────────────
 
   Future<void> _downloadCurrentView() async {
+    if (!ImportLimitsService.instance.tryAcquireExportSlot()) {
+      final secs =
+          ImportLimitsService.instance.remainingExportCooldownSeconds();
+      AppSnackbar.showInfo(
+        context,
+        context.l10n.settings_export_cooldown_msg(secs > 0 ? secs : 1),
+      );
+      return;
+    }
     setState(() => _isDownloading = true);
     try {
       final (start, end) = _periodRange();

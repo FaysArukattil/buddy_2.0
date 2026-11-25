@@ -3699,4 +3699,134 @@ class AppLocalizationsJa extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String sync_pending_count(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の変更が同期待ち',
+      one: '1件の変更が同期待ち',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String sync_pending_count_short(int count) {
+    return '$count件同期待ち';
+  }
+
+  @override
+  String get auth_pending_sync_title => '未同期の変更';
+
+  @override
+  String auth_pending_sync_message(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count件の変更がまだ同期されていません。ログアウトすると失われる可能性があります。',
+      one: '1件の変更がまだ同期されていません。ログアウトすると失われる可能性があります。',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get auth_pending_sync_wait => '待つ';
+
+  @override
+  String get auth_pending_sync_sign_out_anyway => 'このままログアウト';
+
+  @override
+  String get auth_pending_sync_delete_anyway => 'このまま続行';
+
+  @override
+  String get draft_restored_hint => '下書きを復元しました';
+
+  @override
+  String get draft_discard_btn => '破棄';
+
+  @override
+  String import_interrupted_title(int saved, int total) {
+    return 'インポートが中断されました: $total件中$saved件を保存済み';
+  }
+
+  @override
+  String get import_interrupted_continue => '続行';
+
+  @override
+  String get import_interrupted_undo => '元に戻す';
+
+  @override
+  String get import_interrupted_keep => '保存済みのみ保持';
+
+  @override
+  String get import_limit_disabled_msg => 'CSVインポートは現在一時停止中です。しばらくしてからお試しください。';
+
+  @override
+  String import_limit_cooldown_msg(int seconds) {
+    return '次のインポートまであと$seconds秒お待ちください。';
+  }
+
+  @override
+  String import_limit_daily_exhausted_msg(int used, int limit) {
+    return '本日のインポート上限（$used/$limit行）に達しました。明日用に保留として保存しますか？';
+  }
+
+  @override
+  String get import_limit_over_cap_title => 'インポートを分割';
+
+  @override
+  String import_limit_over_cap_msg(
+    int allowed,
+    int total,
+    int used,
+    int dailyCap,
+    int remaining,
+  ) {
+    return '今インポートできるのは$total件中$allowed件です（本日 $used/$dailyCap 使用済み）。$allowed件を今すぐインポートし、残り$remaining件を保留にしますか？';
+  }
+
+  @override
+  String import_limit_import_part_btn(int count) {
+    return '今すぐ$count件をインポート';
+  }
+
+  @override
+  String import_limit_save_pending_btn(int count) {
+    return '保留に保存 ($count)';
+  }
+
+  @override
+  String import_limit_budget_banner(int remaining, int limit) {
+    return '本日の残りインポート枠: $remaining / $limit';
+  }
+
+  @override
+  String settings_pending_import_title(int count) {
+    return '保留中のCSVインポート ($count)';
+  }
+
+  @override
+  String get settings_pending_import_subtitle => 'タップして再開または破棄します';
+
+  @override
+  String get settings_pending_import_resume => 'インポートを再開';
+
+  @override
+  String get settings_pending_import_discard => '破棄';
+
+  @override
+  String settings_export_cooldown_msg(int seconds) {
+    return '再エクスポートまで$seconds秒お待ちください。';
+  }
+
+  @override
+  String csv_import_undo_partial(int deleted, int remaining) {
+    return '$deleted件を削除しました（$remaining件は削除できませんでした — もう一度「元に戻す」を押して再試行）。';
+  }
+
+  @override
+  String import_quota_paused_msg(int saved) {
+    return 'クラウド書き込み上限に達しました。$saved件を保存し、残りはローカルに安全に保持されています。';
+  }
 }
