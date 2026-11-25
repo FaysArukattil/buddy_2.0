@@ -120,7 +120,14 @@ class ImportLimitsService {
 
   static final ImportLimitsService instance = ImportLimitsService._();
 
-  static const String _budgetFilePath = 'import_state/import_budget_state.json';
+  static String _safeUidSegment(String uid) =>
+      uid.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+
+  static String _budgetFilePathFor(String uid) => uid.isEmpty
+      ? 'import_state/import_budget_state.json'
+      : 'import_state/${_safeUidSegment(uid)}_import_budget_state.json';
+
+  static const Duration minimumFetchInterval = Duration(hours: 1);
 
   static const String rcKeyImportEnabled = 'import_enabled';
   static const String rcKeyMaxRowsPerImport = 'import_max_rows_per_import';
@@ -149,12 +156,15 @@ class ImportLimitsService {
 
   ImportLimitsConfig _config = const ImportLimitsConfig();
   bool _remoteConfigLoaded = false;
+  DateTime? _lastFetchAttemptAt;
   DateTime? _lastExportAt;
 
   ImportLimitsConfig? _configOverrideForTesting;
   String? _uidOverrideForTesting;
+  FirebaseRemoteConfig? _remoteConfigOverrideForTesting;
 
   ImportLimitsConfig get config => _configOverrideForTesting ?? _config;
+  DateTime? get lastFetchAttemptAt => _lastFetchAttemptAt;
 
   @visibleForTesting
   void setConfigForTesting(ImportLimitsConfig? override) {
@@ -167,12 +177,31 @@ class ImportLimitsService {
   }
 
   @visibleForTesting
+  void setRemoteConfigForTesting(FirebaseRemoteConfig? remoteConfig) {
+    _remoteConfigOverrideForTesting = remoteConfig;
+  }
+
+  @visibleForTesting
   void resetForTesting() {
     _config = const ImportLimitsConfig();
     _configOverrideForTesting = null;
     _uidOverrideForTesting = null;
+    _remoteConfigOverrideForTesting = null;
     _remoteConfigLoaded = false;
+    _lastFetchAttemptAt = null;
     _lastExportAt = null;
+  }
+
+  /// Clears transient session state (cooldown/export debounce) on sign-out / account switch.
+  void resetSession() {
+    _lastExportAt = null;
+  }
+
+  /// Removes persisted budget state for [uid] (used on account deletion).
+  Future<void> clearAllStateForUid(String uid) async {
+    resetSession();
+    if (uid.isEmpty) return;
+    await AtomicFileStore.delete(_budgetFilePathFor(uid));
   }
 
   String? get _currentUid {
@@ -191,15 +220,39 @@ class ImportLimitsService {
     return '$y-$m-$d';
   }
 
-  /// Loads Remote Config values (safe offline/timeout fallback to validated defaults).
+  /// Loads Remote Config values on app start or on resume (at most once per hour),
+  /// with safe in-app defaults whenever fetching fails or is throttled.
   Future<ImportLimitsConfig> refreshFromRemoteConfig({
     FirebaseRemoteConfig? remoteConfig,
+    bool onResume = false,
+    bool force = false,
   }) async {
     if (_configOverrideForTesting != null) return _configOverrideForTesting!;
     try {
-      final rc = remoteConfig ?? FirebaseRemoteConfig.instance;
+      final rc =
+          remoteConfig ?? _remoteConfigOverrideForTesting ?? FirebaseRemoteConfig.instance;
+      try {
+        await rc.setConfigSettings(
+          RemoteConfigSettings(
+            fetchTimeout: const Duration(seconds: 8),
+            minimumFetchInterval: minimumFetchInterval,
+          ),
+        );
+      } catch (_) {}
       await rc.setDefaults(combinedRemoteConfigDefaults);
-      if (!_remoteConfigLoaded) {
+
+      final now = AppClock.now();
+      final elapsed = _lastFetchAttemptAt == null
+          ? null
+          : now.difference(_lastFetchAttemptAt!);
+      final isWithinHourlyWindow =
+          elapsed != null && elapsed >= Duration.zero && elapsed < minimumFetchInterval;
+      final shouldFetch = force ||
+          (!onResume && !_remoteConfigLoaded) ||
+          (!isWithinHourlyWindow);
+
+      if (shouldFetch) {
+        _lastFetchAttemptAt = now;
         try {
           await rc.fetchAndActivate().timeout(
                 const Duration(seconds: 6),
@@ -247,7 +300,7 @@ class ImportLimitsService {
   }
 
   Future<Map<String, dynamic>> _readLocalState(String todayKey, String uid) async {
-    final map = await AtomicFileStore.readJsonMap(_budgetFilePath);
+    final map = await AtomicFileStore.readJsonMap(_budgetFilePathFor(uid));
     if (map == null) {
       return {
         'uid': uid,
@@ -301,7 +354,7 @@ class ImportLimitsService {
 
     final effectiveUsed = localUsed > remoteUsed ? localUsed : remoteUsed;
     if (effectiveUsed > localUsed) {
-      await AtomicFileStore.writeJson(_budgetFilePath, {
+      await AtomicFileStore.writeJson(_budgetFilePathFor(uid), {
         ...local,
         'uid': uid,
         'dateKey': todayKey,
@@ -371,7 +424,7 @@ class ImportLimitsService {
     final local = await _readLocalState(todayKey, uid);
     final prev = (local['usedToday'] as num?)?.toInt() ?? 0;
 
-    await AtomicFileStore.writeJson(_budgetFilePath, {
+    await AtomicFileStore.writeJson(_budgetFilePathFor(uid), {
       'uid': uid,
       'dateKey': todayKey,
       'usedToday': prev + rowCount,
@@ -407,7 +460,7 @@ class ImportLimitsService {
     final prev = (local['usedToday'] as num?)?.toInt() ?? 0;
     final nextLocal = (prev - uncommittedRows).clamp(0, 1000000);
 
-    await AtomicFileStore.writeJson(_budgetFilePath, {
+    await AtomicFileStore.writeJson(_budgetFilePathFor(uid), {
       ...local,
       'uid': uid,
       'dateKey': todayKey,

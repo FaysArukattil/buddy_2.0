@@ -7,6 +7,7 @@ import 'debt_service.dart';
 import 'firestore_service.dart';
 import 'preference_service.dart';
 import 'currency_service.dart';
+import 'draft_service.dart';
 import 'locale_service.dart';
 import 'global_parsing_service.dart';
 import 'import_limits_service.dart';
@@ -42,7 +43,20 @@ class AppInitHelper {
       } else {
         debugPrint('🔄 Auth UID changed from $_lastUid to $uid. Re-initializing...');
         _isInitialized = false;
+        await TransactionRepository.instance.reset();
+        await UserProfileRepository.instance.reset();
+        await DebtService.instance.reset();
+        await DraftService.resetSession();
+        await CommitService.resetSession();
+        ImportLimitsService.instance.resetSession();
       }
+    } else if (_lastUid != null && _lastUid != uid) {
+      await TransactionRepository.instance.reset();
+      await UserProfileRepository.instance.reset();
+      await DebtService.instance.reset();
+      await DraftService.resetSession();
+      await CommitService.resetSession();
+      ImportLimitsService.instance.resetSession();
     }
 
     _lastUid = uid;
@@ -170,6 +184,16 @@ class AppInitHelper {
       return count;
     } finally {
       _isSyncing = false;
+    }
+  }
+
+  /// Refreshes Remote Config on app resume (throttled to at most once per hour
+  /// inside ImportLimitsService with safe in-app defaults on error/throttle).
+  static Future<void> refreshRemoteConfigOnResume() async {
+    try {
+      await ImportLimitsService.instance.refreshFromRemoteConfig(onResume: true);
+    } catch (e) {
+      debugPrint('⚠️ AppInitHelper.refreshRemoteConfigOnResume error: $e');
     }
   }
 

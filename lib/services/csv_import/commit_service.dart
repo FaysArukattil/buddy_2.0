@@ -12,6 +12,7 @@ import 'package:buddy/services/Network_services.dart';
 import 'package:buddy/services/atomic_file_store.dart';
 import 'package:buddy/services/firestore_service.dart';
 import 'package:buddy/services/import_limits_service.dart';
+import 'package:buddy/services/transaction_repository.dart';
 import 'package:buddy/services/widget_service.dart';
 import 'package:buddy/utils/app_clock.dart';
 import 'package:buddy/utils/colors.dart';
@@ -235,10 +236,8 @@ class FirestoreCommitBackend implements CommitBackend, ClientIdAwareCommitBacken
 class CommitService {
   static const int maxChunkSize = 400;
   static const String prefRecentBatchesKey = 'csv_import_recent_batches';
-  static const String _recentBatchesFilePath = 'import_state/recent_batches.json';
-  static const String _interruptedImportFilePath = 'import_state/interrupted_import.json';
-  static const String _pendingImportFilePath = 'import_state/pending_import.json';
 
+  static String? Function()? uidProviderForTesting;
   static bool _isImportInProgress = false;
 
   /// Reactive notifiers for crash-interrupted imports and deferred over-cap imports.
@@ -248,6 +247,63 @@ class CommitService {
       ValueNotifier<PendingImportSnapshot?>(null);
 
   static bool get isImportInProgress => _isImportInProgress;
+
+  static String? resolveCurrentUid([String? uidOverride]) {
+    if (uidOverride != null) return uidOverride.isEmpty ? null : uidOverride;
+    if (uidProviderForTesting != null) return uidProviderForTesting!();
+    if (TransactionRepository.instance.hasUidOverride) {
+      return TransactionRepository.instance.resolveUid(null);
+    }
+    try {
+      return FirebaseAuth.instance.currentUser?.uid;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static String _safeUidSegment(String uid) =>
+      uid.replaceAll(RegExp(r'[^a-zA-Z0-9_-]'), '_');
+
+  static String _effectiveScope([String? uidOverride]) {
+    final uid = resolveCurrentUid(uidOverride);
+    if (uid == null || uid.isEmpty) return '_anonymous';
+    return _safeUidSegment(uid);
+  }
+
+  static String _recentBatchesPathFor(String scope) =>
+      'import_state/${scope}_recent_batches.json';
+
+  static String _interruptedImportPathFor(String scope) =>
+      'import_state/${scope}_interrupted_import.json';
+
+  static String _pendingImportPathFor(String scope) =>
+      'import_state/${scope}_pending_import.json';
+
+  static String _prefRecentBatchesKeyFor(String scope) =>
+      '${prefRecentBatchesKey}_$scope';
+
+  static Future<void> resetSession() async {
+    _isImportInProgress = false;
+    FirestoreService.isBatchImportActive = false;
+    interruptedImportNotifier.value = null;
+    pendingImportNotifier.value = null;
+  }
+
+  static Future<void> clearAllStateForUid(
+    String uid, {
+    SharedPreferences? prefs,
+  }) async {
+    await resetSession();
+    if (uid.isEmpty) return;
+    final scope = _safeUidSegment(uid);
+    await AtomicFileStore.delete(_recentBatchesPathFor(scope));
+    await AtomicFileStore.delete(_interruptedImportPathFor(scope));
+    await AtomicFileStore.delete(_pendingImportPathFor(scope));
+    try {
+      prefs ??= await SharedPreferences.getInstance();
+      await prefs.remove(_prefRecentBatchesKeyFor(scope));
+    } catch (_) {}
+  }
 
   static String generateBatchId() {
     final now = AppClock.now().millisecondsSinceEpoch;
@@ -259,16 +315,22 @@ class CommitService {
   static String buildPreassignedDocId(String batchId, int index) =>
       'imp_${batchId}_$index';
 
-  static Future<void> refreshInterruptedAndPendingState() async {
-    await getInterruptedImport();
-    await getPendingImport();
+  static Future<void> refreshInterruptedAndPendingState({
+    String? uidOverride,
+  }) async {
+    await getInterruptedImport(uidOverride: uidOverride);
+    await getPendingImport(uidOverride: uidOverride);
   }
 
   static Future<List<ImportBatchRecord>> getRecentBatches({
     SharedPreferences? prefs,
+    String? uidOverride,
   }) async {
-    // 1. Prefer crash-safe atomic file store
-    final atomicList = await AtomicFileStore.readJsonList(_recentBatchesFilePath);
+    final scope = _effectiveScope(uidOverride);
+
+    // 1. Prefer crash-safe UID-scoped atomic file store
+    final atomicList =
+        await AtomicFileStore.readJsonList(_recentBatchesPathFor(scope));
     if (atomicList.isNotEmpty) {
       final parsed = <ImportBatchRecord>[];
       for (final item in atomicList) {
@@ -283,9 +345,9 @@ class CommitService {
       if (parsed.isNotEmpty) return parsed;
     }
 
-    // 2. Fallback / migrate from SharedPreferences
+    // 2. Fallback / migrate from UID-scoped SharedPreferences
     prefs ??= await SharedPreferences.getInstance();
-    final rawList = prefs.getStringList(prefRecentBatchesKey);
+    final rawList = prefs.getStringList(_prefRecentBatchesKeyFor(scope));
     if (rawList == null || rawList.isEmpty) return [];
     return rawList
         .map((str) {
@@ -304,13 +366,16 @@ class CommitService {
   static Future<void> _writeBatches(
     List<ImportBatchRecord> list, {
     SharedPreferences? prefs,
+    String? uidOverride,
   }) async {
+    final scope = _effectiveScope(uidOverride);
+
     final jsonList = list.map((b) => b.toJson()).toList();
-    await AtomicFileStore.writeJson(_recentBatchesFilePath, jsonList);
+    await AtomicFileStore.writeJson(_recentBatchesPathFor(scope), jsonList);
     try {
       prefs ??= await SharedPreferences.getInstance();
       await prefs.setStringList(
-        prefRecentBatchesKey,
+        _prefRecentBatchesKeyFor(scope),
         jsonList.map(jsonEncode).toList(),
       );
     } catch (_) {}
@@ -319,9 +384,10 @@ class CommitService {
   static Future<void> saveBatchRecord(
     ImportBatchRecord record, {
     SharedPreferences? prefs,
+    String? uidOverride,
   }) async {
     prefs ??= await SharedPreferences.getInstance();
-    final list = await getRecentBatches(prefs: prefs);
+    final list = await getRecentBatches(prefs: prefs, uidOverride: uidOverride);
     final existingIndex = list.indexWhere((b) => b.batchId == record.batchId);
     if (existingIndex != -1) {
       list[existingIndex] = record;
@@ -331,23 +397,28 @@ class CommitService {
     if (list.length > 5) {
       list.removeRange(5, list.length);
     }
-    await _writeBatches(list, prefs: prefs);
+    await _writeBatches(list, prefs: prefs, uidOverride: uidOverride);
   }
 
   static Future<void> removeBatchRecord(
     String batchId, {
     SharedPreferences? prefs,
+    String? uidOverride,
   }) async {
     prefs ??= await SharedPreferences.getInstance();
-    final list = await getRecentBatches(prefs: prefs);
+    final list = await getRecentBatches(prefs: prefs, uidOverride: uidOverride);
     list.removeWhere((b) => b.batchId == batchId);
-    await _writeBatches(list, prefs: prefs);
+    await _writeBatches(list, prefs: prefs, uidOverride: uidOverride);
   }
 
   // ── Interrupted & Pending Import Atomic Storage ──
 
-  static Future<PendingImportSnapshot?> getInterruptedImport() async {
-    final map = await AtomicFileStore.readJsonMap(_interruptedImportFilePath);
+  static Future<PendingImportSnapshot?> getInterruptedImport({
+    String? uidOverride,
+  }) async {
+    final scope = _effectiveScope(uidOverride);
+    final map =
+        await AtomicFileStore.readJsonMap(_interruptedImportPathFor(scope));
     if (map == null) {
       interruptedImportNotifier.value = null;
       return null;
@@ -355,7 +426,7 @@ class CommitService {
     try {
       final snap = PendingImportSnapshot.fromJson(map);
       if (snap.rows.isEmpty) {
-        await clearInterruptedImport();
+        await clearInterruptedImport(uidOverride: uidOverride);
         return null;
       }
       interruptedImportNotifier.value = snap;
@@ -366,19 +437,28 @@ class CommitService {
   }
 
   static Future<void> saveInterruptedImport(
-    PendingImportSnapshot snapshot,
-  ) async {
-    await AtomicFileStore.writeJson(_interruptedImportFilePath, snapshot.toJson());
+    PendingImportSnapshot snapshot, {
+    String? uidOverride,
+  }) async {
+    final scope = _effectiveScope(uidOverride);
+    await AtomicFileStore.writeJson(
+      _interruptedImportPathFor(scope),
+      snapshot.toJson(),
+    );
     interruptedImportNotifier.value = snapshot;
   }
 
-  static Future<void> clearInterruptedImport() async {
-    await AtomicFileStore.delete(_interruptedImportFilePath);
+  static Future<void> clearInterruptedImport({String? uidOverride}) async {
+    final scope = _effectiveScope(uidOverride);
+    await AtomicFileStore.delete(_interruptedImportPathFor(scope));
     interruptedImportNotifier.value = null;
   }
 
-  static Future<PendingImportSnapshot?> getPendingImport() async {
-    final map = await AtomicFileStore.readJsonMap(_pendingImportFilePath);
+  static Future<PendingImportSnapshot?> getPendingImport({
+    String? uidOverride,
+  }) async {
+    final scope = _effectiveScope(uidOverride);
+    final map = await AtomicFileStore.readJsonMap(_pendingImportPathFor(scope));
     if (map == null) {
       pendingImportNotifier.value = null;
       return null;
@@ -386,7 +466,7 @@ class CommitService {
     try {
       final snap = PendingImportSnapshot.fromJson(map);
       if (snap.rows.isEmpty) {
-        await discardPendingImport();
+        await discardPendingImport(uidOverride: uidOverride);
         return null;
       }
       pendingImportNotifier.value = snap;
@@ -400,7 +480,9 @@ class CommitService {
     required String fileName,
     required List<ImportRow> rows,
     required Map<String, String> categoryMappings,
+    String? uidOverride,
   }) async {
+    final scope = _effectiveScope(uidOverride);
     final snap = PendingImportSnapshot(
       batchId: generateBatchId(),
       fileName: fileName,
@@ -411,12 +493,13 @@ class CommitService {
       isInterrupted: false,
       savedAt: AppClock.now(),
     );
-    await AtomicFileStore.writeJson(_pendingImportFilePath, snap.toJson());
+    await AtomicFileStore.writeJson(_pendingImportPathFor(scope), snap.toJson());
     pendingImportNotifier.value = snap;
   }
 
-  static Future<void> discardPendingImport() async {
-    await AtomicFileStore.delete(_pendingImportFilePath);
+  static Future<void> discardPendingImport({String? uidOverride}) async {
+    final scope = _effectiveScope(uidOverride);
+    await AtomicFileStore.delete(_pendingImportPathFor(scope));
     pendingImportNotifier.value = null;
   }
 
@@ -424,10 +507,12 @@ class CommitService {
   /// without deleting saved transactions.
   static Future<void> keepPartialInterruptedImport({
     SharedPreferences? prefs,
+    String? uidOverride,
   }) async {
-    final snap = await getInterruptedImport();
+    final snap = await getInterruptedImport(uidOverride: uidOverride);
     if (snap == null) return;
-    final batches = await getRecentBatches(prefs: prefs);
+    final batches =
+        await getRecentBatches(prefs: prefs, uidOverride: uidOverride);
     final match = batches.cast<ImportBatchRecord?>().firstWhere(
           (b) => b?.batchId == snap.batchId,
           orElse: () => null,
@@ -439,9 +524,10 @@ class CommitService {
           isCompleted: true,
         ),
         prefs: prefs,
+        uidOverride: uidOverride,
       );
     }
-    await clearInterruptedImport();
+    await clearInterruptedImport(uidOverride: uidOverride);
   }
 
   /// Resumes a previously interrupted import using the exact same `batchId` and
@@ -858,10 +944,24 @@ class CommitService {
     final honorsIds = backend is ClientIdAwareCommitBackend &&
         (backend as ClientIdAwareCommitBackend).honorsClientDocIds;
 
-    // 1. Prefer saved local doc IDs (0 reads); query only when absent / mock backend
+    // 1. Prefer saved local doc IDs (0 reads); for interrupted/in-progress batches
+    //    where a crash may have landed the last chunk right before saveBatchRecord,
+    //    union with any matching batch docs already in the shared repo cache.
     List<String> docIds;
-    if (honorsIds && batchRecord != null && batchRecord.committedDocIds.isNotEmpty) {
-      docIds = List<String>.from(batchRecord.committedDocIds);
+    if (honorsIds && batchRecord != null) {
+      final ids = <String>{...batchRecord.committedDocIds};
+      if (batchRecord.state != ImportBatchState.completed) {
+        for (final t in FirestoreService.cachedTransactions) {
+          if (t.importBatchId == batchId && t.id != null) {
+            ids.add(t.id!);
+          }
+        }
+      }
+      if (ids.isNotEmpty) {
+        docIds = ids.toList();
+      } else {
+        docIds = await backend.queryTransactionIdsByBatch(batchId);
+      }
     } else {
       docIds = await backend.queryTransactionIdsByBatch(batchId);
     }

@@ -11,6 +11,12 @@ import '../services/sync_status_service.dart';
 import '../services/widget_service.dart';
 import '../utils/colors.dart';
 
+List<TransactionModel> _deduplicateAndSortTxns(List<TransactionModel> items) {
+  final deduped = TransactionModel.deduplicate(items);
+  deduped.sort((a, b) => b.date.compareTo(a.date));
+  return deduped;
+}
+
 /// Snapshot batch emitted by a collection listener with per-document pending-write flags.
 class RepoQuerySnapshot<T> {
   final List<T> items;
@@ -18,11 +24,16 @@ class RepoQuerySnapshot<T> {
   final bool hasPendingWrites;
   final bool isFromCache;
 
+  /// When non-null, `false` means Firestore reported a metadata-only update
+  /// (`docChanges.isEmpty` after initial snapshot) so callers can skip recomputation.
+  final bool? hasDataChanges;
+
   const RepoQuerySnapshot({
     required this.items,
     this.pendingWriteIds = const {},
     this.hasPendingWrites = false,
     this.isFromCache = false,
+    this.hasDataChanges,
   });
 }
 
@@ -95,10 +106,13 @@ class CloudFirestoreTransactionBackend implements TransactionDataBackend {
 
   @override
   Stream<RepoQuerySnapshot<TransactionModel>> watchTransactions(String uid) {
+    bool isFirst = true;
     return _txnCol(uid)
         .orderBy('date', descending: true)
         .snapshots(includeMetadataChanges: true)
         .map((snap) {
+      final hasDataChanges = isFirst || snap.docChanges.isNotEmpty;
+      isFirst = false;
       final items = <TransactionModel>[];
       final pendingIds = <String>{};
       for (final doc in snap.docs) {
@@ -113,6 +127,7 @@ class CloudFirestoreTransactionBackend implements TransactionDataBackend {
         pendingWriteIds: pendingIds,
         hasPendingWrites: snap.metadata.hasPendingWrites || pendingIds.isNotEmpty,
         isFromCache: snap.metadata.isFromCache,
+        hasDataChanges: hasDataChanges,
       );
     });
   }
@@ -345,12 +360,15 @@ class TransactionRepository {
       _backend ??= CloudFirestoreTransactionBackend();
 
   String? _activeUid;
+  int _listenEpoch = 0;
+  int _txnProcessSeq = 0;
   String? Function()? _uidProviderForTesting;
 
   StreamSubscription<RepoQuerySnapshot<TransactionModel>>? _txnSub;
   StreamSubscription<RepoQuerySnapshot<Category>>? _catSub;
 
   List<TransactionModel> _cachedTransactions = [];
+  List<TransactionModel> _lastRawTransactions = [];
   bool _hasLoadedTransactions = false;
   final Set<String> _notificationHashes = <String>{};
   final Set<String> _localPendingTxnIds = <String>{};
@@ -364,6 +382,19 @@ class TransactionRepository {
   Future<List<Category>>? _inFlightCatLoad;
 
   bool isBatchImportActive = false;
+
+  /// Offload snapshot deduplicate + sort to a background Isolate when item count
+  /// exceeds this threshold so UI frame budgets (<16ms) stay protected at large M.
+  static const int isolateOffloadThreshold = 2000;
+
+  @visibleForTesting
+  int lastSnapshotComputeCalls = 0;
+
+  @visibleForTesting
+  int lastSnapshotEmitCalls = 0;
+
+  @visibleForTesting
+  int lastIsolateOffloads = 0;
 
   final StreamController<List<TransactionModel>> _txnController =
       StreamController<List<TransactionModel>>.broadcast();
@@ -399,8 +430,11 @@ class TransactionRepository {
     if (uid.isEmpty) return;
     if (_activeUid != uid) {
       unawaited(_cancelSubscriptionsOnly());
+      _listenEpoch++;
+      _txnProcessSeq = 0;
       _activeUid = uid;
       _cachedTransactions = [];
+      _lastRawTransactions = [];
       _hasLoadedTransactions = false;
       _notificationHashes.clear();
       _localPendingTxnIds.clear();
@@ -416,10 +450,13 @@ class TransactionRepository {
 
     if (_txnSub == null) {
       _initialTxnCompleter ??= Completer<List<TransactionModel>>();
+      final targetUid = uid;
+      final epoch = _listenEpoch;
       try {
         _txnSub = backend.watchTransactions(uid).listen(
-          _onTransactionSnapshot,
+          (snap) => _onTransactionSnapshot(snap, targetUid, epoch),
           onError: (Object e) {
+            if (_activeUid != targetUid || _listenEpoch != epoch) return;
             debugPrint('⚠️ TransactionRepository txn stream error: $e');
             if (_initialTxnCompleter != null &&
                 !_initialTxnCompleter!.isCompleted) {
@@ -438,10 +475,13 @@ class TransactionRepository {
 
     if (_catSub == null) {
       _initialCatCompleter ??= Completer<List<Category>>();
+      final targetUid = uid;
+      final epoch = _listenEpoch;
       try {
         _catSub = backend.watchCategories(uid).listen(
-          _onCategorySnapshot,
+          (snap) => _onCategorySnapshot(snap, targetUid, epoch),
           onError: (Object e) {
+            if (_activeUid != targetUid || _listenEpoch != epoch) return;
             debugPrint('⚠️ TransactionRepository category stream error: $e');
             if (_initialCatCompleter != null &&
                 !_initialCatCompleter!.isCompleted) {
@@ -459,9 +499,89 @@ class TransactionRepository {
     }
   }
 
-  void _onTransactionSnapshot(RepoQuerySnapshot<TransactionModel> snap) {
-    final deduped = TransactionModel.deduplicate(snap.items);
-    deduped.sort((a, b) => b.date.compareTo(a.date));
+  static bool _transactionsDataEquals(
+    List<TransactionModel> a,
+    List<TransactionModel> b,
+  ) {
+    if (identical(a, b)) return true;
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      final x = a[i];
+      final y = b[i];
+      if (x.id != y.id ||
+          x.amount != y.amount ||
+          x.type != y.type ||
+          x.date != y.date ||
+          x.note != y.note ||
+          x.category != y.category ||
+          x.icon != y.icon ||
+          x.autoDetected != y.autoDetected ||
+          x.notificationSource != y.notificationSource ||
+          x.notificationHash != y.notificationHash ||
+          x.importBatchId != y.importBatchId) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  void _onTransactionSnapshot(
+    RepoQuerySnapshot<TransactionModel> snap,
+    String expectedUid,
+    int epoch,
+  ) {
+    if (_activeUid != expectedUid || _listenEpoch != epoch) {
+      // Drop late/in-flight emission from a previous account cleanly.
+      return;
+    }
+
+    // Metadata-only snapshot fast path: update pending-write banner state ONLY;
+    // skip deduplication, sorting, home widget IPC, and stream re-emission.
+    final bool dataChanged;
+    if (!_hasLoadedTransactions) {
+      dataChanged = true;
+    } else if (snap.hasDataChanges == false) {
+      dataChanged = false;
+    } else {
+      dataChanged = !_transactionsDataEquals(_lastRawTransactions, snap.items);
+    }
+
+    if (!dataChanged) {
+      _serverReportedPendingTxnIds = Set<String>.from(snap.pendingWriteIds);
+      _localPendingTxnIds.removeWhere(
+        (id) => !snap.pendingWriteIds.contains(id),
+      );
+      _syncPendingCountToStatusService(snap.hasPendingWrites);
+      return;
+    }
+
+    final seq = ++_txnProcessSeq;
+    lastSnapshotComputeCalls++;
+
+    if (snap.items.length >= isolateOffloadThreshold) {
+      lastIsolateOffloads++;
+      unawaited(
+        compute(_deduplicateAndSortTxns, snap.items).then((deduped) {
+          if (_activeUid != expectedUid ||
+              _listenEpoch != epoch ||
+              _txnProcessSeq != seq) {
+            return;
+          }
+          _applyComputedTransactionSnapshot(snap, deduped);
+        }),
+      );
+      return;
+    }
+
+    final deduped = _deduplicateAndSortTxns(snap.items);
+    _applyComputedTransactionSnapshot(snap, deduped);
+  }
+
+  void _applyComputedTransactionSnapshot(
+    RepoQuerySnapshot<TransactionModel> snap,
+    List<TransactionModel> deduped,
+  ) {
+    _lastRawTransactions = List<TransactionModel>.from(snap.items);
     _cachedTransactions = deduped;
     _hasLoadedTransactions = true;
 
@@ -476,7 +596,8 @@ class TransactionRepository {
     _serverReportedPendingTxnIds = Set<String>.from(snap.pendingWriteIds);
     // Once server confirms (not pending anymore) remove from local optimistic set.
     _localPendingTxnIds.removeWhere(
-      (id) => !snap.pendingWriteIds.contains(id) &&
+      (id) =>
+          !snap.pendingWriteIds.contains(id) &&
           deduped.any((t) => t.id == id),
     );
     _syncPendingCountToStatusService(snap.hasPendingWrites);
@@ -490,11 +611,25 @@ class TransactionRepository {
     }
 
     if (!_txnController.isClosed) {
+      lastSnapshotEmitCalls++;
       _txnController.add(cachedTransactions);
     }
   }
 
-  void _onCategorySnapshot(RepoQuerySnapshot<Category> snap) {
+  void _onCategorySnapshot(
+    RepoQuerySnapshot<Category> snap,
+    String expectedUid,
+    int epoch,
+  ) {
+    if (_activeUid != expectedUid || _listenEpoch != epoch) {
+      return;
+    }
+
+    if (_hasLoadedCategories && snap.hasDataChanges == false) {
+      SyncStatusService.instance.updateCategoryPending(snap.pendingWriteIds.length);
+      return;
+    }
+
     final sorted = List<Category>.from(snap.items)
       ..sort((a, b) => a.order.compareTo(b.order));
     for (final c in sorted) {
@@ -578,22 +713,29 @@ class TransactionRepository {
   }
 
   Future<List<TransactionModel>> _loadInitialTransactions(String uid) async {
+    final epoch = _listenEpoch;
     try {
       final completer = _initialTxnCompleter;
       if (completer != null) {
         await completer.future.timeout(const Duration(seconds: 3));
+        if (_activeUid != uid || _listenEpoch != epoch) return const [];
         if (_hasLoadedTransactions) return cachedTransactions;
       }
     } catch (_) {}
 
+    if (_activeUid != uid || _listenEpoch != epoch) return const [];
+
     // Fallback to local SQLite persistence cache (0 server reads)
     try {
       final cached = await backend.getTransactions(uid, cacheOnly: true);
+      if (_activeUid != uid || _listenEpoch != epoch) return const [];
       if (cached.isNotEmpty) {
         _setCachedTransactionsLocally(cached);
         return cachedTransactions;
       }
     } catch (_) {}
+
+    if (_activeUid != uid || _listenEpoch != epoch) return const [];
 
     // Last resort: online fetch only if both listener and local cache yielded nothing
     if (NetworkHelper.isOnline.value) {
@@ -601,16 +743,19 @@ class TransactionRepository {
         final serverList = await backend
             .getTransactions(uid, cacheOnly: false)
             .timeout(const Duration(seconds: 5));
+        if (_activeUid != uid || _listenEpoch != epoch) return const [];
         _setCachedTransactionsLocally(serverList);
         return cachedTransactions;
       } catch (_) {}
     }
-    return cachedTransactions;
+    return (_activeUid == uid && _listenEpoch == epoch)
+        ? cachedTransactions
+        : const [];
   }
 
   void _setCachedTransactionsLocally(List<TransactionModel> list) {
-    final deduped = TransactionModel.deduplicate(list);
-    deduped.sort((a, b) => b.date.compareTo(a.date));
+    final deduped = _deduplicateAndSortTxns(list);
+    _lastRawTransactions = List<TransactionModel>.from(list);
     _cachedTransactions = deduped;
     _hasLoadedTransactions = true;
     _notificationHashes.clear();
@@ -623,6 +768,7 @@ class TransactionRepository {
       WidgetService.updateFromTransactions(deduped);
     }
     if (!_txnController.isClosed) {
+      lastSnapshotEmitCalls++;
       _txnController.add(cachedTransactions);
     }
   }
@@ -716,17 +862,21 @@ class TransactionRepository {
       importBatchId: transaction.importBatchId,
     );
 
+    final epoch = _listenEpoch;
     _insertOptimistic([model]);
 
     try {
       final status = await backend.upsertTransactionsBatch(uid, [model]);
+      if (_activeUid != uid || _listenEpoch != epoch) return docId;
       if (status == FirestoreBatchWriteStatus.committedOnline) {
         _localPendingTxnIds.remove(docId);
         _syncPendingCountToStatusService();
       }
       return docId;
     } catch (_) {
-      _rollbackOptimistic([model]);
+      if (_activeUid == uid && _listenEpoch == epoch) {
+        _rollbackOptimistic([model]);
+      }
       rethrow;
     }
   }
@@ -1123,9 +1273,12 @@ class TransactionRepository {
   /// Clears active listeners and in-memory state on sign-out / account switch.
   /// NEVER clears SQLite persistence while writes may still be pending.
   Future<void> reset() async {
+    _listenEpoch++;
+    _txnProcessSeq = 0;
     await _cancelSubscriptionsOnly();
     _activeUid = null;
     _cachedTransactions = [];
+    _lastRawTransactions = [];
     _hasLoadedTransactions = false;
     _notificationHashes.clear();
     _localPendingTxnIds.clear();
@@ -1137,6 +1290,9 @@ class TransactionRepository {
     _hasLoadedCategories = false;
     _initialCatCompleter = null;
     _inFlightCatLoad = null;
+    lastSnapshotComputeCalls = 0;
+    lastSnapshotEmitCalls = 0;
+    lastIsolateOffloads = 0;
     SyncStatusService.instance.reset();
   }
 

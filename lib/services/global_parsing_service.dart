@@ -41,6 +41,14 @@ class GlobalParsingService {
     _initialized = true;
     try {
       final rc = FirebaseRemoteConfig.instance;
+      try {
+        await rc.setConfigSettings(
+          RemoteConfigSettings(
+            fetchTimeout: const Duration(seconds: 8),
+            minimumFetchInterval: ImportLimitsService.minimumFetchInterval,
+          ),
+        );
+      } catch (_) {}
 
       // Set combined in-app defaults so neither GlobalParsing nor ImportLimits keys are overwritten
       await rc.setDefaults(ImportLimitsService.combinedRemoteConfigDefaults);

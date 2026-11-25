@@ -251,10 +251,11 @@ class HomeScreenState extends State<HomeScreen>
           if (!mounted) return;
 
           _transactions = transactions;
-          _recalculateTotals(transactions);
-          setState(() {
-            _isLoading = false;
-          });
+          _recalculateTotals(
+            transactions,
+            alreadyDeduped: widget.transactionsStreamForTesting == null,
+            markLoaded: true,
+          );
         },
         onError: (e) {
           debugPrint('❌ HOME: Error listening to transactions: $e');
@@ -270,13 +271,19 @@ class HomeScreenState extends State<HomeScreen>
     }
   }
 
-  void _recalculateTotals(List<TransactionModel> transactions) {
+  void _recalculateTotals(
+    List<TransactionModel> transactions, {
+    bool alreadyDeduped = false,
+    bool markLoaded = false,
+  }) {
     final now = AppClock.now();
     double monthIncome = 0;
     double monthExpense = 0;
 
-    // Deduplicate once
-    final deduped = TransactionModel.deduplicate(transactions);
+    // Repository emissions are already deduplicated; only deduplicate test/ad-hoc streams.
+    final deduped = alreadyDeduped
+        ? transactions
+        : TransactionModel.deduplicate(transactions);
 
     // Debt preference filter
     final base = _includeDebtsInBalance
@@ -315,6 +322,9 @@ class HomeScreenState extends State<HomeScreen>
     final groupedExpense = HomeScreen.groupTransactionsByDate(cappedExpense);
 
     setState(() {
+      if (markLoaded) {
+        _isLoading = false;
+      }
       _income = monthIncome;
       _expenses = monthExpense;
       _totalBalance = monthIncome - monthExpense;
@@ -326,8 +336,11 @@ class HomeScreenState extends State<HomeScreen>
       _cachedGroupedExpense = groupedExpense;
     });
 
-    // Update Home Screen Widget in background without blocking frame
-    WidgetService.updateFromTransactions(transactions);
+    // Update Home Screen Widget only when using an injected custom test stream;
+    // the shared TransactionRepository already updates the widget once per change.
+    if (!alreadyDeduped) {
+      WidgetService.updateFromTransactions(transactions);
+    }
   }
 
   Future<void> refreshData() async {

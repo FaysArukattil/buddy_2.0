@@ -5,8 +5,12 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 import 'package:buddy/services/app_init_helper.dart';
+import 'package:buddy/services/csv_import/commit_service.dart';
 import 'package:buddy/services/debt_service.dart';
+import 'package:buddy/services/draft_service.dart';
+import 'package:buddy/services/import_limits_service.dart';
 import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/services/notification_service.dart';
 import 'package:buddy/services/sync_status_service.dart';
 import 'package:buddy/services/transaction_repository.dart';
 import 'package:buddy/services/user_profile_repository.dart';
@@ -350,13 +354,17 @@ class AuthService {
       // Sign out from Firebase
       await _auth.signOut();
 
-      // Reset repositories/listeners cleanly (never clear persistence while pending writes exist)
+      // Reset repositories/listeners/session state cleanly (never clear persistence while pending writes exist)
       await TransactionRepository.instance.reset();
       await UserProfileRepository.instance.reset();
       await DebtService.instance.reset();
+      await DraftService.resetSession();
+      await CommitService.resetSession();
+      ImportLimitsService.instance.resetSession();
 
-      // Clear SharedPreferences
+      // Clear SharedPreferences & native queue ownership
       final prefs = await SharedPreferences.getInstance();
+      await NotificationService.clearUserLocalQueue(prefs);
       await prefs.clear();
 
       // Reset app initialization state
@@ -482,12 +490,16 @@ class AuthService {
         debugPrint('⚠️ Google sign out error during account deletion: $e');
       }
 
-      // 7. Clear SharedPreferences
+      // 7. Clear SharedPreferences & UID-scoped drafts/import state
       final prefs = await SharedPreferences.getInstance();
+      await NotificationService.clearUserLocalQueue(prefs);
       await prefs.clear();
       debugPrint('✅ DELETE: SharedPreferences cleared');
 
-      // 8. Reset repositories & app state
+      // 8. Reset repositories & purge deleted user's local drafts/import/budget state
+      await DraftService.clearAllForUid(uid);
+      await CommitService.clearAllStateForUid(uid, prefs: prefs);
+      await ImportLimitsService.instance.clearAllStateForUid(uid);
       await TransactionRepository.instance.reset();
       await UserProfileRepository.instance.reset();
       await DebtService.instance.reset();
@@ -742,7 +754,13 @@ class AuthService {
       await prefs.setString('name', targetName);
       await prefs.setString('email', email);
 
-      // 5. Reinitialize app data for this user
+      // 5. Reset old guest session caches & reinitialize app data for target user
+      await TransactionRepository.instance.reset();
+      await UserProfileRepository.instance.reset();
+      await DebtService.instance.reset();
+      await DraftService.resetSession();
+      await CommitService.resetSession();
+      ImportLimitsService.instance.resetSession();
       await AppInitHelper.reinitializeForUser();
 
       return targetCredential;
@@ -784,7 +802,13 @@ class AuthService {
         await prefs.setString('email', targetCredential.user!.email!);
       }
 
-      // 5. Reinitialize app data
+      // 5. Reset old guest session caches & reinitialize app data
+      await TransactionRepository.instance.reset();
+      await UserProfileRepository.instance.reset();
+      await DebtService.instance.reset();
+      await DraftService.resetSession();
+      await CommitService.resetSession();
+      ImportLimitsService.instance.resetSession();
       await AppInitHelper.reinitializeForUser();
 
       return targetCredential;

@@ -2,6 +2,7 @@
 import 'dart:async' show unawaited;
 import 'dart:convert';
 import 'dart:io' show Platform;
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart' show kIsWeb, visibleForTesting;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -114,6 +115,36 @@ class NotificationService {
     debugPrint('🔔 NOTIFICATION: Auto-detection ${enabled ? "enabled" : "disabled"}');
   }
 
+  static const String txnQueueOwnerUidKey = 'native_queue_owner_uid';
+
+  static String? _resolveUid() {
+    final repo = TransactionRepository.instance;
+    if (repo.hasUidOverride) {
+      return repo.resolveUid(null);
+    }
+    try {
+      return repo.resolveUid(FirebaseAuth.instance.currentUser?.uid);
+    } catch (_) {
+      return repo.resolveUid(null);
+    }
+  }
+
+  /// Clears user-specific auto-detected queue and dedup history entries on
+  /// sign-out, account deletion, or cross-account switch.
+  static Future<void> clearUserLocalQueue([SharedPreferences? prefs]) async {
+    prefs ??= await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().where((k) {
+      return k.startsWith('txn_') ||
+          k.startsWith('history_') ||
+          k.startsWith('history_fs_') ||
+          k == txnQueueOwnerUidKey;
+    }).toList();
+    for (final k in keys) {
+      await prefs.remove(k);
+    }
+    SyncStatusService.instance.updateNativeQueuePending(0);
+  }
+
   // ── Transaction Sync (SharedPreferences → Firestore) ──
 
   /// Sync all transactions saved by the native listener to Firestore.
@@ -124,7 +155,24 @@ class NotificationService {
   }) async {
     if (!isSupportedPlatform) return 0;
 
+    final uid = _resolveUid();
+    if (uid == null || uid.isEmpty) {
+      // Never sync or delete queued native transactions when signed out.
+      return 0;
+    }
+
     final prefs = await SharedPreferences.getInstance();
+    final previousOwner = prefs.getString(txnQueueOwnerUidKey);
+    if (previousOwner != null &&
+        previousOwner.isNotEmpty &&
+        previousOwner != uid) {
+      // Account switched without signOut: clear previous user's queued native keys.
+      await clearUserLocalQueue(prefs);
+      await prefs.setString(txnQueueOwnerUidKey, uid);
+      return 0;
+    }
+    await prefs.setString(txnQueueOwnerUidKey, uid);
+
     final allKeys = prefs.getKeys().toList();
     final txnKeys = allKeys.where((k) => k.startsWith('txn_')).toList();
     SyncStatusService.instance.updateNativeQueuePending(txnKeys.length);

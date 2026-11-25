@@ -80,6 +80,7 @@ class UserProfileRepository {
       _backend ??= CloudFirestoreUserProfileBackend();
 
   String? _listeningUid;
+  int _listenEpoch = 0;
   StreamSubscription<Map<String, dynamic>?>? _sub;
   Map<String, dynamic>? _cachedData;
   bool _hasLoadedForCurrentUid = false;
@@ -109,15 +110,19 @@ class UserProfileRepository {
 
     unawaited(_sub?.cancel());
     _sub = null;
+    _listenEpoch++;
     _listeningUid = uid;
     _cachedData = null;
     _hasLoadedForCurrentUid = false;
     _inFlightLoad = null;
     _initialEmissionCompleter = Completer<Map<String, dynamic>?>();
 
+    final expectedUid = uid;
+    final epoch = _listenEpoch;
     try {
       _sub = backend.watchProfile(uid).listen(
         (data) {
+          if (_listeningUid != expectedUid || _listenEpoch != epoch) return;
           _cachedData = data == null ? null : Map<String, dynamic>.from(data);
           _hasLoadedForCurrentUid = true;
           if (_initialEmissionCompleter != null &&
@@ -129,6 +134,7 @@ class UserProfileRepository {
           }
         },
         onError: (Object e) {
+          if (_listeningUid != expectedUid || _listenEpoch != epoch) return;
           debugPrint('⚠️ UserProfileRepository listener error: $e');
           if (_initialEmissionCompleter != null &&
               !_initialEmissionCompleter!.isCompleted) {
@@ -172,18 +178,23 @@ class UserProfileRepository {
     String uid,
     Duration timeout,
   ) async {
+    final epoch = _listenEpoch;
     try {
       final completer = _initialEmissionCompleter;
       if (completer != null) {
         await completer.future.timeout(timeout);
+        if (_listeningUid != uid || _listenEpoch != epoch) return null;
         return cachedData;
       }
     } catch (_) {
       // Timed out waiting for server listener — try local persistence cache only.
     }
 
+    if (_listeningUid != uid || _listenEpoch != epoch) return null;
+
     try {
       final cacheDoc = await backend.getProfile(uid, cacheOnly: true);
+      if (_listeningUid != uid || _listenEpoch != epoch) return null;
       if (cacheDoc != null) {
         _cachedData = Map<String, dynamic>.from(cacheDoc);
         _hasLoadedForCurrentUid = true;
@@ -191,15 +202,15 @@ class UserProfileRepository {
       }
     } catch (_) {}
 
-    return cachedData;
+    return (_listeningUid == uid && _listenEpoch == epoch) ? cachedData : null;
   }
 
   /// Merges [fields] into `users/{uid}` and updates local cache immediately.
   Future<void> mergeFields(String uid, Map<String, dynamic> fields) async {
     if (uid.isEmpty) return;
-    final next = <String, dynamic>{...?_cachedData, ...fields};
-    _cachedData = next;
     if (_listeningUid == uid) {
+      final next = <String, dynamic>{...?_cachedData, ...fields};
+      _cachedData = next;
       _hasLoadedForCurrentUid = true;
     }
     await backend.mergeProfile(uid, fields);
@@ -214,19 +225,21 @@ class UserProfileRepository {
     List<String> expiredKeys = const [],
   }) async {
     if (uid.isEmpty) return;
-    final currentMap = <String, dynamic>{
-      ...(_cachedData?['importUsage'] as Map<String, dynamic>? ?? const {}),
-    };
-    final prev = (currentMap[dateKey] as num?)?.toInt() ?? 0;
-    final nextVal = prev + delta;
-    currentMap[dateKey] = nextVal < 0 ? 0 : nextVal;
-    for (final k in expiredKeys) {
-      currentMap.remove(k);
+    if (_listeningUid == uid) {
+      final currentMap = <String, dynamic>{
+        ...(_cachedData?['importUsage'] as Map<String, dynamic>? ?? const {}),
+      };
+      final prev = (currentMap[dateKey] as num?)?.toInt() ?? 0;
+      final nextVal = prev + delta;
+      currentMap[dateKey] = nextVal < 0 ? 0 : nextVal;
+      for (final k in expiredKeys) {
+        currentMap.remove(k);
+      }
+      _cachedData = <String, dynamic>{
+        ...?_cachedData,
+        'importUsage': currentMap,
+      };
     }
-    _cachedData = <String, dynamic>{
-      ...?_cachedData,
-      'importUsage': currentMap,
-    };
     await backend.incrementUsageAndPrune(
       uid,
       dateKey: dateKey,
@@ -237,6 +250,7 @@ class UserProfileRepository {
 
   /// Stops active listener and resets in-memory profile state cleanly.
   Future<void> reset() async {
+    _listenEpoch++;
     await _sub?.cancel();
     _sub = null;
     _listeningUid = null;

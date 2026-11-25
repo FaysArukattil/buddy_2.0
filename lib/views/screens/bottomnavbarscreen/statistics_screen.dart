@@ -122,10 +122,19 @@ class StatisticsScreenState extends State<StatisticsScreen>
     _subscribeLiveTransactions();
   }
 
+  List<TransactionModel>? _lastStreamTxns;
+
   void _subscribeLiveTransactions() {
     try {
       _txnSub = _firestore.getTransactionsStream().listen((txns) {
         if (!mounted) return;
+        if (_lastStreamTxns != null &&
+            !_isLoading &&
+            txns.length == _lastStreamTxns!.length &&
+            identical(txns, _lastStreamTxns)) {
+          return;
+        }
+        _lastStreamTxns = txns;
         final rows = _toRows(txns);
         setState(() {
           _rows = rows;

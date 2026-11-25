@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -190,6 +191,7 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       // Reset any stuck batch import flag on resume (e.g. after process kill or backgrounding)
       FirestoreService.resetBatchImportState();
       _syncTransactions();
+      unawaited(AppInitHelper.refreshRemoteConfigOnResume());
 
       // Check for app updates on resume (non-blocking)
       final ctx = navigatorKey.currentContext;

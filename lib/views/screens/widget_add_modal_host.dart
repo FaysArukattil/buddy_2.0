@@ -3,14 +3,49 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:buddy/views/screens/add_transaction_screen.dart';
+import 'package:buddy/services/csv_import/commit_service.dart';
+import 'package:buddy/services/debt_service.dart';
+import 'package:buddy/services/draft_service.dart';
 import 'package:buddy/services/firestore_service.dart';
 import 'package:buddy/services/transaction_repository.dart';
+import 'package:buddy/services/user_profile_repository.dart';
 import 'package:buddy/services/widget_service.dart';
 import 'package:buddy/views/widgets/buddy_loading_indicator.dart';
 
 class WidgetAddModalHost extends StatefulWidget {
   final Future<void>? initFuture;
   const WidgetAddModalHost({super.key, this.initFuture});
+
+  static String? _lastWidgetUid;
+
+  /// Ensures a pre-warmed quick-add Android FlutterEngine isolates/resets
+  /// cached state whenever auth signs out or switches UIDs.
+  @visibleForTesting
+  static Future<void> syncSessionForUid(String? currentUid) async {
+    final normalized = (currentUid == null || currentUid.isEmpty) ? null : currentUid;
+    if (normalized == null) {
+      if (_lastWidgetUid != null ||
+          TransactionRepository.instance.cachedTransactions.isNotEmpty) {
+        await TransactionRepository.instance.reset();
+        await UserProfileRepository.instance.reset();
+        await DebtService.instance.reset();
+        await DraftService.resetSession();
+        await CommitService.resetSession();
+      }
+      _lastWidgetUid = null;
+      return;
+    }
+
+    if (_lastWidgetUid != null && _lastWidgetUid != normalized) {
+      await TransactionRepository.instance.reset();
+      await UserProfileRepository.instance.reset();
+      await DebtService.instance.reset();
+      await DraftService.resetSession();
+      await CommitService.resetSession();
+    }
+    _lastWidgetUid = normalized;
+    TransactionRepository.instance.ensureListenersStarted(normalized);
+  }
 
   @override
   State<WidgetAddModalHost> createState() => _WidgetAddModalHostState();
@@ -35,12 +70,13 @@ class _WidgetAddModalHostState extends State<WidgetAddModalHost> {
       }
     }
 
-    // Start shared listeners once per user in quick-add host (cache-first, zero double reads)
+    // Enforce strict account isolation on pre-warmed quick-add widget engine
     try {
-      final uid = FirebaseAuth.instance.currentUser?.uid;
-      if (uid != null && uid.isNotEmpty) {
-        TransactionRepository.instance.ensureListenersStarted(uid);
-      }
+      final repo = TransactionRepository.instance;
+      final uid = repo.hasUidOverride
+          ? repo.resolveUid(null)
+          : FirebaseAuth.instance.currentUser?.uid;
+      await WidgetAddModalHost.syncSessionForUid(uid);
     } catch (_) {}
 
     if (!mounted) return;
@@ -54,12 +90,13 @@ class _WidgetAddModalHostState extends State<WidgetAddModalHost> {
   }
 
   Future<void> _showAddSheet() async {
-    // Start shared listeners once per user in quick-add host (cache-first, zero double reads)
+    // Enforce strict account isolation on pre-warmed quick-add widget engine
     try {
-      final uid = FirebaseAuth.instance.currentUser?.uid;
-      if (uid != null && uid.isNotEmpty) {
-        TransactionRepository.instance.ensureListenersStarted(uid);
-      }
+      final repo = TransactionRepository.instance;
+      final uid = repo.hasUidOverride
+          ? repo.resolveUid(null)
+          : FirebaseAuth.instance.currentUser?.uid;
+      await WidgetAddModalHost.syncSessionForUid(uid);
     } catch (_) {}
 
     if (!mounted) return;

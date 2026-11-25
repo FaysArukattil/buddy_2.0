@@ -19,6 +19,7 @@ class DebtService {
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
   String? _listeningUid;
+  int _listenEpoch = 0;
   StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _debtSub;
   List<DebtModel> _cachedDebts = [];
   bool _hasLoaded = false;
@@ -44,11 +45,14 @@ class DebtService {
 
     unawaited(_debtSub?.cancel());
     _debtSub = null;
+    _listenEpoch++;
     _listeningUid = uid;
     _cachedDebts = [];
     _hasLoaded = false;
     _initialCompleter = Completer<List<DebtModel>>();
 
+    final expectedUid = uid;
+    final epoch = _listenEpoch;
     try {
       _debtSub = _db
           .collection('users')
@@ -58,13 +62,17 @@ class DebtService {
           .snapshots(includeMetadataChanges: true)
           .listen(
         (snapshot) {
-          final items = snapshot.docs.map(DebtModel.fromFirestore).toList();
+          if (_listeningUid != expectedUid || _listenEpoch != epoch) return;
           final pendingCount = snapshot.docs
               .where((d) => d.metadata.hasPendingWrites)
               .length;
+          SyncStatusService.instance.updateDebtPending(pendingCount);
+          if (_hasLoaded && snapshot.docChanges.isEmpty) {
+            return;
+          }
+          final items = snapshot.docs.map(DebtModel.fromFirestore).toList();
           _cachedDebts = items;
           _hasLoaded = true;
-          SyncStatusService.instance.updateDebtPending(pendingCount);
           if (_initialCompleter != null && !_initialCompleter!.isCompleted) {
             _initialCompleter!.complete(cachedDebts);
           }
@@ -73,6 +81,7 @@ class DebtService {
           }
         },
         onError: (Object e) {
+          if (_listeningUid != expectedUid || _listenEpoch != epoch) return;
           debugPrint('⚠️ DEBT: Stream error: $e');
           if (_initialCompleter != null && !_initialCompleter!.isCompleted) {
             _initialCompleter!.complete(cachedDebts);
@@ -89,6 +98,7 @@ class DebtService {
 
   /// Stops active listener and resets in-memory debt state cleanly.
   Future<void> reset() async {
+    _listenEpoch++;
     await _debtSub?.cancel();
     _debtSub = null;
     _listeningUid = null;

@@ -66,17 +66,18 @@ class TransactionModel {
     );
   }
 
+  static final RegExp _autoDetectedPrefixRegex = RegExp(
+    r'^(?:Auto[- ]?detected(?:\s*(?:from\s+)?(?:notification|sms|app))?|AutoDetection)[\s:–—\-]*',
+    caseSensitive: false,
+  );
+
   /// Safely strips "Auto-detected:" or similar prefixes from transaction note text
   static String? cleanNoteText(String? raw) {
     if (raw == null) return null;
     final trimmed = raw.trim();
     if (trimmed.isEmpty) return null;
 
-    final regex = RegExp(
-      r'^(?:Auto[- ]?detected(?:\s*(?:from\s+)?(?:notification|sms|app))?|AutoDetection)[\s:–—\-]*',
-      caseSensitive: false,
-    );
-    final stripped = trimmed.replaceFirst(regex, '').trim();
+    final stripped = trimmed.replaceFirst(_autoDetectedPrefixRegex, '').trim();
     return stripped.isNotEmpty ? stripped : null;
   }
 
@@ -101,34 +102,28 @@ class TransactionModel {
 
     for (final txn in transactions) {
       // 1. Doc ID deduplication
-      if (txn.id != null && txn.id!.isNotEmpty) {
-        if (seenIds.contains(txn.id)) continue;
-        seenIds.add(txn.id!);
+      final id = txn.id;
+      if (id != null && id.isNotEmpty) {
+        if (!seenIds.add(id)) continue;
       }
 
       // 2. Notification hash deduplication
       final hash = txn.notificationHash?.trim();
       if (hash != null && hash.isNotEmpty) {
-        if (seenHashes.contains(hash)) continue;
-        seenHashes.add(hash);
+        if (!seenHashes.add(hash)) continue;
       }
 
       // 3. Signature deduplication for same-minute duplicate additions
-      final clean = txn.cleanNote ?? '';
-      final minuteBucket = DateTime(
-        txn.date.year,
-        txn.date.month,
-        txn.date.day,
-        txn.date.hour,
-        txn.date.minute,
-      ).millisecondsSinceEpoch;
+      final clean = (txn.cleanNote ?? '').toLowerCase();
+      final d = txn.date;
+      final minuteKey =
+          ((d.year * 13 + d.month) * 32 + d.day) * 1440 + d.hour * 60 + d.minute;
       final signature =
-          '${txn.type.toLowerCase().trim()}_${txn.category.toLowerCase().trim()}_${txn.amount.toStringAsFixed(2)}_${clean.toLowerCase()}_$minuteBucket';
+          '${txn.type.toLowerCase().trim()}_${txn.category.toLowerCase().trim()}_${txn.amount.toStringAsFixed(2)}_${clean}_$minuteKey';
 
-      if (seenSignatures.contains(signature)) {
+      if (!seenSignatures.add(signature)) {
         continue;
       }
-      seenSignatures.add(signature);
 
       result.add(txn);
     }
