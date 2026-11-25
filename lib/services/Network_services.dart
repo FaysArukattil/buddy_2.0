@@ -4,6 +4,7 @@ import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'app_init_helper.dart';
+import 'sync_status_service.dart';
 
 class NetworkHelper {
   /// Reactive notifier for real-time offline/online UI updates across the entire app
@@ -51,6 +52,7 @@ class NetworkHelper {
   }
 
   static void _updateStatus(bool connected) {
+    SyncStatusService.instance.setOffline(!connected);
     if (isOnline.value != connected) {
       final wasOffline = !isOnline.value;
       isOnline.value = connected;

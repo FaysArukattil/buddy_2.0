@@ -1,13 +1,16 @@
 // lib/services/debt_service.dart
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:intl/intl.dart';
 import '../models/debt.dart';
 import '../models/transaction.dart';
+import 'Network_services.dart';
 import 'firestore_service.dart';
 import 'notification_helper.dart';
 import 'currency_service.dart';
+import 'sync_status_service.dart';
 
 class DebtService {
   static final DebtService instance = DebtService._();
@@ -15,12 +18,84 @@ class DebtService {
 
   final FirebaseFirestore _db = FirebaseFirestore.instance;
 
+  String? _listeningUid;
+  StreamSubscription<QuerySnapshot<Map<String, dynamic>>>? _debtSub;
+  List<DebtModel> _cachedDebts = [];
+  bool _hasLoaded = false;
+  final StreamController<List<DebtModel>> _debtsController =
+      StreamController<List<DebtModel>>.broadcast();
+  Completer<List<DebtModel>>? _initialCompleter;
+
   String? get _uid => FirebaseAuth.instance.currentUser?.uid;
+
+  List<DebtModel> get cachedDebts => List<DebtModel>.unmodifiable(_cachedDebts);
 
   CollectionReference<Map<String, dynamic>> get _debtCol {
     final uid = _uid;
     if (uid == null) throw Exception('User not authenticated');
     return _db.collection('users').doc(uid).collection('debts');
+  }
+
+  /// Idempotently starts the single long-lived debts listener for [uid].
+  void ensureListenerStarted([String? explicitUid]) {
+    final uid = explicitUid ?? _uid;
+    if (uid == null || uid.isEmpty) return;
+    if (_listeningUid == uid && _debtSub != null) return;
+
+    unawaited(_debtSub?.cancel());
+    _debtSub = null;
+    _listeningUid = uid;
+    _cachedDebts = [];
+    _hasLoaded = false;
+    _initialCompleter = Completer<List<DebtModel>>();
+
+    try {
+      _debtSub = _db
+          .collection('users')
+          .doc(uid)
+          .collection('debts')
+          .orderBy('dueDate', descending: false)
+          .snapshots(includeMetadataChanges: true)
+          .listen(
+        (snapshot) {
+          final items = snapshot.docs.map(DebtModel.fromFirestore).toList();
+          final pendingCount = snapshot.docs
+              .where((d) => d.metadata.hasPendingWrites)
+              .length;
+          _cachedDebts = items;
+          _hasLoaded = true;
+          SyncStatusService.instance.updateDebtPending(pendingCount);
+          if (_initialCompleter != null && !_initialCompleter!.isCompleted) {
+            _initialCompleter!.complete(cachedDebts);
+          }
+          if (!_debtsController.isClosed) {
+            _debtsController.add(cachedDebts);
+          }
+        },
+        onError: (Object e) {
+          debugPrint('⚠️ DEBT: Stream error: $e');
+          if (_initialCompleter != null && !_initialCompleter!.isCompleted) {
+            _initialCompleter!.complete(cachedDebts);
+          }
+        },
+      );
+    } catch (e) {
+      debugPrint('⚠️ DEBT: startListener error: $e');
+      if (_initialCompleter != null && !_initialCompleter!.isCompleted) {
+        _initialCompleter!.complete(const []);
+      }
+    }
+  }
+
+  /// Stops active listener and resets in-memory debt state cleanly.
+  Future<void> reset() async {
+    await _debtSub?.cancel();
+    _debtSub = null;
+    _listeningUid = null;
+    _cachedDebts = [];
+    _hasLoaded = false;
+    _initialCompleter = null;
+    SyncStatusService.instance.updateDebtPending(0);
   }
 
   /// Add a new Borrow or Lend record
@@ -373,39 +448,63 @@ class DebtService {
     debugPrint('🗑️ DEBT: Deleted debt doc ${debt.id}');
   }
 
-  /// Real-time stream of all debts
-  Stream<List<DebtModel>> getDebtsStream() {
-    return _debtCol.orderBy('dueDate', descending: false).snapshots().map(
-          (snapshot) =>
-              snapshot.docs.map((doc) => DebtModel.fromFirestore(doc)).toList(),
-        );
+  /// Real-time shared broadcast stream of all debts (reuses 1 listener per uid).
+  Stream<List<DebtModel>> getDebtsStream() async* {
+    final uid = _uid;
+    if (uid == null) {
+      yield const [];
+      return;
+    }
+    ensureListenerStarted(uid);
+    if (_hasLoaded) {
+      yield cachedDebts;
+    }
+    yield* _debtsController.stream;
   }
 
-  /// Get list of debts (one-time fetch) with offline cache fallback
+  /// Cache-first list of debts (uses shared listener or SQLite persistence cache).
   Future<List<DebtModel>> getAllDebts() async {
+    final uid = _uid;
+    if (uid == null) return [];
+    ensureListenerStarted(uid);
+    if (_hasLoaded) return cachedDebts;
+
     try {
-      final snapshot = await _debtCol
+      if (_initialCompleter != null) {
+        await _initialCompleter!.future.timeout(const Duration(seconds: 3));
+        if (_hasLoaded) return cachedDebts;
+      }
+    } catch (_) {}
+
+    try {
+      final cacheSnap = await _debtCol
           .orderBy('dueDate', descending: false)
-          .get()
-          .timeout(const Duration(seconds: 4));
-      return snapshot.docs.map((doc) => DebtModel.fromFirestore(doc)).toList();
-    } catch (_) {
+          .get(const GetOptions(source: Source.cache));
+      if (cacheSnap.docs.isNotEmpty) {
+        _cachedDebts = cacheSnap.docs.map(DebtModel.fromFirestore).toList();
+        _hasLoaded = true;
+        return cachedDebts;
+      }
+    } catch (_) {}
+
+    if (NetworkHelper.isOnline.value) {
       try {
         final snapshot = await _debtCol
             .orderBy('dueDate', descending: false)
-            .get(const GetOptions(source: Source.cache));
-        return snapshot.docs.map((doc) => DebtModel.fromFirestore(doc)).toList();
-      } catch (cacheErr) {
-        debugPrint('⚠️ DEBT: getAllDebts cache fallback error: $cacheErr');
-        return [];
-      }
+            .get()
+            .timeout(const Duration(seconds: 4));
+        _cachedDebts = snapshot.docs.map(DebtModel.fromFirestore).toList();
+        _hasLoaded = true;
+        return cachedDebts;
+      } catch (_) {}
     }
+    return cachedDebts;
   }
 
-  /// Get distinct contact names from previous debts for autocomplete
+  /// Get distinct contact names from cached debts for autocomplete (0 extra reads).
   Future<List<String>> getRecentContacts() async {
     try {
-      final debts = await getAllDebts();
+      final debts = _hasLoaded ? cachedDebts : await getAllDebts();
       final names = <String>{};
       for (final d in debts) {
         if (d.personName.trim().isNotEmpty) {

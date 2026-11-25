@@ -15,10 +15,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:buddy/l10n/app_localizations.dart';
 import 'package:buddy/services/widget_service.dart';
+import 'package:buddy/services/user_profile_repository.dart';
 import '../l10n/supported_languages.dart';
 
 class LocaleService {
@@ -152,13 +152,7 @@ class LocaleService {
       if (firestoreReaderForTesting != null) {
         data = await firestoreReaderForTesting!(uid);
       } else {
-        final doc = await FirebaseFirestore.instance
-            .collection('users')
-            .doc(uid)
-            .get(const GetOptions(source: Source.serverAndCache));
-        if (doc.exists && doc.data() != null) {
-          data = doc.data();
-        }
+        data = await UserProfileRepository.instance.ensureLoaded(uid);
       }
 
       if (data == null) return;
@@ -224,13 +218,10 @@ class LocaleService {
           'hasExplicitlySelectedLanguage': isExplicit,
         });
       } else {
-        await FirebaseFirestore.instance
-            .collection('users')
-            .doc(uid)
-            .set({
-              'languageCode': targetCode,
-              'hasExplicitlySelectedLanguage': isExplicit,
-            }, SetOptions(merge: true));
+        await UserProfileRepository.instance.mergeFields(uid, {
+          'languageCode': targetCode,
+          'hasExplicitlySelectedLanguage': isExplicit,
+        });
       }
       debugPrint('☁️ LocaleService: synced "$targetCode" to Firestore');
     } catch (e) {

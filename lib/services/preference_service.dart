@@ -1,8 +1,10 @@
 // lib/services/preference_service.dart
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'user_profile_repository.dart';
 
 /// Centralized service to manage, reactively notify, and persist app-wide preferences
 /// both locally (SharedPreferences) and in the cloud (Firebase Firestore users/{uid}).
@@ -35,6 +37,10 @@ class PreferenceService {
   static bool _initialized = false;
 
   static String? get _currentUserId {
+    final activeRepoUid = UserProfileRepository.instance.activeUid;
+    if (activeRepoUid != null && activeRepoUid.isNotEmpty) {
+      return activeRepoUid;
+    }
     try {
       return FirebaseAuth.instance.currentUser?.uid;
     } catch (_) {
@@ -53,11 +59,6 @@ class PreferenceService {
       includeDebtsInHomeNotifier.value = savedIncludeDebts;
       homeBalanceModeNotifier.value = savedBalanceMode.clamp(0, 2);
       _initialized = true;
-
-      // Sync cloud preferences in background if user is logged in
-      syncFromFirestore().catchError((e) {
-        debugPrint('⚠️ PreferenceService background cloud sync error: $e');
-      });
     } catch (e) {
       debugPrint('⚠️ PreferenceService.init error: $e');
     }
@@ -92,20 +93,18 @@ class PreferenceService {
     _syncToFirestore(homeMode: clamped);
   }
 
-  /// Restore user preferences from Firebase Firestore users/{uid}.
-  /// Called on app startup, after login, and during cloud re-initialization.
-  static Future<void> syncFromFirestore() async {
-    final uid = _currentUserId;
-    if (uid == null) return;
+  static StreamSubscription<Map<String, dynamic>?>? _profileSub;
 
+  static void _ensureProfileListener() {
+    _profileSub ??= UserProfileRepository.instance.stream.listen((data) {
+      if (data != null) {
+        unawaited(_applyRemoteProfile(data));
+      }
+    });
+  }
+
+  static Future<void> _applyRemoteProfile(Map<String, dynamic> data) async {
     try {
-      final doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .get(const GetOptions(source: Source.serverAndCache));
-
-      if (!doc.exists || doc.data() == null) return;
-      final data = doc.data()!;
       final prefs = await SharedPreferences.getInstance();
 
       if (data.containsKey('includeDebtsInHome')) {
@@ -123,6 +122,21 @@ class PreferenceService {
         }
         await prefs.setInt(keyHomeBalanceMode, remoteMode.clamp(0, 2));
       }
+    } catch (e) {
+      debugPrint('⚠️ PreferenceService._applyRemoteProfile error: $e');
+    }
+  }
+
+  /// Restore user preferences from shared UserProfileRepository (1 shared read/listener).
+  static Future<void> syncFromFirestore() async {
+    final uid = _currentUserId;
+    if (uid == null) return;
+
+    _ensureProfileListener();
+    try {
+      final data = await UserProfileRepository.instance.ensureLoaded(uid);
+      if (data == null) return;
+      await _applyRemoteProfile(data);
 
       debugPrint(
         '☁️ Preferences restored from Firestore for $uid: includeDebts=${includeDebtsInHomeNotifier.value}, homeMode=${homeBalanceModeNotifier.value}',
@@ -148,10 +162,7 @@ class PreferenceService {
         updateData['homeBalanceMode'] = homeMode;
       }
 
-      await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .set(updateData, SetOptions(merge: true));
+      await UserProfileRepository.instance.mergeFields(uid, updateData);
       debugPrint('☁️ Successfully synced preferences to Firestore for user $uid');
     } catch (e) {
       debugPrint('⚠️ PreferenceService Firestore sync error (non-critical): $e');

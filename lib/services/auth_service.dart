@@ -5,7 +5,11 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/services.dart';
 import 'package:buddy/services/app_init_helper.dart';
+import 'package:buddy/services/debt_service.dart';
 import 'package:buddy/services/locale_service.dart';
+import 'package:buddy/services/sync_status_service.dart';
+import 'package:buddy/services/transaction_repository.dart';
+import 'package:buddy/services/user_profile_repository.dart';
 
 class AccountExistsException implements Exception {
   final String email;
@@ -117,19 +121,16 @@ class AuthService {
                            prefs.getString('name') ?? 
                            'User';
 
-      // Get user data from Firestore (with error handling - non-critical)
+      // Get user data via shared UserProfileRepository (avoids redundant users/{uid} reads)
       String userName = fallbackName;
       try {
-        final userDoc = await _firestore
-            .collection('users')
-            .doc(userCredential.user!.uid)
-            .get();
-        
-        if (userDoc.exists && userDoc.data()?['name'] != null) {
-          userName = userDoc.data()!['name'];
-          debugPrint('✅ User data fetched from Firestore: $userName');
+        final uid = userCredential.user!.uid;
+        final userData = await UserProfileRepository.instance.ensureLoaded(uid);
+        if (userData != null && userData['name'] != null) {
+          userName = userData['name'].toString();
+          debugPrint('✅ User data fetched via UserProfileRepository: $userName');
         } else {
-          debugPrint('⚠️ Firestore doc missing or no name, using fallback: $fallbackName');
+          debugPrint('⚠️ User profile missing or no name, using fallback: $fallbackName');
         }
       } catch (firestoreError) {
         // Log Firestore error but don't fail the sign-in
@@ -319,9 +320,28 @@ class AuthService {
     }
   }
 
+  /// Number of locally queued writes not yet acknowledged by Firestore.
+  int get pendingWritesCount => SyncStatusService.instance.current.totalPendingCount;
+
+  /// Waits up to [timeout] for queued writes to sync. Returns true if flushed.
+  Future<bool> waitForPendingWrites({
+    Duration timeout = const Duration(seconds: 5),
+  }) async {
+    if (!SyncStatusService.instance.current.hasPendingWrites) {
+      return true;
+    }
+    return TransactionRepository.instance.waitForPendingWrites(timeout: timeout);
+  }
+
   // Sign out
-  Future<void> signOut() async {
+  Future<void> signOut({bool waitForSync = true}) async {
     try {
+      if (waitForSync && SyncStatusService.instance.current.hasPendingWrites) {
+        await TransactionRepository.instance.waitForPendingWrites(
+          timeout: const Duration(seconds: 5),
+        );
+      }
+
       // Sign out from Google if signed in with Google
       if (await _googleSignIn.isSignedIn()) {
         await _googleSignIn.signOut();
@@ -329,6 +349,11 @@ class AuthService {
 
       // Sign out from Firebase
       await _auth.signOut();
+
+      // Reset repositories/listeners cleanly (never clear persistence while pending writes exist)
+      await TransactionRepository.instance.reset();
+      await UserProfileRepository.instance.reset();
+      await DebtService.instance.reset();
 
       // Clear SharedPreferences
       final prefs = await SharedPreferences.getInstance();
@@ -462,7 +487,10 @@ class AuthService {
       await prefs.clear();
       debugPrint('✅ DELETE: SharedPreferences cleared');
 
-      // 8. Reset app state
+      // 8. Reset repositories & app state
+      await TransactionRepository.instance.reset();
+      await UserProfileRepository.instance.reset();
+      await DebtService.instance.reset();
       await AppInitHelper.dispose();
       debugPrint('✅ DELETE: App state disposed');
     } on FirebaseAuthException catch (e) {
@@ -822,7 +850,7 @@ class AuthService {
     Map<String, List<Map<String, dynamic>>> guestData,
   ) async {
     try {
-      final batch = _firestore.batch();
+      var batch = _firestore.batch();
       int count = 0;
 
       // Transactions
@@ -839,6 +867,7 @@ class AuthService {
         count++;
         if (count >= 400) {
           await batch.commit();
+          batch = _firestore.batch();
           count = 0;
         }
       }
@@ -857,6 +886,7 @@ class AuthService {
         count++;
         if (count >= 400) {
           await batch.commit();
+          batch = _firestore.batch();
           count = 0;
         }
       }
@@ -874,6 +904,7 @@ class AuthService {
         count++;
         if (count >= 400) {
           await batch.commit();
+          batch = _firestore.batch();
           count = 0;
         }
       }

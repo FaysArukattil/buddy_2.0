@@ -3,11 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'notification_service.dart';
+import 'debt_service.dart';
 import 'firestore_service.dart';
 import 'preference_service.dart';
 import 'currency_service.dart';
 import 'locale_service.dart';
 import 'global_parsing_service.dart';
+import 'import_limits_service.dart';
+import 'csv_import/commit_service.dart';
+import 'transaction_repository.dart';
+import 'user_profile_repository.dart';
 import '../parsing/parser_registry.dart';
 
 /// Handles app initialization and transaction syncing.
@@ -45,17 +50,23 @@ class AppInitHelper {
     debugPrint('🚀 ============ APP INITIALIZATION ============');
 
     try {
-      // 0. Initialize app preferences (including debts on home setting & cloud sync)
+      // 0. Initialize local preferences & start shared cloud listeners once after auth
       await PreferenceService.init();
-      if (currentUser != null || uid != null) {
-        await PreferenceService.syncFromFirestore();
-        // Sync currency settings from Firestore (after auth)
-        await CurrencyService.syncFromFirestore();
-        // Sync language preference from Firestore (after auth).
-        // Non-fatal — absent field defaults to 'en'.
-        LocaleService.syncFromFirestore().catchError((e) {
-          debugPrint('⚠️ LocaleService Firestore sync error (non-critical): $e');
-        });
+      await FirestoreService.enableOfflinePersistence();
+      if (uid != null && uid.isNotEmpty) {
+        // Start single long-lived listeners once per user (transactions, categories, debts, profile)
+        UserProfileRepository.instance.startListening(uid);
+        TransactionRepository.instance.ensureListenersStarted(uid);
+        DebtService.instance.ensureListenerStarted(uid);
+
+        // Coalesce profile consumers into the single shared UserProfileRepository load
+        await Future.wait([
+          PreferenceService.syncFromFirestore(),
+          CurrencyService.syncFromFirestore(),
+          LocaleService.syncFromFirestore().catchError((e) {
+            debugPrint('⚠️ LocaleService Firestore sync error (non-critical): $e');
+          }),
+        ]);
       }
 
       // 0b. Initialize the bank SMS parser registry (non-India countries).
@@ -68,22 +79,19 @@ class AppInitHelper {
         debugPrint('⚠️ ParserRegistry init failed (non-critical): $e');
       }
 
-      // 0c. Fetch Remote Config flags for global native parsing and write
-      //     them to SharedPreferences so the Kotlin NotificationListener can
-      //     read them when the app is closed. Non-fatal.
-      GlobalParsingService.initialize().catchError((e) {
-        debugPrint('⚠️ GlobalParsingService init failed (non-critical): $e');
-        return null;
+      // 0c. Fetch Remote Config flags for global native parsing & import limits (non-fatal).
+      GlobalParsingService.initialize().then((_) {
+        return ImportLimitsService.instance.refreshFromRemoteConfig();
+      }).catchError((e) {
+        debugPrint('⚠️ Remote Config init failed (non-critical): $e');
+        return ImportLimitsService.instance.config;
       });
+      // Warm interrupted-import recovery state on startup without hitting Firestore.
+      unawaited(CommitService.refreshInterruptedAndPendingState());
 
-      // 1. Enable Firestore offline persistence
-      debugPrint('📊 Enabling Firestore persistence...');
-      await FirestoreService.enableOfflinePersistence();
-      debugPrint('✅ Firestore persistence enabled');
+      // 1. Offline persistence already enabled in step 0 (idempotent).
 
-      // 2. PRIORITY: Sync transactions from SharedPreferences to Firestore FIRST!
-      //    These were saved by the native NotificationListenerService while the app was closed.
-      //    Running this immediately ensures recognized transactions appear on screen within milliseconds.
+      // 2. PRIORITY: Sync native auto-detected transactions from SharedPreferences (0 ops if empty).
       debugPrint('🔄 Syncing saved transactions to Firestore immediately...');
       final syncedCount = await NotificationService.syncSavedTransactions(
         onTransactionDetected: (transactionMap, hash) async {
@@ -148,15 +156,12 @@ class AppInitHelper {
     try {
       debugPrint('🔄 Manual sync triggered...');
 
-      // Sync from SharedPreferences to Firestore
+      // Sync from SharedPreferences to Firestore (handles duplicate cleanup in same zero-read pass)
       final count = await NotificationService.syncSavedTransactions(
         onTransactionDetected: (transactionMap, hash) async {
           debugPrint('🆕 Transaction synced: $hash');
         },
       );
-
-      // Clean up already-synced entries
-      await NotificationService.cleanupSyncedTransactions();
 
       if (count > 0 && onTransactionsSynced != null) {
         onTransactionsSynced!();

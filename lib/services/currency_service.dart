@@ -1,9 +1,11 @@
 // lib/services/currency_service.dart
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'user_profile_repository.dart';
 
 /// Single source of truth for all currency formatting in the app.
 ///
@@ -100,83 +102,94 @@ class CurrencyService {
     }
   }
 
-  /// Sync currency settings from Firestore (call after auth).
+  static StreamSubscription<Map<String, dynamic>?>? _profileSub;
+
+  static void _ensureProfileListener() {
+    _profileSub ??= UserProfileRepository.instance.stream.listen((data) {
+      if (data != null) {
+        unawaited(_applyRemoteProfile(data));
+      }
+    });
+  }
+
+  static Future<void> _applyRemoteProfile(Map<String, dynamic> data) async {
+    bool changed = false;
+
+    if (data.containsKey('countryCode') &&
+        data['countryCode'] is String &&
+        (data['countryCode'] as String).isNotEmpty) {
+      final remote = data['countryCode'] as String;
+      if (_countryCode != remote) {
+        _countryCode = remote;
+        changed = true;
+      }
+    }
+
+    if (data.containsKey('currencyCode') &&
+        data['currencyCode'] is String &&
+        (data['currencyCode'] as String).isNotEmpty) {
+      final remote = data['currencyCode'] as String;
+      if (_currencyCode != remote) {
+        _currencyCode = remote;
+        changed = true;
+      }
+    }
+
+    if (data.containsKey('localeCode') &&
+        data['localeCode'] is String &&
+        (data['localeCode'] as String).isNotEmpty) {
+      final remote = data['localeCode'] as String;
+      if (_localeCode != remote) {
+        _localeCode = remote;
+        changed = true;
+      }
+    }
+
+    if (data.containsKey('currencySymbol') &&
+        data['currencySymbol'] is String &&
+        (data['currencySymbol'] as String).isNotEmpty) {
+      final remote = data['currencySymbol'] as String;
+      if (_currencySymbol != remote) {
+        _currencySymbol = remote;
+        changed = true;
+      }
+    }
+
+    if (data.containsKey('hasExplicitlySelectedCountry') &&
+        data['hasExplicitlySelectedCountry'] is bool) {
+      final remoteHas = data['hasExplicitlySelectedCountry'] as bool;
+      if (_hasExplicitlySelectedCountry != remoteHas) {
+        _hasExplicitlySelectedCountry = remoteHas;
+        changed = true;
+      }
+    } else if (data.containsKey('countryCode') &&
+        data['countryCode'] is String &&
+        (data['countryCode'] as String).isNotEmpty) {
+      if (!_hasExplicitlySelectedCountry) {
+        _hasExplicitlySelectedCountry = true;
+        changed = true;
+      }
+    }
+
+    if (changed) {
+      await _saveToLocalCache();
+      _notifyListeners();
+      debugPrint(
+        '☁️ CURRENCY: Synced from Firestore — $_countryCode / $_currencyCode / $_localeCode / $_currencySymbol',
+      );
+    }
+  }
+
+  /// Sync currency settings from shared UserProfileRepository (call after auth).
   static Future<void> syncFromFirestore() async {
     try {
       final uid = FirebaseAuth.instance.currentUser?.uid;
       if (uid == null) return;
 
-      final doc = await FirebaseFirestore.instance
-          .collection('users')
-          .doc(uid)
-          .get(const GetOptions(source: Source.serverAndCache));
-
-      if (!doc.exists || doc.data() == null) return;
-      final data = doc.data()!;
-
-      bool changed = false;
-
-      if (data.containsKey('countryCode') &&
-          data['countryCode'] is String &&
-          (data['countryCode'] as String).isNotEmpty) {
-        final remote = data['countryCode'] as String;
-        if (_countryCode != remote) {
-          _countryCode = remote;
-          changed = true;
-        }
-      }
-
-      if (data.containsKey('currencyCode') &&
-          data['currencyCode'] is String &&
-          (data['currencyCode'] as String).isNotEmpty) {
-        final remote = data['currencyCode'] as String;
-        if (_currencyCode != remote) {
-          _currencyCode = remote;
-          changed = true;
-        }
-      }
-
-      if (data.containsKey('localeCode') &&
-          data['localeCode'] is String &&
-          (data['localeCode'] as String).isNotEmpty) {
-        final remote = data['localeCode'] as String;
-        if (_localeCode != remote) {
-          _localeCode = remote;
-          changed = true;
-        }
-      }
-
-      if (data.containsKey('currencySymbol') &&
-          data['currencySymbol'] is String &&
-          (data['currencySymbol'] as String).isNotEmpty) {
-        final remote = data['currencySymbol'] as String;
-        if (_currencySymbol != remote) {
-          _currencySymbol = remote;
-          changed = true;
-        }
-      }
-
-      if (data.containsKey('hasExplicitlySelectedCountry') &&
-          data['hasExplicitlySelectedCountry'] is bool) {
-        final remoteHas = data['hasExplicitlySelectedCountry'] as bool;
-        if (_hasExplicitlySelectedCountry != remoteHas) {
-          _hasExplicitlySelectedCountry = remoteHas;
-          changed = true;
-        }
-      } else if (data.containsKey('countryCode') &&
-          data['countryCode'] is String &&
-          (data['countryCode'] as String).isNotEmpty) {
-        _hasExplicitlySelectedCountry = true;
-        changed = true;
-      }
-
-      if (changed) {
-        await _saveToLocalCache();
-        _notifyListeners();
-        debugPrint(
-          '☁️ CURRENCY: Synced from Firestore — $_countryCode / $_currencyCode / $_localeCode / $_currencySymbol',
-        );
-      }
+      _ensureProfileListener();
+      final data = await UserProfileRepository.instance.ensureLoaded(uid);
+      if (data == null) return;
+      await _applyRemoteProfile(data);
     } catch (e) {
       debugPrint('⚠️ CURRENCY: Firestore sync error (non-critical): $e');
     }
@@ -405,14 +418,14 @@ class CurrencyService {
       final uid = FirebaseAuth.instance.currentUser?.uid;
       if (uid == null) return;
 
-      await FirebaseFirestore.instance.collection('users').doc(uid).set({
+      await UserProfileRepository.instance.mergeFields(uid, {
         'countryCode': _countryCode,
         'currencyCode': _currencyCode,
         'localeCode': _localeCode,
         'currencySymbol': _currencySymbol,
         'hasExplicitlySelectedCountry': _hasExplicitlySelectedCountry,
         'updatedAt': FieldValue.serverTimestamp(),
-      }, SetOptions(merge: true));
+      });
     } catch (e) {
       debugPrint('⚠️ CURRENCY: Firestore sync error (non-critical): $e');
     }

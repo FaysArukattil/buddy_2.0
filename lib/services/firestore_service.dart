@@ -1,464 +1,286 @@
 // lib/services/firestore_service.dart
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:buddy/models/transaction.dart';
-import 'package:buddy/models/category.dart' as cat;
-import 'package:buddy/utils/colors.dart';
-import 'package:buddy/utils/icon_helper.dart';
-import 'package:buddy/services/widget_service.dart';
-import 'package:buddy/services/csv_import/commit_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/transaction.dart';
+import '../models/category.dart';
+import '../utils/colors.dart';
+import '../utils/icon_helper.dart';
+import 'csv_import/commit_service.dart';
+import 'transaction_repository.dart';
+import 'widget_service.dart';
 
 class FirestoreService {
   static final FirestoreService instance = FirestoreService._();
   FirestoreService._();
 
-  final FirebaseFirestore _db = FirebaseFirestore.instance;
+  FirebaseFirestore get _db => FirebaseFirestore.instance;
+  TransactionRepository get _repo => TransactionRepository.instance;
 
-  // ── Helpers ──
+  static bool _persistenceEnabled = false;
 
-  String? get _uid => FirebaseAuth.instance.currentUser?.uid;
+  /// Latest cached transactions synchronously available for zero-latency renders.
+  static List<TransactionModel> get cachedTransactions =>
+      TransactionRepository.instance.cachedTransactions;
 
-  CollectionReference<Map<String, dynamic>> get _txnCol {
-    final uid = _uid;
-    if (uid == null) throw Exception('User not authenticated');
-    return _db.collection('users').doc(uid).collection('transactions');
+  /// Flag to temporarily suppress widget updates during heavy batch CSV imports
+  /// so widget IPC isn't hammered chunk by chunk.
+  static bool get isBatchImportActive =>
+      TransactionRepository.instance.isBatchImportActive;
+  static set isBatchImportActive(bool value) =>
+      TransactionRepository.instance.isBatchImportActive = value;
+
+  /// Safely resets [isBatchImportActive] if an app resume/crash left it stuck,
+  /// without clobbering an actively running in-memory import.
+  static void resetBatchImportState() {
+    if (!CommitService.isImportInProgress) {
+      isBatchImportActive = false;
+    }
   }
 
-  CollectionReference<Map<String, dynamic>> get _catCol {
-    final uid = _uid;
-    if (uid == null) throw Exception('User not authenticated');
-    return _db.collection('users').doc(uid).collection('categories');
-  }
-
-  // ── Initialization ──
-
+  /// Enable Firestore offline persistence cleanly (idempotent).
   static Future<void> enableOfflinePersistence() async {
-    // Firestore enables persistence by default on mobile.
-    // For web, we enable it explicitly:
+    if (_persistenceEnabled) return;
     try {
       FirebaseFirestore.instance.settings = const Settings(
         persistenceEnabled: true,
         cacheSizeBytes: Settings.CACHE_SIZE_UNLIMITED,
       );
-      debugPrint('✅ Firestore offline persistence enabled');
+      _persistenceEnabled = true;
+      debugPrint('✅ FIRESTORE: Offline persistence enabled');
     } catch (e) {
-      debugPrint('⚠️ Firestore persistence already enabled or error: $e');
+      debugPrint('⚠️ FIRESTORE: Persistence error (non-fatal): $e');
     }
   }
 
-  // ── Transactions ──
-
-  /// Add a new transaction
-  Future<String> addTransaction(TransactionModel txn) async {
-    final doc = await _txnCol.add(txn.toFirestore());
-    debugPrint('✅ FIRESTORE: Transaction added with ID: ${doc.id}');
-
-    // Optimistic cache update
-    final txnWithId = txn.copyWith(id: doc.id);
-    final current = List<TransactionModel>.from(_cachedTransactions);
-    current.removeWhere((t) =>
-        t.id == doc.id ||
-        (txn.notificationHash != null &&
-            t.notificationHash == txn.notificationHash));
-    current.insert(0, txnWithId);
-    current.sort((a, b) => b.date.compareTo(a.date));
-    _cachedTransactions = TransactionModel.deduplicate(current);
-
-    // Instant home widget update
-    WidgetService.updateFromTransactions(_cachedTransactions);
-
-    return doc.id;
-  }
-
-  /// Update an existing transaction
-  Future<void> updateTransaction(String id, Map<String, dynamic> data) async {
-    // Convert date if it's a DateTime
-    if (data['date'] is DateTime) {
-      data['date'] = Timestamp.fromDate(data['date'] as DateTime);
-    }
-    await _txnCol.doc(id).update(data);
-    debugPrint('✅ FIRESTORE: Transaction $id updated');
-
-    // Optimistic cache update
-    final current = List<TransactionModel>.from(_cachedTransactions);
-    final index = current.indexWhere((t) => t.id == id);
-    if (index != -1) {
-      final old = current[index];
-      final newAmount = (data['amount'] as num?)?.toDouble() ?? old.amount;
-      final newType = (data['type'] as String?) ?? old.type;
-      final newDate = data['date'] is Timestamp
-          ? (data['date'] as Timestamp).toDate()
-          : (data['date'] is DateTime ? data['date'] as DateTime : old.date);
-      final newNote =
-          data.containsKey('note') ? data['note'] as String? : old.note;
-      final newCategory = (data['category'] as String?) ?? old.category;
-      final newIcon = (data['icon'] as num?)?.toInt() ?? old.icon;
-
-      current[index] = old.copyWith(
-        amount: newAmount,
-        type: newType,
-        date: newDate,
-        note: newNote,
-        category: newCategory,
-        icon: newIcon,
-      );
-      current.sort((a, b) => b.date.compareTo(a.date));
-      _cachedTransactions = TransactionModel.deduplicate(current);
-
-      // Instant home widget update
-      WidgetService.updateFromTransactions(_cachedTransactions);
-    } else {
-      getAllTransactions(forceRefresh: true).then((txns) {
-        WidgetService.updateFromTransactions(txns);
-      });
-    }
-  }
-
-  /// Delete a transaction
-  Future<void> deleteTransaction(String id) async {
-    await _txnCol.doc(id).delete();
-    debugPrint('✅ FIRESTORE: Transaction $id deleted');
-
-    // Optimistic cache update
-    final current = List<TransactionModel>.from(_cachedTransactions);
-    current.removeWhere((t) => t.id == id);
-    _cachedTransactions = current;
-
-    // Instant home widget update
-    WidgetService.updateFromTransactions(_cachedTransactions);
-  }
-
-  // ── In-Memory Transaction Cache for Instant UI Rendering ──
-  static List<TransactionModel> _cachedTransactions = [];
-  static List<TransactionModel> get cachedTransactions => _cachedTransactions;
-
-  /// Global flag to pause stream listener emissions during large batch imports
-  static bool isBatchImportActive = false;
-
-  /// Resets the batch import active state on app resume or interruptions,
-  /// but ONLY if no import is actively executing in memory.
-  /// Pass [force] = true to force reset unconditionally.
-  static void resetBatchImportState({bool force = false}) {
-    if (force || !CommitService.isImportInProgress) {
-      isBatchImportActive = false;
-    }
-  }
-
-  static void updateCache(List<TransactionModel> txns) {
-    _cachedTransactions = txns;
-  }
-
-  /// Get all transactions (one-time fetch), sorted by date DESC with offline cache fallback
-  Future<List<TransactionModel>> getAllTransactions({bool forceRefresh = false}) async {
-    if (!forceRefresh && _cachedTransactions.isNotEmpty) {
-      return _cachedTransactions;
+  String? get _uid {
+    if (_repo.hasUidOverride) {
+      return _repo.resolveUid(null);
     }
     try {
-      final snapshot = await _txnCol
-          .orderBy('date', descending: true)
-          .get()
-          .timeout(const Duration(seconds: 4));
-      final list = TransactionModel.deduplicate(snapshot.docs
-          .map((doc) => TransactionModel.fromFirestore(doc))
-          .toList());
-      _cachedTransactions = list;
-      return list;
+      return _repo.resolveUid(FirebaseAuth.instance.currentUser?.uid);
     } catch (_) {
-      try {
-        final snapshot = await _txnCol
-            .orderBy('date', descending: true)
-            .get(const GetOptions(source: Source.cache));
-        final list = TransactionModel.deduplicate(snapshot.docs
-            .map((doc) => TransactionModel.fromFirestore(doc))
-            .toList());
-        if (list.isNotEmpty) {
-          _cachedTransactions = list;
-        }
-        return list;
-      } catch (e) {
-        debugPrint('⚠️ FIRESTORE: getAllTransactions cache fallback error: $e');
-        return _cachedTransactions;
-      }
+      return _repo.resolveUid(null);
     }
   }
 
-  /// Get transactions as a real-time stream with automatic deduplication & cache updates
-  Stream<List<TransactionModel>> getTransactionsStream() {
-    return _txnCol
-        .orderBy('date', descending: true)
-        .snapshots()
-        .where((_) => !isBatchImportActive)
-        .map((snapshot) {
-          final list = TransactionModel.deduplicate(snapshot.docs
-              .map((doc) => TransactionModel.fromFirestore(doc))
-              .toList());
-          _cachedTransactions = list;
-          // Keep home screen widget in sync with real-time Firestore updates
-          WidgetService.updateFromTransactions(list);
-          return list;
-        });
+  String _requireUid() {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) {
+      throw Exception('User not authenticated');
+    }
+    return uid;
   }
 
-  /// Get transactions for a specific month with offline cache fallback
+  CollectionReference<Map<String, dynamic>> get _txnCol =>
+      _db.collection('users').doc(_requireUid()).collection('transactions');
+
+  CollectionReference<Map<String, dynamic>> get _catCol =>
+      _db.collection('users').doc(_requireUid()).collection('categories');
+
+  /// Starts the single long-lived transaction & category listeners for the signed-in user.
+  void ensureListenersStarted([String? explicitUid]) {
+    final uid = explicitUid ?? _uid;
+    if (uid == null || uid.isEmpty) return;
+    _repo.ensureListenersStarted(uid);
+  }
+
+  Future<void> reset() async {
+    await _repo.reset();
+  }
+
+  Future<bool> waitForPendingWrites({
+    Duration timeout = const Duration(seconds: 5),
+  }) =>
+      _repo.waitForPendingWrites(timeout: timeout);
+
+  // =========================================================================
+  // TRANSACTIONS
+  // =========================================================================
+
+  /// Add transaction via shared repository (optimistic local update + durable persistence).
+  Future<String> addTransaction(TransactionModel transaction) async {
+    final uid = _requireUid();
+    return _repo.addTransaction(uid, transaction);
+  }
+
+  /// Batch-adds multiple transactions in <=400-op batches without per-doc queries.
+  Future<({List<String> writtenIds, FirestoreBatchWriteStatus status})>
+      addAutoDetectedTransactionsBatch(List<TransactionModel> txns) async {
+    final uid = _requireUid();
+    return _repo.addTransactionsBatch(uid, txns);
+  }
+
+  /// Update transaction fields by ID via shared repository.
+  Future<void> updateTransaction(
+    String id,
+    Map<String, dynamic> updates,
+  ) async {
+    final uid = _requireUid();
+    await _repo.updateTransactionMap(uid, id, updates);
+  }
+
+  /// Delete single transaction via shared repository.
+  Future<void> deleteTransaction(String id) async {
+    final uid = _requireUid();
+    await _repo.deleteTransactionsBatch(uid, [id]);
+  }
+
+  /// Batch delete multiple transaction IDs (max 400 per WriteBatch).
+  Future<void> deleteTransactionsBatch(List<String> ids) async {
+    if (ids.isEmpty) return;
+    final uid = _requireUid();
+    await _repo.deleteTransactionsBatch(uid, ids);
+  }
+
+  /// Clear all transactions for the current user using chunked WriteBatches.
+  Future<void> clearAllData() async {
+    final uid = _requireUid();
+    final txns = await getAllTransactions();
+    final ids =
+        txns.map((t) => t.id).whereType<String>().where((id) => id.isNotEmpty).toList();
+    if (ids.isNotEmpty) {
+      await _repo.deleteTransactionsBatch(uid, ids);
+    } else {
+      // Fallback only if cache was empty before clearAllData was called
+      final snapshot = await _txnCol.get();
+      if (snapshot.docs.isNotEmpty) {
+        await _repo.deleteTransactionsBatch(
+          uid,
+          snapshot.docs.map((d) => d.id).toList(),
+        );
+      }
+    }
+    WidgetService.updateFromTransactions(const []);
+  }
+
+  /// Cache-first transaction list backed by the single shared listener (0 extra server reads).
+  Future<List<TransactionModel>> getAllTransactions({
+    bool forceRefresh = false,
+  }) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return [];
+    return _repo.getAllTransactions(uid, forceRefresh: forceRefresh);
+  }
+
+  /// Shared broadcast stream of transactions from the single long-lived listener.
+  Stream<List<TransactionModel>> getTransactionsStream() {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return Stream.value(const []);
+    return _repo.watchAllTransactions(uid);
+  }
+
+  /// Derived from cached repository transactions — zero extra Firestore reads.
   Future<List<TransactionModel>> getTransactionsForMonth(
     int year,
     int month,
   ) async {
-    final start = DateTime(year, month, 1);
-    final end = DateTime(year, month + 1, 0, 23, 59, 59);
-
-    try {
-      final snapshot = await _txnCol
-          .where('date', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
-          .where('date', isLessThanOrEqualTo: Timestamp.fromDate(end))
-          .orderBy('date', descending: true)
-          .get()
-          .timeout(const Duration(seconds: 4));
-
-      return TransactionModel.deduplicate(snapshot.docs
-          .map((doc) => TransactionModel.fromFirestore(doc))
-          .toList());
-    } catch (_) {
-      try {
-        final snapshot = await _txnCol
-            .where('date', isGreaterThanOrEqualTo: Timestamp.fromDate(start))
-            .where('date', isLessThanOrEqualTo: Timestamp.fromDate(end))
-            .orderBy('date', descending: true)
-            .get(const GetOptions(source: Source.cache));
-
-        return TransactionModel.deduplicate(snapshot.docs
-            .map((doc) => TransactionModel.fromFirestore(doc))
-            .toList());
-      } catch (e) {
-        debugPrint('⚠️ FIRESTORE: getTransactionsForMonth cache fallback error: $e');
-        return [];
-      }
-    }
+    final all = await getAllTransactions();
+    return all
+        .where((t) => t.date.year == year && t.date.month == month)
+        .toList();
   }
 
-  /// Get transactions filtered by type with offline cache fallback
-  Future<List<TransactionModel>> getTransactionsByType(String type) async {
-    try {
-      final snapshot = await _txnCol
-          .where('type', isEqualTo: type.toLowerCase())
-          .orderBy('date', descending: true)
-          .get()
-          .timeout(const Duration(seconds: 4));
-
-      return TransactionModel.deduplicate(snapshot.docs
-          .map((doc) => TransactionModel.fromFirestore(doc))
-          .toList());
-    } catch (_) {
-      try {
-        final snapshot = await _txnCol
-            .where('type', isEqualTo: type.toLowerCase())
-            .orderBy('date', descending: true)
-            .get(const GetOptions(source: Source.cache));
-
-        return TransactionModel.deduplicate(snapshot.docs
-            .map((doc) => TransactionModel.fromFirestore(doc))
-            .toList());
-      } catch (e) {
-        debugPrint('⚠️ FIRESTORE: getTransactionsByType cache error: $e');
-        return [];
-      }
-    }
+  /// Derived from cached repository transactions — zero extra Firestore reads.
+  Future<List<TransactionModel>> getTransactionsByCategory(
+    String category,
+  ) async {
+    final all = await getAllTransactions();
+    return all.where((t) => t.category == category).toList();
   }
 
-  /// Get a single transaction by ID with offline cache fallback
-  Future<TransactionModel?> getTransactionById(String id) async {
-    try {
-      final doc = await _txnCol.doc(id).get().timeout(const Duration(seconds: 3));
-      if (!doc.exists) return null;
-      return TransactionModel.fromFirestore(doc);
-    } catch (_) {
-      try {
-        final doc = await _txnCol.doc(id).get(const GetOptions(source: Source.cache));
-        if (!doc.exists) return null;
-        return TransactionModel.fromFirestore(doc);
-      } catch (_) {
-        return null;
-      }
+  /// Zero-read O(1) duplicate check against in-memory repository hash index.
+  Future<bool> isDuplicateTransaction(String notificationHash) async {
+    if (notificationHash.isEmpty) return false;
+    final uid = _uid;
+    if (uid != null && uid.isNotEmpty && !_repo.hasLoadedTransactions) {
+      await _repo.getAllTransactions(uid);
     }
+    return _repo.containsNotificationHash(notificationHash);
   }
 
-  /// Check for duplicate notification hash with offline cache fallback
-  Future<bool> isDuplicateTransaction(String hash) async {
-    try {
-      final snapshot = await _txnCol
-          .where('notificationHash', isEqualTo: hash)
-          .limit(1)
-          .get()
-          .timeout(const Duration(seconds: 3));
-      return snapshot.docs.isNotEmpty;
-    } catch (_) {
-      try {
-        final snapshot = await _txnCol
-            .where('notificationHash', isEqualTo: hash)
-            .limit(1)
-            .get(const GetOptions(source: Source.cache));
-        return snapshot.docs.isNotEmpty;
-      } catch (_) {
-        return false;
-      }
-    }
-  }
+  /// Synchronous hash check when repository is already warm.
+  bool containsNotificationHashSync(String notificationHash) =>
+      _repo.containsNotificationHash(notificationHash);
 
-  /// Find transactions with the same amount and type from the last N hours
-  /// Uses a targeted Firestore query instead of loading all transactions
-  Future<List<TransactionModel>> findSimilarTransactions({
-    required double amount,
-    required String type,
-    int withinHours = 24,
-  }) async {
-    final cutoff = DateTime.now().subtract(Duration(hours: withinHours));
-    try {
-      final snapshot = await _txnCol
-          .where('amount', isEqualTo: amount)
-          .where('type', isEqualTo: type.toLowerCase())
-          .where('date', isGreaterThanOrEqualTo: Timestamp.fromDate(cutoff))
-          .get()
-          .timeout(const Duration(seconds: 4));
-      return snapshot.docs
-          .map((doc) => TransactionModel.fromFirestore(doc))
-          .toList();
-    } catch (_) {
-      try {
-        final snapshot = await _txnCol
-            .where('amount', isEqualTo: amount)
-            .where('type', isEqualTo: type.toLowerCase())
-            .where('date', isGreaterThanOrEqualTo: Timestamp.fromDate(cutoff))
-            .get(const GetOptions(source: Source.cache));
-        return snapshot.docs
-            .map((doc) => TransactionModel.fromFirestore(doc))
-            .toList();
-      } catch (_) {
-        return [];
-      }
-    }
-  }
-
-  /// Add auto-detected transaction with deduplication
-  Future<String> addAutoDetectedTransaction(TransactionModel txn) async {
-    final hash = txn.notificationHash?.trim();
+  /// Add auto-detected transaction with deterministic `auto_<hash>` ID and
+  /// zero duplicate Firestore read queries.
+  Future<String?> addAutoDetectedTransaction(
+    TransactionModel transaction,
+  ) async {
+    final hash = transaction.notificationHash;
     if (hash != null && hash.isNotEmpty) {
-      final isDupe = await isDuplicateTransaction(hash);
-      if (isDupe) {
-        debugPrint('⚠️ FIRESTORE: Duplicate auto-detected transaction skipped ($hash)');
-        return '';
-      }
+      final isDup = await isDuplicateTransaction(hash);
+      if (isDup) return null;
     }
-    return addTransaction(txn);
+    return addTransaction(transaction);
   }
 
-  /// One-time / background cleanup to remove duplicate transaction documents
-  /// from Firestore for existing production users whose databases may have accumulated dupes.
-  Future<int> cleanupDuplicateTransactions() async {
-    try {
-      final uid = _uid;
-      if (uid == null) return 0;
-
-      final snapshot = await _txnCol.orderBy('date', descending: true).get();
-      if (snapshot.docs.length < 2) return 0;
-
-      final seenHashes = <String, String>{}; // hash -> firstDocId
-      final seenSignatures = <String, String>{}; // signature -> firstDocId
-      final toDeleteDocIds = <String>[];
-
-      for (final doc in snapshot.docs) {
-        final data = doc.data();
-        final docId = doc.id;
-        final hash = (data['notificationHash'] as String?)?.trim();
-
-        // 1. Check duplicate notificationHash
-        if (hash != null && hash.isNotEmpty) {
-          if (seenHashes.containsKey(hash)) {
-            toDeleteDocIds.add(docId);
-            continue;
-          } else {
-            seenHashes[hash] = docId;
-          }
-        }
-
-        // 2. Check duplicate signature
-        final amt = (data['amount'] as num?)?.toDouble() ?? 0.0;
-        final type = (data['type'] as String? ?? '').toLowerCase().trim();
-        final cat = (data['category'] as String? ?? '').toLowerCase().trim();
-        final rawNote = (data['note'] as String?) ?? '';
-        final clean = TransactionModel.cleanNoteText(rawNote) ?? '';
-        final date = (data['date'] as Timestamp?)?.toDate() ?? DateTime.now();
-        final minuteBucket = DateTime(date.year, date.month, date.day, date.hour, date.minute).millisecondsSinceEpoch;
-
-        final signature = '${type}_${cat}_${amt.toStringAsFixed(2)}_${clean.toLowerCase()}_$minuteBucket';
-        if (seenSignatures.containsKey(signature)) {
-          toDeleteDocIds.add(docId);
-        } else {
-          seenSignatures[signature] = docId;
-        }
-      }
-
-      if (toDeleteDocIds.isNotEmpty) {
-        debugPrint('🧹 FIRESTORE: Cleaning up ${toDeleteDocIds.length} duplicate transactions from Firestore...');
-        final batch = _db.batch();
-        for (final id in toDeleteDocIds) {
-          batch.delete(_txnCol.doc(id));
-        }
-        await batch.commit();
-        debugPrint('✅ FIRESTORE: Removed ${toDeleteDocIds.length} duplicate transactions!');
-        return toDeleteDocIds.length;
-      }
-      return 0;
-    } catch (e) {
-      debugPrint('⚠️ FIRESTORE: cleanupDuplicateTransactions error: $e');
-      return 0;
-    }
+  /// Deduplicates existing Firestore records ONCE per user per install over the
+  /// cached repository list (0 extra Firestore server reads).
+  Future<int> cleanupDuplicateTransactions({SharedPreferences? prefs}) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return 0;
+    return _repo.cleanupDuplicateTransactionsOnce(uid, prefs: prefs);
   }
 
-  /// Get monthly totals
+  /// Derived from cached repository transactions — zero extra Firestore reads.
   Future<Map<String, double>> getMonthlyTotals(int year, int month) async {
-    final txns = await getTransactionsForMonth(year, month);
-    double income = 0;
-    double expense = 0;
-
-    for (final txn in txns) {
-      if (txn.type == 'income') {
-        income += txn.amount;
+    final list = await getTransactionsForMonth(year, month);
+    double income = 0.0;
+    double expense = 0.0;
+    for (final t in list) {
+      if (t.type == 'income') {
+        income += t.amount;
       } else {
-        expense += txn.amount;
+        expense += t.amount;
       }
     }
-
-    return {'income': income, 'expense': expense, 'balance': income - expense};
+    return {
+      'income': income,
+      'expense': expense,
+      'balance': income - expense,
+    };
   }
 
-  /// Delete all transactions (for data clearing)
-  Future<void> deleteAllTransactions() async {
-    final snapshot = await _txnCol.get();
-    final batch = _db.batch();
-    for (final doc in snapshot.docs) {
-      batch.delete(doc.reference);
-    }
-    await batch.commit();
-    debugPrint('✅ FIRESTORE: All transactions deleted');
+  /// Derived from cached repository transactions — zero extra Firestore reads.
+  Future<List<TransactionModel>> getRecentTransactions({int limit = 50}) async {
+    final all = await getAllTransactions();
+    if (all.length <= limit) return all;
+    return all.sublist(0, limit);
   }
 
-  /// In-memory category cache for instant UI rendering
-  static List<cat.Category>? _cachedExpenseCategories;
-  static List<cat.Category>? _cachedIncomeCategories;
+  // =========================================================================
+  // CATEGORIES (Single shared listener + cache)
+  // =========================================================================
 
-  /// Clear the category cache when modified
-  static void clearCategoryCache() {
-    _cachedExpenseCategories = null;
-    _cachedIncomeCategories = null;
+  /// Returns cached categories for [type] without querying Firestore per screen open.
+  Future<List<Category>> getCategories(String type) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return getDefaultCategories(type);
+    final list = await _repo.getCategories(uid, type);
+    return list.isEmpty ? getDefaultCategories(type) : list;
   }
 
-  /// Get categories instantly (returns memory cache or default preset, with 0ms latency)
+  /// Shared broadcast stream of categories by [type].
+  Stream<List<Category>> getCategoriesStream(String type) {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return Stream.value(getDefaultCategories(type));
+    return _repo
+        .watchCategories(uid, type)
+        .map((list) => list.isEmpty ? getDefaultCategories(type) : list);
+  }
+
+  /// Get categories instantly (returns memory cache or default preset, with 0ms latency).
   /// Automatically filters out Lending and Borrowing so they never conflict with regular transactions.
-  static List<cat.Category> getInstantCategories(String type) {
-    final isExpense = type.toLowerCase() == 'expense';
-    final cached = isExpense ? _cachedExpenseCategories : _cachedIncomeCategories;
-    if (cached != null && cached.isNotEmpty) {
+  static List<Category> getInstantCategories(String type) {
+    final normalized = type.toLowerCase();
+    final cached = TransactionRepository.instance.cachedCategories
+        .where((c) => c.type.toLowerCase() == normalized)
+        .toList();
+    if (cached.isNotEmpty) {
       return cached
           .where((c) =>
               c.name.toLowerCase() != 'lending' &&
@@ -468,16 +290,82 @@ class FirestoreService {
     return getDefaultCategories(type);
   }
 
-  /// Get default categories without Lending or Borrowing
-  static List<cat.Category> getDefaultCategories(String type) {
+  /// Add category via shared repository.
+  Future<String> addCategory(Category category) async {
+    final uid = _requireUid();
+    return _repo.addCategory(uid, category);
+  }
+
+  /// Update category via shared repository.
+  Future<void> updateCategory(Category category) async {
+    final uid = _requireUid();
+    await _repo.updateCategory(uid, category);
+  }
+
+  /// Delete category via shared repository.
+  Future<void> deleteCategory(String categoryId) async {
+    final uid = _requireUid();
+    await _repo.deleteCategory(uid, categoryId);
+  }
+
+  /// Checks cached categories once per user per install and seeds defaults in
+  /// one batch only when missing (0 redundant server reads on repeat opens).
+  Future<void> seedDefaultCategories({SharedPreferences? prefs}) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return;
+    await _repo.ensureDefaultCategoriesAndDedupOnce(
+      uid,
+      getDefaultCategories,
+      prefs: prefs,
+    );
+  }
+
+  /// Handled idempotently with [seedDefaultCategories] over the shared cache.
+  Future<int> removeDuplicateCategories({SharedPreferences? prefs}) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return 0;
+    await _repo.ensureDefaultCategoriesAndDedupOnce(
+      uid,
+      getDefaultCategories,
+      prefs: prefs,
+    );
+    return 0;
+  }
+
+  static void clearCategoryCache() {
+    // Shared listener keeps cache consistent; retained for backward compatibility.
+  }
+
+  /// Keeps direct access to `_catCol` only for legacy checks if ever needed.
+  CollectionReference<Map<String, dynamic>> get categoryCollectionRef => _catCol;
+
+  /// Real default expense categories as defined on main (34 items).
+  static List<Map<String, dynamic>> get defaultExpenseCategories =>
+      List.unmodifiable(_defaultExpenseCategories);
+
+  /// Real default income categories as defined on main (11 items).
+  static List<Map<String, dynamic>> get defaultIncomeCategories =>
+      List.unmodifiable(_defaultIncomeCategories);
+
+  /// Real default expense category names on main.
+  static List<String> get defaultExpenseCategoryNames =>
+      _defaultExpenseCategories.map((c) => c['name'] as String).toList();
+
+  /// Real default income category names on main.
+  static List<String> get defaultIncomeCategoryNames =>
+      _defaultIncomeCategories.map((c) => c['name'] as String).toList();
+
+  /// Get default categories without Lending or Borrowing.
+  static List<Category> getDefaultCategories(String type) {
     final isExpense = type.toLowerCase() == 'expense';
-    final list = isExpense ? _defaultExpenseCategories : _defaultIncomeCategories;
+    final list =
+        isExpense ? _defaultExpenseCategories : _defaultIncomeCategories;
     return list
         .where((m) {
           final name = (m['name'] as String).toLowerCase();
           return name != 'lending' && name != 'borrowing';
         })
-        .map((m) => cat.Category(
+        .map((m) => Category(
               id: m['name'] as String,
               name: m['name'] as String,
               type: type.toLowerCase(),
@@ -487,251 +375,6 @@ class FirestoreService {
             ))
         .toList();
   }
-
-  /// Get recent transactions with an optional limit with offline cache fallback
-  Future<List<TransactionModel>> getRecentTransactions({int limit = 50}) async {
-    try {
-      final snapshot = await _txnCol
-          .orderBy('date', descending: true)
-          .limit(limit)
-          .get()
-          .timeout(const Duration(seconds: 4));
-      return snapshot.docs
-          .map((doc) => TransactionModel.fromFirestore(doc))
-          .toList();
-    } catch (_) {
-      try {
-        final snapshot = await _txnCol
-            .orderBy('date', descending: true)
-            .limit(limit)
-            .get(const GetOptions(source: Source.cache));
-        return snapshot.docs
-            .map((doc) => TransactionModel.fromFirestore(doc))
-            .toList();
-      } catch (e) {
-        debugPrint('⚠️ FIRESTORE: getRecentTransactions cache error: $e');
-        return [];
-      }
-    }
-  }
-
-  // ── Categories ──
-
-  /// Get all categories for a type (expense/income), deduplicated by name, with offline fallback
-  Future<List<cat.Category>> getCategories(String type) async {
-    QuerySnapshot<Map<String, dynamic>> snapshot;
-    try {
-      snapshot = await _catCol
-          .where('type', isEqualTo: type.toLowerCase())
-          .orderBy('order')
-          .get()
-          .timeout(const Duration(seconds: 4));
-    } catch (_) {
-      try {
-        snapshot = await _catCol
-            .where('type', isEqualTo: type.toLowerCase())
-            .orderBy('order')
-            .get(const GetOptions(source: Source.cache));
-      } catch (_) {
-        return getDefaultCategories(type);
-      }
-    }
-
-    // Deduplicate by name — keep the first occurrence
-    final seen = <String>{};
-    final categories = <cat.Category>[];
-    for (final doc in snapshot.docs) {
-      final category = cat.Category.fromFirestore(doc);
-      if (!seen.contains(category.name)) {
-        seen.add(category.name);
-        AppColors.registerCategoryColor(category.name, category.color);
-        categories.add(category);
-      }
-    }
-    if (categories.isEmpty) {
-      return getDefaultCategories(type);
-    }
-    if (type.toLowerCase() == 'expense') {
-      _cachedExpenseCategories = categories;
-    } else {
-      _cachedIncomeCategories = categories;
-    }
-    return categories;
-  }
-
-  /// Get categories as a stream
-  Stream<List<cat.Category>> getCategoriesStream(String type) {
-    return _catCol
-        .where('type', isEqualTo: type.toLowerCase())
-        .orderBy('order')
-        .snapshots()
-        .map((snapshot) => snapshot.docs
-            .map((doc) {
-              final c = cat.Category.fromFirestore(doc);
-              AppColors.registerCategoryColor(c.name, c.color);
-              return c;
-            })
-            .toList());
-  }
-
-  /// Add a custom category
-  Future<String> addCategory(cat.Category category) async {
-    final doc = await _catCol.add(category.toFirestore());
-    AppColors.registerCategoryColor(category.name, category.color);
-    clearCategoryCache();
-    debugPrint('✅ FIRESTORE: Category "${category.name}" added');
-    return doc.id;
-  }
-
-  /// Delete a category
-  Future<void> deleteCategory(String id) async {
-    await _catCol.doc(id).delete();
-    clearCategoryCache();
-    debugPrint('✅ FIRESTORE: Category $id deleted');
-  }
-
-  /// Check if default categories exist with offline fallback
-  Future<bool> hasCategories() async {
-    try {
-      final snapshot = await _catCol.limit(1).get().timeout(const Duration(seconds: 3));
-      return snapshot.docs.isNotEmpty;
-    } catch (_) {
-      try {
-        final snapshot = await _catCol.limit(1).get(const GetOptions(source: Source.cache));
-        return snapshot.docs.isNotEmpty;
-      } catch (_) {
-        return false;
-      }
-    }
-  }
-
-  /// Seed default categories (batch write for efficiency)
-  Future<void> seedDefaultCategories() async {
-    Set<String> existingNames = {};
-    try {
-      final snapshot = await _catCol.get().timeout(const Duration(seconds: 3));
-      existingNames = snapshot.docs
-          .map((doc) => doc.data()['name'] as String)
-          .toSet();
-    } catch (_) {
-      try {
-        final snapshot = await _catCol.get(const GetOptions(source: Source.cache));
-        existingNames = snapshot.docs
-            .map((doc) => doc.data()['name'] as String)
-            .toSet();
-      } catch (_) {
-        // Continue with empty existing set
-      }
-    }
-
-    debugPrint('🌱 FIRESTORE: Seeding default categories...');
-    final batch = _db.batch();
-    int order = existingNames.length;
-    bool hasAddedAny = false;
-
-    for (final entry in _defaultExpenseCategories) {
-      if (!existingNames.contains(entry['name'])) {
-        final ref = _catCol.doc();
-        batch.set(ref, {
-          'name': entry['name'],
-          'icon': entry['icon'],
-          'color': AppColors.getCategoryColor(entry['name'] as String).toARGB32(),
-          'type': 'expense',
-          'isDefault': true,
-          'order': order++,
-        });
-        hasAddedAny = true;
-      }
-    }
-
-    for (final entry in _defaultIncomeCategories) {
-      if (!existingNames.contains(entry['name'])) {
-        final ref = _catCol.doc();
-        batch.set(ref, {
-          'name': entry['name'],
-          'icon': entry['icon'],
-          'color': AppColors.getCategoryColor(entry['name'] as String).toARGB32(),
-          'type': 'income',
-          'isDefault': true,
-          'order': order++,
-        });
-        hasAddedAny = true;
-      }
-    }
-
-    if (hasAddedAny) {
-      await batch.commit();
-      debugPrint('✅ FIRESTORE: Default categories seeded');
-    } else {
-      debugPrint('ℹ️ FIRESTORE: All default categories already present');
-    }
-  }
-
-  /// Remove duplicate categories from Firestore (keeps first by order)
-  Future<void> removeDuplicateCategories() async {
-    try {
-      final snapshot = await _catCol.orderBy('order').get();
-      final seen = <String>{};
-      final batch = _db.batch();
-      bool hasDeleted = false;
-
-      for (final doc in snapshot.docs) {
-        final name = doc.data()['name'] as String;
-        if (seen.contains(name)) {
-          batch.delete(doc.reference);
-          hasDeleted = true;
-          debugPrint('🗑️ FIRESTORE: Removing duplicate category: $name');
-        } else {
-          seen.add(name);
-        }
-      }
-
-      if (hasDeleted) {
-        await batch.commit();
-        debugPrint('✅ FIRESTORE: Duplicate categories cleaned up');
-      } else {
-        debugPrint('ℹ️ FIRESTORE: No duplicate categories found');
-      }
-    } catch (e) {
-      debugPrint('⚠️ FIRESTORE: Error cleaning duplicates: $e');
-    }
-  }
-
-  /// Delete all categories
-  Future<void> deleteAllCategories() async {
-    final snapshot = await _catCol.get();
-    final batch = _db.batch();
-    for (final doc in snapshot.docs) {
-      batch.delete(doc.reference);
-    }
-    await batch.commit();
-    debugPrint('✅ FIRESTORE: All categories deleted');
-  }
-
-  /// Delete all user data
-  Future<void> clearAllData() async {
-    await deleteAllTransactions();
-    await deleteAllCategories();
-    debugPrint('✅ FIRESTORE: All user data cleared');
-  }
-
-  // ── Default Category Definitions ──
-
-  /// Real default expense categories as defined on main
-  static List<Map<String, dynamic>> get defaultExpenseCategories =>
-      List.unmodifiable(_defaultExpenseCategories);
-
-  /// Real default income categories as defined on main
-  static List<Map<String, dynamic>> get defaultIncomeCategories =>
-      List.unmodifiable(_defaultIncomeCategories);
-
-  /// Real default expense category names on main
-  static List<String> get defaultExpenseCategoryNames =>
-      _defaultExpenseCategories.map((c) => c['name'] as String).toList();
-
-  /// Real default income category names on main
-  static List<String> get defaultIncomeCategoryNames =>
-      _defaultIncomeCategories.map((c) => c['name'] as String).toList();
 
   static final List<Map<String, dynamic>> _defaultExpenseCategories = [
     {'name': 'Food & Dining', 'icon': Icons.restaurant_rounded.codePoint},
