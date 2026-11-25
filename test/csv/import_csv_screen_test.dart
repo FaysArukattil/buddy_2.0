@@ -74,7 +74,7 @@ void main() {
   });
 
   group('Stage B2: ImportCsvScreen Preview UI', () {
-    testWidgets('Renders file info, selectors, metrics chips, and preview table',
+    testWidgets('Renders hero summary, status cards, detected caption, and preview tiles without technical dropdowns',
         (tester) async {
       final csv = '''Date,Time,Type,Category,Amount,Note
 2026-11-22,12:00,expense,Food & Dining,50.00,Lunch with friends
@@ -88,28 +88,31 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      // Check title and file info
       expect(find.text('Import CSV'), findsOneWidget);
       expect(find.text('transactions_nov.csv'), findsOneWidget);
-      expect(find.text('2 rows'), findsOneWidget);
+      expect(find.text('2 transactions found'), findsOneWidget);
+      expect(find.textContaining('Detected:'), findsOneWidget);
 
-      // Check summary metrics
-      expect(find.text('2 ready'), findsOneWidget);
-      expect(find.text('0 duplicates'), findsOneWidget);
-      expect(find.text('0 errors'), findsOneWidget);
+      // No technical selectors on the main flow
+      expect(find.text('Auto-detect'), findsNothing);
+      expect(find.textContaining('Writes to perform:'), findsNothing);
 
-      // Check table rows preview
-      expect(find.textContaining('Food & Dining'), findsOneWidget);
-      expect(find.textContaining('Transport'), findsOneWidget);
+      // Status cards
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_ready')),
+          matching: find.text('2'),
+        ),
+        findsOneWidget,
+      );
+
+      // Preview rows
       expect(find.text('Lunch with friends'), findsOneWidget);
       expect(find.text('Taxi ride'), findsOneWidget);
-
-      // Check writes to perform
-      expect(find.text('Writes to perform: 2'), findsOneWidget);
       expect(find.text('Import 2 transactions'), findsOneWidget);
     });
 
-    testWidgets('Multi-wallet and multi-currency files display warning banner',
+    testWidgets('Clean file hides technical selectors behind overflow Not reading it right?',
         (tester) async {
       final csv = '''Date,Category,Amount,Wallet,Currency
 22/11/2026,Food & Dining,50.00,Cash,USD
@@ -123,11 +126,12 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('2 wallets/accounts'), findsOneWidget);
-      expect(find.textContaining('2 currencies'), findsOneWidget);
+      expect(find.byKey(const ValueKey('import_overflow_menu')), findsOneWidget);
+      expect(find.text('Auto-detect'), findsNothing);
+      expect(find.text('Import 2 transactions'), findsOneWidget);
     });
 
-    testWidgets('Toggling "import duplicates anyway" updates ready count and writes count',
+    testWidgets('Toggling "already in Buddy" switch updates Ready count cleanly',
         (tester) async {
       final existing = [
         TransactionModel(
@@ -153,22 +157,28 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      // By default: 1 ready, 1 duplicate
-      expect(find.text('1 ready'), findsOneWidget);
-      expect(find.text('1 duplicate'), findsOneWidget);
-      expect(find.text('Writes to perform: 1'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_ready')),
+          matching: find.text('1'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('1 already in Buddy (skipped)'), findsOneWidget);
       expect(find.text('Import 1 transaction'), findsOneWidget);
 
-      // Find and tap the "Import duplicates anyway" switch
-      final switchFinder = find.byType(Switch);
-      expect(switchFinder, findsOneWidget);
+      final switchFinder = find.byKey(const ValueKey('duplicates_toggle_switch'));
       await tester.ensureVisible(switchFinder);
       await tester.tap(switchFinder);
       await tester.pumpAndSettle();
 
-      // After toggle: 2 ready (includes duplicate)
-      expect(find.text('2 ready'), findsOneWidget);
-      expect(find.text('Writes to perform: 2'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_ready')),
+          matching: find.text('2'),
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Import 2 transactions'), findsOneWidget);
     });
 
@@ -286,8 +296,8 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      // Tap Map Categories button
-      final mapButton = find.text('Map Categories');
+      // Tap Edit on Categories card
+      final mapButton = find.byKey(const ValueKey('category_mapping_button'));
       expect(mapButton, findsOneWidget);
       await tester.ensureVisible(mapButton);
       await tester.tap(mapButton);
@@ -297,14 +307,26 @@ void main() {
       expect(find.textContaining('Expense Categories (1)'), findsOneWidget);
       expect(find.textContaining('Income Categories (1)'), findsOneWidget);
 
-      // Verify category items in Expense tab (source label and dropdown option)
-      expect(find.text('Dining Out'), findsNWidgets(2));
+      // Verify category items in Expense tab (inside ImportCategoryMappingSheet)
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text('Dining Out'),
+        ),
+        findsWidgets,
+      );
 
       // Switch to Income tab
       await tester.tap(find.textContaining('Income Categories (1)'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Consulting Fee'), findsNWidgets(2));
+      expect(
+        find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text('Consulting Fee'),
+        ),
+        findsWidgets,
+      );
 
       // Tap Save
       await tester.tap(find.text('Save'));
@@ -351,11 +373,13 @@ void main() {
       );
 
       // Import button is disabled
-      final importButton = tester.widget<ElevatedButton>(find.byType(ElevatedButton));
+      final importButton = tester.widget<ElevatedButton>(
+        find.byKey(const ValueKey('primary_import_button')),
+      );
       expect(importButton.onPressed, isNull);
     });
 
-    testWidgets('Format dropdown options show Auto-detect, Buddy export, Other CSV file',
+    testWidgets('Overflow -> Not reading it right? opens Advanced options with Format selector',
         (tester) async {
       final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
       final bytes = utf8.encode(csv);
@@ -366,7 +390,11 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      // Open format dropdown
+      await tester.tap(find.byKey(const ValueKey('import_overflow_menu')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Not reading it right?'));
+      await tester.pumpAndSettle();
+
       final formatDropdown = find.text('Auto-detect');
       expect(formatDropdown, findsOneWidget);
       await tester.tap(formatDropdown);
@@ -375,10 +403,9 @@ void main() {
       expect(find.text('Auto-detect'), findsWidgets);
       expect(find.text('Buddy export'), findsWidgets);
       expect(find.text('Other CSV file'), findsWidgets);
-      // Verified only 3 valid options exist
     });
 
-    testWidgets('Undo action shows confirmation dialog before deleting (Cancel retains data, Delete triggers undo)',
+    testWidgets('Success screen shows Undo and opens confirmation dialog before deleting',
         (tester) async {
       final backend = _ScreenTestMockBackend();
       final csv = '''Date,Amount,Category\n2026-11-22,10.00,Food & Dining\n''';
@@ -394,11 +421,11 @@ void main() {
       // Tap import
       final importButton = find.text('Import 1 transaction');
       await tester.tap(importButton);
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
 
-      // Snackbar shows with Undo action
-      final undoAction = find.text('Undo');
+      // Success view shows Undo button and View transactions
+      expect(find.byKey(const ValueKey('import_success_view')), findsOneWidget);
+      final undoAction = find.byKey(const ValueKey('success_undo_button'));
       expect(undoAction, findsOneWidget);
 
       // Tap Undo

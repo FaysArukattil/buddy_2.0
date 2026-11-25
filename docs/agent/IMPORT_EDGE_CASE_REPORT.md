@@ -101,11 +101,11 @@ Generated automatically from `test/csv/edge_case_pack_test.dart` running files `
 
 | File | Encoding & Delimiter | Reconciliation (`read = ready + dup + err + skipped`) | Key Observations vs README | Result |
 |---|---|---|---|---|
-| `02_generic_statement_preamble_balance_wallets.csv` | `utf8` / `,` | `15 = 8 + 0 + 0 + 7` | conf=0.75, lowConf=false, colMap={date: 0, note: 1, amount: 2, ignore: 3, wallet: 4, currency: 5}, wallets=3, currencies=2 | MATCH |
-| `03_separate_income_expense_columns.csv` | `utf8` / `,` | `8 = 5 + 0 + 3 + 0` | conf=0.75, lowConf=false, colMap={date: 0, note: 1, incomeAmount: 2, expenseAmount: 3, category: 4, ignore: 5}, wallets=0, currencies=0 | MATCH |
-| `04a_arabic_headers_digits_utf8_bom.csv` | `utf8` / `,` | `5 = 5 + 0 + 0 + 0` | conf=0.8, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
-| `04b_arabic_windows1256.csv` | `windows1256` / `,` | `3 = 3 + 0 + 0 + 0` | conf=0.8, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
-| `04c_arabic_utf16le_bom.csv` | `utf16` / `,` | `3 = 3 + 0 + 0 + 0` | conf=0.8, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
+| `02_generic_statement_preamble_balance_wallets.csv` | `utf8` / `,` | `15 = 8 + 0 + 0 + 7` | conf=0.85, lowConf=false, colMap={date: 0, note: 1, amount: 2, ignore: 3, wallet: 4, currency: 5}, wallets=3, currencies=2 | MATCH |
+| `03_separate_income_expense_columns.csv` | `utf8` / `,` | `8 = 5 + 0 + 3 + 0` | conf=0.85, lowConf=false, colMap={date: 0, note: 1, incomeAmount: 2, expenseAmount: 3, category: 4, ignore: 5}, wallets=0, currencies=0 | MATCH |
+| `04a_arabic_headers_digits_utf8_bom.csv` | `utf8` / `,` | `5 = 5 + 0 + 0 + 0` | conf=0.9, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
+| `04b_arabic_windows1256.csv` | `windows1256` / `,` | `3 = 3 + 0 + 0 + 0` | conf=0.9, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
+| `04c_arabic_utf16le_bom.csv` | `utf16` / `,` | `3 = 3 + 0 + 0 + 0` | conf=0.9, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
 | `05_semicolon_decimal_comma.csv` | `utf8` / `;` | `4 = 4 + 0 + 0 + 0` | conf=1.0, lowConf=false, colMap={date: 0, time: 1, type: 2, category: 3, amount: 4, note: 5}, wallets=0, currencies=0 | MATCH |
 | `06_unknown_headers_german.csv` | `utf8` / `,` | `3 = 3 + 0 + 0 + 0` | conf=0.65, lowConf=true, colMap={date: 0, amount: 2, category: 3}, wallets=0, currencies=0 | MATCH |
 | `07_no_header_row.csv` | `utf8` / `,` | `3 = 3 + 0 + 0 + 0` | conf=0.65, lowConf=true, colMap={date: 0, amount: 2, category: 1}, wallets=0, currencies=0 | MATCH |

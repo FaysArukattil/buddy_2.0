@@ -102,7 +102,7 @@ void main() {
           : (code == 'ml' ? 'NotoSansMalayalam' : 'NotoSans');
 
       testWidgets(
-        '[$code @ 2.0x] Reconciliation, Skipped sheet, Bulk type & Save rejected render without overflow or truncation',
+        '[$code @ 2.0x] Hero, Status cards, Fix Everything, Grouped Unknown Type & All-Transactions list render without overflow or truncation',
         (WidgetTester tester) async {
           tester.view.physicalSize = const Size(360 * 2, 800 * 2);
           tester.view.devicePixelRatio = 2.0;
@@ -134,109 +134,80 @@ void main() {
           await tester.pumpAndSettle();
 
           expect(tester.takeException(), isNull);
-          final l10n = await AppLocalizations.delegate.load(locale);
 
-          // 1. Bulk unknown-type buttons (AdaptiveLabel, no ellipsis/overflow)
-          final bulkExpenseBtn = find.byKey(const ValueKey('bulk_treat_expense_button'));
-          final bulkIncomeBtn = find.byKey(const ValueKey('bulk_treat_income_button'));
-          await tester.ensureVisible(bulkExpenseBtn);
-          await tester.pumpAndSettle();
-          expect(bulkExpenseBtn, findsOneWidget);
-          expect(bulkIncomeBtn, findsOneWidget);
-          expect(
-            find.descendant(of: bulkExpenseBtn, matching: find.byType(AdaptiveLabel)),
-            findsOneWidget,
-          );
-          expect(
-            find.descendant(of: bulkIncomeBtn, matching: find.byType(AdaptiveLabel)),
-            findsOneWidget,
-          );
-          _assertSubtreeNoTruncationAndFloor(
-            tester,
-            bulkExpenseBtn,
-            contextLabel: '$code bulkExpenseBtn @ 2.0x',
-          );
-          _assertSubtreeNoTruncationAndFloor(
-            tester,
-            bulkIncomeBtn,
-            contextLabel: '$code bulkIncomeBtn @ 2.0x',
-          );
+          // 1. Status cards render cleanly without truncation or overflow at 2.0x scale
+          final readyCard = find.byKey(const ValueKey('status_card_ready'));
+          final attentionCard = find.byKey(const ValueKey('status_card_attention'));
+          final skippedCard = find.byKey(const ValueKey('status_card_skipped'));
+          expect(readyCard, findsOneWidget);
+          expect(attentionCard, findsOneWidget);
+          expect(skippedCard, findsOneWidget);
           if (isRtl) {
             expect(
-              tester.getRect(bulkExpenseBtn).left,
-              greaterThan(tester.getRect(bulkIncomeBtn).left),
-              reason: 'In RTL, first bulk button in Row sits on the right',
+              tester.getRect(readyCard).left,
+              greaterThan(tester.getRect(attentionCard).left),
+              reason: 'In RTL, first status card in Wrap starts on the right',
             );
           }
-
-          // 2. Save rejected rows button
-          final saveRejectedBtn = find.byKey(const ValueKey('save_rejected_rows_button'));
-          await tester.ensureVisible(saveRejectedBtn);
-          await tester.pumpAndSettle();
-          expect(saveRejectedBtn, findsOneWidget);
           _assertSubtreeNoTruncationAndFloor(
             tester,
-            saveRejectedBtn,
-            contextLabel: '$code saveRejectedBtn @ 2.0x',
+            readyCard,
+            contextLabel: '$code statusCardReady @ 2.0x',
+          );
+          _assertSubtreeNoTruncationAndFloor(
+            tester,
+            attentionCard,
+            contextLabel: '$code statusCardAttention @ 2.0x',
           );
 
-          // 3. Reconciliation summary line & RTL check
-          final recCard = find.byKey(const ValueKey('reconciliation_summary_card'));
-          await tester.ensureVisible(recCard);
+          // 2. Fix everything button uses AdaptiveLabel with zero ellipsis/overflow
+          final fixAllBtn = find.byKey(const ValueKey('fix_everything_button'));
+          await tester.ensureVisible(fixAllBtn);
           await tester.pumpAndSettle();
-          expect(recCard, findsOneWidget);
+          expect(fixAllBtn, findsOneWidget);
           expect(
-            Directionality.of(tester.element(recCard)),
-            isRtl ? TextDirection.rtl : TextDirection.ltr,
+            find.descendant(of: fixAllBtn, matching: find.byType(AdaptiveLabel)),
+            findsOneWidget,
           );
           _assertSubtreeNoTruncationAndFloor(
             tester,
-            recCard,
-            contextLabel: '$code reconciliationCard @ 2.0x',
+            fixAllBtn,
+            contextLabel: '$code fixAllBtn @ 2.0x',
           );
 
-          // 4. Tap to open Skipped Rows sheet and inspect localized rows
-          await tester.tap(recCard);
+          // 3. Unknown type group card buttons
+          final unknownGroup = find.byKey(const ValueKey('issue_group_unknownType'));
+          await tester.ensureVisible(unknownGroup);
+          await tester.pumpAndSettle();
+          expect(unknownGroup, findsOneWidget);
+          _assertSubtreeNoTruncationAndFloor(
+            tester,
+            unknownGroup,
+            contextLabel: '$code unknownTypeGroup @ 2.0x',
+          );
+
+          // 4. Tap Skipped card -> opens virtualized All Transactions list (Skipped filter)
+          await tester.ensureVisible(skippedCard);
+          await tester.pumpAndSettle();
+          await tester.tap(skippedCard);
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
-          expect(find.text(l10n.csv_import_skipped_sheet_title(7)), findsOneWidget);
-          expect(find.textContaining(l10n.csv_import_skipped_blank), findsWidgets);
-          expect(find.textContaining(l10n.csv_import_skipped_summary), findsWidgets);
-          expect(find.textContaining(l10n.csv_import_skipped_header), findsWidgets);
-          final sheetFinder = find.byType(BottomSheet).last;
-          final sheetListView = find.descendant(
-            of: sheetFinder,
-            matching: find.byType(ListView),
-          );
-          final sheetScrollable = find.descendant(
-            of: sheetListView,
-            matching: find.byType(Scrollable),
-          ).first;
-          await tester.scrollUntilVisible(
-            find.textContaining(l10n.csv_import_skipped_transfer),
-            120.0,
-            scrollable: sheetScrollable,
-          );
-          await tester.pumpAndSettle();
-          expect(find.textContaining(l10n.csv_import_skipped_transfer), findsWidgets);
+          final allScreen = find.byKey(const ValueKey('see_all_transactions_screen'));
+          expect(allScreen, findsOneWidget);
           _assertSubtreeNoTruncationAndFloor(
             tester,
-            sheetFinder,
-            contextLabel: '$code skippedSheet @ 2.0x',
+            allScreen,
+            contextLabel: '$code allTxScreen @ 2.0x',
             skipUserDataNotes: true,
           );
-          expect(
-            tester.getRect(sheetFinder).height,
-            greaterThan(0),
-          );
-          await tester.tap(find.byIcon(Icons.close));
+          await tester.tap(find.byIcon(Icons.arrow_back_rounded));
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
         },
       );
 
       testWidgets(
-        '[$code @ 2.0x] Unclosed-quote warning banner renders without overflow or truncation',
+        '[$code @ 2.0x] Unclosed-quote issue card renders without overflow or truncation',
         (WidgetTester tester) async {
           tester.view.physicalSize = const Size(360 * 2, 800 * 2);
           tester.view.devicePixelRatio = 2.0;
@@ -268,15 +239,12 @@ void main() {
           await tester.pumpAndSettle();
           expect(tester.takeException(), isNull);
 
-          final l10n = await AppLocalizations.delegate.load(locale);
-          final bannerFinder = find.byKey(const ValueKey('unclosed_quote_banner'));
-          final bannerText = find.text(l10n.csv_import_unclosed_quote_banner);
-          expect(bannerFinder, findsOneWidget);
-          expect(bannerText, findsOneWidget);
+          final groupFinder = find.byKey(const ValueKey('issue_group_unclosedQuote'));
+          expect(groupFinder, findsOneWidget);
           _assertSubtreeNoTruncationAndFloor(
             tester,
-            bannerFinder,
-            contextLabel: '$code unclosedQuoteBanner @ 2.0x',
+            groupFinder,
+            contextLabel: '$code unclosedQuoteGroup @ 2.0x',
           );
         },
       );

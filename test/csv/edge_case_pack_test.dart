@@ -572,7 +572,7 @@ void main() {
       expect(p14.rows[2].note, 'Properly "quoted" text');
     });
 
-    testWidgets('UI: Reconciliation tap sheet, Bulk unknown-type actions, Save rejected rows, File 11 & 13 safe', (tester) async {
+    testWidgets('UI: Status cards, Skipped list, 1-tap unknown-type fix, Overflow Save rejected, File 11 & 13 safe', (tester) async {
       final saver = _RecordingDownloadsSaver();
       final bytes01 =
           File('$fixturesDir/01_main_edge_cases_buddy_format.csv').readAsBytesSync();
@@ -588,32 +588,63 @@ void main() {
       ));
       await tester.pumpAndSettle();
 
-      // 1. Check reconciliation line (88 rows read: 64 ready, 0 duplicates, 17 errors, 7 skipped)
+      // 1. Check status cards (64 Ready, 17 Needs attention, 7 Skipped)
       expect(
-        find.text('88 rows read: 64 ready, 0 duplicates, 17 errors, 7 skipped'),
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_ready')),
+          matching: find.text('64'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_attention')),
+          matching: find.text('17'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_skipped')),
+          matching: find.text('7'),
+        ),
         findsOneWidget,
       );
 
-      // 2. Tap reconciliation card -> opens Skipped Rows sheet
-      await tester.ensureVisible(find.byKey(const ValueKey('reconciliation_summary_card')));
-      await tester.tap(find.byKey(const ValueKey('reconciliation_summary_card')));
+      // 2. Tap Skipped card -> opens virtualized All Transactions list filtered to Skipped
+      await tester.tap(find.byKey(const ValueKey('status_card_skipped')));
       await tester.pumpAndSettle();
-      expect(find.text('Skipped Rows (7)'), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.close));
+      expect(find.byKey(const ValueKey('see_all_transactions_screen')), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.arrow_back_rounded));
       await tester.pumpAndSettle();
 
-      // 3. Bulk unknown-type action on R09 & R11 (2 rows)
-      final treatIncomeBtn = find.byKey(const ValueKey('bulk_treat_income_button'));
+      // 3. 1-tap unknown-type Income fix on R09 & R11 (2 rows) -> 66 Ready, 15 errors
+      final treatIncomeBtn = find.byKey(const ValueKey('group_unknown_income_btn'));
       await tester.ensureVisible(treatIncomeBtn);
       await tester.tap(treatIncomeBtn);
       await tester.pumpAndSettle();
-      expect(find.text('66 ready'), findsOneWidget);
-      expect(find.text('15 errors'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_ready')),
+          matching: find.text('66'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('status_card_attention')),
+          matching: find.text('15'),
+        ),
+        findsOneWidget,
+      );
 
-      // 4. Save rejected rows CSV writes 15 rows + Reason column via DownloadsSaver
-      final saveRejectedBtn = find.byKey(const ValueKey('save_rejected_rows_button'));
-      await tester.ensureVisible(saveRejectedBtn);
-      await tester.tap(saveRejectedBtn);
+      // 4. Overflow menu -> "Save rejected rows" exports 15 rows + Reason column via DownloadsSaver
+      final overflowMenu = find.byKey(const ValueKey('import_overflow_menu'));
+      await tester.ensureVisible(overflowMenu);
+      await tester.pumpAndSettle();
+      await tester.tap(overflowMenu);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Save rejected rows'));
       await tester.pumpAndSettle();
       expect(saver.saved.length, 1);
       final savedCsv = utf8.decode(saver.saved.first.bytes.sublist(3)); // skip BOM
@@ -633,14 +664,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('2000 rows'), findsOneWidget);
       final importBtn = tester.widget<ElevatedButton>(
-        find.ancestor(
-          of: find.text('Import 0 transactions'),
-          matching: find.byType(ElevatedButton),
-        ),
+        find.byKey(const ValueKey('primary_import_button')),
       );
       expect(importBtn.onPressed, isNull);
 
-      // 6. File 13 shows unclosed quote warning and disables Import
+      // 6. File 13 shows unclosed quote group and disables Import
       final bytes13 = File('$fixturesDir/13_unclosed_quote.csv').readAsBytesSync();
       await tester.pumpWidget(MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -653,14 +681,11 @@ void main() {
       ));
       await tester.pumpAndSettle();
       expect(
-        find.text('Possible unclosed quote detected. Check the errors list before importing.'),
+        find.byKey(const ValueKey('issue_group_unclosedQuote')),
         findsOneWidget,
       );
       final importBtn13 = tester.widget<ElevatedButton>(
-        find.ancestor(
-          of: find.text('Import 0 transactions'),
-          matching: find.byType(ElevatedButton),
-        ),
+        find.byKey(const ValueKey('primary_import_button')),
       );
       expect(importBtn13.onPressed, isNull);
     });
