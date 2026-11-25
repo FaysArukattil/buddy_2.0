@@ -1,0 +1,16 @@
+Account Statement
+Account: XXXX0000
+Period: 01/11/2026 - 24/11/2026
+
+Date,Description,Amount,Balance,Wallet,Currency
+03/11/2026,Coffee shop,-4.50,995.50,Cash,USD
+04/11/2026,Salary November,"2,500.00","3,495.50",Bank,USD
+05/11/2026,Groceries,"(75.00)","3,420.50",Bank,USD
+12/11/2026,Taxi ride,-$12.99,"3,407.51",Cash,USD
+13/11/2026,Freelance payment,"1,250.00","4,657.51",Bank,USD
+15/11/2026,Hotel Berlin,-89.00,"4,568.51",Travel card,EUR
+18/11/2026,Refund online order,20.00,"4,588.51",Bank,USD
+20/11/2026,Gym,-$ 30,"4,558.51",Cash,USD
+,,,,,
+Total,,"3,540.00",,,
+Closing Balance,,,"4,558.51",,

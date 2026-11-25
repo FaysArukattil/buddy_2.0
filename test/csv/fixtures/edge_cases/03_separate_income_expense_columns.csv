@@ -1,0 +1,9 @@
+Date,Note,Income,Expense,Category,Balance
+2026-11-02,Salary,"3,000.00",,Salary,3000.00
+2026-11-03,Rent paid,,"1,200.00",Rent,1800.00
+2026-11-04,Both columns filled,50,20,Misc,1830.00
+2026-11-05,Both columns empty,,,Misc,1830.00
+2026-11-06,Negative expense,,-30,Food & Dining,1800.00
+2026-11-07,Income zero and expense 15,0,15,Coffee,1785.00
+2026-11-08,Text in the income column,abc,,Misc,1785.00
+2026-11-09,Cashback,5.00,,Cashback,1790.00

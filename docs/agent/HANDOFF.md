@@ -1,15 +1,27 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-24T19:42:00+05:30  
-**Status:** Round 4 COMPLETE ✅ — Merged to Main Branch (Single Branch in Source Control)
+**Last updated:** 2026-11-25T09:28:00+05:30  
+**Status:** CSV Import Edge-Case Verification Round COMPLETE ✅ (on `main`)  
 **Version:** `17.6.0+27` (branch `main`)  
-**Git Branch:** `main` (commit `dc67800`)
+**Git Branch:** `main`
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**MERGED TO MAIN — SINGLE BRANCH IN SOURCE CONTROL. ALL ROUNDS (1-4) VERIFIED & COMPLETE.**
+**CSV IMPORT EDGE-CASE VERIFICATION ROUND COMPLETE ON `main`.**
+- **Report:** [IMPORT_EDGE_CASE_REPORT.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/IMPORT_EDGE_CASE_REPORT.md) generated directly by `test/csv/edge_case_pack_test.dart`.
+- **File 01 Reconciliation:** `88 rows read: 64 ready, 0 duplicates, 17 errors, 7 skipped` (first import); `88 rows read: 0 ready, 64 duplicates, 17 errors, 7 skipped` (second import against pre-filled store). All MUST and OBSERVE rows match `README_expected_results.md`.
+- **Pipeline & UI Hardening (4a–4m):** Unclosed-quote refusal (File 13 before: `1 ready`, swallowed rows -> after: `0 ready, 1 error`, Import disabled), repeated-header & balance summary skipping, strict calendar validation (no rollover), `20yy` & Excel serial `2000..2064`, `9:5`/`3:45 PM`/`15.45` time parsing & `00:00` warning fallback, `Rs.`/`1e3`/`NaN`/`Infinity`/`>1B`/half-up rounding, invisible bidi/zero-width stripping, `(name, type)` category isolation in `CommitService`, tappable reconciliation summary + Skipped Rows sheet, bulk `"Treat these N rows as expense / income"`, and `"Save rejected rows"` CSV with `Reason` column across all 21 languages (`18` new ARB keys, no-truncation compliant).
+- **Latest Verification Results (post-final edit):**
+  - `flutter analyze`: **0 issues found**.
+  - `./gradlew :app:testDebugUnitTest`: **BUILD SUCCESSFUL**.
+  - Targeted suites (`test/csv/`, `test/l10n/`, `test/views/screens/rtl_segmented_control_and_gestures_test.dart`, `test/views/widgets/adaptive_label_test.dart`, `test/goldens/english_ltr_goldens_test.dart`, `test/goldens/arabic_rtl_goldens_test.dart`): **373/373 PASS** (43 English LTR goldens `0.0%` diff, 22 Arabic RTL goldens pass).
+  - Full `flutter test`: **1,344 passed, 14 failed** (all 14 failures are pre-existing on `6ad0dff` in `test/views/screens/bottom_navbar_screen_test.dart` due to `find.byType(LayoutBuilder).last` hitting an inner `AdaptiveLabel` `LayoutBuilder`).
+
+---
+
+## Previous Round Summary (Rounds 1–4)
 - **Bug Fix (Language Auto-Switch to English on Home Screen / Auto-Tracking Prompt)**:
   - Root cause: On the main homescreen ~650 ms after onboarding, `_showAutoTrackingPromptSheet()` is asked. Concurrently, `AppInitHelper.initialize()` triggered `LocaleService.syncFromFirestore()`. In Firestore, existing/prior user documents had `languageCode: 'en'` (with `hasExplicitlySelectedLanguage: true` from older test sessions). Previously, `syncFromFirestore()` treated remote explicit `en` as authoritative and clobbered the device's selected language.
   - Fix:

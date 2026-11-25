@@ -535,6 +535,12 @@
   - [x] Added `localeNotifier` listener to `BottomNavbarScreenState` to invalidate cached tab instances on locale change.
   - [x] Added comprehensive unit tests in `test/l10n/locale_service_test.dart` (25/25 pass).
   - [x] Verified zero regressions: 43 English LTR goldens (0.0% diff), 22 Arabic RTL goldens, 12 direction-aware gesture tests pass.
+- [x] **H. CSV Import Edge-Case Verification & Hardening Round (`test/csv/edge_case_pack_test.dart`)**:
+  - [x] Copied synthetic edge-case pack (`01` through `14`, 20 fixture files) to `test/csv/fixtures/edge_cases/`.
+  - [x] Built real-pipeline test harness `test/csv/edge_case_pack_test.dart` generating `docs/agent/IMPORT_EDGE_CASE_REPORT.md` across all File 01 rows (`R01..R83`, `R82 again`, structural skipped lines) and Files `02..14`.
+  - [x] Implemented reconciliation invariant (`rowsRead = ready + duplicates + errors + skipped`) + visible tappable preview line and Skipped Rows sheet localized across all 21 languages (`18` new ARB keys, `arb_key_parity_test.dart` PASS).
+  - [x] Implemented improvements 4a–4m: unclosed quote detection (`CsvReader`), repeated header & closing/ending balance skipping (`FormatDetector`), zero/NaN/Infinity/scientific/`>1B`/half-up 2-decimal rounding (`AmountParser`), strict calendar validation/`20yy`/Excel serial `2000..2064`/`9:5`/`3:45 PM`/`15.45`/invalid-time `00:00` fallback (`DateParser`), invisible bidi/zero-width stripping (`CsvTextUtils`), separate income/expense & column-count checks (`RowMapper`/`ImportService`), same-name opposite-type category creation fix (`CommitService`), `"Treat these N rows as expense / income"` bulk action, and `"Save rejected rows"` CSV with `Reason` column via `DownloadsSaver` (`CsvService` & `ImportCsvScreen`).
+  - [x] Verified zero regressions: `flutter analyze` (0 issues), `./gradlew :app:testDebugUnitTest` (PASS), `373` CSV/L10n/RTL/Golden tests PASS (including all 43 English LTR goldens at `0.0%` diff and 22 Arabic RTL goldens); full `flutter test` `1344` passed, `14` pre-existing failures in `test/views/screens/bottom_navbar_screen_test.dart`.
 
 ### PHASE 8 — Quota-aware sync (rate limiting + local-first writes) [FUTURE]
 - [ ] 8.1 Rate limiting on batch Firestore writes to protect the free-plan (Spark tier) daily quota (20,000 writes/day, 20,000 deletes/day shared by ALL live users)

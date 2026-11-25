@@ -1,0 +1,91 @@
+﻿Date,Time,Type,Category,Amount,Note,Source
+2026-11-01,09:15,expense,Food & Dining,1.00,"[R01] valid expense, every field filled",com.google.android.apps.messaging
+2026-11-02,10:14,income,Salary,2.00,"[R02] valid income, Salary",com.google.android.apps.messaging
+2026-11-03,,expense,Food & Dining,3.00,[R03] Time column empty,com.google.android.apps.messaging
+2026-11-04,12:28,EXPENSE,  groceries  ,4.00,"[R04] Type in capitals, category lower case with spaces",com.google.android.apps.messaging
+2026-11-05,13:35, Income ,salary,5.00,"[R05] Type with spaces, category lower case",com.google.android.apps.messaging
+2026-11-06,14:42,debit,Food & Dining,6.00,[R06] Type word 'debit',com.google.android.apps.messaging
+2026-11-07,15:49,CR,Business,7.00,[R07] Type word 'CR',com.google.android.apps.messaging
+2026-11-08,16:56,,Salary,8.00,"[R08] Type empty, category Salary",com.google.android.apps.messaging
+2026-11-09,17:03,,Misc stuff,9.00,"[R09] Type empty, unknown category, positive amount",com.google.android.apps.messaging
+2026-11-10,18:10,,Misc stuff,-10.00,"[R10] Type empty, negative amount",com.google.android.apps.messaging
+2026-11-11,19:17,refund,Food & Dining,11.00,[R11] Type word 'refund' (unknown),com.google.android.apps.messaging
+2026-11-12,08:24,transfer,Other,12.00,[R12] Type word 'transfer',com.google.android.apps.messaging
+2026-11-13,09:31,expense,,13.00,[R13] Category empty (expense),com.google.android.apps.messaging
+2026-11-14,10:38,expense,Coffee,14.00,,com.google.android.apps.messaging
+2026-11-15,11:45,expense,,15.00,,com.google.android.apps.messaging
+2026-11-16,12:52,expense,Gadgets,16.00,[R16] New custom category 'Gadgets',com.google.android.apps.messaging
+2026-11-17,13:59,income,Rent,17.00,[R17] INCOME row with expense-only category 'Rent',com.google.android.apps.messaging
+2026-11-18,14:06,expense,Salary,18.00,[R18] EXPENSE row with income-only category 'Salary',com.google.android.apps.messaging
+2026-11-19,15:13,expense,Restaurant,19.00,[R19] Alias category 'Restaurant',com.google.android.apps.messaging
+2026-11-20,16:20,expense,🍕 Pizza,20.00,[R20] Emoji category,com.google.android.apps.messaging
+2026-11-21,17:27,expense,Very long category name Very long category name Very long category name Very long category name Very long category name ,21.00,[R21] 120-character category name,com.google.android.apps.messaging
+2026-11-22,18:34,expense,"Gifts, ""Special""",22.00,[R22] Category containing comma and quotes,com.google.android.apps.messaging
+2026-11-23,19:41,expense,Transfer,23.00,[R23] Category 'Transfer',com.google.android.apps.messaging
+2026-11-01,08:48,expense,Self transfer,24.00,[R24] Category 'Self transfer',com.google.android.apps.messaging
+2026-11-02,09:55,expense,ATM withdrawal,25.00,[R25] Category 'ATM withdrawal',com.google.android.apps.messaging
+2026-11-03,10:02,expense,طعام,26.00,[R26] Arabic category 'طعام',com.google.android.apps.messaging
+2026-11-04,11:09,expense,Other,27.00,[R27] Category 'Other' exactly,com.google.android.apps.messaging
+22/11/2026,12:16,expense,Food & Dining,28.00,[R28] Date as dd/MM/yyyy in an ISO file,com.google.android.apps.messaging
+2026-11-20 14:30,,expense,Food & Dining,29.00,[R29] Date with the time inside the date cell,com.google.android.apps.messaging
+2026-11-19T08:05:00,,expense,Food & Dining,30.00,[R30] ISO-8601 with T,com.google.android.apps.messaging
+2026-13-45,15:37,expense,Food & Dining,31.00,[R31] Impossible date 2026-13-45,com.google.android.apps.messaging
+2026-02-31,16:44,expense,Food & Dining,32.00,[R32] Impossible day 2026-02-31,com.google.android.apps.messaging
+,17:51,expense,Food & Dining,33.00,[R33] Date cell empty,com.google.android.apps.messaging
+yesterday,18:58,expense,Food & Dining,34.00,[R34] Date is the word 'yesterday',com.google.android.apps.messaging
+2027-03-15,19:05,expense,Food & Dining,35.00,[R35] Future date 2027-03-15,com.google.android.apps.messaging
+1990-01-01,08:12,expense,Food & Dining,36.00,[R36] Very old date 1990-01-01,com.google.android.apps.messaging
+22/11/26,09:19,expense,Food & Dining,37.00,[R37] Two-digit year 22/11/26,com.google.android.apps.messaging
+45992,10:26,expense,Food & Dining,38.00,[R38] Excel serial number 45992,com.google.android.apps.messaging
+ 2026-11-18 ,11:33,expense,Food & Dining,39.00,[R39] Date with spaces around it,com.google.android.apps.messaging
+18 Nov 2026,12:40,expense,Food & Dining,40.00,[R40] Date written '18 Nov 2026',com.google.android.apps.messaging
+٢٠٢٦-١١-١٧,13:47,expense,Food & Dining,41.00,[R41] Date in Arabic-Indic digits,com.google.android.apps.messaging
+2026-11-19,25:99,expense,Food & Dining,42.00,"[R42] Valid date, impossible time 25:99",com.google.android.apps.messaging
+2026-11-20,9:5,expense,Food & Dining,43.00,[R43] Time written 9:5,com.google.android.apps.messaging
+2026-11-21,3:45 PM,expense,Food & Dining,44.00,[R44] Time written 3:45 PM,com.google.android.apps.messaging
+2026-11-22,15.45,expense,Food & Dining,45.00,[R45] Time written 15.45,com.google.android.apps.messaging
+2026-11-23,18:22,expense,Food & Dining,"1,234.56","[R46] Thousands with dot decimal: 1,234.56",com.google.android.apps.messaging
+2026-11-01,19:29,expense,Food & Dining,"1.234,56","[R47] European style: 1.234,56",com.google.android.apps.messaging
+2026-11-02,08:36,expense,Food & Dining,₹48,[R48] Rupee sign ₹,com.google.android.apps.messaging
+2026-11-03,09:43,expense,Food & Dining,Rs. 49,[R49] 'Rs. n' prefix,com.google.android.apps.messaging
+2026-11-04,10:50,expense,Food & Dining,(50.00),"[R50] Parentheses negative, Type expense",com.google.android.apps.messaging
+2026-11-05,11:57,expense,Food & Dining,-51,[R51] Minus sign with Type expense,com.google.android.apps.messaging
+2026-11-06,12:04,income,Salary,-52,[R52] Minus sign with Type income,com.google.android.apps.messaging
+2026-11-07,13:11,expense,Food & Dining,+53,[R53] Plus sign,com.google.android.apps.messaging
+2026-11-08,14:18,expense,Food & Dining,٥٤٫٥٠,[R54] Arabic-Indic digits and ٫ decimal,com.google.android.apps.messaging
+2026-11-09,15:25,expense,Food & Dining,‏55,[R55] Invisible RTL mark before the number,com.google.android.apps.messaging
+2026-11-10,16:32,expense,Food & Dining,"1 234,50","[R56] Space as thousands separator, comma decimal",com.google.android.apps.messaging
+2026-11-11,17:39,expense,Food & Dining,12.5.3,[R57] Two decimal points 12.5.3,com.google.android.apps.messaging
+2026-11-12,18:46,expense,Food & Dining,1e3,[R58] Scientific notation 1e3,com.google.android.apps.messaging
+2026-11-13,19:53,expense,Food & Dining,,[R59] Amount cell empty,com.google.android.apps.messaging
+2026-11-14,08:00,expense,Food & Dining,abc,[R60] Amount is text 'abc',com.google.android.apps.messaging
+2026-11-15,09:07,expense,Food & Dining,0,[R61] Amount 0,com.google.android.apps.messaging
+2026-11-16,10:14,expense,Food & Dining,0.00,[R62] Amount 0.00,com.google.android.apps.messaging
+2026-11-17,11:21,expense,Food & Dining,99999999999,[R63] Absurdly large amount 99999999999,com.google.android.apps.messaging
+2026-11-18,12:28,expense,Food & Dining,100.999,[R64] Three decimals 100.999,com.google.android.apps.messaging
+2026-11-19,13:35,expense,Food & Dining,"5,","[R65] Trailing comma, quoted '5,'",com.google.android.apps.messaging
+2026-11-20,14:42,expense,Food & Dining,NaN,[R66] Amount 'NaN',com.google.android.apps.messaging
+2026-11-21,15:49,expense,Food & Dining,Infinity,[R67] Amount 'Infinity',com.google.android.apps.messaging
+2026-11-22,16:56,expense,Food & Dining,68.00,"[R68] line one
+line two
+line three",com.google.android.apps.messaging
+2026-11-23,17:03,expense,Food & Dining,69.00,[R69] long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text long text ,com.google.android.apps.messaging
+2026-11-01,18:10,expense,Food & Dining,70.00,'=SUM(A1:A2) [R70],com.google.android.apps.messaging
+2026-11-02,19:17,expense,Food & Dining,71.00,'tis the season [R71],com.google.android.apps.messaging
+2026-11-03,08:24,expense,Food & Dining,72.00,=1+1 [R72],com.google.android.apps.messaging
+2026-11-04,09:31,expense,Food & Dining,73.00,[R73] قهوة الصباح / ചായ കുടിച്ചു ☕🙂,com.google.android.apps.messaging
+2026-11-05,10:38,expense,Rent,74.00,[R74] Paid via IMPS transfer to landlord,com.google.android.apps.messaging
+2026-11-06,11:45,expense,Food & Dining,75.00,   ,com.google.android.apps.messaging
+2026-11-07,12:52,expense,Food & Dining,76.00,[R76] <script>alert(1)</script> <b>bold</b>,com.google.android.apps.messaging
+2026-11-09,10:00,expense,Food & Dining,77.00
+2026-11-10,12:00,expense,Food & Dining,78.00,[R78] Bought pens, notebooks, files,com.test.app,EXTRA
+2026-11-11,12:30,expense,Food & Dining,79.00,[R79] row before a blank line,com.test.app
+
+2026-11-12,13:00,expense,Food & Dining,80.00,[R80] row before a commas-only line,com.test.app
+,,,,,,
+Date,Time,Type,Category,Amount,Note,Source
+2026-11-13,14:00,expense,Food & Dining,81.00,[R81] first row after a repeated header,com.test.app
+2026-11-14,15:00,expense,Coffee,82.00,[R82] identical pair,com.test.app
+2026-11-14,15:00,expense,Coffee,82.00,[R82] identical pair,com.test.app
+2026-11-14,15:00,expense,Coffee,83.00,[R83] same time and amount as the pair but another note,com.test.app
+Total,,,,99999.00,,
