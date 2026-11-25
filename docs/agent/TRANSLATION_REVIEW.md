@@ -958,3 +958,30 @@
 |  | Expense | مصروف |
 |  | Income | دخل |
 
+---
+
+## CSV Import Edge-Case & Reconciliation Keys (18 new keys — `NEEDS_NATIVE_REVIEW`)
+
+> Added in the CSV Import Edge-Case Verification & Hardening round (`8945c77`). All 20 non-English translations (`ar`, `bn`, `de`, `es`, `fr`, `hi`, `id`, `it`, `ja`, `ko`, `ml`, `mr`, `pt`, `ru`, `ta`, `te`, `tr`, `ur`, `vi`, `zh`) were machine/author-drafted and are marked **`NEEDS_NATIVE_REVIEW`**.
+
+| Key | English (`en`) | Review Status (All 20 Non-English Languages: `ar, bn, de, es, fr, hi, id, it, ja, ko, ml, mr, pt, ru, ta, te, tr, ur, vi, zh`) |
+|:---|:---|:---|
+| `csv_import_reconciliation_summary` | `{total} rows read: {ready} ready, {duplicates} duplicates, {errors} errors, {skipped} skipped` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_reconciliation_tap_hint` | `Tap to view skipped rows and reasons` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_skipped_sheet_title` | `Skipped Rows ({count})` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_skipped_blank` | `Blank or empty row` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_skipped_summary` | `Summary or total row` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_skipped_header` | `Repeated header row` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_skipped_preamble` | `Statement header line` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_skipped_transfer` | `Transfer (excluded by default)` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_other_default_notice` | `{count, plural, =1{1 row had no category and will import as Other} other{{count} rows had no category and will import as Other}}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_save_rejected_button` | `Save rejected rows` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_save_rejected_button_short` | `Save rejected` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_rejected_saved_message` | `Saved {count} rejected rows to Downloads as {fileName}` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_treat_as_expense` | `Treat these {count} rows as expense` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_treat_as_expense_short` | `Treat {count} as expense` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_treat_as_income` | `Treat these {count} rows as income` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_treat_as_income_short` | `Treat {count} as income` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_no_transactions_found` | `No transactions found in this file.` | `NEEDS_NATIVE_REVIEW` |
+| `csv_import_unclosed_quote_banner` | `Possible unclosed quote detected. Check the errors list before importing.` | `NEEDS_NATIVE_REVIEW` |
+
