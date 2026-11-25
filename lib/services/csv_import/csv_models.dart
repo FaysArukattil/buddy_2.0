@@ -37,6 +37,27 @@ enum CsvColumnType {
   ignore,
 }
 
+/// Reason a non-error structural CSV line was skipped rather than imported.
+enum SkipReason {
+  blank,
+  summary,
+  repeatedHeader,
+  preamble,
+}
+
+/// Represents a non-transaction CSV line intentionally skipped by the importer.
+class SkippedRow {
+  final int rawRowIndex;
+  final SkipReason reason;
+  final String? previewText;
+
+  const SkippedRow({
+    required this.rawRowIndex,
+    required this.reason,
+    this.previewText,
+  });
+}
+
 /// Result of automatic format and header detection.
 class FormatDetectionResult {
   final ImportFormat format;
@@ -73,6 +94,13 @@ class ImportRow {
   final bool isDebt;
   final bool isFutureDate;
   final List<String> errors;
+  final List<String> warnings;
+  final bool hasUnknownTypeError;
+  final bool isUnclosedQuote;
+  final String? rawDate;
+  final String? rawTime;
+  final String? rawType;
+  final String? rawAmount;
 
   const ImportRow({
     required this.rawRowIndex,
@@ -90,14 +118,30 @@ class ImportRow {
     this.isDebt = false,
     this.isFutureDate = false,
     this.errors = const [],
+    this.warnings = const [],
+    this.hasUnknownTypeError = false,
+    this.isUnclosedQuote = false,
+    this.rawDate,
+    this.rawTime,
+    this.rawType,
+    this.rawAmount,
   });
 
   bool get isValid =>
       errors.isEmpty &&
+      !isUnclosedQuote &&
       date != null &&
       amount != null &&
       type != null &&
       category != null;
+
+  /// True if the row's ONLY problem is an unknown/missing transaction type.
+  bool get isTypeOnlyError =>
+      hasUnknownTypeError &&
+      !isUnclosedQuote &&
+      errors.length == 1 &&
+      date != null &&
+      amount != null;
 
   ImportRow copyWith({
     int? rawRowIndex,
@@ -115,6 +159,13 @@ class ImportRow {
     bool? isDebt,
     bool? isFutureDate,
     List<String>? errors,
+    List<String>? warnings,
+    bool? hasUnknownTypeError,
+    bool? isUnclosedQuote,
+    String? rawDate,
+    String? rawTime,
+    String? rawType,
+    String? rawAmount,
   }) {
     return ImportRow(
       rawRowIndex: rawRowIndex ?? this.rawRowIndex,
@@ -132,6 +183,13 @@ class ImportRow {
       isDebt: isDebt ?? this.isDebt,
       isFutureDate: isFutureDate ?? this.isFutureDate,
       errors: errors ?? this.errors,
+      warnings: warnings ?? this.warnings,
+      hasUnknownTypeError: hasUnknownTypeError ?? this.hasUnknownTypeError,
+      isUnclosedQuote: isUnclosedQuote ?? this.isUnclosedQuote,
+      rawDate: rawDate ?? this.rawDate,
+      rawTime: rawTime ?? this.rawTime,
+      rawType: rawType ?? this.rawType,
+      rawAmount: rawAmount ?? this.rawAmount,
     );
   }
 }
@@ -144,6 +202,7 @@ class ImportPreviewData {
   final CsvEncoding encoding;
   final List<int>? rawBytes;
   final List<ImportRow> rows;
+  final List<SkippedRow> skippedRows;
   final Set<String> detectedWallets;
   final Set<String> detectedCurrencies;
   final Map<String, String> categoryMappings; // sourceCat -> buddyCat
@@ -151,12 +210,15 @@ class ImportPreviewData {
   final List<String> rawHeaders;
   final double confidence;
   final int skippedPreambleRows;
+  final int defaultedToOtherCount;
+  final int? unclosedQuoteRowIndex;
 
   const ImportPreviewData({
     required this.format,
     required this.delimiter,
     required this.dateFormatPreference,
     required this.rows,
+    this.skippedRows = const [],
     this.encoding = CsvEncoding.utf8,
     this.rawBytes,
     this.detectedWallets = const {},
@@ -166,6 +228,8 @@ class ImportPreviewData {
     this.rawHeaders = const [],
     this.confidence = 1.0,
     this.skippedPreambleRows = 0,
+    this.defaultedToOtherCount = 0,
+    this.unclosedQuoteRowIndex,
   });
 
   /// True if essential columns are missing or detection confidence is low (< 0.70).
@@ -176,6 +240,9 @@ class ImportPreviewData {
           !columnMap.containsKey('incomeAmount') &&
           !columnMap.containsKey('expenseAmount'));
 
+  bool get hasUnclosedQuoteError =>
+      unclosedQuoteRowIndex != null || rows.any((r) => r.isUnclosedQuote);
+
   int get totalRows => rows.length;
 
   int get validRowsCount =>
@@ -183,7 +250,8 @@ class ImportPreviewData {
 
   int get readyToImportCount => validRowsCount;
 
-  int get duplicateRowsCount => rows.where((r) => r.isDuplicate).length;
+  int get duplicateRowsCount =>
+      rows.where((r) => r.isValid && !r.isTransfer && r.isDuplicate).length;
 
   int get duplicateCount => duplicateRowsCount;
 
@@ -191,7 +259,19 @@ class ImportPreviewData {
 
   int get errorCount => errorRowsCount;
 
-  int get transfersSkippedCount => rows.where((r) => r.isTransfer).length;
+  int get transfersSkippedCount =>
+      rows.where((r) => r.isValid && r.isTransfer).length;
+
+  int get structuralSkippedCount => skippedRows.length;
+
+  int get totalSkippedCount => structuralSkippedCount + transfersSkippedCount;
+
+  /// Total non-header rows read: ALWAYS equals
+  /// ready + duplicates + errors + totalSkippedCount.
+  int get rowsReadCount => rows.length + skippedRows.length;
+
+  List<ImportRow> get unknownTypeErrorRows =>
+      rows.where((r) => !r.isValid && r.isTypeOnlyError).toList();
 
   double get totalIncome => rows
       .where((r) =>
@@ -217,14 +297,13 @@ class ImportPreviewData {
 
   List<ImportRow> get sampleRows => rows.take(20).toList();
 
-  List<ImportRow> get errorRows =>
-      rows.where((r) => !r.isValid).toList();
+  List<ImportRow> get errorRows => rows.where((r) => !r.isValid).toList();
 
   List<ImportRow> get duplicateRows =>
-      rows.where((r) => r.isDuplicate && r.isValid && !r.isTransfer).toList();
+      rows.where((r) => r.isValid && !r.isTransfer && r.isDuplicate).toList();
 
   List<ImportRow> get transferRows =>
-      rows.where((r) => r.isTransfer && r.isValid).toList();
+      rows.where((r) => r.isValid && r.isTransfer).toList();
 
   int readyCount({bool includeDuplicates = false, bool includeTransfers = false}) {
     return rows
@@ -233,6 +312,18 @@ class ImportPreviewData {
             (!r.isDuplicate || includeDuplicates) &&
             (!r.isTransfer || includeTransfers))
         .length;
+  }
+
+  int effectiveDuplicatesCount({
+    bool includeDuplicates = false,
+    bool includeTransfers = false,
+  }) {
+    if (includeDuplicates) return 0;
+    return duplicateRowsCount;
+  }
+
+  int effectiveSkippedCount({bool includeTransfers = false}) {
+    return structuralSkippedCount + (includeTransfers ? 0 : transfersSkippedCount);
   }
 
   List<ImportRow> readyRows({bool includeDuplicates = false, bool includeTransfers = false}) {
@@ -251,6 +342,7 @@ class ImportPreviewData {
     CsvEncoding? encoding,
     List<int>? rawBytes,
     List<ImportRow>? rows,
+    List<SkippedRow>? skippedRows,
     Set<String>? detectedWallets,
     Set<String>? detectedCurrencies,
     Map<String, String>? categoryMappings,
@@ -258,6 +350,8 @@ class ImportPreviewData {
     List<String>? rawHeaders,
     double? confidence,
     int? skippedPreambleRows,
+    int? defaultedToOtherCount,
+    int? unclosedQuoteRowIndex,
   }) {
     return ImportPreviewData(
       format: format ?? this.format,
@@ -266,6 +360,7 @@ class ImportPreviewData {
       encoding: encoding ?? this.encoding,
       rawBytes: rawBytes ?? this.rawBytes,
       rows: rows ?? this.rows,
+      skippedRows: skippedRows ?? this.skippedRows,
       detectedWallets: detectedWallets ?? this.detectedWallets,
       detectedCurrencies: detectedCurrencies ?? this.detectedCurrencies,
       categoryMappings: categoryMappings ?? this.categoryMappings,
@@ -273,6 +368,8 @@ class ImportPreviewData {
       rawHeaders: rawHeaders ?? this.rawHeaders,
       confidence: confidence ?? this.confidence,
       skippedPreambleRows: skippedPreambleRows ?? this.skippedPreambleRows,
+      defaultedToOtherCount: defaultedToOtherCount ?? this.defaultedToOtherCount,
+      unclosedQuoteRowIndex: unclosedQuoteRowIndex ?? this.unclosedQuoteRowIndex,
     );
   }
 }

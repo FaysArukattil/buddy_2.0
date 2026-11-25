@@ -1,6 +1,7 @@
 // lib/services/csv_import/category_mapper.dart
 import 'package:flutter/foundation.dart';
 import '../firestore_service.dart';
+import 'csv_text_utils.dart';
 
 class CategoryMappingResult {
   final String mappedCategory;
@@ -183,7 +184,10 @@ class CategoryMapper {
     'internal transfer': 'Transfer',
     'wallet transfer': 'Transfer',
     'account transfer': 'Transfer',
+    'self transfer': 'Transfer',
+    'self-transfer': 'Transfer',
     'تحويل': 'Transfer',
+    'تحويل ذاتي': 'Transfer',
     'अंतरण': 'Transfer',
     'കൈമാറ്റം': 'Transfer',
   };
@@ -195,7 +199,7 @@ class CategoryMapper {
     String type = 'expense',
     List<String>? userCategories,
   }) {
-    final clean = rawCategory.trim();
+    final clean = CsvTextUtils.cleanCategory(rawCategory).clean;
     if (clean.isEmpty) {
       return CategoryMappingResult(
         mappedCategory: 'Other',
@@ -226,7 +230,10 @@ class CategoryMapper {
         lower == 'internal transfer' ||
         lower == 'wallet transfer' ||
         lower == 'account transfer' ||
+        lower == 'self transfer' ||
+        lower == 'self-transfer' ||
         lower == 'تحويل' ||
+        lower == 'تحويل ذاتي' ||
         lower == 'अंतरण' ||
         lower == 'കൈമാറ്റം') {
       return CategoryMappingResult(
@@ -255,7 +262,6 @@ class CategoryMapper {
     // 4. Check Alias Map for matching type
     if (_aliasMap.containsKey(lower)) {
       final aliasTarget = _aliasMap[lower]!;
-      // Verify that aliasTarget belongs to this type (or user categories of this type)
       final isValidForType = canonicals.contains(aliasTarget) ||
           (userCategories?.contains(aliasTarget) ?? false);
       if (isValidForType) {
@@ -268,7 +274,7 @@ class CategoryMapper {
       }
     }
 
-    // 6. No match -> Keep original category name as custom category candidate
+    // 5. No match -> Keep original category name as custom category candidate
     return CategoryMappingResult(
       mappedCategory: clean,
       rawSourceCategory: rawCategory,

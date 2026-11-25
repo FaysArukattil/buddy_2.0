@@ -2,13 +2,14 @@
 import '../../models/transaction.dart';
 import 'csv_models.dart';
 import 'csv_reader.dart';
+import 'csv_text_utils.dart';
 import 'format_detector.dart';
 import 'date_parser.dart';
 import 'amount_parser.dart';
 import 'row_mapper.dart';
 
 /// Orchestrates pure CSV parsing, format detection, row mapping,
-/// and duplicate detection without performing any database writes.
+/// reconciliation tracking, and duplicate detection without performing any DB writes.
 class CsvImportService {
   CsvImportService._();
 
@@ -21,20 +22,24 @@ class CsvImportService {
     String? forcedDelimiter,
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
+    Map<int, String>? forcedRowTypes,
   }) {
-    final rawRows = CsvReader.parseString(
+    final parseOutput = CsvReader.parseStringWithMeta(
       content,
       explicitDelimiter: forcedDelimiter,
+      keepBlankLines: true,
     );
 
     return _processParsedRows(
-      rawRows: rawRows,
+      rawRows: parseOutput.rows,
+      unclosedQuoteRowIndex: parseOutput.unclosedQuoteRowIndex,
       delimiter: forcedDelimiter ?? CsvReader.detectDelimiter(content),
       existingTransactions: existingTransactions,
       forcedDatePreference: forcedDatePreference,
       forcedFormat: forcedFormat,
       customCategoryMappings: customCategoryMappings,
       forcedColumnMap: forcedColumnMap,
+      forcedRowTypes: forcedRowTypes,
     );
   }
 
@@ -49,6 +54,7 @@ class CsvImportService {
     CsvEncoding? forcedEncoding,
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
+    Map<int, String>? forcedRowTypes,
   }) {
     // 1. Check for Excel file rejection
     if (CsvReader.isExcelBytes(bytes) ||
@@ -68,6 +74,7 @@ class CsvImportService {
       forcedDelimiter: forcedDelimiter,
       customCategoryMappings: customCategoryMappings,
       forcedColumnMap: forcedColumnMap,
+      forcedRowTypes: forcedRowTypes,
     );
     return preview.copyWith(
       encoding: encoding,
@@ -86,6 +93,7 @@ class CsvImportService {
     CsvEncoding? forcedEncoding,
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
+    Map<int, String>? forcedRowTypes,
   }) {
     return processBytes(
       bytes,
@@ -97,6 +105,7 @@ class CsvImportService {
       forcedEncoding: forcedEncoding,
       customCategoryMappings: customCategoryMappings,
       forcedColumnMap: forcedColumnMap,
+      forcedRowTypes: forcedRowTypes,
     );
   }
 
@@ -104,11 +113,13 @@ class CsvImportService {
   static ImportPreviewData _processParsedRows({
     required List<List<dynamic>> rawRows,
     required String delimiter,
+    int? unclosedQuoteRowIndex,
     List<TransactionModel> existingTransactions = const [],
     DateFormatPreference? forcedDatePreference,
     ImportFormat? forcedFormat,
     Map<String, String>? customCategoryMappings,
     Map<String, int>? forcedColumnMap,
+    Map<int, String>? forcedRowTypes,
   }) {
     if (rawRows.isEmpty) {
       return ImportPreviewData(
@@ -119,8 +130,12 @@ class CsvImportService {
       );
     }
 
-    // 1. Analyze rows for headers, preambles, and trailing totals
-    final analysis = FormatDetector.analyzeRows(rawRows, delimiter: delimiter);
+    // 1. Analyze rows for headers, preambles, blanks, repeated headers, and summaries
+    final analysis = FormatDetector.analyzeRows(
+      rawRows,
+      delimiter: delimiter,
+      unclosedQuoteRowIndex: unclosedQuoteRowIndex,
+    );
     var formatResult = analysis.result;
 
     if (forcedFormat != null) {
@@ -130,6 +145,7 @@ class CsvImportService {
         delimiter: delimiter,
         rawHeaders: formatResult.rawHeaders,
         columnMap: forcedColumnMap ?? formatResult.columnMap,
+        isHeaderAssumed: formatResult.isHeaderAssumed,
       );
     } else if (forcedColumnMap != null) {
       formatResult = FormatDetectionResult(
@@ -138,6 +154,7 @@ class CsvImportService {
         delimiter: delimiter,
         rawHeaders: formatResult.rawHeaders,
         columnMap: forcedColumnMap,
+        isHeaderAssumed: formatResult.isHeaderAssumed,
       );
     }
 
@@ -151,9 +168,9 @@ class CsvImportService {
         formatResult.columnMap.containsKey('date')) {
       final dateColIdx = formatResult.columnMap['date']!;
       final dateSamples = dataRows
-          .where((r) => r.length > dateColIdx)
-          .map((r) => r[dateColIdx]?.toString() ?? '')
-          .where((s) => s.trim().isNotEmpty)
+          .where((r) => r.cells.length > dateColIdx)
+          .map((r) => r.cells[dateColIdx]?.toString() ?? '')
+          .where((s) => CsvTextUtils.stripInvisible(s).isNotEmpty)
           .toList();
       datePreference = CsvDateParser.resolveAmbiguity(dateSamples);
     }
@@ -187,8 +204,8 @@ class CsvImportService {
         formatResult.columnMap.containsKey('amount')) {
       final amtCol = formatResult.columnMap['amount']!;
       for (final r in dataRows) {
-        if (r.length > amtCol) {
-          final parsed = CsvAmountParser.parse(r[amtCol]?.toString() ?? '');
+        if (r.cells.length > amtCol) {
+          final parsed = CsvAmountParser.parse(r.cells[amtCol]?.toString() ?? '');
           if (parsed.isValid && parsed.isNegative) {
             hasSignedAmounts = true;
             break;
@@ -201,21 +218,30 @@ class CsvImportService {
     final mappedRows = <ImportRow>[];
     final detectedWallets = <String>{};
     final detectedCurrencies = <String>{};
+    int defaultedToOtherCount = 0;
 
-    for (int i = 0; i < dataRows.length; i++) {
-      final rawRow = dataRows[i];
-      if (rawRow.every((cell) => cell == null || cell.toString().trim().isEmpty)) {
-        continue;
-      }
+    for (final indexedRow in dataRows) {
+      final rawRow = indexedRow.cells;
+      final isUnclosed = unclosedQuoteRowIndex != null &&
+          indexedRow.rawRowIndex == (unclosedQuoteRowIndex + 1);
 
       final mapped = RowMapper.mapRow(
         row: rawRow,
-        rawRowIndex: analysis.skippedPreambleRows + i + 2,
+        rawRowIndex: indexedRow.rawRowIndex,
         formatResult: formatResult,
         datePreference: datePreference,
         customCategoryMappings: customCategoryMappings,
         hasSignedAmounts: hasSignedAmounts,
+        forcedRowType: forcedRowTypes?[indexedRow.rawRowIndex],
+        isUnclosedQuoteRow: isUnclosed,
       );
+
+      if (mapped.isValid &&
+          !mapped.isTransfer &&
+          mapped.rawCategory == null &&
+          mapped.category == 'Other') {
+        defaultedToOtherCount++;
+      }
 
       // Track wallets & currencies
       if (mapped.wallet != null && mapped.wallet!.isNotEmpty) {
@@ -224,7 +250,7 @@ class CsvImportService {
       if (formatResult.columnMap.containsKey('currency')) {
         final curIdx = formatResult.columnMap['currency']!;
         if (curIdx < rawRow.length) {
-          final cur = rawRow[curIdx]?.toString().trim() ?? '';
+          final cur = CsvTextUtils.stripInvisible(rawRow[curIdx]?.toString() ?? '');
           if (cur.isNotEmpty) detectedCurrencies.add(cur);
         }
       }
@@ -261,6 +287,7 @@ class CsvImportService {
       delimiter: delimiter,
       dateFormatPreference: datePreference,
       rows: mappedRows,
+      skippedRows: analysis.skippedRows,
       detectedWallets: detectedWallets,
       detectedCurrencies: detectedCurrencies,
       categoryMappings: customCategoryMappings ?? const {},
@@ -268,6 +295,9 @@ class CsvImportService {
       rawHeaders: formatResult.rawHeaders,
       confidence: formatResult.confidence,
       skippedPreambleRows: analysis.skippedPreambleRows,
+      defaultedToOtherCount: defaultedToOtherCount,
+      unclosedQuoteRowIndex:
+          unclosedQuoteRowIndex != null ? unclosedQuoteRowIndex + 1 : null,
     );
   }
 

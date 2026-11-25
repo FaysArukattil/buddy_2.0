@@ -2,17 +2,32 @@
 import 'csv_models.dart';
 import 'date_parser.dart';
 import 'amount_parser.dart';
+import 'csv_text_utils.dart';
 
-/// Result of complete file analysis including preamble detection and headerless fallback.
+/// Indexed CSV data row preserving original 1-based record index.
+class IndexedCsvRow {
+  final int rawRowIndex; // 1-based row index in parsed CSV
+  final List<dynamic> cells;
+
+  const IndexedCsvRow({
+    required this.rawRowIndex,
+    required this.cells,
+  });
+}
+
+/// Result of complete file analysis including preamble, blank lines,
+/// summary rows, repeated headers, and headerless fallback.
 class DetectionAnalysis {
   final FormatDetectionResult result;
   final int headerRowIndex; // 0 if no preamble, >0 if preamble skipped, -1 if headerless
-  final List<List<dynamic>> dataRows;
+  final List<IndexedCsvRow> dataRows;
+  final List<SkippedRow> skippedRows;
 
   const DetectionAnalysis({
     required this.result,
     required this.headerRowIndex,
     required this.dataRows,
+    this.skippedRows = const [],
   });
 
   int get skippedPreambleRows => headerRowIndex > 0 ? headerRowIndex : 0;
@@ -23,7 +38,6 @@ class DetectionAnalysis {
 class FormatDetector {
   FormatDetector._();
 
-  // Known header aliases for flexible column resolution across en, ar, hi, ml
   static const Map<String, List<String>> _columnAliases = {
     'date': [
       'date',
@@ -216,6 +230,7 @@ class FormatDetector {
       'opening balance',
       'ledger balance',
       'bal',
+      'reason',
       'الرصيد',
       'رصيد',
       'الرصيد الختامي',
@@ -268,7 +283,6 @@ class FormatDetector {
   };
 
   /// Checks if a header indicates a balance or running total column.
-  /// Balance columns must NEVER be mapped as the transaction amount.
   static bool isBalanceHeader(String header) {
     final norm = _normalizeHeader(header);
     if (norm.isEmpty) return false;
@@ -280,41 +294,99 @@ class FormatDetector {
     return false;
   }
 
-  /// Checks if a row represents a trailing summary or totals row.
-  static bool isTrailingTotalRow(List<dynamic> row) {
+  /// Checks if a row is blank or contains only empty/whitespace cells (e.g. `,,,,,,`).
+  static bool isBlankRow(List<dynamic> row) {
     if (row.isEmpty) return true;
-    final rowText = row
-        .map((e) => e?.toString().toLowerCase().trim() ?? '')
-        .join(' ');
-    if (rowText.isEmpty) return true;
+    return row.every((c) => c == null || CsvTextUtils.stripInvisible(c.toString()).isEmpty);
+  }
 
-    final totalKeywords = [
+  /// Checks if a row represents a trailing summary, totals, or closing balance row.
+  static bool isTrailingTotalRow(List<dynamic> row, {int? dateColIndex}) {
+    if (isBlankRow(row)) return false;
+
+    // Never classify a row as summary if its Date cell is a valid date.
+    if (dateColIndex != null && dateColIndex >= 0 && dateColIndex < row.length) {
+      final dateCell = CsvTextUtils.stripInvisible(row[dateColIndex]?.toString() ?? '');
+      if (dateCell.isNotEmpty && CsvDateParser.parse(rawDate: dateCell) != null) {
+        return false;
+      }
+    }
+
+    final cellsLower = row
+        .map((e) => CsvTextUtils.stripInvisible(e?.toString() ?? '').toLowerCase())
+        .where((s) => s.isNotEmpty)
+        .toList();
+    if (cellsLower.isEmpty) return false;
+
+    final firstCell = cellsLower.first;
+    final rowText = cellsLower.join(' ');
+
+    const exactSummaryLabels = {
       'total',
       'totals',
       'grand total',
       'subtotal',
       'summary',
+      'closing balance',
+      'ending balance',
+      'final balance',
+      'opening balance',
+      'net total',
       'المجموع',
       'الإجمالي',
       'الاجمالي',
       'الرصيد النهائي',
+      'الرصيد الختامي',
       'कुल',
       'ആകെ',
-    ];
+    };
 
-    for (final kw in totalKeywords) {
-      if (rowText.contains(kw)) {
-        return true;
+    if (exactSummaryLabels.contains(firstCell)) {
+      return true;
+    }
+
+    for (final kw in exactSummaryLabels) {
+      if (firstCell.startsWith(kw) || rowText.contains(kw)) {
+        // Ensure a valid date isn't present in col 0
+        if (CsvDateParser.parse(rawDate: firstCell) == null) {
+          return true;
+        }
       }
     }
     return false;
   }
 
+  /// Checks if a data row repeats the file's header row (e.g. merged CSV exports).
+  static bool isRepeatedHeaderRow(
+    List<dynamic> row,
+    List<String> rawHeaders,
+  ) {
+    if (rawHeaders.isEmpty || isBlankRow(row)) return false;
+    final normRow = row.map((e) => _normalizeHeader(e?.toString() ?? '')).toList();
+    final normHeader = rawHeaders.map(_normalizeHeader).toList();
+
+    // Trim trailing empty cells on either side before comparing
+    while (normRow.isNotEmpty && normRow.last.isEmpty) {
+      normRow.removeLast();
+    }
+    while (normHeader.isNotEmpty && normHeader.last.isEmpty) {
+      normHeader.removeLast();
+    }
+    if (normRow.length != normHeader.length || normRow.isEmpty) return false;
+
+    int exactMatches = 0;
+    for (int i = 0; i < normRow.length; i++) {
+      if (normRow[i] == normHeader[i]) exactMatches++;
+    }
+    return exactMatches == normHeader.length;
+  }
+
   /// Evaluates rows from a CSV to find the true header row (skipping preambles)
-  /// or inferring columns if the CSV is completely headerless.
+  /// or inferring columns if the CSV is completely headerless, and records every skipped line.
   static DetectionAnalysis analyzeRows(
     List<List<dynamic>> rows, {
     required String delimiter,
+    int? unclosedQuoteRowIndex,
   }) {
     if (rows.isEmpty) {
       return DetectionAnalysis(
@@ -330,15 +402,15 @@ class FormatDetector {
       );
     }
 
-    // 1. Scan up to first 10 rows to locate best candidate header row
+    // 1. Scan up to first 10 non-blank rows to locate best candidate header row
     int bestHeaderIndex = -1;
     FormatDetectionResult? bestResult;
     int bestScore = -1;
 
-    final maxScan = rows.length < 10 ? rows.length : 10;
+    final maxScan = rows.length < 12 ? rows.length : 12;
     for (int i = 0; i < maxScan; i++) {
       final candidateRow = rows[i];
-      if (candidateRow.isEmpty) continue;
+      if (isBlankRow(candidateRow)) continue;
 
       final res = detect(candidateRow, delimiter: delimiter);
       final colMap = res.columnMap;
@@ -354,7 +426,6 @@ class FormatDetector {
       if (colMap.containsKey('type')) score += 1;
       if (colMap.containsKey('note')) score += 1;
 
-      // Must match at least Date AND (Amount OR Income/Expense) to be a valid header row
       final hasDate = colMap.containsKey('date');
       final hasAmount = colMap.containsKey('amount') ||
           (colMap.containsKey('incomeAmount') &&
@@ -367,26 +438,65 @@ class FormatDetector {
       }
     }
 
-    // 2. If valid header row found
+    // 2. Valid header row found
     if (bestHeaderIndex >= 0 && bestResult != null) {
-      final rawDataRows = rows.sublist(bestHeaderIndex + 1);
-      final cleanedDataRows = rawDataRows
-          .where((r) => r.isNotEmpty && !isTrailingTotalRow(r))
-          .toList();
+      final skipped = <SkippedRow>[];
+      final dataRows = <IndexedCsvRow>[];
+
+      for (int i = 0; i < bestHeaderIndex; i++) {
+        final r = rows[i];
+        skipped.add(SkippedRow(
+          rawRowIndex: i + 1,
+          reason: isBlankRow(r) ? SkipReason.blank : SkipReason.preamble,
+          previewText: r.map((e) => e?.toString().trim() ?? '').where((s) => s.isNotEmpty).join(' '),
+        ));
+      }
+
+      final dateCol = bestResult.columnMap['date'];
+      for (int i = bestHeaderIndex + 1; i < rows.length; i++) {
+        final r = rows[i];
+        final isUnclosed = unclosedQuoteRowIndex == i;
+
+        if (!isUnclosed && isBlankRow(r)) {
+          skipped.add(SkippedRow(
+            rawRowIndex: i + 1,
+            reason: SkipReason.blank,
+          ));
+          continue;
+        }
+        if (!isUnclosed && isRepeatedHeaderRow(r, bestResult.rawHeaders)) {
+          skipped.add(SkippedRow(
+            rawRowIndex: i + 1,
+            reason: SkipReason.repeatedHeader,
+            previewText: r.map((e) => e?.toString().trim() ?? '').join(delimiter),
+          ));
+          continue;
+        }
+        if (!isUnclosed && isTrailingTotalRow(r, dateColIndex: dateCol)) {
+          skipped.add(SkippedRow(
+            rawRowIndex: i + 1,
+            reason: SkipReason.summary,
+            previewText: r.map((e) => e?.toString().trim() ?? '').where((s) => s.isNotEmpty).join(' '),
+          ));
+          continue;
+        }
+        dataRows.add(IndexedCsvRow(rawRowIndex: i + 1, cells: r));
+      }
 
       return DetectionAnalysis(
         result: bestResult,
         headerRowIndex: bestHeaderIndex,
-        dataRows: cleanedDataRows,
+        dataRows: dataRows,
+        skippedRows: skipped,
       );
     }
 
-    // 2b. Check if row 0 looks like an unmapped/unknown header row:
-    // Row 0 has NO date and NO amount, but subsequent rows (row 1+) DO have date or amount.
-    if (rows.length > 1) {
-      final firstRow = rows.first;
+    // 2b. Check if first non-blank row looks like an unmapped/unknown header row:
+    final firstNonBlankIdx = rows.indexWhere((r) => !isBlankRow(r));
+    if (firstNonBlankIdx >= 0 && rows.length > firstNonBlankIdx + 1) {
+      final firstRow = rows[firstNonBlankIdx];
       final bool firstRowHasDateOrAmount = firstRow.any((cell) {
-        final str = cell?.toString().trim() ?? '';
+        final str = CsvTextUtils.stripInvisible(cell?.toString() ?? '');
         if (str.isEmpty) return false;
         if (CsvDateParser.parse(rawDate: str) != null) return true;
         final amt = CsvAmountParser.parse(str);
@@ -394,9 +504,10 @@ class FormatDetector {
       });
 
       if (!firstRowHasDateOrAmount) {
-        final subsequentHasDateOrAmount = rows.skip(1).take(3).any((row) {
+        final subsequentHasDateOrAmount =
+            rows.skip(firstNonBlankIdx + 1).where((r) => !isBlankRow(r)).take(3).any((row) {
           return row.any((cell) {
-            final str = cell?.toString().trim() ?? '';
+            final str = CsvTextUtils.stripInvisible(cell?.toString() ?? '');
             if (str.isEmpty) return false;
             if (CsvDateParser.parse(rawDate: str) != null) return true;
             final amt = CsvAmountParser.parse(str);
@@ -405,39 +516,83 @@ class FormatDetector {
         });
 
         if (subsequentHasDateOrAmount) {
-          final rawHeaders = firstRow.map((e) => e?.toString().trim() ?? '').toList();
+          final rawHeaders =
+              firstRow.map((e) => CsvTextUtils.stripInvisible(e?.toString() ?? '')).toList();
           final detected = detect(firstRow, delimiter: delimiter);
           final unknownHeaderResult = FormatDetectionResult(
             format: ImportFormat.other,
-            confidence: 0.3, // Low confidence triggers interactive column mapping sheet
+            confidence: 0.3,
             delimiter: delimiter,
             rawHeaders: rawHeaders,
             columnMap: detected.columnMap,
             isHeaderAssumed: false,
           );
-          final cleanedDataRows = rows
-              .sublist(1)
-              .where((r) => r.isNotEmpty && !isTrailingTotalRow(r))
-              .toList();
+
+          final skipped = <SkippedRow>[];
+          final dataRows = <IndexedCsvRow>[];
+          for (int i = 0; i < firstNonBlankIdx; i++) {
+            skipped.add(SkippedRow(
+              rawRowIndex: i + 1,
+              reason: SkipReason.blank,
+            ));
+          }
+          final dateCol = unknownHeaderResult.columnMap['date'];
+          for (int i = firstNonBlankIdx + 1; i < rows.length; i++) {
+            final r = rows[i];
+            if (unclosedQuoteRowIndex != i && isBlankRow(r)) {
+              skipped.add(SkippedRow(rawRowIndex: i + 1, reason: SkipReason.blank));
+              continue;
+            }
+            if (unclosedQuoteRowIndex != i && isTrailingTotalRow(r, dateColIndex: dateCol)) {
+              skipped.add(SkippedRow(
+                rawRowIndex: i + 1,
+                reason: SkipReason.summary,
+                previewText: r.map((e) => e?.toString().trim() ?? '').where((s) => s.isNotEmpty).join(' '),
+              ));
+              continue;
+            }
+            dataRows.add(IndexedCsvRow(rawRowIndex: i + 1, cells: r));
+          }
 
           return DetectionAnalysis(
             result: unknownHeaderResult,
-            headerRowIndex: 0,
-            dataRows: cleanedDataRows,
+            headerRowIndex: firstNonBlankIdx,
+            dataRows: dataRows,
+            skippedRows: skipped,
           );
         }
       }
     }
 
-    // 3. Headerless CSV detection: infer columns from data cells
-    final inferred = _inferHeaderlessColumns(rows, delimiter: delimiter);
-    final cleanedDataRows =
-        rows.where((r) => r.isNotEmpty && !isTrailingTotalRow(r)).toList();
+    // 3. Headerless CSV detection: infer columns from non-blank data cells
+    final nonBlankRows = rows.where((r) => !isBlankRow(r)).toList();
+    final inferred = _inferHeaderlessColumns(nonBlankRows, delimiter: delimiter);
+
+    final skipped = <SkippedRow>[];
+    final dataRows = <IndexedCsvRow>[];
+    final dateCol = inferred.columnMap['date'];
+    for (int i = 0; i < rows.length; i++) {
+      final r = rows[i];
+      if (unclosedQuoteRowIndex != i && isBlankRow(r)) {
+        skipped.add(SkippedRow(rawRowIndex: i + 1, reason: SkipReason.blank));
+        continue;
+      }
+      if (unclosedQuoteRowIndex != i && isTrailingTotalRow(r, dateColIndex: dateCol)) {
+        skipped.add(SkippedRow(
+          rawRowIndex: i + 1,
+          reason: SkipReason.summary,
+          previewText: r.map((e) => e?.toString().trim() ?? '').where((s) => s.isNotEmpty).join(' '),
+        ));
+        continue;
+      }
+      dataRows.add(IndexedCsvRow(rawRowIndex: i + 1, cells: r));
+    }
 
     return DetectionAnalysis(
       result: inferred,
       headerRowIndex: -1,
-      dataRows: cleanedDataRows,
+      dataRows: dataRows,
+      skippedRows: skipped,
     );
   }
 
@@ -447,20 +602,17 @@ class FormatDetector {
     required String delimiter,
   }) {
     final rawHeaders = headerRow
-        .map((e) => e?.toString().trim() ?? '')
+        .map((e) => CsvTextUtils.stripInvisible(e?.toString() ?? ''))
         .toList();
 
-    final normalizedHeaders = rawHeaders
-        .map((h) => _normalizeHeader(h))
-        .toList();
-
+    final normalizedHeaders = rawHeaders.map(_normalizeHeader).toList();
     final columnMap = <String, int>{};
+    int unmappedNonEmptyHeaders = 0;
 
     for (int colIndex = 0; colIndex < normalizedHeaders.length; colIndex++) {
       final norm = normalizedHeaders[colIndex];
       if (norm.isEmpty) continue;
 
-      // Balance columns must NEVER be mapped as transaction amount, income, or expense
       if (isBalanceHeader(norm)) {
         if (!columnMap.containsKey('ignore')) {
           columnMap['ignore'] = colIndex;
@@ -468,32 +620,37 @@ class FormatDetector {
         continue;
       }
 
+      bool matchedAny = false;
       for (final entry in _columnAliases.entries) {
         final key = entry.key;
         final aliases = entry.value;
 
-        if (!columnMap.containsKey(key)) {
-          final isMatch = aliases.any((alias) {
-            if (norm == alias) return true;
-            if (alias.length <= 3) {
-              return norm.startsWith('$alias ') ||
-                  norm.endsWith(' $alias') ||
-                  norm.contains(' $alias ');
-            }
+        final isMatch = aliases.any((alias) {
+          if (norm == alias) return true;
+          if (alias.length <= 3) {
             return norm.startsWith('$alias ') ||
                 norm.endsWith(' $alias') ||
-                norm.contains(' $alias ') ||
-                norm.contains(alias);
-          });
-          if (isMatch) {
-            columnMap[key] = colIndex;
-            break;
+                norm.contains(' $alias ');
           }
+          return norm.startsWith('$alias ') ||
+              norm.endsWith(' $alias') ||
+              norm.contains(' $alias ') ||
+              norm.contains(alias);
+        });
+        if (isMatch) {
+          matchedAny = true;
+          if (!columnMap.containsKey(key)) {
+            columnMap[key] = colIndex;
+          }
+          break;
         }
+      }
+      if (!matchedAny) {
+        unmappedNonEmptyHeaders++;
       }
     }
 
-    // 1. Check Buddy format: Date, Time, Type, Category, Amount, Note [, Source]
+    // 1. Check Buddy format
     final isBuddyExact =
         columnMap.containsKey('date') &&
         columnMap.containsKey('amount') &&
@@ -527,7 +684,7 @@ class FormatDetector {
     if (isOtherCandidate) {
       return FormatDetectionResult(
         format: ImportFormat.other,
-        confidence: 0.85,
+        confidence: unmappedNonEmptyHeaders > 0 ? 0.65 : 0.85,
         delimiter: delimiter,
         rawHeaders: rawHeaders,
         columnMap: columnMap,
@@ -537,7 +694,10 @@ class FormatDetector {
 
     // 3. Fallback
     double confidence = 0.2;
-    if (isBuddyExact) {
+    if (unmappedNonEmptyHeaders > 0 && columnMap.containsKey('date')) {
+      // File has unknown headers (e.g. German 'Beschreibung'): surface Change columns prompt
+      confidence = 0.65;
+    } else if (isBuddyExact) {
       confidence = 0.80;
     } else if (columnMap.containsKey('date') &&
         (columnMap.containsKey('amount') ||
@@ -585,7 +745,7 @@ class FormatDetector {
 
       for (final r in sampleRows) {
         if (col >= r.length) continue;
-        final cell = r[col]?.toString().trim() ?? '';
+        final cell = CsvTextUtils.stripInvisible(r[col]?.toString() ?? '');
         if (cell.isEmpty) continue;
 
         if (CsvDateParser.parse(rawDate: cell) != null) {
@@ -615,7 +775,6 @@ class FormatDetector {
       }
     }
 
-    // Assign category or note to unmapped text columns
     for (int col = 0; col < numCols; col++) {
       if (!columnMap.values.contains(col)) {
         if (!columnMap.containsKey('category')) {
@@ -642,10 +801,7 @@ class FormatDetector {
   }
 
   static String _normalizeHeader(String header) {
-    var h = header.toLowerCase().trim();
-    if (h.startsWith('\uFEFF')) {
-      h = h.substring(1).trim();
-    }
+    var h = CsvTextUtils.stripInvisible(header).toLowerCase();
     h = h.replaceAll(RegExp(r'["\(\)\[\]\{\}]'), '');
     return h.trim();
   }

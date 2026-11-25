@@ -4,6 +4,17 @@ import 'package:csv/csv.dart';
 import 'package:flutter/foundation.dart';
 import 'csv_models.dart';
 
+/// Parsed CSV rows together with structural parse diagnostics (e.g. unclosed quotes).
+class CsvParseOutput {
+  final List<List<dynamic>> rows;
+  final int? unclosedQuoteRowIndex; // 0-based index into [rows]
+
+  const CsvParseOutput({
+    required this.rows,
+    this.unclosedQuoteRowIndex,
+  });
+}
+
 /// Reads raw CSV bytes or strings with encoding and delimiter auto-detection.
 class CsvReader {
   static const int maxRowLimit = 2000;
@@ -31,6 +42,10 @@ class CsvReader {
     0xe0, 0xe1, 0xe2, 0xe3, 0xe4, 0xe5, 0xe6, 0xe7, 0xe8, 0xe9, 0xea, 0xeb, 0xec, 0xed, 0xee, 0xef,
     0xf0, 0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xf7, 0xf8, 0xf9, 0xfa, 0xfb, 0xfc, 0xfd, 0xfe, 0xff
   ];
+
+  static final RegExp _swallowedRowPattern = RegExp(
+    r'(?:^|[\r\n])\s*(?:\d{4}[-/]\d{1,2}[-/]\d{1,2}|\d{1,2}[/\.-]\d{1,2}[/\.-]\d{2,4})\s*[,;\t|]',
+  );
 
   /// Checks whether bytes match Excel file signatures (ZIP PK for .xlsx or OLE2 for .xls).
   static bool isExcelBytes(List<int> bytes) {
@@ -231,27 +246,67 @@ class CsvReader {
     return count;
   }
 
-  /// Parses CSV string into rows with delimiter detection and limits check.
-  static List<List<dynamic>> parseString(
+  /// Checks whether a quoted field started at a field boundary and remained open at EOF.
+  static bool _hasUnclosedQuoteAtEof(String text, String delimiter) {
+    bool inQuotedField = false;
+    bool atFieldStart = true;
+
+    for (int i = 0; i < text.length; i++) {
+      final ch = text[i];
+      if (inQuotedField) {
+        if (ch == '"') {
+          if (i + 1 < text.length && text[i + 1] == '"') {
+            i++; // Escaped quote
+          } else {
+            inQuotedField = false;
+          }
+        }
+      } else {
+        if (ch == '"' && atFieldStart) {
+          inQuotedField = true;
+          atFieldStart = false;
+        } else if (ch == delimiter || ch == '\n' || ch == '\r') {
+          atFieldStart = true;
+        } else {
+          atFieldStart = false;
+        }
+      }
+    }
+    return inQuotedField;
+  }
+
+  static bool _isBlankRow(List<dynamic> row) =>
+      row.isEmpty || row.every((c) => c == null || c.toString().trim().isEmpty);
+
+  /// Parses CSV string into rows AND reports structural diagnostics (like unclosed quotes).
+  static CsvParseOutput parseStringWithMeta(
     String content, {
     String? explicitDelimiter,
+    bool keepBlankLines = true,
   }) {
-    if (content.trim().isEmpty) return [];
+    if (content.trim().isEmpty) {
+      return const CsvParseOutput(rows: []);
+    }
 
     // Strip BOM if present
-    var cleanContent = content.startsWith('\uFEFF') ? content.substring(1) : content;
-    
+    var cleanContent =
+        content.startsWith('\uFEFF') ? content.substring(1) : content;
+
     // Strip only leading comment lines starting with '#'
     while (cleanContent.startsWith('#')) {
       final nextNewline = cleanContent.indexOf(RegExp(r'\r\n|\n|\r'));
       if (nextNewline != -1) {
-        // Skip over the newline
         final isCrlf = cleanContent.startsWith('\r\n', nextNewline);
-        cleanContent = cleanContent.substring(nextNewline + (isCrlf ? 2 : 1)).trimLeft();
+        cleanContent =
+            cleanContent.substring(nextNewline + (isCrlf ? 2 : 1)).trimLeft();
       } else {
         cleanContent = '';
         break;
       }
+    }
+
+    if (cleanContent.trim().isEmpty) {
+      return const CsvParseOutput(rows: []);
     }
 
     final delimiter = explicitDelimiter ?? detectDelimiter(cleanContent);
@@ -259,22 +314,73 @@ class CsvReader {
     final csvParser = Csv(
       fieldDelimiter: delimiter,
       autoDetect: false,
-      skipEmptyLines: true,
+      skipEmptyLines: !keepBlankLines,
     );
 
-    final rows = csvParser.decode(cleanContent);
-    if (rows.isEmpty) return [];
+    final rows = csvParser.decode(cleanContent).toList();
+    if (rows.isEmpty) {
+      return const CsvParseOutput(rows: []);
+    }
 
-    // Check 2,000 row safety limit (data rows excluding header)
-    final dataRowCount = rows.length > 1 ? rows.length - 1 : 0;
-    if (dataRowCount > maxRowLimit) {
+    // If skipEmptyLines == false, a trailing newline at EOF produces one extra
+    // empty artifact row at the very end; remove at most that trailing EOF artifact.
+    if (keepBlankLines &&
+        rows.isNotEmpty &&
+        rows.last.length <= 1 &&
+        (rows.last.isEmpty || (rows.last.first?.toString().isEmpty ?? true)) &&
+        (cleanContent.endsWith('\n') || cleanContent.endsWith('\r'))) {
+      rows.removeLast();
+    }
+
+    if (rows.isEmpty) {
+      return const CsvParseOutput(rows: []);
+    }
+
+    // Check 2,000 row safety limit on non-empty data rows excluding header
+    final nonEmptyDataCount =
+        rows.length > 1 ? rows.skip(1).where((r) => !_isBlankRow(r)).length : 0;
+    if (nonEmptyDataCount > maxRowLimit) {
       throw CsvRowLimitExceededException(
-        rowCount: dataRowCount,
+        rowCount: nonEmptyDataCount,
         maxLimit: maxRowLimit,
       );
     }
 
-    return rows;
+    // Detect unclosed quote swallowing subsequent CSV rows
+    int? unclosedQuoteRowIndex;
+    final openAtEof = _hasUnclosedQuoteAtEof(cleanContent, delimiter);
+    for (int i = 0; i < rows.length; i++) {
+      final row = rows[i];
+      for (final cell in row) {
+        final cellStr = cell?.toString() ?? '';
+        if (cellStr.contains('\n') || cellStr.contains('\r')) {
+          final hasSwallowedDateRow = _swallowedRowPattern.hasMatch(cellStr);
+          final isLongOpenCell = openAtEof && i == rows.length - 1 && cellStr.length > 80;
+          if (hasSwallowedDateRow || isLongOpenCell) {
+            unclosedQuoteRowIndex = i;
+            break;
+          }
+        }
+      }
+      if (unclosedQuoteRowIndex != null) break;
+    }
+
+    return CsvParseOutput(
+      rows: rows,
+      unclosedQuoteRowIndex: unclosedQuoteRowIndex,
+    );
+  }
+
+  /// Parses CSV string into rows with delimiter detection and limits check.
+  static List<List<dynamic>> parseString(
+    String content, {
+    String? explicitDelimiter,
+  }) {
+    return parseStringWithMeta(
+      content,
+      explicitDelimiter: explicitDelimiter,
+      keepBlankLines: false,
+    ).rows;
   }
 
   /// Parses raw bytes into CSV rows.

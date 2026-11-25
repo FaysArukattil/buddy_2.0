@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 import '../models/transaction.dart';
+import 'csv_import/csv_models.dart';
 import 'firestore_service.dart';
 
 /// Contract for saving files directly to public Downloads directory.
@@ -237,6 +238,102 @@ class CsvService {
       count: filtered.length,
       fileName: fileName,
       localFilePath: file.path,
+      savedToDownloads: saved,
+    );
+  }
+
+  /// Builds an RFC-4180 CSV string containing rejected/error rows with the
+  /// standard Buddy columns plus a `Reason` column so users can fix and re-import.
+  static String buildRejectedRowsCsv(List<ImportRow> rejectedRows) {
+    final csvEncoder = Csv(
+      fieldDelimiter: ',',
+      lineDelimiter: '\r\n',
+      quoteCharacter: '"',
+      quoteMode: QuoteMode.necessary,
+      addBom: true,
+    );
+
+    final rows = <List<dynamic>>[
+      ['Date', 'Time', 'Type', 'Category', 'Amount', 'Note', 'Source', 'Reason'],
+    ];
+
+    for (final r in rejectedRows) {
+      String dateStr = r.rawDate ?? '';
+      if (dateStr.isEmpty && r.date != null) {
+        final d = r.date!;
+        dateStr =
+            '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+      }
+
+      String timeStr = r.rawTime ?? '';
+      if (timeStr.isEmpty && r.hasTime && r.date != null) {
+        final d = r.date!;
+        timeStr =
+            '${d.hour.toString().padLeft(2, '0')}:${d.minute.toString().padLeft(2, '0')}';
+      }
+
+      final typeStr = r.rawType ?? r.type ?? '';
+      final catStr = sanitizeTextCell(r.rawCategory ?? r.category ?? '');
+      final amtStr = r.rawAmount ?? (r.amount != null ? formatAmount(r.amount!) : '');
+      final noteStr = sanitizeTextCell(r.note ?? '');
+      final sourceStr = sanitizeTextCell(r.source ?? '');
+      final reasonStr = sanitizeTextCell(r.errors.join('; '));
+
+      rows.add([
+        dateStr,
+        timeStr,
+        typeStr,
+        catStr,
+        amtStr,
+        noteStr,
+        sourceStr,
+        reasonStr,
+      ]);
+    }
+
+    String result = csvEncoder.encode(rows);
+    if (!result.endsWith('\r\n')) {
+      result += '\r\n';
+    }
+    return result;
+  }
+
+  /// Writes rejected/error rows to a local CSV file and saves to Downloads
+  /// via the same [DownloadsSaver] helper used by [exportTransactions].
+  static Future<CsvExportResult> saveRejectedRows(
+    List<ImportRow> rejectedRows, {
+    DownloadsSaver? customSaver,
+  }) async {
+    if (rejectedRows.isEmpty) {
+      return const CsvExportResult(count: 0, fileName: '', localFilePath: '');
+    }
+
+    final csvContent = buildRejectedRowsCsv(rejectedRows);
+    final now = DateTime.now();
+    final timestamp =
+        '${now.year.toString().padLeft(4, '0')}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}_${now.hour.toString().padLeft(2, '0')}${now.minute.toString().padLeft(2, '0')}${now.second.toString().padLeft(2, '0')}';
+    final fileName = 'buddy_rejected_$timestamp.csv';
+    final bytes = utf8.encode(csvContent);
+
+    final saver = customSaver ?? downloadsSaver;
+    final saved = await saver.saveToDownloads(
+      fileName: fileName,
+      bytes: bytes,
+      mimeType: 'text/csv',
+    );
+
+    String localPath = '';
+    if (!saved) {
+      final directory = await getApplicationDocumentsDirectory();
+      final file = File('${directory.path}/$fileName');
+      await file.writeAsString(csvContent, flush: true);
+      localPath = file.path;
+    }
+
+    return CsvExportResult(
+      count: rejectedRows.length,
+      fileName: fileName,
+      localFilePath: localPath,
       savedToDownloads: saved,
     );
   }

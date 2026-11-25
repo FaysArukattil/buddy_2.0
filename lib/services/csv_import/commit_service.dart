@@ -317,30 +317,47 @@ class CommitService {
     _isImportInProgress = true;
     FirestoreService.isBatchImportActive = true;
     try {
-      // 1. Process custom category creations (reusing existing if present).
-      // Automatically detect any custom categories in rows (e.g. from Buddy-format exports)
-      final allCatsToCreate = <String>{...newCategoriesToCreate};
+      // 1. Process custom category creations per (categoryName, type) pair
+      //    (strict type separation: income 'Rent' never attaches to expense 'Rent').
+      final allCatPairsToCreate = <({String name, String type})>{};
+      for (final catName in newCategoriesToCreate) {
+        final clean = catName.trim();
+        if (clean.isEmpty) continue;
+        final hasIncome = rows.any((r) {
+          final mapped = categoryMappings[r.rawCategory ?? r.category] ?? r.category;
+          return mapped?.trim().toLowerCase() == clean.toLowerCase() &&
+              r.type == 'income';
+        });
+        final hasExpense = rows.any((r) {
+          final mapped = categoryMappings[r.rawCategory ?? r.category] ?? r.category;
+          return mapped?.trim().toLowerCase() == clean.toLowerCase() &&
+              r.type != 'income';
+        });
+        if (hasIncome && !CategoryMapper.canonicalIncomeCategories.contains(clean)) {
+          allCatPairsToCreate.add((name: clean, type: 'income'));
+        }
+        if ((hasExpense || !hasIncome) &&
+            !CategoryMapper.canonicalExpenseCategories.contains(clean)) {
+          allCatPairsToCreate.add((name: clean, type: 'expense'));
+        }
+      }
       for (final row in rows) {
         final rawCat = row.rawCategory ?? row.category;
         final mappedCat = categoryMappings[rawCat] ?? row.category ?? 'Other';
         final clean = mappedCat.trim();
-        if (clean.isNotEmpty &&
-            !CategoryMapper.canonicalExpenseCategories.contains(clean) &&
-            !CategoryMapper.canonicalIncomeCategories.contains(clean)) {
-          allCatsToCreate.add(clean);
+        final rowType = row.type == 'income' ? 'income' : 'expense';
+        final isCanonicalForType = rowType == 'income'
+            ? CategoryMapper.canonicalIncomeCategories.contains(clean)
+            : CategoryMapper.canonicalExpenseCategories.contains(clean);
+        if (clean.isNotEmpty && !isCanonicalForType) {
+          allCatPairsToCreate.add((name: clean, type: rowType));
         }
       }
 
-      for (final catName in allCatsToCreate) {
-        final clean = catName.trim();
+      for (final pair in allCatPairsToCreate) {
+        final clean = pair.name;
+        final catType = pair.type;
         if (clean.isEmpty) continue;
-
-        // Infer type: check if any row using this category is income
-        final isIncome = rows.any((r) {
-          final mapped = categoryMappings[r.rawCategory ?? r.category] ?? r.category;
-          return mapped?.trim().toLowerCase() == clean.toLowerCase() && r.type == 'income';
-        });
-        final catType = isIncome ? 'income' : 'expense';
 
         final existingId = await backend.findExistingCategory(clean, catType);
         if (existingId == null) {
