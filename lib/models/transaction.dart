@@ -213,4 +213,44 @@ class TransactionModel {
       importBatchId: importBatchId ?? this.importBatchId,
     );
   }
+
+  Map<String, dynamic> toCacheJson() {
+    return {
+      'id': id,
+      'amount': amount,
+      'type': type,
+      'dateMs': date.millisecondsSinceEpoch,
+      'note': note,
+      'category': category,
+      'icon': icon,
+      'autoDetected': autoDetected,
+      'notificationSource': notificationSource,
+      'notificationHash': notificationHash,
+      'createdAtMs': createdAt?.millisecondsSinceEpoch,
+      'importBatchId': importBatchId,
+    };
+  }
+
+  factory TransactionModel.fromCacheJson(Map<String, dynamic> map) {
+    final dateMs = (map['dateMs'] as num?)?.toInt();
+    final createdAtMs = (map['createdAtMs'] as num?)?.toInt();
+    return TransactionModel(
+      id: map['id'] as String?,
+      amount: (map['amount'] as num?)?.toDouble() ?? 0.0,
+      type: map['type'] as String? ?? 'expense',
+      date: dateMs != null
+          ? DateTime.fromMillisecondsSinceEpoch(dateMs)
+          : DateTime.now(),
+      note: map['note'] as String?,
+      category: map['category'] as String? ?? 'Other',
+      icon: (map['icon'] as num?)?.toInt() ?? 0xe237,
+      autoDetected: map['autoDetected'] as bool? ?? false,
+      notificationSource: map['notificationSource'] as String?,
+      notificationHash: map['notificationHash'] as String?,
+      createdAt: createdAtMs != null
+          ? DateTime.fromMillisecondsSinceEpoch(createdAtMs)
+          : null,
+      importBatchId: map['importBatchId'] as String?,
+    );
+  }
 }

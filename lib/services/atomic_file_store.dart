@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,8 @@ class AtomicFileStore {
   AtomicFileStore._();
 
   static Future<Directory> Function()? _baseDirProviderForTesting;
+  static final Map<String, Future<void>> _writeLocks = {};
+  static Map<String, String>? _inMemoryForTesting;
 
   /// Overrides the root storage directory in tests.
   @visibleForTesting
@@ -18,6 +21,21 @@ class AtomicFileStore {
     Future<Directory> Function()? provider,
   ) {
     _baseDirProviderForTesting = provider;
+  }
+
+  /// Uses an in-memory map instead of dart:io in tests (prevents FakeAsync deadlocks
+  /// inside `testWidgets` while testing full persistence logic).
+  @visibleForTesting
+  static void setInMemoryForTesting(bool enabled) {
+    _inMemoryForTesting = enabled ? <String, String>{} : null;
+  }
+
+  /// Awaits all in-flight atomic file writes (for deterministic test teardown).
+  @visibleForTesting
+  static Future<void> flushPendingWritesForTesting() async {
+    while (_writeLocks.isNotEmpty) {
+      await Future.wait(_writeLocks.values.toList()).catchError((_) => <void>[]);
+    }
   }
 
   static Future<Directory?> _resolveBaseDir() async {
@@ -47,25 +65,40 @@ class AtomicFileStore {
   }
 
   /// Atomically writes [content] to [relativePath]:
-  /// 1. Ensures parent directory exists
-  /// 2. Writes full content to `<file>.tmp` with `flush: true`
-  /// 3. Renames `<file>.tmp` over `<file>`
+  /// Serialized per-file so concurrent async writes never race on `<file>.tmp`.
   static Future<File?> writeString(String relativePath, String content) async {
+    if (_inMemoryForTesting != null) {
+      _inMemoryForTesting![relativePath] = content;
+      return null;
+    }
     final target = await resolveFile(relativePath);
     if (target == null) return null;
-    if (!await target.parent.exists()) {
-      await target.parent.create(recursive: true);
-    }
-    final tmp = File('${target.path}.tmp');
-    await tmp.writeAsString(content, flush: true);
+
+    final key = target.path;
+    final previous = _writeLocks[key] ?? Future<void>.value();
+    final completer = Completer<void>();
+    _writeLocks[key] = completer.future;
+
     try {
-      return await tmp.rename(target.path);
-    } on FileSystemException {
-      // Fallback on platforms where rename over existing fails.
-      if (await target.exists()) {
-        await target.delete();
+      await previous.catchError((_) {});
+      if (!await target.parent.exists()) {
+        await target.parent.create(recursive: true);
       }
-      return await tmp.rename(target.path);
+      final tmp = File('${target.path}.tmp');
+      await tmp.writeAsString(content, flush: true);
+      try {
+        return await tmp.rename(target.path);
+      } on FileSystemException {
+        if (await target.exists()) {
+          await target.delete();
+        }
+        return await tmp.rename(target.path);
+      }
+    } finally {
+      if (identical(_writeLocks[key], completer.future)) {
+        _writeLocks.remove(key);
+      }
+      completer.complete();
     }
   }
 
@@ -76,6 +109,9 @@ class AtomicFileStore {
 
   /// Reads UTF-8 string from [relativePath], or returns null if missing.
   static Future<String?> readString(String relativePath) async {
+    if (_inMemoryForTesting != null) {
+      return _inMemoryForTesting![relativePath];
+    }
     try {
       final target = await resolveFile(relativePath);
       if (target == null || !await target.exists()) return null;
@@ -117,6 +153,10 @@ class AtomicFileStore {
 
   /// Removes [relativePath] and any leftover `.tmp` file.
   static Future<void> delete(String relativePath) async {
+    if (_inMemoryForTesting != null) {
+      _inMemoryForTesting!.remove(relativePath);
+      return;
+    }
     try {
       final target = await resolveFile(relativePath);
       if (target == null) return;

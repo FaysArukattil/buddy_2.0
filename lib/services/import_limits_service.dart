@@ -18,6 +18,8 @@ class ImportLimitsConfig {
   final int commitChunkSize;
   final int chunkDelayMs;
   final int exportMinIntervalSeconds;
+  final bool windowedListenerEnabled;
+  final int windowDays;
 
   const ImportLimitsConfig({
     this.importEnabled = defaultImportEnabled,
@@ -27,6 +29,8 @@ class ImportLimitsConfig {
     this.commitChunkSize = defaultCommitChunkSize,
     this.chunkDelayMs = defaultChunkDelayMs,
     this.exportMinIntervalSeconds = defaultExportMinIntervalSeconds,
+    this.windowedListenerEnabled = defaultWindowedListenerEnabled,
+    this.windowDays = defaultWindowDays,
   });
 
   static const bool defaultImportEnabled = true;
@@ -36,6 +40,10 @@ class ImportLimitsConfig {
   static const int defaultCommitChunkSize = 500;
   static const int defaultChunkDelayMs = 0;
   static const int defaultExportMinIntervalSeconds = 3;
+  static const bool defaultWindowedListenerEnabled = false;
+  static const int defaultWindowDays = 90;
+  static const int minWindowDays = 30;
+  static const int maxWindowDays = 365;
 
   /// Hard upper clamp for Remote Config caps so invalid/oversized values cannot blow Spark quota.
   static const int hardMaxRowsCap = 2000;
@@ -49,6 +57,8 @@ class ImportLimitsConfig {
     int? commitChunkSize,
     int? chunkDelayMs,
     int? exportMinIntervalSeconds,
+    bool? windowedListenerEnabled,
+    int? windowDays,
   }) {
     final rowsPerImport = (maxRowsPerImport != null && maxRowsPerImport > 0)
         ? maxRowsPerImport.clamp(1, hardMaxRowsCap)
@@ -69,6 +79,9 @@ class ImportLimitsConfig {
         (exportMinIntervalSeconds != null && exportMinIntervalSeconds >= 0)
             ? exportMinIntervalSeconds.clamp(0, 60)
             : defaultExportMinIntervalSeconds;
+    final resolvedWindowDays = (windowDays != null && windowDays > 0)
+        ? windowDays.clamp(minWindowDays, maxWindowDays)
+        : defaultWindowDays;
 
     return ImportLimitsConfig(
       importEnabled: importEnabled ?? defaultImportEnabled,
@@ -78,6 +91,9 @@ class ImportLimitsConfig {
       commitChunkSize: chunkSize,
       chunkDelayMs: chunkDelay,
       exportMinIntervalSeconds: exportMin,
+      windowedListenerEnabled:
+          windowedListenerEnabled ?? defaultWindowedListenerEnabled,
+      windowDays: resolvedWindowDays,
     );
   }
 }
@@ -136,6 +152,8 @@ class ImportLimitsService {
   static const String rcKeyChunkSize = 'import_chunk_size';
   static const String rcKeyChunkDelayMs = 'import_chunk_delay_ms';
   static const String rcKeyExportMinInterval = 'export_min_interval_seconds';
+  static const String rcKeyWindowedListenerEnabled = 'windowed_listener_enabled';
+  static const String rcKeyWindowDays = 'window_days';
 
   /// Shared Remote Config defaults map containing both import limits & global parsing keys
   /// so calling `setDefaults` from either service never clobbers the other.
@@ -152,6 +170,9 @@ class ImportLimitsService {
         rcKeyChunkDelayMs: ImportLimitsConfig.defaultChunkDelayMs,
         rcKeyExportMinInterval:
             ImportLimitsConfig.defaultExportMinIntervalSeconds,
+        rcKeyWindowedListenerEnabled:
+            ImportLimitsConfig.defaultWindowedListenerEnabled,
+        rcKeyWindowDays: ImportLimitsConfig.defaultWindowDays,
       };
 
   ImportLimitsConfig _config = const ImportLimitsConfig();
@@ -163,12 +184,32 @@ class ImportLimitsService {
   String? _uidOverrideForTesting;
   FirebaseRemoteConfig? _remoteConfigOverrideForTesting;
 
+  /// Reactive notifier emitted whenever [windowedListenerEnabled] or [windowDays]
+  /// changes (via Remote Config refresh or tests) so the repository can swap listeners live.
+  final ValueNotifier<({bool enabled, int windowDays})> windowConfigNotifier =
+      ValueNotifier<({bool enabled, int windowDays})>((
+    enabled: ImportLimitsConfig.defaultWindowedListenerEnabled,
+    windowDays: ImportLimitsConfig.defaultWindowDays,
+  ));
+
   ImportLimitsConfig get config => _configOverrideForTesting ?? _config;
   DateTime? get lastFetchAttemptAt => _lastFetchAttemptAt;
+
+  void _emitWindowConfigIfChanged() {
+    final effective = config;
+    final next = (
+      enabled: effective.windowedListenerEnabled,
+      windowDays: effective.windowDays,
+    );
+    if (windowConfigNotifier.value != next) {
+      windowConfigNotifier.value = next;
+    }
+  }
 
   @visibleForTesting
   void setConfigForTesting(ImportLimitsConfig? override) {
     _configOverrideForTesting = override;
+    _emitWindowConfigIfChanged();
   }
 
   @visibleForTesting
@@ -190,6 +231,7 @@ class ImportLimitsService {
     _remoteConfigLoaded = false;
     _lastFetchAttemptAt = null;
     _lastExportAt = null;
+    _emitWindowConfigIfChanged();
   }
 
   /// Clears transient session state (cooldown/export debounce) on sign-out / account switch.
@@ -270,11 +312,14 @@ class ImportLimitsService {
         commitChunkSize: rc.getInt(rcKeyChunkSize),
         chunkDelayMs: rc.getInt(rcKeyChunkDelayMs),
         exportMinIntervalSeconds: rc.getInt(rcKeyExportMinInterval),
+        windowedListenerEnabled: rc.getBool(rcKeyWindowedListenerEnabled),
+        windowDays: rc.getInt(rcKeyWindowDays),
       );
     } catch (e) {
       debugPrint('⚠️ ImportLimitsService RC fallback to defaults: $e');
       _config = const ImportLimitsConfig();
     }
+    _emitWindowConfigIfChanged();
     return _config;
   }
 
@@ -287,6 +332,8 @@ class ImportLimitsService {
     int? commitChunkSize,
     int? chunkDelayMs,
     int? exportMinIntervalSeconds,
+    bool? windowedListenerEnabled,
+    int? windowDays,
   }) {
     return ImportLimitsConfig.validated(
       importEnabled: importEnabled,
@@ -296,6 +343,8 @@ class ImportLimitsService {
       commitChunkSize: commitChunkSize,
       chunkDelayMs: chunkDelayMs,
       exportMinIntervalSeconds: exportMinIntervalSeconds,
+      windowedListenerEnabled: windowedListenerEnabled,
+      windowDays: windowDays,
     );
   }
 

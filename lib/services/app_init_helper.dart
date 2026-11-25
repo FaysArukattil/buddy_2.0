@@ -68,6 +68,8 @@ class AppInitHelper {
       await PreferenceService.init();
       await FirestoreService.enableOfflinePersistence();
       if (uid != null && uid.isNotEmpty) {
+        // Apply current validated Remote Config values before starting listeners
+        TransactionRepository.instance.syncWindowConfigFromLimits();
         // Start single long-lived listeners once per user (transactions, categories, debts, profile)
         UserProfileRepository.instance.startListening(uid);
         TransactionRepository.instance.ensureListenersStarted(uid);

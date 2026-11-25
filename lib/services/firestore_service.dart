@@ -138,7 +138,9 @@ class FirestoreService {
   /// Clear all transactions for the current user using chunked WriteBatches.
   Future<void> clearAllData() async {
     final uid = _requireUid();
-    final txns = await getAllTransactions();
+    final txns = _repo.isWindowedMode
+        ? await _repo.loadFullHistory(uid)
+        : await getAllTransactions();
     final ids =
         txns.map((t) => t.id).whereType<String>().where((id) => id.isNotEmpty).toList();
     if (ids.isNotEmpty) {
@@ -156,6 +158,52 @@ class FirestoreService {
     WidgetService.updateFromTransactions(const []);
   }
 
+  /// Synchronously returns true if windowed listener mode is active.
+  bool get isWindowedMode => _repo.isWindowedMode;
+
+  /// Synchronously returns true when complete transaction history is loaded in memory/disk.
+  bool get hasLoadedCompleteHistory => _repo.hasLoadedCompleteHistory;
+
+  /// Current window boundary timestamp when windowed mode is active; null otherwise.
+  DateTime? get windowStart => _repo.windowStart;
+
+  /// Synchronously returns true if `[start, end)` is already loaded locally.
+  bool isRangeLoaded(DateTime start, DateTime end) =>
+      _repo.isRangeLoaded(start, end);
+
+  /// Loads any uncached transactions in `[start, end)` lazily (no-op when inside window).
+  Future<void> ensureRangeLoaded(DateTime start, DateTime end) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return;
+    await _repo.ensureRangeLoaded(uid, start, end);
+  }
+
+  /// Loads complete transaction history once (e.g. for full CSV/JSON export).
+  Future<List<TransactionModel>> loadFullHistory() async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) return [];
+    return _repo.loadFullHistory(uid);
+  }
+
+  /// Returns server-aggregate (cached with TTL + delta-adjusted) lifetime totals.
+  Future<LifetimeSummary> getLifetimeSummary({bool forceRefresh = false}) async {
+    final uid = _uid;
+    if (uid == null || uid.isEmpty) {
+      return LifetimeSummary(
+        totalIncome: 0,
+        totalExpense: 0,
+        incomeCount: 0,
+        expenseCount: 0,
+        fetchedAt: DateTime.now(),
+        isFromAggregate: false,
+      );
+    }
+    return _repo.getLifetimeSummary(uid, forceRefresh: forceRefresh);
+  }
+
+  Stream<LifetimeSummary?> getLifetimeSummaryStream() =>
+      _repo.lifetimeSummaryStream;
+
   /// Cache-first transaction list backed by the single shared listener (0 extra server reads).
   Future<List<TransactionModel>> getAllTransactions({
     bool forceRefresh = false,
@@ -172,11 +220,14 @@ class FirestoreService {
     return _repo.watchAllTransactions(uid);
   }
 
-  /// Derived from cached repository transactions — zero extra Firestore reads.
+  /// Derived from cached repository transactions (lazy-paging month if before windowStart).
   Future<List<TransactionModel>> getTransactionsForMonth(
     int year,
     int month,
   ) async {
+    final start = DateTime(year, month, 1);
+    final end = DateTime(year, month + 1, 1);
+    await ensureRangeLoaded(start, end);
     final all = await getAllTransactions();
     return all
         .where((t) => t.date.year == year && t.date.month == month)
@@ -191,12 +242,14 @@ class FirestoreService {
     return all.where((t) => t.category == category).toList();
   }
 
-  /// Zero-read O(1) duplicate check against in-memory repository hash index.
+  /// Windowed-aware duplicate check:
+  /// 0 reads in full mode or on memory/negative-cache hit;
+  /// 1 targeted `notificationHash` query on a miss in windowed mode.
   Future<bool> isDuplicateTransaction(String notificationHash) async {
     if (notificationHash.isEmpty) return false;
     final uid = _uid;
-    if (uid != null && uid.isNotEmpty && !_repo.hasLoadedTransactions) {
-      await _repo.getAllTransactions(uid);
+    if (uid != null && uid.isNotEmpty) {
+      return _repo.isNotificationHashDuplicate(uid, notificationHash);
     }
     return _repo.containsNotificationHash(notificationHash);
   }

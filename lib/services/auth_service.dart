@@ -500,6 +500,7 @@ class AuthService {
       await DraftService.clearAllForUid(uid);
       await CommitService.clearAllStateForUid(uid, prefs: prefs);
       await ImportLimitsService.instance.clearAllStateForUid(uid);
+      await TransactionRepository.instance.clearAllStateForUid(uid);
       await TransactionRepository.instance.reset();
       await UserProfileRepository.instance.reset();
       await DebtService.instance.reset();
