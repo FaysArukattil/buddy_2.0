@@ -15,6 +15,7 @@ import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'currency_service.dart';
+import 'import_limits_service.dart';
 import '../parsing/parser_registry.dart';
 
 class GlobalParsingService {
@@ -41,12 +42,8 @@ class GlobalParsingService {
     try {
       final rc = FirebaseRemoteConfig.instance;
 
-      // Set in-app defaults so offline behaviour is well-defined
-      await rc.setDefaults({
-        _rcKeyEnabled: false,
-        _rcKeyCountries: '',
-        _rcKeyRulesJson: '',
-      });
+      // Set combined in-app defaults so neither GlobalParsing nor ImportLimits keys are overwritten
+      await rc.setDefaults(ImportLimitsService.combinedRemoteConfigDefaults);
 
       // Attempt to fetch (may fail offline — already handled by UpdateService)
       try {

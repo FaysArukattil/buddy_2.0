@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:csv/csv.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart' show compute, visibleForTesting;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
@@ -218,7 +219,10 @@ class CsvService {
     // Sort descending by date
     filtered.sort((a, b) => b.date.compareTo(a.date));
 
-    final csvContent = buildCsv(filtered);
+    // Offload large CSV stringification (>500 rows) to a background isolate so UI never drops frames.
+    final csvContent = filtered.length > 500
+        ? await compute(buildCsv, filtered)
+        : buildCsv(filtered);
     final directory = await getApplicationDocumentsDirectory();
     final now = DateTime.now();
     final timestamp =
