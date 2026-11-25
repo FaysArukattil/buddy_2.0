@@ -108,10 +108,26 @@ Inspected `com.google.firebase.firestore.remote.Datastore`, `Datastore$2`, and `
 
 ## 3. Worked Examples: Read / Write / Delete Cost (`Before` vs `After` Phase 8 Part A)
 
-Assumptions per scenario (standard realistic user):
-- `C = 14` default categories (`10` expense + `4` income)
-- `m_month = 0.1 * M` transactions in current month (capped for small `M`: e.g. `50, 200, 500`)
-- Average active user session: **1 cold launch -> Home -> Add Transaction (x2) -> Statistics + pull-to-refresh -> Profile -> Resume app from background (x2, empty native queue) -> Export CSV**.
+Assumptions & Measurement Basis:
+- **Real Default Categories:** `FirestoreService.getDefaultCategories` provides **`C = 43`** non-debt categories (`33` expense + `10` income), while the compact formula illustration below originally used **`C = 14`** (`10` expense + `4` income) as an illustrative minimum custom subset before checking `getDefaultCategories`.
+- **Direct Measurement (`M = 500, C = 43, D = 5, K = 5`):** Both pre-Phase-8 commit `30073cf` (run in an isolated worktree) and `HEAD` were measured directly against `CountingFirestorePlatform` (`test/services/phase8_verification_round_test.dart`):
+
+| Scenario (`M = 500, C = 43, D = 5`) | `30073cf` Measured (`serverReads / writes / deletes`) | `HEAD` Measured (`serverReads / writes / deletes`) | Basis |
+|---|---|---|---|
+| **1. Cold start (init + listeners)** | `1,047 / 2 / 0` | `549 / 0 / 0` (`cacheReads: 500`) | **Measured** |
+| **2. App resume (`K = 0`)** | `0 / 0 / 0` (`+500` on Home refresh) | `0 / 0 / 0` (`0` on Home refresh) | **Measured** |
+| **3. Open Add Transaction** | `105 / 0 / 0` (`3` queries) | `0 / 0 / 0` | **Measured** |
+| **4. Add one transaction** | `1 / 1 / 0` | `1 / 1 / 0` | **Measured** |
+| **5. Auto-detect sync (`K = 5`)** | `360 / 5 / 0` (`13` queries) | `5` listener echo / `5` (`1` batch, `0` queries) | **Measured** |
+| **6. Statistics (with refresh)** | `506 / 0 / 0` | `0 / 0 / 0` | **Measured** |
+| **7. Filtered Transactions** | `0 / 0 / 0` (static cache) | `0 / 0 / 0` (live stream) | **Measured** |
+| **8. Export CSV** | `0 / 0 / 0` | `0 / 0 / 0` | **Measured** |
+| **9. Import `N = 500` rows** | `1,506 / 500 / 0` | `500` listener echo / `500 / 0` (`1` batch) | **Measured** |
+| **10. Undo `500` rows** | `1,006 / 0 / 500` (`2` queries) | `0 / 0 / 500` (`0` queries) | **Measured** |
+| **11. Sign-out** | `0 / 0 / 0` | `0 / 0 / 0` | **Measured** |
+| **12. Sign-in (`M = 506`)** | `556 / 0 / 0` (`2` queries, `5` docGets) | `555 / 0 / 0` (`1` cache query, `4` listeners) | **Measured** |
+
+- **Formula Extrapolation (`M = 3,000`, `M = 10,000`):** Daily totals below for larger `M` are **formula-modelled** from the verified per-operation rules (`C = 14` illustrative subset, `m_month = min(500, 0.1 * M)`):
 
 ### Scenario Formulas (1 Session After App Already Onboarded)
 - **Cold launch (`Before`):**

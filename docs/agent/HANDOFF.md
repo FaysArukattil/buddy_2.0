@@ -1,61 +1,82 @@
 # Buddy — Handoff State
 
-**Last updated:** 2026-11-25T16:10:00+05:30  
-**Status:** Phase 8 Part A + Part B Design COMPLETE ✅ (on `main`)  
-**Version:** `17.6.0+30` (branch `main`, pre-import-round tag `pre-import-hardening` at `6ad0dff`)  
+**Last updated:** 2026-11-25T16:42:00+05:30  
+**Status:** Phase 8 Verification & Hardening COMPLETE ✅ (on `main`)  
+**Version:** `17.6.0+30` (kept at `17.6.0+30`; bump to `+31` only if `+30` was already uploaded to Play Internal Testing)  
 **Git Branch:** `main`
 
 ---
 
 ## ⚠️ CURRENT ACTION REQUIRED
 
-**PHASE 8 (MINIMAL FIRESTORE USAGE, ZERO DATA LOSS & LIVE-UPDATING UI) COMPLETE ON `main` — FULL TEST SUITE ZERO FAILURES (`2,856 / 2,856`).**
+**PHASE 8 PART A + VERIFICATION ROUND COMPLETE ON `main` — FULL TEST SUITE ZERO FAILURES (`1,441 / 1,441` ACROSS 8 TRACKED FOLDERS).**
 - **Audit & Part B Design Documents:**
-  - [FIRESTORE_USAGE_AUDIT.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_USAGE_AUDIT.md) — Spark limits (`50k reads / 20k writes / 20k deletes/day`, midnight PT reset), billing/30-min reconnect rules, verified `firebase-firestore-25.1.4-runtime.jar` `RESOURCE_EXHAUSTED` behavior (`Datastore.isPermanentError == false`), `file:line` inventory, and worked cost tables.
+  - [FIRESTORE_USAGE_AUDIT.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_USAGE_AUDIT.md) — Spark limits (`50k reads / 20k writes / 20k deletes/day`, midnight PT reset), billing/30-min reconnect rules, verified `firebase-firestore-25.1.4-runtime.jar` `RESOURCE_EXHAUSTED` behavior (`Datastore.isPermanentError == false`), `file:line` inventory, and worked + measured cost tables.
   - [FIRESTORE_STRUCTURAL_PLAN.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_STRUCTURAL_PLAN.md) — Part B architectural design **only** (NOT implemented). Recommends **Option 2 (90-day bounded listener + lazy older paging + `AggregateQuery` lifetime sums + local cold-page cache)** first for 100% compatibility with live `17.5.1` clients, holding `updatedAt` soft-delete cursor sync until `17.5.1` is retired, and keeping Firestore's native SQLite write queue rather than duplicating single-mutation outboxes.
-- **Worked Cost Table (`Before` vs `After` Phase 8 Part A, `C = 14`, `3 cold launches + 2 resumes/day`, `K = 5` synced notifications):**
+- **`test/fonts_cache` Correction:**
+  - `test/fonts_cache` contains **0 tests** (only 4 git-ignored downloaded `.ttf` binaries matching `.gitignore:56:test/fonts_cache/`). Earlier `2,856` double-counted the `1,428` full-suite tests when `test/fonts_cache/` fell back to running all tests. Exact current count across the 8 tracked folders is **`1,441` passed, `0` failed, `0` skipped** (`1,428` baseline + `13` new tests in [phase8_verification_round_test.dart](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/test/services/phase8_verification_round_test.dart)).
+- **Measured (`M = 500, C = 43, D = 5, K = 5`) vs Formula-Modelled Costs:**
+  - **What `C = 14` vs `C = 43` means:** `FIRESTORE_USAGE_AUDIT.md` Section 3 originally used `C = 14` (`10` expense + `4` income) as an illustrative minimum subset in formulas; the actual default category seed (`FirestoreService.getDefaultCategories`) creates **`C = 43`** non-debt categories (`33` expense + `10` income), which is what both `30073cf` and `HEAD` counting-fake benchmarks measured.
+  - **Measured (`CountingFirestorePlatform` in `phase8_verification_round_test.dart` vs `30073cf` worktree):**
 
-| Metric / Workload | `M = 500` Before -> After | `M = 3,000` Before -> After | `M = 10,000` Before -> After |
+| Scenario (`M = 500, C = 43, D = 5`) | `30073cf` Measured (`serverReads / writes / deletes`) | `HEAD` Measured (`serverReads / writes / deletes`) | Notes |
 |---|---|---|---|
-| **Single cold launch (baseline Home)** | `1,081` -> `515` (**-52%**) | `6,331` -> `3,015` (**-52%**) | `20,531` -> `10,015` (**-51%**) |
-| **Daily Reads (3 launches, 2 resumes, 4 Add Txn opens, Stats refresh, Profile, Export)** | **`4,940` -> `1,545`** (**-68.7%**) | **`28,140` -> `9,045`** (**-67.9%**) | **`86,740` -> `30,045`** (**-65.4%**) |
-| **Sync `K = 5` auto-detected txns** | `74` reads / `5` writes -> **`0` reads / `1` batch (`5` writes)** | `324` reads / `5` writes -> **`0` reads / `1` batch (`5` writes)** | `524` reads / `5` writes -> **`0` reads / `1` batch (`5` writes)** |
-| **CSV Import `N = 500` + refresh + undo** | Refresh `M` + undo `500` reads -> **`0` refresh + `0` undo reads** | Savings on refresh + undo alone: **`1,000 .. 10,500` reads saved** | |
+| **1. Cold start (init + listeners)** | `1,047 / 2 / 0` (`2` queries, `4` docGets) | `549 / 0 / 0` (`cacheReads: 500`, `4` listeners) | Duplicate cleanup uses cache (`0` server reads) |
+| **2. Resume (`K = 0`)** | `0 / 0 / 0` (`+500` on Home refresh) | `0 / 0 / 0` (`0` on Home refresh) | Early exit when `txn_` empty |
+| **3. Open Add Transaction** | `105 / 0 / 0` (`3` queries) | `0 / 0 / 0` | Categories + recent txns served from repo cache |
+| **4. Add one transaction** | `1 / 1 / 0` | `1 / 1 / 0` | `1` write + `1` listener echo read |
+| **5. Auto-detect sync (`K = 5`)** | `360 / 5 / 0` (`13` queries) | `5 / 5 / 0` (`1` batch, `0` queries) | `98.6%` read drop; `0` per-item dup queries |
+| **6. Statistics (with refresh)** | `506 / 0 / 0` | `0 / 0 / 0` | Live repository stream + cache |
+| **7. Filtered / 8. Export** | `0 / 0 / 0` | `0 / 0 / 0` | Live stream + isolate CSV export (`>500` rows) |
+| **9. Import `500` rows** | `1,506 / 500 / 0` | `500 / 500 / 0` (`1` batch) | `0` post-import `forceRefresh` server reads |
+| **10. Undo `500` rows** | `1,006 / 0 / 500` (`2` queries) | `0 / 0 / 500` (`0` queries) | Saved deterministic `committedDocIds` |
+| **11. Sign-out** | `0 / 0 / 0` | `0 / 0 / 0` | Pending-write guard + full UID/session purge |
+| **12. Sign-in (`M = 506`)** | `556 / 0 / 0` (`5` docGets) | `555 / 0 / 0` (`1` shared `users/{uid}` read) | Single shared profile/repo listeners |
 
-- **Remote Config Parameters (`ImportLimitsService` + shared `combinedRemoteConfigDefaults`):**
+  - **Formula-Modelled Daily Projections (`M = 3,000` / `M = 10,000`, `3` cold launches >30m/day):** `28,140 -> 9,045` (**-67.9%**) at `M = 3,000`; `86,740 -> 30,045` (**-65.4%**) at `M = 10,000` (formula estimates in [FIRESTORE_USAGE_AUDIT.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_USAGE_AUDIT.md)).
+- **Performance & Metadata Filtering Measured Results (`HEAD` vs `30073cf`):**
+  - `TransactionModel.deduplicate` + sort (`M = 500 / 3,000 / 10,000`): **`0.90 / 4.16 / 14.83 ms`** on `HEAD` (RSS `+288 KB / +912 KB / +5,056 KB`) vs **`1.68 / 5.43 / 17.47 ms`** on `30073cf`; precompiled static `_autoDetectedPrefixRegex` + integer `minuteKey` eliminated `2*M` per-snapshot `RegExp` & `DateTime` allocations.
+  - Snapshots `>= 2,000` items offload `deduplicate + sort` via `compute()` off the UI thread (`1.19 ms` UI dispatch at `M = 3,000`), and `M = 10,000` cached cold first-frame pumped cleanly in widget test (`1,351 ms` in debug test harness).
+  - **Metadata-only snapshots (`hasDataChanges == false` or identical data on server ACK):** **`0` recomputes, `0` widget IPC updates, `0` `HomeScreen` rebuilds, `0` `StatisticsScreen` rebuilds**, updating only `SyncStatusService` pending count.
+- **Remote Config Parameters, Fetch Policy & Kill-Switch Latency:**
+  - `minimumFetchInterval`: **`Duration(hours: 1)`**, `fetchTimeout`: **`Duration(seconds: 8)`**.
+  - **When fetches happen:** On app cold start (`AppInitHelper.initialize`) and on foreground resume (`MyApp.didChangeAppLifecycleState(resumed)` -> `AppInitHelper.refreshRemoteConfigOnResume`), **throttled to at most once per hour** via `AppClock` (`_lastFetchAttemptAt`) and Firebase SDK `minimumFetchInterval`. Safe in-app defaults apply if fetching fails or is throttled.
+  - **Kill-switch propagation latency:** Within **~1 hour** on active/resumed devices (or immediately on a cold launch once >1h has elapsed since the previous fetch).
 
-| Key | Default | Validated / Clamped Range | Purpose |
-|---|---|---|---|
-| `import_enabled` | `true` | `bool` | Remote kill switch for CSV imports |
-| `import_max_rows_per_import` | `1000` | `1 .. 2000` (`default 1000`) | Max rows allowed per single import session |
-| `import_max_rows_per_day` | `1500` | `1 .. 2000` (`default 1500`) | Per-user daily import row budget (`users/{uid}.importUsage.<yyyy-MM-dd>`) |
-| `import_min_seconds_between` | `60` | `0 .. 3600` (`default 60`) | Cooldown seconds between imports (`AppClock`) |
-| `import_chunk_size` | `500` | `10 .. 500` (`default 500`) | `WriteBatch` commit chunk size |
-| `import_chunk_delay_ms` | `0` | `0 .. 5000` (`default 0`) | Optional pacing delay between import chunks |
-| `export_min_interval_seconds` | `3` | `0 .. 60` (`default 3`) | Debounce window for CSV/PDF export actions |
+| Key | Type | Default | Validated / Clamped Range | Purpose |
+|---|---|---|---|---|
+| `import_enabled` | `bool` | `true` | `bool` | Remote kill switch for CSV imports |
+| `import_max_rows_per_import` | `int` | `1000` | `1 .. 2000` | Max rows allowed per single import session |
+| `import_max_rows_per_day` | `int` | `1500` | `1 .. 2000` | Per-user daily import row budget (`users/{uid}.importUsage.<yyyy-MM-dd>`) |
+| `import_min_seconds_between` | `int` | `60` | `0 .. 3600` | Cooldown seconds between imports (`AppClock`) |
+| `import_chunk_size` | `int` | `500` | `10 .. 500` | `WriteBatch` commit chunk size |
+| `import_chunk_delay_ms` | `int` | `0` | `0 .. 5000` | Optional pacing delay between import chunks |
+| `export_min_interval_seconds` | `int` | `3` | `0 .. 60` | Debounce window for CSV/PDF export actions |
+| `enable_global_native_parsing` | `bool` | `false` | `bool` | Enables non-IN global SMS parser rules |
+| `global_parsing_countries` | `String` | `""` | ISO-3166-1 CSV or empty | Country allowlist for global native parser |
+| `global_parsing_rules_json` | `String` | `""` | JSON rules string or empty | Remote bank SMS rule overrides |
 
 - **`firestore.rules` Recommendations (NOT applied — file untouched per constraint):**
   1. Require authenticated `request.auth.uid == userId` on `users/{userId}` and subcollections (`transactions`, `categories`, `debts`) with bounded field validation (`amount is number && amount >= 0`, string length caps on `note`/`category`/`title`) while remaining additive with `17.5.1` writes.
   2. Validate `importUsage` map keys/values (`map` entries are non-negative `int`s) so modified clients cannot forge negative daily usage or bloat the user profile doc.
   3. Disallow un-batched / oversized arbitrary writes and reject empty or malformed category docs on new writes.
-- **Known Limitations:**
+- **`17.5.1` Co-Existence & Known Limitations:**
+  - **Concurrent dual-client race:** If a `17.5.1` client and `17.6.0+30` client sync the **same** offline notification concurrently before either write reaches Firestore, `17.5.1` creates a random doc ID while `17.6.0+30` creates `auto_<hash>`, producing 2 Firestore docs with matching `notificationHash` until `17.6.0+30` deduplicates them in-memory and cleans up on first install pass. Concurrent `17.5.1` CSV imports likewise use random doc IDs instead of deterministic `imp_` IDs.
   - Firebase Spark quotas (`50k` reads / `20k` writes / `20k` deletes/day) are project-wide across all users; Part A per-user limits are advisory client/profile safeguards only.
-  - Because `17.5.1` compatibility forbids changing query shapes/schemas immediately, cold starts after `>30m` offline still listen to the user's full transaction collection `M` (**Part B Option 2** addresses this next).
+  - Cold starts after `>30m` offline still listen to full `M` until Part B Option 2 is implemented.
   - **Translation review:** 28 new Phase 8 ARB keys in all 20 non-English `.arb` files are marked `NEEDS_NATIVE_REVIEW` in [TRANSLATION_REVIEW.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/TRANSLATION_REVIEW.md).
 - **Phase 8 Verification Summary (`17.6.0+30`):**
   - `flutter analyze`: **0 issues found**.
-  - `flutter test`: **2,856 passed, 0 failed, 0 skipped**:
-    - `test` (root): `707 passed, 0 failed, 0 skipped`
+  - `flutter test`: **1,441 passed, 0 failed, 0 skipped**:
+    - `test (root)`: `707 passed, 0 failed, 0 skipped`
     - `test/csv`: `146 passed, 0 failed, 0 skipped`
-    - `test/fonts_cache`: `1,428 passed, 0 failed, 0 skipped`
     - `test/goldens`: `64 passed, 0 failed, 0 skipped` (all untouched EN LTR goldens at `0.0%` pixel diff; added 4 new `phase8_sync_interrupted_{en,ar}_{light,dark}_360x800.png` goldens)
     - `test/l10n`: `197 passed, 0 failed, 0 skipped`
     - `test/parsing`: `214 passed, 0 failed, 0 skipped`
     - `test/pdf`: `8 passed, 0 failed, 0 skipped`
-    - `test/services`: `12 passed, 0 failed, 0 skipped` (`phase8_firestore_optimization_test.dart`)
-    - `test/views`: `80 passed, 0 failed, 0 skipped` (includes `phase8_ui_sync_recovery_test.dart`)
+    - `test/services`: `25 passed, 0 failed, 0 skipped` (`12` in `phase8_firestore_optimization_test.dart` + `13` in `phase8_verification_round_test.dart`)
+    - `test/views`: `80 passed, 0 failed, 0 skipped` (`phase8_ui_sync_recovery_test.dart` + screen/widget suites)
   - `./gradlew :app:testDebugUnitTest`: **BUILD SUCCESSFUL**
-  - `flutter build appbundle --release`: **`build/app/outputs/bundle/release/app-release.aab` (`84,170,930` bytes, `17.6.0`, versionCode `30`)**
 - **Next Recommended Step (Part B):** Implement Option 2 in [FIRESTORE_STRUCTURAL_PLAN.md](file:///Users/faysarukattil/Desktop/Personal%20Projects/buddy_2.0/docs/agent/FIRESTORE_STRUCTURAL_PLAN.md) (rolling 90-day listener + lazy older paging + `AggregateQuery` totals + local disk cache).
 
 ---
