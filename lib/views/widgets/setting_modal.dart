@@ -405,9 +405,72 @@ class _SettingsModalState extends State<SettingsModal> {
                 _exportRangeOption(
                   icon: Icons.all_inclusive_rounded,
                   title: l10n.csv_export_range_all,
-                  onTap: () {
+                  onTap: () async {
                     Navigator.pop(sheetContext);
-                    _executeExport(null);
+                    if (FirestoreService.instance.isWindowedMode &&
+                        !FirestoreService.instance.hasLoadedCompleteHistory) {
+                      final confirmed = await showDialog<bool>(
+                        context: context,
+                        builder: (dialogCtx) => AlertDialog(
+                          backgroundColor: isDark
+                              ? const Color(0xFF1E2832)
+                              : Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(18),
+                          ),
+                          title: Text(
+                            l10n.windowed_full_export_warn_title,
+                            style: TextStyle(
+                              fontSize: 17,
+                              fontWeight: FontWeight.w700,
+                              color:
+                                  isDark ? Colors.white : AppColors.textPrimary,
+                            ),
+                          ),
+                          content: Text(
+                            l10n.windowed_full_export_warn_body,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: isDark
+                                  ? Colors.white70
+                                  : AppColors.textSecondary,
+                            ),
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(dialogCtx, false),
+                              child: Text(
+                                l10n.common_cancel,
+                                style: TextStyle(
+                                  color: isDark
+                                      ? Colors.white70
+                                      : AppColors.textSecondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            ElevatedButton(
+                              onPressed: () => Navigator.pop(dialogCtx, true),
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: AppColors.primary,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                              ),
+                              child: Text(
+                                l10n.windowed_full_export_confirm_btn,
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                      if (confirmed != true || !mounted) return;
+                    }
+                    await _executeExport(null);
                   },
                   isDark: isDark,
                 ),

@@ -18,7 +18,7 @@ class ExportManager {
   
   static Future<void> exportToJSON() async {
     try {
-      final transactions = await _firestore.getAllTransactions();
+      final transactions = await _firestore.loadFullHistory();
       
       if (transactions.isEmpty) {
         throw Exception('No transactions to export');
@@ -63,12 +63,8 @@ class ExportManager {
 
   static Future<void> exportSummaryReport(DateTime month) async {
     try {
-      final allTransactions = await _firestore.getAllTransactions();
-      
-      // Filter by month
-      final monthTransactions = allTransactions.where((tx) {
-        return tx.date.year == month.year && tx.date.month == month.month;
-      }).toList();
+      final monthTransactions =
+          await _firestore.getTransactionsForMonth(month.year, month.month);
       
       if (monthTransactions.isEmpty) {
         throw Exception('No transactions for this month');

@@ -185,32 +185,53 @@ class CsvService {
     String Function(int count)? shareTextBuilder,
     DownloadsSaver? customSaver,
   }) async {
-    final allTransactions = await FirestoreService.instance.getAllTransactions();
+    List<TransactionModel> allTransactions;
+    if (dateRange == null) {
+      allTransactions = await FirestoreService.instance.loadFullHistory();
+    } else {
+      final rangeStart = DateTime(
+        dateRange.start.year,
+        dateRange.start.month,
+        dateRange.start.day,
+      );
+      final rangeEndExclusive = DateTime(
+        dateRange.end.year,
+        dateRange.end.month,
+        dateRange.end.day + 1,
+      );
+      await FirestoreService.instance.ensureRangeLoaded(
+        rangeStart,
+        rangeEndExclusive,
+      );
+      allTransactions = await FirestoreService.instance.getAllTransactions();
+    }
     if (allTransactions.isEmpty) {
       return const CsvExportResult(count: 0, fileName: '', localFilePath: '');
     }
 
-    final filtered = dateRange == null
-        ? allTransactions
-        : allTransactions.where((tx) {
-            final txDate = tx.date;
-            final start = DateTime(
-              dateRange.start.year,
-              dateRange.start.month,
-              dateRange.start.day,
-            );
-            final end = DateTime(
-              dateRange.end.year,
-              dateRange.end.month,
-              dateRange.end.day,
-              23,
-              59,
-              59,
-              999,
-            );
-            return (txDate.isAfter(start) || txDate.isAtSameMomentAs(start)) &&
-                (txDate.isBefore(end) || txDate.isAtSameMomentAs(end));
-          }).toList();
+    final filtered = List<TransactionModel>.from(
+      dateRange == null
+          ? allTransactions
+          : allTransactions.where((tx) {
+              final txDate = tx.date;
+              final start = DateTime(
+                dateRange.start.year,
+                dateRange.start.month,
+                dateRange.start.day,
+              );
+              final end = DateTime(
+                dateRange.end.year,
+                dateRange.end.month,
+                dateRange.end.day,
+                23,
+                59,
+                59,
+                999,
+              );
+              return (txDate.isAfter(start) || txDate.isAtSameMomentAs(start)) &&
+                  (txDate.isBefore(end) || txDate.isAtSameMomentAs(end));
+            }),
+    );
 
     if (filtered.isEmpty) {
       return const CsvExportResult(count: 0, fileName: '', localFilePath: '');

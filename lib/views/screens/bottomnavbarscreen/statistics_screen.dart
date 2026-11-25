@@ -57,6 +57,9 @@ class StatisticsScreenState extends State<StatisticsScreen>
   bool _isDownloading = false;
   bool _isLoading = true;
   bool _includeDebtsInHome = true;
+  bool _isLoadingRange = false;
+  String? _rangeLoadError;
+  String? _activeRangeRequestKey;
 
   final ScrollController _scrollController = ScrollController();
   FirestoreService get _firestore => FirestoreService.instance;
@@ -116,6 +119,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
       _dataVersion++;
       _isLoading = false;
       _recompute(); // no setState needed inside initState
+      unawaited(_ensureSelectedPeriodLoaded());
     } else {
       _load();
     }
@@ -237,9 +241,66 @@ class StatisticsScreenState extends State<StatisticsScreen>
         _isLoading = false;
       });
       _computeData();
+      unawaited(_ensureSelectedPeriodLoaded());
     } catch (e) {
       debugPrint('❌ STATISTICS: Error loading transactions: $e');
       if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _ensureSelectedPeriodLoaded() async {
+    if (!_firestore.isWindowedMode) {
+      if (_isLoadingRange || _rangeLoadError != null) {
+        if (mounted) {
+          setState(() {
+            _isLoadingRange = false;
+            _rangeLoadError = null;
+          });
+        }
+      }
+      return;
+    }
+    final (prevStart, _) = _periodRange(previous: true);
+    final (_, curEnd) = _periodRange(previous: false);
+    if (_firestore.isRangeLoaded(prevStart, curEnd)) {
+      if (_isLoadingRange || _rangeLoadError != null) {
+        if (mounted) {
+          setState(() {
+            _isLoadingRange = false;
+            _rangeLoadError = null;
+          });
+        }
+      }
+      return;
+    }
+
+    final reqKey =
+        '${prevStart.millisecondsSinceEpoch}_${curEnd.millisecondsSinceEpoch}';
+    _activeRangeRequestKey = reqKey;
+    if (mounted) {
+      setState(() {
+        _isLoadingRange = true;
+        _rangeLoadError = null;
+      });
+    }
+    try {
+      await _firestore.ensureRangeLoaded(prevStart, curEnd);
+      if (!mounted || _activeRangeRequestKey != reqKey) return;
+      final txns = await _firestore.getAllTransactions();
+      if (!mounted || _activeRangeRequestKey != reqKey) return;
+      setState(() {
+        _rows = _toRows(txns);
+        _dataVersion++;
+        _isLoadingRange = false;
+        _rangeLoadError = null;
+        _recompute();
+      });
+    } catch (e) {
+      if (!mounted || _activeRangeRequestKey != reqKey) return;
+      setState(() {
+        _isLoadingRange = false;
+        _rangeLoadError = e.toString();
+      });
     }
   }
 
@@ -597,6 +658,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
     if (next.isAfter(now)) next = now;
     setState(() => _selectedDate = next);
     _computeData();
+    unawaited(_ensureSelectedPeriodLoaded());
     HapticFeedback.mediumImpact();
   }
 
@@ -611,6 +673,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
       }
     });
     _computeData();
+    unawaited(_ensureSelectedPeriodLoaded());
     HapticFeedback.mediumImpact();
   }
 
@@ -637,6 +700,16 @@ class StatisticsScreenState extends State<StatisticsScreen>
     setState(() => _isDownloading = true);
     try {
       final (start, end) = _periodRange();
+      if (_firestore.isWindowedMode && !_firestore.isRangeLoaded(start, end)) {
+        await _firestore.ensureRangeLoaded(start, end);
+        final refreshed = await _firestore.getAllTransactions();
+        if (!mounted) return;
+        setState(() {
+          _rows = _toRows(refreshed);
+          _dataVersion++;
+          _recompute();
+        });
+      }
       final txns = _activeRows.where((t) {
         final d = DateTime.tryParse(t['date'] as String);
         return d != null && !d.isBefore(start) && d.isBefore(end);
@@ -789,6 +862,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
       onDone: () {
         setState(() => _selectedDate = temp);
         _computeData();
+        unawaited(_ensureSelectedPeriodLoaded());
       },
       picker: CupertinoDatePicker(
         mode: mode,
@@ -828,6 +902,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
       onDone: () {
         setState(() => _selectedDate = index == 0 ? now : weekStart(index));
         _computeData();
+        unawaited(_ensureSelectedPeriodLoaded());
       },
       picker: Builder(
         builder: (context) => CupertinoPicker.builder(
@@ -889,6 +964,7 @@ class StatisticsScreenState extends State<StatisticsScreen>
       onDone: () {
         setState(() => _selectedDate = DateTime(selectedYear, 1, 1));
         _computeData();
+        unawaited(_ensureSelectedPeriodLoaded());
       },
       picker: Builder(
         builder: (context) => CupertinoPicker(
@@ -1103,7 +1179,21 @@ class StatisticsScreenState extends State<StatisticsScreen>
                 // Main body content below header: takes FULL WIDTH matching the hero header
                 SliverToBoxAdapter(
                   child: hasData
-                      ? _buildFullWidthBottomSection(isDark, s, mq.padding.bottom)
+                      ? Column(
+                          children: [
+                            if (_firestore.isWindowedMode &&
+                                (_isLoadingRange || _rangeLoadError != null))
+                              Padding(
+                                padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                                child: _buildOlderRangeStateCard(isDark),
+                              ),
+                            _buildFullWidthBottomSection(
+                              isDark,
+                              s,
+                              mq.padding.bottom,
+                            ),
+                          ],
+                        )
                       : Padding(
                           padding: EdgeInsets.fromLTRB(
                             0,
@@ -1111,7 +1201,10 @@ class StatisticsScreenState extends State<StatisticsScreen>
                             0,
                             mq.padding.bottom + kBottomNavigationBarHeight + 60,
                           ),
-                          child: _buildEmptyState(),
+                          child: (_firestore.isWindowedMode &&
+                                  (_isLoadingRange || _rangeLoadError != null))
+                              ? _buildOlderRangeStateCard(isDark)
+                              : _buildEmptyState(),
                         ),
                 ),
               ],
@@ -3109,6 +3202,61 @@ class StatisticsScreenState extends State<StatisticsScreen>
   }
 
   // ───────────────────────── Empty state ─────────────────────────
+
+  Widget _buildOlderRangeStateCard(bool isDark) {
+    final isError = _rangeLoadError != null && !_isLoadingRange;
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
+      decoration: _cardDecoration(),
+      child: Column(
+        children: [
+          if (!isError) ...[
+            const BuddyLoadingIndicator(size: 36),
+            const SizedBox(height: 14),
+            Text(
+              context.l10n.windowed_loading_older_transactions,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: isDark ? Colors.white70 : const Color(0xFF475569),
+              ),
+            ),
+          ] else ...[
+            Icon(
+              Icons.cloud_off_rounded,
+              size: 36,
+              color: isDark ? Colors.white60 : const Color(0xFF64748B),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              context.l10n.windowed_load_older_error,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w700,
+                color: isDark ? Colors.white : const Color(0xFF0F172A),
+              ),
+            ),
+            const SizedBox(height: 12),
+            ElevatedButton.icon(
+              onPressed: _ensureSelectedPeriodLoaded,
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.primary,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+              ),
+              icon: const Icon(Icons.refresh_rounded, size: 18),
+              label: Text(context.l10n.windowed_retry_btn),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
 
   Widget _buildEmptyState() {
     final isDark = AppColors.isDark(context);

@@ -71,6 +71,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
       _openAllTransactions(ImportListFilter.skipped);
 
   late ImportPreviewData _preview;
+  late List<TransactionModel> _effectiveExistingTransactions;
   bool _isParsing = false;
   bool _isReadingCancelled = false;
 
@@ -103,6 +104,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
   @override
   void initState() {
     super.initState();
+    _effectiveExistingTransactions = widget.existingTransactions;
     _preview = const ImportPreviewData(
       format: ImportFormat.other,
       delimiter: ',',
@@ -138,14 +140,53 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
   Future<void> _startAsyncParsing() async {
     setState(() => _isParsing = true);
     try {
-      final parsed = await (widget.asyncParserOverride?.call() ??
+      var parsed = await (widget.asyncParserOverride?.call() ??
           CsvImportService.processBytesAsync(
             widget.rawBytes,
             fileName: widget.fileName,
-            existingTransactions: widget.existingTransactions,
+            existingTransactions: _effectiveExistingTransactions,
             countryCode: CurrencyService.countryCode,
           ));
       if (!mounted || _isReadingCancelled) return;
+
+      // In windowed mode, fetch ONLY the parsed CSV's older date range for duplicate detection.
+      final ws = FirestoreService.instance.windowStart;
+      if (widget.asyncParserOverride == null &&
+          FirestoreService.instance.isWindowedMode &&
+          ws != null) {
+        DateTime? minDate;
+        DateTime? maxDate;
+        for (final r in parsed.rows) {
+          final d = r.date;
+          if (d == null) continue;
+          if (minDate == null || d.isBefore(minDate)) minDate = d;
+          if (maxDate == null || d.isAfter(maxDate)) maxDate = d;
+        }
+        if (minDate != null && minDate.isBefore(ws)) {
+          final rangeStart =
+              DateTime(minDate.year, minDate.month, minDate.day);
+          final rangeEnd = maxDate != null
+              ? DateTime(maxDate.year, maxDate.month, maxDate.day + 1)
+              : ws;
+          final effectiveEnd = rangeEnd.isBefore(ws) ? rangeEnd : ws;
+          await FirestoreService.instance.ensureRangeLoaded(
+            rangeStart,
+            effectiveEnd,
+          );
+          if (!mounted || _isReadingCancelled) return;
+          _effectiveExistingTransactions =
+              await FirestoreService.instance.getAllTransactions();
+          if (!mounted || _isReadingCancelled) return;
+          parsed = await CsvImportService.processBytesAsync(
+            widget.rawBytes,
+            fileName: widget.fileName,
+            existingTransactions: _effectiveExistingTransactions,
+            countryCode: CurrencyService.countryCode,
+          );
+          if (!mounted || _isReadingCancelled) return;
+        }
+      }
+
       setState(() {
         _isParsing = false;
         _applyLoadedPreview(parsed);
@@ -224,7 +265,7 @@ class ImportCsvScreenState extends State<ImportCsvScreen> {
       _preview = CsvImportService.processBytes(
         widget.rawBytes,
         fileName: widget.fileName,
-        existingTransactions: widget.existingTransactions,
+        existingTransactions: _effectiveExistingTransactions,
         forcedFormat: newFormat == ImportFormat.autoDetect ? null : newFormat,
         forcedEncoding: newEncoding,
         forcedDelimiter: newDelimiter,

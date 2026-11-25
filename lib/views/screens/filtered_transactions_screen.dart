@@ -32,6 +32,8 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
   bool _isLoading = true;
   bool _showingToday = true;
   double _total = 0;
+  String? _loadingRangeKey;
+  final Map<String, String> _rangeErrors = {};
 
   // Base anchors for infinite smooth swiping
   static const int _baseIndex = 5000;
@@ -555,18 +557,22 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
                                       const SizedBox(height: 4),
                                       Row(
                                         children: [
-                                          Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                                            decoration: BoxDecoration(
-                                              color: catColor.withValues(alpha: 0.12),
-                                              borderRadius: BorderRadius.circular(6),
-                                            ),
-                                            child: Text(
-                                              localizedCategoryName(context, category),
-                                              style: TextStyle(
-                                                color: catColor,
-                                                fontSize: 10.5,
-                                                fontWeight: FontWeight.w700,
+                                          Flexible(
+                                            child: Container(
+                                              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: catColor.withValues(alpha: 0.12),
+                                                borderRadius: BorderRadius.circular(6),
+                                              ),
+                                              child: Text(
+                                                localizedCategoryName(context, category),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis, // ellipsis-ok: dense transaction-list row
+                                                style: TextStyle(
+                                                  color: catColor,
+                                                  fontSize: 10.5,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
                                               ),
                                             ),
                                           ),
@@ -684,6 +690,57 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
     );
   }
 
+  String _rangeKeyFor(DateTime target, bool isToday) => isToday
+      ? 'd_${target.year}_${target.month}_${target.day}'
+      : 'm_${target.year}_${target.month}';
+
+  (DateTime, DateTime) _dateBoundsFor(DateTime target, bool isToday) {
+    if (isToday) {
+      final start = DateTime(target.year, target.month, target.day);
+      return (start, DateTime(start.year, start.month, start.day + 1));
+    }
+    final start = DateTime(target.year, target.month, 1);
+    return (start, DateTime(start.year, start.month + 1, 1));
+  }
+
+  Future<void> _loadRangeForDate(DateTime target, bool isToday) async {
+    final key = _rangeKeyFor(target, isToday);
+    final (start, end) = _dateBoundsFor(target, isToday);
+    setState(() {
+      _loadingRangeKey = key;
+      _rangeErrors.remove(key);
+    });
+    try {
+      await _firestore.ensureRangeLoaded(start, end);
+      if (!mounted) return;
+      final txns = await _firestore.getAllTransactions();
+      if (!mounted) return;
+      final rows = txns.map((t) => <String, dynamic>{
+        'amount': t.amount,
+        'type': t.type,
+        'date': t.date.toIso8601String(),
+        'category': t.category,
+        'icon': t.icon,
+        'note': t.note,
+        'id': t.id,
+        'autoDetected': t.autoDetected,
+        'auto_detected': t.autoDetected,
+        'notificationSource': t.notificationSource,
+      }).toList();
+      setState(() {
+        _allRows = rows;
+        if (_loadingRangeKey == key) _loadingRangeKey = null;
+        _updateTotal();
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        if (_loadingRangeKey == key) _loadingRangeKey = null;
+        _rangeErrors[key] = e.toString();
+      });
+    }
+  }
+
   Widget _buildPageContent(
     List<Map<String, dynamic>> transactions,
     DateTime pageTarget, {
@@ -691,6 +748,153 @@ class _FilteredTransactionsScreenState extends State<FilteredTransactionsScreen>
   }) {
     if (_isLoading) {
       return BuddyLoadingIndicator.centered();
+    }
+
+    if (_firestore.isWindowedMode) {
+      final (rangeStart, rangeEnd) = _dateBoundsFor(pageTarget, isToday);
+      final rangeKey = _rangeKeyFor(pageTarget, isToday);
+      final rangeLoaded = _firestore.isRangeLoaded(rangeStart, rangeEnd);
+
+      if (!rangeLoaded) {
+        if (_loadingRangeKey == rangeKey) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const BuddyLoadingIndicator(size: 40),
+                  const SizedBox(height: 16),
+                  Text(
+                    context.l10n.windowed_loading_older_transactions,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textSecondaryOf(context),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (_rangeErrors.containsKey(rangeKey)) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.cloud_off_rounded,
+                    size: 56,
+                    color: AppColors.textMutedOf(context),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    context.l10n.windowed_load_older_error,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 15,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.textPrimaryOf(context),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  ElevatedButton.icon(
+                    onPressed: () => _loadRangeForDate(pageTarget, isToday),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                    label: Text(context.l10n.windowed_retry_btn),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        if (transactions.isEmpty) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32.0),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    Icons.manage_search_rounded,
+                    size: 64,
+                    color: AppColors.primary.withValues(alpha: 0.7),
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    context.l10n.windowed_search_older_desc,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 14,
+                      color: AppColors.textSecondaryOf(context),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  ElevatedButton.icon(
+                    onPressed: () => _loadRangeForDate(pageTarget, isToday),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                      foregroundColor: Colors.white,
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 18,
+                        vertical: 12,
+                      ),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                    ),
+                    icon: const Icon(Icons.history_rounded, size: 18),
+                    label: Text(context.l10n.windowed_search_older_btn),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+
+        // Locally added older rows exist while rest of this older range is uncached
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+              child: OutlinedButton.icon(
+                onPressed: () => _loadRangeForDate(pageTarget, isToday),
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppColors.primary,
+                  side: BorderSide(color: AppColors.primary.withValues(alpha: 0.4)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+                icon: const Icon(Icons.history_rounded, size: 18),
+                label: Text(context.l10n.windowed_search_older_btn),
+              ),
+            ),
+            Expanded(
+              child: ListView.builder(
+                padding: const EdgeInsets.all(16),
+                physics: const BouncingScrollPhysics(),
+                itemCount: transactions.length,
+                itemBuilder: (context, index) =>
+                    _buildTransactionCard(transactions[index]),
+              ),
+            ),
+          ],
+        );
+      }
     }
 
     if (transactions.isEmpty) {

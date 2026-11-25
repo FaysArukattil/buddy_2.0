@@ -85,6 +85,8 @@ class ProfileScreenState extends State<ProfileScreen>
   final AuthService _authService = AuthService();
   final ScrollController _scrollController = ScrollController();
   StreamSubscription<List<TransactionModel>>? _txnSub;
+  StreamSubscription<dynamic>? _lifetimeSub;
+  int? _lifetimeTotalCount;
 
   bool _isAccountActionLoading = false;
   String? _accountActionMessage;
@@ -108,6 +110,14 @@ class ProfileScreenState extends State<ProfileScreen>
         if (!mounted) return;
         _applyTransactionsToStats(txns);
       });
+      _lifetimeSub =
+          FirestoreService.instance.getLifetimeSummaryStream().listen((summary) {
+        if (!mounted || summary == null) return;
+        setState(() {
+          _lifetimeTotalCount = summary.totalCount;
+          _totalTxnsCount = summary.totalCount;
+        });
+      });
     } catch (_) {}
   }
 
@@ -119,6 +129,7 @@ class ProfileScreenState extends State<ProfileScreen>
   @override
   void dispose() {
     _txnSub?.cancel();
+    _lifetimeSub?.cancel();
     CurrencyService.currencyNotifier.removeListener(_onCurrencyChanged);
     _scrollController.dispose();
     super.dispose();
@@ -204,13 +215,25 @@ class ProfileScreenState extends State<ProfileScreen>
       _totalIncome = income;
       _totalExpense = expense;
       _topCategory = top;
-      _totalTxnsCount = allTxns.length;
+      _totalTxnsCount =
+          (FirestoreService.instance.isWindowedMode && _lifetimeTotalCount != null)
+              ? _lifetimeTotalCount!
+              : allTxns.length;
     });
   }
 
   Future<void> _loadStats() async {
     try {
       final allTxns = await FirestoreService.instance.getAllTransactions();
+      if (!mounted) return;
+      if (FirestoreService.instance.isWindowedMode) {
+        try {
+          final summary = await FirestoreService.instance.getLifetimeSummary();
+          if (mounted) {
+            _lifetimeTotalCount = summary.totalCount;
+          }
+        } catch (_) {}
+      }
       if (!mounted) return;
       _applyTransactionsToStats(allTxns);
     } catch (e) {
